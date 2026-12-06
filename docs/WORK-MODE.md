@@ -8,7 +8,9 @@ timer is designed, built and logged from that chat.
 Other chats: do not edit these. If your work needs a Work Mode change, write
 it under "Requests from other chats" at the bottom and leave it.
 
-**Ship rule:** a Work Mode change is not done until `whatsnew.json` is bumped, and it is committed, pushed
+**Ship rule:** a Work Mode change is not done until `whatsnew.json` is bumped, **`node build-sw.mjs` is
+re-run so `sw.js` gets a new VERSION/cache** (skip this and the service worker keeps serving the old
+files, so the "Update ready" bar loops and Refresh never sticks), and it is committed, pushed
 and live at https://nicolashovsepyan.github.io/fitness-journey/ , and a line
 is added to the Changelog below. Users get it on their next app open.
 
