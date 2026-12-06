@@ -92,7 +92,13 @@
     .dirtyflag{font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--warn)}
     [hidden]{display:none!important}
     @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-  </style>
+    .palrow { display:flex; align-items:center; gap:10px; margin:8px 0 0; }
+  .palrow > span:first-child { font:550 12px/1 var(--sans); color:var(--ink2); width:40px; flex:0 0 auto; }
+  .sws { display:flex; gap:6px; flex-wrap:wrap; }
+  .sws button { width:26px; height:26px; border-radius:50%; border:2px solid transparent;
+    cursor:pointer; padding:0; background-clip:padding-box; }
+  .sws button.on { border-color:var(--ink); box-shadow:0 0 0 2px var(--bg), 0 0 10px currentColor; }
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -132,6 +138,18 @@
   </div>
 
   <div class="panel">
+    <div class="grp">
+      <p class="eyebrow">The app's colours</p>
+      <p class="why" style="margin-top:0">The six the dashboard offers, straight out of
+        <code>spine/theme.json</code>. <b>Ring</b> is the glow-and-edges slot, <b>Hand</b> is the
+        buttons-and-rings slot, same two jobs they have everywhere else in the app. Everything
+        else &mdash; the lit core inside each tube, the halo around it &mdash; is derived, so the
+        tile stays a real tube in any colour instead of a flat stroke in a new one.</p>
+      <p class="palrow"><span>Ring</span><span class="sws" id="palNeon"></span></p>
+      <p class="palrow"><span>Hand</span><span class="sws" id="palAcc"></span></p>
+      <p class="why" id="palNote"></p>
+    </div>
+
     <div class="grp">
       <p class="eyebrow">Presets</p>
       <div class="seg" id="presets">
@@ -275,8 +293,14 @@
 </div>
 </div>
 
-<script>
-'use strict';
+<script type="module">
+/* THE LAB IMPORTS THE SAME COLOUR ENGINE THE BUILD USES. It used to hold
+   CORE and JCORE as two literal hexes, so the lab could show you a cyan
+   ring with a pink core — a thing the app would never draw. Both now come
+   out of logo/colorway.mjs, the one place that rule lives. A module is
+   strict already, so the old 'use strict' went with it. */
+import { colorway, pair, hueGap } from './logo/colorway.mjs';
+
 /* ============================================================
    GEOMETRY. Ported from the chat's timer-dial rig. Everything is
    derived from the live settings, so nothing here remembers a number
@@ -295,7 +319,12 @@ var DEF = {
   crown:1, crownCol:'#3ECBA8', crownLen:20,
   push:1, pushDeg:42
 };
-var CORE = '#FFF0F6', JCORE = '#D6FFF3';
+/* The lit centre of each tube, derived from the tube's own colour instead
+   of pinned to one. Over the shipped pink and jade these land within
+   2/255 of the #FFF0F6 and #D6FFF3 that used to sit here, so the default
+   tile is unchanged; over any other colour they follow it. */
+var CORE  = function(){ return colorway(st.ring).core; };
+var JCORE = function(){ return colorway(st.handCol).core; };
 var st = Object.assign({}, DEF);
 
 var f = function(n){ return Number(n).toFixed(2); };
@@ -384,21 +413,21 @@ function hand(){
   if (!st.hand) return '';
   var p = pt(C, CY, st.ringR * st.handLen / 100, sec(st.handSec));
   var d = 'M' + C + ' ' + CY + ' L' + f(p[0]) + ' ' + f(p[1]);
-  return tube(d, st.handW, st.handCol, JCORE, .38) +
-    '<circle cx="' + C + '" cy="' + CY + '" r="' + f(st.handW * .77) + '" fill="' + JCORE + '"/>';
+  return tube(d, st.handW, st.handCol, JCORE(), .38) +
+    '<circle cx="' + C + '" cy="' + CY + '" r="' + f(st.handW * .77) + '" fill="' + JCORE() + '"/>';
 }
 function crown(){
   if (!st.crown) return '';
   var top = CY - st.ringR - 4;
   var d = 'M' + C + ' ' + f(top) + ' L' + C + ' ' + f(top - st.crownLen);
-  var core = st.crownCol === st.ring ? CORE : JCORE;
+  var core = colorway(st.crownCol).core;   /* the crown's own colour decides its core */
   return '<path d="' + d + '" fill="none" stroke="' + st.crownCol + '" stroke-width="22" stroke-linecap="round"/>'
        + '<path d="' + d + '" fill="none" stroke="' + core + '" stroke-width="9" stroke-linecap="round"/>';
 }
 function pusher(){
   if (!st.push) return '';
   var a = pt(C, CY, st.ringR + 2, st.pushDeg), b = pt(C, CY, st.ringR + 26, st.pushDeg);
-  return tube('M' + f(a[0]) + ' ' + f(a[1]) + ' L' + f(b[0]) + ' ' + f(b[1]), 15, st.ring, CORE, .42);
+  return tube('M' + f(a[0]) + ' ' + f(a[1]) + ' L' + f(b[0]) + ' ' + f(b[1]), 15, st.ring, CORE(), .42);
 }
 
 /* ---- the dial face. All of these are deliberately quiet. ---------------- */
@@ -450,7 +479,7 @@ function faceParts(id){
 function svg(id, px){
   var fp = faceParts(id);
   var A0 = st.openDeg, A1 = 360 - st.openDeg;
-  var ringBody = tube(arc(C, CY, st.ringR, A0, A1), st.ringW, st.ring, CORE, st.ringCore / 100)
+  var ringBody = tube(arc(C, CY, st.ringR, A0, A1), st.ringW, st.ring, CORE(), st.ringCore / 100)
     + pusher()
     + ticks(st.ringR - st.ringW + 1, st.majLen, st.majW, 1)
     + ticks(st.ringR - st.ringW + 1, st.minLen, st.minW, 0)
@@ -465,10 +494,10 @@ function svg(id, px){
       '<stop offset="100%" stop-color="#000000" stop-opacity="0.45"/></radialGradient>' +
     '<filter id="ng'+id+'" x="-60%" y="-60%" width="220%" height="220%">' +
       '<feDropShadow dx="0" dy="0" stdDeviation="'+st.ringGlow+'" flood-color="'+st.ring+'" flood-opacity=".62"/>' +
-      '<feDropShadow dx="0" dy="0" stdDeviation="27" flood-color="'+CORE+'" flood-opacity=".50"/></filter>' +
+      '<feDropShadow dx="0" dy="0" stdDeviation="27" flood-color="'+CORE()+'" flood-opacity=".50"/></filter>' +
     '<filter id="jg'+id+'" x="-60%" y="-60%" width="220%" height="220%">' +
       '<feDropShadow dx="0" dy="0" stdDeviation="14" flood-color="'+st.handCol+'" flood-opacity=".55"/>' +
-      '<feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="'+JCORE+'" flood-opacity=".45"/></filter>' +
+      '<feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="'+JCORE()+'" flood-opacity=".45"/></filter>' +
     '<clipPath id="t'+id+'"><rect width="'+S+'" height="'+S+'" rx="112"/></clipPath>' + fp.defs + '</defs>' +
     '<g clip-path="url(#t'+id+')">' +
       '<rect width="'+S+'" height="'+S+'" fill="'+st.tile+'"/>' +
@@ -533,6 +562,7 @@ function readings(){
 }
 
 function paint(){
+  if (typeof palDraw === 'function') palDraw();
   $('s180').innerHTML = svg('a', 180);
   $('s120').innerHTML = svg('b', 120);
   $('s60').innerHTML  = svg('c', 60);
@@ -646,6 +676,65 @@ $('copy').addEventListener('click', function(){
     navigator.clipboard.writeText(t.value).catch(function(){ t.select(); });
   } else { t.select(); }
 });
+
+/* ============================================================
+   THE PALETTE STRIP.
+
+   The six colours are fetched from spine/theme.json rather than copied in,
+   so adding a seventh to the dashboard puts it here with no edit. If the
+   fetch fails (opened as a file:// page, say) the strip simply does not
+   appear and every other control still works — it is a shortcut for
+   setting the colour pickers below, not a thing they depend on.
+   ============================================================ */
+var PAL = [];
+var SLOT = { neon: ['ring', 'numCol'], accent: ['handCol', 'crownCol', 'regCol'] };
+
+/* THE STRIP APPLIES THE RULE, IT DOES NOT JUST WARN ABOUT IT. Picking two
+   hues under 45 degrees apart makes the app draw the whole tile in the
+   ring's colour (pair() in colorway.mjs). If the strip left the two
+   pickers as chosen, the lab would show two greens where the phone shows
+   one, which is the lab lying about the app — the same fault the hardcoded
+   CORE used to have. So the collapse is written into the state, where the
+   pickers below show it and the note says it happened.
+
+   The individual colour pickers stay free: they are for wandering, and
+   nothing stops you putting two greens in by hand. The strip is the path
+   that mirrors what ships. */
+function palSet(slot, hex){
+  remember();
+  SLOT[slot].forEach(function(k){ st[k] = hex; });
+  var r = pair(st.ring, st.handCol);
+  if (r.mono) SLOT.accent.forEach(function(k){ st[k] = r.accent.body; });
+  paint();
+}
+function palDraw(){
+  if (!PAL.length) return;
+  [['palNeon', 'neon', st.ring], ['palAcc', 'accent', st.handCol]].forEach(function(row){
+    $(row[0]).innerHTML = PAL.map(function(p){
+      var on = p.hex.toUpperCase() === String(row[2]).toUpperCase() ? ' on' : '';
+      return '<button class="sw' + on + '" data-slot="' + row[1] + '" data-hex="' + p.hex +
+             '" title="' + p.name + ' — ' + p.hint + '" style="background:' + p.hex +
+             ';color:' + p.hex + '"></button>';
+    }).join('');
+  });
+  /* SAY WHEN THE TWO SLOTS COLLAPSED INTO ONE, rather than letting it look
+     like a bug. Under 45 degrees apart the hand and the ring stop reading
+     as two things, so the art drops to a single hue on purpose. */
+  var gap = hueGap(st.ring, st.handCol);
+  $('palNote').innerHTML = gap === 0
+    ? '<b>One hue.</b> The hand was too close to the ring to read as a separate thing, so it '
+      + 'took the ring\'s colour. Weight and the lit core still tell them apart.'
+    : 'These two sit ' + gap.toFixed(0) + '&deg; apart, far enough to read as two things.';
+}
+['palNeon', 'palAcc'].forEach(function(id){
+  $(id).addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    palSet(b.dataset.slot, b.dataset.hex);
+  });
+});
+fetch('spine/theme.json').then(function(r){ return r.json(); }).then(function(t){
+  PAL = t.palettes || []; palDraw();
+}).catch(function(){ /* the strip stays empty; every other control still works */ });
 
 load(); loadSlots(); drawSlots(); paint();
 </script>

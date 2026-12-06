@@ -15,7 +15,7 @@
    Training data lives in localStorage, not here, so an update never
    touches a logged session.
    ============================================================ */
-const VERSION = '506c95d9c6';
+const VERSION = 'cda8bee3a1';
 const CACHE = 'fj-' + VERSION;
 const ASSETS = [
   "./audio/voice-f/c-as-many-rounds-as-possible.mp3",
@@ -506,10 +506,12 @@ const ASSETS = [
   "./logo/LOGO LAB.html",
   "./logo/LOGO PREVIEW.html",
   "./logo/WEIGHT GAUGE.html",
+  "./logo/colorway.mjs",
   "./logo/equipment.mjs",
   "./logo/hero.css",
   "./logo/hero.js",
   "./logo/mark.mjs",
+  "./logo/timer-mark.mjs",
   "./manifest-rounded.webmanifest",
   "./manifest-the-original.webmanifest",
   "./manifest-timer.webmanifest",
