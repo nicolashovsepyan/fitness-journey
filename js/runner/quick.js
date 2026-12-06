@@ -18,6 +18,7 @@ import { exerciseImage } from '../data/exercise-images.js';
 import { DEMOS } from './demo.js';
 import { activeUserId } from '../users.js';
 import { applyWorkTheme } from './theme.js';
+import { modeIconSrc } from './mode-icons.js';
 import { loadPrefs, openPrefs, pref } from './prefs.js';
 import { installHold } from './hold.js';
 import { makeSortable, makeSwipeable } from './drag.js';
@@ -1451,9 +1452,13 @@ const saveTypeOrder = o => { try { o ? localStorage.setItem(TYPE_ORDER, JSON.str
    rows tilt and fade away from the middle). Tap the middle one or Choose.
    Edit order shows the list to drag; A to Z and Reset as before. */
 const WH = 66;   // one row of the wheel
-/* each type's neon icon (images/modes/, Nico's approved set, transparent;
-   128 px, 256 px on sharp screens) */
-const modeIcon = (id, cls = 'qt-micon') => `<img class="${cls}" src="images/modes/${id}-128.png" srcset="images/modes/${id}-128.png 1x, images/modes/${id}-256.png 2x" alt="" aria-hidden="true" draggable="false"/>`;
+/* Each type's neon icon (images/modes/, Nico's approved set, transparent).
+   modeIconSrc gives the glyph recoloured to the dashboard's two slots once
+   it is ready, and the original PNG until then, so a render never waits.
+   data-mode-icon lets mode-icons.js swap the src of one already on screen
+   when the colours change under an open sheet. No srcset: the recoloured
+   glyph is a single 256, which is sharper at 1x than the 128 was. */
+const modeIcon = (id, cls = 'qt-micon') => `<img class="${cls}" data-mode-icon="${id}" src="${modeIconSrc(id)}" alt="" aria-hidden="true" draggable="false"/>`;
 function openTypes() {
   const { ov, close } = sheet(`<div class="qt-sheet-h">${t('Type of timer')}</div>
     <div class="qt-wbox" data-noswipe><div class="qt-wband"></div><div class="qt-wheel" id="qtWheel"></div></div>

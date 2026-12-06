@@ -16,6 +16,7 @@
    never a button, never body text.
    ============================================================ */
 import { activeUserId } from '../users.js';
+import { recolorModeIcons } from './mode-icons.js';
 
 /* the defaults, and the fallback when theme.json can't be read (offline) */
 const DEFAULT = { accent: '#3ECBA8', neon: '#FF5FA2' };
@@ -88,6 +89,11 @@ export function clearWorkTheme() { document.documentElement.classList.remove('wm
 
 function paint() {
   const c = colours(); const s = document.documentElement.style;
+  /* THE MODE GLYPHS ARE PIXELS, NOT CSS, so they cannot follow a variable.
+     mode-icons.js redraws all 14 on a canvas in these two colours and
+     swaps them in as they finish. It returns at once if the colours have
+     not moved, so calling it on every paint costs nothing. */
+  recolorModeIcons(c.accent, c.neon);
   const k = { soft: 0.45, normal: 1, bold: 1.5 }[c.glow] ?? 1;
   s.setProperty('--wm-accent', c.accent);
   s.setProperty('--wm-accent-soft', rgba(c.accent, 0.14));
