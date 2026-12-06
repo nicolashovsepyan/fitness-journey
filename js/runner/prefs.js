@@ -87,7 +87,7 @@ function vibeHtml() {
     <p class="wm-note">${t('Get ready is always blue. These are the same colors as your Fitness Journey app.')}</p>
     <button class="wm-lookrow" data-look="1">${miniRing(PRESETS.find(p => p.id === cur) || PRESETS[0])}<span><b>${t('Timer look')}</b><small>${(PRESETS.find(p => p.id === cur) || PRESETS[0]).name} · ${t('swipe through the designs and colors')}</small></span><i>›</i></button>
     ${slots.map(sl => `<div class="wm-vrow"><div class="wm-vl"><b>${slotName(sl)}</b><small>${slotHint(sl)}</small></div>
-      <div class="wm-sw6">${palettes.map(p => `<button class="wm-dot ${pick[sl.id] === p.id ? 'on' : ''}" style="--c:${p.hex}" data-vslot="${sl.id}:${p.id}" aria-label="${p.name}" title="${p.name}"></button>`).join('')}</div></div>`).join('')}
+      <div class="wm-sws">${palettes.map(p => `<button class="wm-dot ${pick[sl.id] === p.id ? 'on' : ''}" style="--c:${p.hex}" data-vslot="${sl.id}:${p.id}" aria-label="${p.name}" title="${p.name}"></button>`).join('')}</div></div>`).join('')}
     <div class="wm-vrow"><div class="wm-vl"><b>${t('Glow strength')}</b><small>${t('How hard everything shines')}</small></div>
       <div class="wm-seg3">${[['soft', 'Soft'], ['normal', 'Normal'], ['bold', 'Bold']].map(([v, l]) => `<button class="${glow === v ? 'on' : ''}" data-vglow="${v}">${t(l)}</button>`).join('')}</div></div>
     <button class="btn ${vibe.themeRandom ? '' : 'secondary'}" data-vshuffle="1">${vibe.themeRandom ? t('Shuffling weekly. Turn off') : t('Surprise me every week')}</button>`;

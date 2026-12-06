@@ -96,18 +96,39 @@ export function gamutC(L, H) {
 export const KEEP = 0.75;    /* chroma kept when the tube brightens */
 export const EDGE = 0.95;    /* how close to the gamut edge it is allowed */
 export const L_CORE = 0.968; /* the lit centre, measured off both approved cores */
-export const LIFT = 0.70;    /* how much of the headroom above the body the ramp climbs */
+export const C_FLAT = 0.08;  /* below this a colour is a glass, not a hue */
 
-/* THE RAMP'S BRIGHTEST POINT IS RELATIVE, NOT A FIXED LIGHTNESS. The first
-   cut pinned it at L 0.918, which is the figure both approved ramps happen
-   to peak at; but miami sits at L 0.711 and acid at 0.931. A fixed 0.918
-   left voltage barely brightening and gave acid three identical stops,
-   because the "bright" end was darker than the tube. So the ramp climbs a
-   fraction of whatever headroom the body has, and never past the core:
-   a lime tube is already nearly white and has little room to blow out,
-   which is true of real lime neon too. LIFT 0.70 lands miami's peak on
-   L 0.913 and jade's on 0.928, against the 0.921 and 0.914 he approved. */
-export const midL = L => Math.min(L + (1 - L) * LIFT, L_CORE - 0.02);
+/* HOW BRIGHT THE LIT CENTRE GOES, AND WHY IT IS NOT ALWAYS 0.968.
+   L_CORE was measured off two COLOURED tubes, and for a coloured tube it is
+   the right answer: push the centre past it and the hue washes out of the
+   halo, which is the thing that says "neon" rather than "white line".
+
+   A glass tube has no hue to protect. Nothing is lost by running the centre
+   all the way to white, and something is gained: it is the only contrast a
+   colourless tube has. So the centre slides from 0.968 up to pure white as
+   the chroma dies. All six of the original palettes sit at chroma 0.128 or
+   above, well clear of C_FLAT, so none of them moves by a hair.
+
+   The second term is a floor, for a body already brighter than 0.968: the
+   centre must out-shine the body or there is no tube, only a stroke. */
+export function coreL(L, C) {
+  const flat = 1 - Math.min(C / C_FLAT, 1);
+  return Math.min(1, Math.max(L_CORE + (1 - L_CORE) * flat, L + 0.035));
+}
+export const LIFT = 0.80;    /* how far from body to core the ramp's peak sits */
+
+/* THE RAMP PEAKS BETWEEN THE BODY AND THE LIT CENTRE. The first cut pinned
+   it at a fixed L 0.918, which is where both approved ramps happen to peak;
+   but miami sits at L 0.711 and acid at 0.919, so a fixed figure left
+   voltage barely brightening and gave acid three identical stops, its
+   "bright" end being darker than the tube itself.
+
+   Measuring it against the core instead settles it. The peak is 80% of the
+   way from the body to the centre, which is where both approved ramps put
+   it (0.74 of the way for jade, 0.82 for miami), and it cannot overshoot
+   the centre by construction. It also carries straight over to a glass
+   tube, whose centre is pure white, with nothing special-cased. */
+export const midL = (L, C) => L + (coreL(L, C) - L) * LIFT;
 
 /* A brighter version of one colour, at lightness L, with the hue kept. */
 export function tint(hex, L) {
@@ -140,11 +161,16 @@ export const rgba = (hex, a) => {
             light enough that the dark ground wins every time, but a
             seventh one day might not, so it is derived, not assumed. */
 export function colorway(hex) {
-  const { L } = toOklch(hex);
+  const { L, C } = toOklch(hex);
   return {
     body: hex,
-    core: tint(hex, L_CORE),
-    ramp: (m => [hex, tint(hex, (L + m) / 2), tint(hex, m), tint(hex, (L + m) / 2), hex])(midL(L)),
+    core: tint(hex, coreL(L, C)),
+    ramp: (m => [hex, tint(hex, (L + m) / 2), tint(hex, m), tint(hex, (L + m) / 2), hex])(midL(L, C)),
+    /* How saturated this colour is for its own hue and lightness, 0 to 1.
+       A glass is near 0, the six are 0.88 and up. The mode-icon recolour
+       needs it: without it a glass target would come out fully saturated,
+       because rotating a hue says nothing about how much colour to keep. */
+    sat: (e => e > 0 ? Math.min(C / e, 1) : 0)(gamutC(L, toOklch(hex).H)),
     glow: a => rgba(hex, a),
     deep: shade(hex),
     ink: L > 0.62 ? '#0B0F14' : '#ECEFF3',
@@ -173,6 +199,34 @@ export function hueGap(a, b) {
   return Math.min(d, 360 - d);
 }
 
+/* CAN YOU TELL THESE TWO TUBES APART? Hue answers it for two coloured
+   tubes, and only for those. A glass has no hue worth comparing: its
+   measured angle is whatever the faint tint happens to be, so comparing it
+   to jade's angle is comparing noise to a number.
+
+   A plain perceptual distance does not rescue it either. Measured in
+   OKLab, jade and acid sit 0.225 apart and read as one green smear, while
+   electric and jade sit 0.123 apart and separate cleanly. Distance ranks
+   those two pairs backwards, because both tubes get a near-white core and
+   a similar glow, and what survives that is hue and almost nothing else.
+
+   So the test is asked three ways, by what the two things are:
+     two colours   how far apart their hues are
+     colour, glass separate by definition, one has colour and one does not
+     two glasses   lightness alone, the only axis they still differ on */
+export function separates(a, b) {
+  const A = toOklch(a), B = toOklch(b);
+  const aFlat = A.C < C_FLAT, bFlat = B.C < C_FLAT;
+  if (aFlat !== bFlat) return true;
+  if (aFlat && bFlat) return Math.abs(A.L - B.L) >= MIN_L_GAP;
+  return hueGap(a, b) >= MIN_HUE_GAP;
+}
+
+/* Two glasses this close in lightness are the same tube twice. A white
+   glass sits at L 0.90 and an electric black at 0.32, so the only pair
+   this catches is a glass with itself. */
+export const MIN_L_GAP = 0.18;
+
 /* THE COLLIDING CASE GOES MONOCHROME RATHER THAN GETTING CORRECTED.
    Nudging one of the two hues apart would mean showing Nicolas a colour he
    did not choose, which is worse than showing him one colour twice. Drawn
@@ -182,7 +236,7 @@ export function hueGap(a, b) {
 
    Returns the two colorways the art should use, and says which it did. */
 export function pair(neon, accent) {
-  const together = hueGap(neon, accent) < MIN_HUE_GAP;
+  const together = !separates(neon, accent);
   return {
     neon: colorway(neon),
     accent: colorway(together ? neon : accent),

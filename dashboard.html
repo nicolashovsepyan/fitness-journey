@@ -3738,7 +3738,10 @@ const THEME_FALLBACK = {
     {id:'voltage', name:'Voltage', hint:'Neon yellow. Loudest at night.',          hex:'#FFE24A'},
     {id:'electric',name:'Electric',hint:'Cyan. Coldest of the six.',               hex:'#4FD8FF'},
     {id:'violet',  name:'Violet',  hint:'Purple. Calmest at night.',               hex:'#B57BFF'},
-    {id:'acid',    name:'Acid',    hint:'Lime. Turn it up.',                       hex:'#B6FF3D'}
+    {id:'acid',    name:'Acid',    hint:'Lime. Turn it up.',                       hex:'#B6FF3D'},
+    /* The two glasses: no hue at all, a lit tube and an unlit one. */
+    {id:'glass',   name:'White glass',   hint:'No colour. The tube, lit.',        hex:'#CFE0EC'},
+    {id:'black',   name:'Electric black',hint:'Dark chrome. The tube, unlit.',    hex:'#46525F'}
   ],
   slots:[
     {id:'accent',name:'Buttons & rings',hint:'What you tap and what fills up',   default:'jade'},
@@ -5906,7 +5909,7 @@ function paneMe(){
     }).join('')}
     <button class="go ${S.themeRandom?'':'ghost'}" style="margin-top:14px" data-act="shuffle">
       ${S.themeRandom?'Shuffling weekly &mdash; turn off':'Surprise me every week'}</button>
-  </div>`, {icon: I.drop, sub: 'Three colours, six to pick from',
+  </div>`, {icon: I.drop, sub: 'Three colours, eight to pick from',
              note: S.themeRandom?'shuffling':pal(pick.neon).name});
 
   /* Settings promised three things and did none of them. Units and the two

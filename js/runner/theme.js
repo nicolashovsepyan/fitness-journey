@@ -17,6 +17,7 @@
    ============================================================ */
 import { activeUserId } from '../users.js';
 import { recolorModeIcons } from './mode-icons.js';
+import { colorway } from '../../logo/colorway.mjs';
 
 /* the defaults, and the fallback when theme.json can't be read (offline) */
 const DEFAULT = { accent: '#3ECBA8', neon: '#FF5FA2' };
@@ -95,6 +96,13 @@ function paint() {
      not moved, so calling it on every paint costs nothing. */
   recolorModeIcons(c.accent, c.neon);
   const k = { soft: 0.45, normal: 1, bold: 1.5 }[c.glow] ?? 1;
+  /* WHAT READS ON TOP OF THE ACCENT. This was #0C1512 in three rules, a
+     near-black, which was safe while every palette colour was a bright
+     one. Electric black is not: a dark button with dark text on it is an
+     unreadable button. colorway() picks the ink from the colour's own
+     lightness, so the two glasses get it right and the six are unchanged
+     (all six are light enough to keep the near-black). */
+  s.setProperty('--wm-on', colorway(c.accent).ink);
   s.setProperty('--wm-accent', c.accent);
   s.setProperty('--wm-accent-soft', rgba(c.accent, 0.14));
   s.setProperty('--wm-neon', c.neon);
@@ -114,16 +122,17 @@ function injectStyle() {
     --bg: #171A1E; --bg-2: #1E232A; --box: #212630; --box-2: #282E38;
     --line: #2F3640; --text: #ECEFF3; --muted: #A9B2BC; --faint: #858E99;
     --accent: var(--wm-accent); --accent-dim: var(--wm-accent-soft);
+    --on-accent: var(--wm-on, #0C1512);   /* the shell's 13 accent-filled rules follow the slot */
     --good: var(--wm-neon); --warn: var(--wm-ready); --wm-ready: #3D6BFF; --wm-ready-wash: rgba(61,107,255,.28);
   }
   html.wm body { background: var(--bg); }
-  html.wm .btn:not(.ghost):not(.secondary) { color: #0C1512; }
+  html.wm .btn:not(.ghost):not(.secondary) { color: var(--wm-on, #0C1512); }
   html.wm .btn.lg:not(.ghost):not(.secondary) { box-shadow: var(--wm-glow-accent); }
   html.wm .timer .read .t { letter-spacing: -0.02em; }
   html.wm .run-head { border-bottom: 1px solid var(--wm-neon-soft); }
   html.wm .run-head .blk { white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; }
   html.wm .wprog-fill { background: linear-gradient(90deg, var(--wm-neon), var(--wm-accent)); }
-  html.wm .bchip.now { background: var(--wm-accent); color: #0C1512; }
+  html.wm .bchip.now { background: var(--wm-accent); color: var(--wm-on, #0C1512); }
   html.wm .sessclock { color: var(--wm-accent); }
   html.wm .overlay-card { border: 1px solid var(--wm-neon-line); box-shadow: var(--wm-glow-neon); }
   /* GLANCE MODE: the screen wears the phase. A wash of colour from the top,
@@ -173,7 +182,8 @@ function injectStyle() {
   html.wm .wm-vrow { padding: 12px 2px; border-top: 1px solid var(--line); }
   html.wm .wm-vl { display:flex; flex-direction:column; margin-bottom: 10px; }
   html.wm .wm-vl b { font-size: 16px; } html.wm .wm-vl small { color: var(--muted); font-size: 13px; margin-top: 2px; }
-  html.wm .wm-sw6 { display:flex; gap: 10px; flex-wrap: wrap; }
+  /* was .wm-sw6 when there were six. It wraps, so the count is not its business. */
+  html.wm .wm-sws { display:flex; gap: 10px; flex-wrap: wrap; }
   html.wm .wm-dot { width: 38px; height: 38px; border-radius: 50%; border: 2px solid transparent; background: var(--c); cursor:pointer;
     box-shadow: 0 0 12px color-mix(in srgb, var(--c) 45%, transparent); }
   html.wm .wm-dot.on { border-color: var(--text); outline: 2px solid var(--c); outline-offset: 2px; }
@@ -383,7 +393,7 @@ function injectStyle() {
   .bs-rh { margin-top: 10px; color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; text-align:left; }
   .bs-rts { display:flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; } .bs-rt { background: var(--bg, #111); border-radius: 10px; padding: 5px 9px; font-family: var(--tnum); font-size: 14px; } .bs-rt i { font-style: normal; color: var(--muted); margin-right: 6px; font-size: 11px; }
   html.wm .bt-c.own { flex: 0 0 52px; color: var(--wm-neon); }
-  html.wm .bt-c.add { flex: 1.4; background: var(--wm-accent); border-color: var(--wm-accent); color: #0B0B10; font-family: inherit; }
+  html.wm .bt-c.add { flex: 1.4; background: var(--wm-accent); border-color: var(--wm-accent); color: var(--wm-on, #0B0B10); font-family: inherit; }
   html.wm .bt-own { flex: 1; display:grid; place-items:center; font-family: var(--tnum); font-size: 24px; font-weight: 800; color: #fff; }
   html.wm .bt-ok { color: var(--wm-neon); font-weight: 800; font-size: 18px; }
   html.wm .mvr-list { background: var(--box); border-radius: 16px; padding: 2px 10px; }

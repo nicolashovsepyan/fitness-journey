@@ -2114,7 +2114,7 @@ function injectStyle() {
   .qt-hsb.fav { justify-content: center; color: var(--wm-neon); border-color: var(--wm-neon-line); }
   .qt-lvl { flex: none; font-style: normal; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; border: 1px solid currentColor; }
   .qt-lvl.l1 { color: var(--wm-neon); } .qt-lvl.l2 { color: var(--wm-accent); } .qt-lvl.l3 { color: #FF3B6B; }
-  .qt-big { width: 100%; height: 66px; border: 0; border-radius: 22px; background: var(--wm-accent, var(--accent)); color: #0B0B10; font-family: var(--font); font-size: 21px; font-weight: 900;
+  .qt-big { width: 100%; height: 66px; border: 0; border-radius: 22px; background: var(--wm-accent, var(--accent)); color: var(--on-accent, #0B0B10); font-family: var(--font); font-size: 21px; font-weight: 900;
     display:flex; align-items:center; justify-content:center; gap: 10px; cursor: pointer; box-shadow: 0 10px 30px var(--wm-accent-soft, rgba(0,0,0,.3)); }
   .qt-big span { font-family: var(--tnum); opacity: .7; }
   .qt-big:active { transform: scale(.985); }

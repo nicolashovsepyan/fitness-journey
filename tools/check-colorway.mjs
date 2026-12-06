@@ -28,7 +28,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { colorway, hexToRgb } from '../logo/colorway.mjs';
+import { colorway, hexToRgb, separates, toOklch, C_FLAT } from '../logo/colorway.mjs';
 import { timerSVG } from '../logo/timer-mark.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -52,20 +52,44 @@ near('NEON ramp midpoint', colorway('#FF5FA2').ramp[2], '#FFD9E8', TOL_RAMP);
 near('JADE ramp midpoint', colorway('#3ECBA8').ramp[2], '#A8F5E1', TOL_RAMP);
 
 console.log();
-console.log('--- every palette hue produces a real tube, not a flat one ---');
+console.log('--- every palette makes a real tube, hue or glass ---');
 const theme = JSON.parse(readFileSync(join(ROOT, 'spine/theme.json'), 'utf8'));
 for (const p of theme.palettes) {
-  const c = colorway(p.hex);
-  /* A RAMP WHOSE STOPS COLLAPSE IS THE BUG THIS CATCHES. A fixed mid
-     lightness gave acid three identical stops, because lime already sits
-     brighter than the mid. The ramp has to climb, and the core has to be
-     brighter than the ramp's peak, in every hue. */
+  const c = colorway(p.hex), o = toOklch(p.hex);
+  /* THE ONE THING THAT MAKES IT A TUBE is that the lit centre out-shines
+     the body. Everything else is decoration. A fixed mid lightness used
+     to give acid three identical ramp stops, because lime already sat
+     brighter than the mid, so the climb is checked too — but gently,
+     because a glass has little room to climb and does not need it: its
+     centre runs to white, which is all the contrast it has. */
+  const lit = dist(c.body, c.core);
   const climb = dist(c.ramp[0], c.ramp[2]);
-  const headroom = dist(c.ramp[2], c.core);
-  const ok = climb >= 12 && headroom >= 8;
+  /* A dark colour must not read as the app's own card, or a button
+     disappears into the sheet behind it. */
+  const vsCard = dist(p.hex, theme.base.card);
+  const ok = lit >= 14 && climb >= 4 && vsCard >= 20;
   if (!ok) bad++;
-  console.log(`${ok ? 'ok  ' : 'FAIL'}  ${p.id.padEnd(10)} body ${c.body} core ${c.core}` +
-    `   ramp climbs ${climb.toFixed(0)}, core is ${headroom.toFixed(0)} above its peak`);
+  console.log(`${ok ? 'ok  ' : 'FAIL'}  ${p.id.padEnd(9)} ${o.C < C_FLAT ? 'glass ' : 'hue   '} body ${c.body} core ${c.core} ink ${c.ink}` +
+    `   lit +${lit.toFixed(0)}, ramp +${climb.toFixed(0)}, off the card ${vsCard.toFixed(0)}`);
+}
+
+console.log();
+console.log('--- which pairs collapse to one, and only those ---');
+/* Hue answers this for two colours and for nothing else. These are the
+   pairs that must collapse and the pairs that must not; the glasses are
+   here because they are the reason the test needed a second and a third
+   branch at all. */
+const H = Object.fromEntries(theme.palettes.map(p => [p.id, p.hex]));
+for (const [a, b, want] of [
+  ['jade', 'acid', false], ['voltage', 'acid', false],
+  ['electric', 'jade', true], ['miami', 'jade', true],
+  ['glass', 'black', true], ['glass', 'jade', true], ['black', 'miami', true],
+  ['glass', 'glass', false], ['black', 'black', false],
+]) {
+  const got = separates(H[a], H[b]);
+  const ok = got === want;
+  if (!ok) bad++;
+  console.log(`${ok ? 'ok  ' : 'FAIL'}  ${(a + ' + ' + b).padEnd(22)} ${got ? 'two things' : 'one hue   '}  (want ${want ? 'two things' : 'one hue'})`);
 }
 
 console.log();

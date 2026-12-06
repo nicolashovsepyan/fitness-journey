@@ -13,6 +13,14 @@
   --muted:     #9a9aa6;   /* secondary text               */
   --faint:     #5f5f6b;   /* tertiary text                */
   --accent:    #c8ff4d;   /* single high-end accent (lime)*/
+  /* WHAT READS ON TOP OF THE ACCENT. Thirteen rules used to hardcode this
+     as #14140a or #15150f — the same near-black, drifted into two values.
+     That was safe while the accent was always a bright lime, and it stops
+     being safe the moment Work Mode points --accent at Electric black:
+     dark text on a dark button. Work Mode overrides this token from the
+     chosen colour's own lightness (--wm-on in js/runner/theme.js), so the
+     ink follows the button. The base app keeps the near-black it had. */
+  --on-accent: #14140a;
   --accent-dim:#2b3318;
   --good:      #4dd98b;
   --warn:      #ffb84d;
@@ -87,7 +95,7 @@ body {
 .btn {
   display:flex; align-items:center; justify-content:center; gap: 8px;
   width: 100%;
-  background: var(--accent); color: #14140a;
+  background: var(--accent); color: var(--on-accent);
   border: none; border-radius: var(--radius-sm);
   font-size: 17px; font-weight: 700; font-family: var(--font);
   padding: 17px; cursor: pointer;
@@ -112,7 +120,7 @@ body {
 .goal-name { font-size: 15px; font-weight: 550; }
 .focus { display:flex; gap:6px; }
 .focus button { background: var(--box-2); border:1px solid var(--line); color: var(--muted); font-size:11px; font-weight:700; padding:6px 10px; border-radius: 999px; cursor:pointer; text-transform:uppercase; letter-spacing:0.04em; }
-.focus button.on { background: var(--accent); color:#14140a; border-color: var(--accent); }
+.focus button.on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 
 /* coach callout */
 .callout { display:flex; gap: 12px; background: var(--accent-dim); border:1px solid #3a4422; border-radius: var(--radius-sm); padding: 14px; margin-bottom: 14px; }
@@ -157,7 +165,7 @@ body {
 /* round tracker */
 .rounds { display:flex; align-items:center; justify-content:center; gap: 10px; margin: 8px 0 20px; }
 .rounds .r { width: 38px; height: 38px; border-radius: 50%; border:2px solid var(--line); display:flex; align-items:center; justify-content:center; font-weight:700; color: var(--muted); font-family: var(--tnum); }
-.rounds .r.done { background: var(--accent); color:#14140a; border-color: var(--accent); }
+.rounds .r.done { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .rounds .r.now { border-color: var(--accent); color: var(--accent); }
 
 /* circuit exercise list (heads-up, no tapping) */
@@ -193,7 +201,7 @@ body {
 .weight-field .u { color: var(--muted); font-size:12px; padding-right:10px; }
 .weight-field.empty input::placeholder { color: var(--faint); }
 
-.pr-flash { display:inline-flex; align-items:center; gap:5px; background: var(--accent); color:#14140a; font-size:11px; font-weight:800; padding:3px 8px; border-radius:999px; text-transform:uppercase; letter-spacing:0.05em; }
+.pr-flash { display:inline-flex; align-items:center; gap:5px; background: var(--accent); color: var(--on-accent); font-size:11px; font-weight:800; padding:3px 8px; border-radius:999px; text-transform:uppercase; letter-spacing:0.05em; }
 
 /* misc */
 .center { text-align:center; }
@@ -247,7 +255,7 @@ body {
 .week-day { display:flex; align-items:center; gap:14px; background:var(--box); border:1px solid var(--line); border-radius:var(--radius); padding:16px; margin-bottom:12px; cursor:pointer; transition:transform .08s ease, background .15s ease; }
 .week-day:active { transform:scale(0.99); background:var(--box-2); }
 .week-day .dnum { flex:0 0 auto; width:40px; height:40px; border-radius:12px; background:var(--box-2); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-weight:750; font-family:var(--tnum); font-size:18px; color:var(--accent); }
-.week-day.done .dnum { background:var(--accent); color:#14140a; border-color:var(--accent); }
+.week-day.done .dnum { background:var(--accent); color: var(--on-accent); border-color:var(--accent); }
 .week-day .winfo { flex:1; min-width:0; }
 .week-day .wname { font-size:16px; font-weight:650; }
 .week-day .wsub { color:var(--muted); font-size:12px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -263,7 +271,7 @@ body {
 .block-card .brole { font-size:11px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--muted); }
 .block-card .bname { font-size:16px; font-weight:650; margin-top:1px; }
 .fmt-chip { flex:0 0 auto; background:var(--accent-dim); border:1px solid #3a4422; color:var(--accent); font-size:11px; font-weight:700; padding:4px 9px; border-radius:7px; letter-spacing:0.02em; white-space:nowrap; }
-.fmt-chip.anchor { background:var(--accent); color:#14140a; border-color:var(--accent); }
+.fmt-chip.anchor { background:var(--accent); color: var(--on-accent); border-color:var(--accent); }
 
 .ex-row { position:relative; overflow:hidden; border-bottom:1px solid var(--line); }
 .ex-row:last-child { border-bottom:none; }
@@ -284,8 +292,16 @@ body {
    logo/mark.mjs by tools/build-logo.mjs, so the app's screens and the
    home-screen icon are the same drawing and cannot drift apart. It is
    square where the old logo was a wide band, so the height is the whole
-   size now and max-width only guards very narrow phones. */
-.logo-img { display:block; height:104px; width:auto; margin:14px auto 22px; opacity:0.97; object-fit:contain; max-width:70%; }
+   size now and max-width only guards very narrow phones.
+
+   THIS HEIGHT IS TIED TO markBox() AND IS NOT A FREE NUMBER. The svg's box
+   includes the neon bloom, so the drawing occupies only part of it — 73% of
+   the height at the current bloom. When the tube went from a flat stroke to a
+   lit core the bloom grew from 33 to 100 units, the box grew with it, and at
+   the old 104px the mark would have quietly rendered 21% smaller while the
+   file looked correct. 132 keeps the triangle at the 96px it has always been.
+   If BLOOM or the icon's scale changes again, this moves. */
+.logo-img { display:block; height:132px; width:auto; margin:14px auto 22px; opacity:0.97; object-fit:contain; max-width:70%; }
 /* day sections — color-coded name + line to the time */
 .sec-head { display:flex; align-items:center; gap:12px; margin:24px 2px 12px; }
 .sec-name { font-size:14px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--sc, var(--text)); }
@@ -344,7 +360,7 @@ body.dragging { overflow: hidden; touch-action: none; }           /* no scroll-j
 
 /* settings gear — clear, tappable, obvious pressed state */
 .gear { width:40px; height:40px; border-radius:12px; background:var(--box-2); border:1px solid var(--line); color:var(--text); font-size:17px; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; }
-.gear:active, .gear.on { background:var(--accent); color:#14140a; border-color:var(--accent); }
+.gear:active, .gear.on { background:var(--accent); color: var(--on-accent); border-color:var(--accent); }
 
 .add-ex { width:100%; margin-top:10px; background:transparent; border:1px dashed var(--line); color:var(--muted); font-size:13px; font-weight:600; padding:10px; border-radius:var(--radius-sm); cursor:pointer; }
 .add-ex:active { background:var(--box-2); color:var(--accent); border-color:var(--accent); }
@@ -409,13 +425,13 @@ html, body { touch-action: manipulation; }      /* kill double-tap-to-zoom (keep
   background:var(--box-2,#23232c); color:var(--muted); white-space:nowrap; max-width:120px; overflow:hidden; text-overflow:ellipsis;
   border:1px solid transparent; }
 .bchip.done { color:var(--accent); opacity:.65; }
-.bchip.now  { background:var(--accent); color:#15150f; opacity:1; }
+.bchip.now  { background:var(--accent); color: var(--on-accent); opacity:1; }
 .bchip.next { opacity:.8; }
 
 /* History screen */
 .hist-tabs { display:flex; gap:8px; margin:8px 0 14px; }
 .hist-tabs button { flex:1; padding:10px; border-radius:12px; background:var(--box); color:var(--muted); border:1px solid var(--line); font-weight:700; }
-.hist-tabs button.on { background:var(--accent); color:#15150f; border-color:var(--accent); }
+.hist-tabs button.on { background:var(--accent); color: var(--on-accent); border-color:var(--accent); }
 .hist-card { background:var(--box); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:10px; }
 .hist-card .htop { display:flex; justify-content:space-between; align-items:baseline; gap:10px; cursor:pointer; }
 .hist-card .hname { font-weight:700; font-size:16px; }
@@ -445,7 +461,7 @@ html, body { touch-action: manipulation; }      /* kill double-tap-to-zoom (keep
 .nextcard .nx-head { display:flex; align-items:center; justify-content:space-between; gap:10px; }
 .nextcard .nx-head h3 { margin:6px 0 2px; font-size:19px; }
 .nextcard .nx-list { font-size:13px; margin-top:4px; }
-.playbtn { flex:0 0 auto; width:46px; height:46px; border-radius:50%; background:var(--accent); color:#15150f;
+.playbtn { flex:0 0 auto; width:46px; height:46px; border-radius:50%; background:var(--accent); color: var(--on-accent);
   font-size:17px; border:none; display:flex; align-items:center; justify-content:center; padding-left:3px; }
 
 .up-row { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--line); font-size:14px; }
@@ -475,7 +491,7 @@ html, body { touch-action: manipulation; }      /* kill double-tap-to-zoom (keep
   box-shadow:0 0 0 4px rgba(200,255,77,.10), 0 12px 30px rgba(0,0,0,.35); margin:4px 0 14px; cursor:pointer; }
 .hn-media { position:relative; height:118px; display:flex; align-items:center; justify-content:center;
   background:radial-gradient(120% 140% at 50% 0%, rgba(200,255,77,.22), rgba(200,255,77,.04) 60%, transparent), var(--box-2,#23232c); }
-.hn-play { width:58px; height:58px; border-radius:50%; background:var(--accent); color:#15150f; font-size:22px;
+.hn-play { width:58px; height:58px; border-radius:50%; background:var(--accent); color: var(--on-accent); font-size:22px;
   display:flex; align-items:center; justify-content:center; padding-left:4px; box-shadow:0 6px 18px rgba(0,0,0,.4); }
 .hn-tag { position:absolute; top:10px; left:12px; font-size:11px; font-weight:800; letter-spacing:.06em;
   text-transform:uppercase; color:var(--accent); }
@@ -587,7 +603,7 @@ html, body { touch-action: manipulation; }      /* kill double-tap-to-zoom (keep
 .bp-dots { display:flex; gap:6px; flex:0 0 auto; }
 .setdot { width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; font-family:var(--tnum);
   background:var(--box-2,#23232c); color:var(--muted); border:1px solid var(--line); }
-.setdot.done { background:var(--accent); color:#15150f; border-color:var(--accent); }
+.setdot.done { background:var(--accent); color: var(--on-accent); border-color:var(--accent); }
 .setdot.now { border-color:var(--accent); color:var(--accent); box-shadow:0 0 0 2px rgba(200,255,77,.18); }
 
 /* rest/transition buttons: equal width, never overflow the screen */
@@ -599,7 +615,7 @@ html, body { touch-action: manipulation; }      /* kill double-tap-to-zoom (keep
 .run-head .x.pause { font-size:17px; opacity:.85; }
 .screen.run.paused .timer .fill { opacity:.35; }
 .screen.run.paused::after { content:'❚❚ PAUSED'; position:fixed; left:50%; top:64px; transform:translateX(-50%);
-  background:var(--accent); color:#15150f; font-weight:800; font-size:11px; letter-spacing:.08em; padding:4px 12px; border-radius:99px; z-index:30; }
+  background:var(--accent); color: var(--on-accent); font-weight:800; font-size:11px; letter-spacing:.08em; padding:4px 12px; border-radius:99px; z-index:30; }
 
 /* transition what's-left prescription line */
 .lc-bn { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1; }
