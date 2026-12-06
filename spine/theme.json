@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "note": "Hand-authored, not generated. The only place a colour is named. Eight palettes, three slots — the user assigns any palette to any slot, which is why nothing here is called 'the pink' or 'the yellow'. The last two are glasses rather than hues: a lit tube with no colour in it and an unlit one. The rule that derives a lit core from a hue has a branch for them, because with no colour to protect the core runs all the way to white — see C_FLAT in logo/colorway.mjs. Every entry in palettes is drawn as a swatch, so nothing but a palette may go in that list.",
+  "note": "Hand-authored, not generated. The only place a colour is named. Eight palettes, three slots — the user assigns any palette to any slot, which is why nothing here is called 'the pink' or 'the yellow'. The last two are glasses rather than hues: a lit tube with no colour in it and an unlit one. The rule that derives a lit core from a hue has a branch for them, because with no colour to protect the core runs all the way to white — see C_FLAT in logo/colorway.mjs. ELECTRIC BLACK IS NOT AN INVENTED GREY. It is Electric at the same hue (OKLCH 221) with the power off, which is what the name says and what the first cut, #46525F, was not: that one sat at hue 251 with chroma .026, which is the app's OWN chrome — bg, card, line and line2 all sit at hue 250-265 and chroma .015-.022 — so a button filled with it was a border, 1.9:1 against the card it stood on. The replacement clears 2.9:1 against the card and 3.4:1 against the ground while white text on it still clears 4.5:1; those three cannot all be satisfied by a dark fill, and L .530 / C .059 is where the three are least unhappy. tools/check-colorway.mjs asserts all three, by contrast ratio and not by channel distance, which is what let the first cut through. Every entry in palettes is drawn as a swatch, so nothing but a palette may go in that list.",
 
   "base": {
     "note": "The ground. Not user-changeable; the three slots are.",
@@ -20,7 +20,7 @@
     { "id": "acid",     "name": "Acid",     "hint": "Lime. Turn it up.",                       "hex": "#B6FF3D" },
 
     { "id": "glass",    "name": "White glass","hint": "No colour. The tube, lit.",              "hex": "#CFE0EC" },
-    { "id": "black",    "name": "Electric black","hint": "Dark chrome. The tube, unlit.",       "hex": "#46525F" }
+    { "id": "black",    "name": "Electric black","hint": "Dark steel. The Electric tube, unlit.","hex": "#427484" }
   ],
 
   "slots": [

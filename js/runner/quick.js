@@ -625,16 +625,17 @@ const fmtDef = () => FORMATS.find(f => f.id === cfg.fmt) || FORMATS[0];
 /* ONE ROW, EVERY SETTING. A coloured label on top, then − value + across
    the full width: the same shape for the main numbers and for Customize.
    The label's colour says what kind of number it is. */
-const ROW_TONE = {
-  mins: 'accent', cap: 'accent', work: 'accent', every: 'accent', dbEvery: 'accent', pace: 'accent',
-  rest: 'neon', setRest: 'neon',
-  rounds: 'violet', ftRounds: 'violet', sets: 'violet', dbMax: 'violet', ldRungs: 'violet',
-  ftCap: 'ready', ptCap: 'ready', ldCap: 'ready',
-  nEx: 'violet', gReps: 'accent', gMins: 'ready', sNum: 'violet', sRest: 'neon',
-};
+/* TWO TONES, BECAUSE THERE ARE TWO SLOTS. This was four — accent, neon, a
+   hardcoded violet for counts and a hardcoded royal blue for caps — and it
+   coloured the row's caption. Both are gone: the caption is neutral now
+   (see .qt-hl), and a row's tone says one thing only, whether this field
+   is work or rest, which is the same pair the running screen wears. It
+   shows up where a finger lands: the −/+ pressed on a rest row flashes the
+   rest colour. Everything else is work. */
+const ROW_TONE = { rest: 'neon', setRest: 'neon', sRest: 'neon' };
 /* ---------------- the screen's building blocks ----------------
    ONE LOOK FOR EVERYTHING. A section is a header and a card; a card is a
-   stack of rows; every row has a small coloured label on top. Numbers are
+   stack of rows; every row has a small neutral label on top. Numbers are
    − value +; choices are equal buttons; a move is its name, then the same
    small −/+ controls. Nothing on this screen is drawn any other way. */
 const sec = (title, right = '') => `<div class="qt-sec"><span>${t(title)}</span>${right}</div>`;
@@ -2086,10 +2087,20 @@ function injectStyle() {
   .qt-hbody { flex: 1; display:flex; flex-direction:column; gap: 10px; margin-top: 8px; }
   .qt-hrows { display:flex; flex-direction:column; gap: 8px; }
   .qt-hr { display:flex; align-items:center; gap: 8px; background: var(--box); border: 1px solid var(--line); border-radius: 18px; padding: 6px 7px 6px 16px; }
-  .qt-hl { flex: 1; font-size: 14px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--wm-accent); }
-  .qt-hr.tone-neon .qt-hl { color: var(--wm-neon); } .qt-hr.tone-violet .qt-hl { color: #B57BFF; } .qt-hr.tone-ready .qt-hl { color: var(--wm-ready, #3D6BFF); }
+  /* THE CAPTION IS NOT WHERE THE COLOUR GOES. These labels used to carry
+     the row's tone: accent for a time, neon for a rest, and a hardcoded
+     violet and royal blue for counts and caps. Two problems in one.
+     Four caption colours on one card is more colour than the card has
+     meaning, and two of the four were fixed hexes that ignored the
+     palette — pick Violet as your accent and ROUNDS stayed the same
+     purple it was before. The words WORK and REST already say which is
+     which; they do not need to be colour-coded as well.
+     So the captions are neutral, a step brighter than --muted so the base
+     carries them, and the tone survives only where a finger lands. */
+  .qt-hl { flex: 1; font-size: 14px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--wm-label, #BCC5D0); }
   .qt-hpm { flex: none; width: 48px; height: 48px; border-radius: 14px; border: 1px solid var(--line); background: var(--bg-2, #15151d); color: var(--text); font-size: 24px; cursor: pointer; }
   .qt-hpm:active { border-color: var(--wm-accent); }
+  .qt-hr.tone-neon .qt-hpm:active { border-color: var(--wm-neon); }
   .qt-hvw { width: 104px; display:flex; align-items:baseline; justify-content:center; gap: 3px; }
   .qt-hvw small { color: var(--muted); font-size: 12px; }
   .qt-hv { width: 100%; min-width: 0; background: none; border: 0; color: var(--text); font-family: var(--tnum); font-size: 32px; font-weight: 800; text-align: center; padding: 0; cursor: pointer; -moz-appearance: textfield; }
@@ -2376,11 +2387,8 @@ function injectStyle() {
   .qt-count { color: var(--faint); font-size: 12px; padding: 8px 4px 2px; }
   .qt-rows { display:flex; flex-direction:column; gap: 3px; margin-top: 12px; border-radius: 18px; overflow: hidden; }
   .qt-srow { background: var(--box); padding: 12px 14px 10px; text-align:center; }
-  .qt-sl { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
-  .qt-srow.tone-accent .qt-sl { color: var(--wm-accent); }
-  .qt-srow.tone-neon .qt-sl { color: var(--wm-neon); }
-  .qt-srow.tone-violet .qt-sl { color: #B57BFF; }
-  .qt-srow.tone-ready .qt-sl { color: var(--wm-ready, #3D6BFF); }
+  /* same rule as .qt-hl on the home: the caption is neutral */
+  .qt-sl { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--wm-label, #BCC5D0); }
   .qt-sline { display:flex; align-items:center; justify-content: space-between; gap: 8px; }
   .qt-pm { flex: none; width: 56px; height: 52px; background: none; border: none; color: var(--text); font-size: 30px; font-weight: 300; cursor:pointer; border-radius: 14px; touch-action: manipulation; }
   .qt-pm:active { background: var(--box-2); }
@@ -2393,9 +2401,10 @@ function injectStyle() {
   .qt-seclink { background:none; border:none; color: var(--wm-accent); font-size: 13px; font-weight: 700; letter-spacing: .02em; padding: 0; cursor:pointer; text-transform:none; }
   .qt-seg2 { display:flex; gap: 6px; margin-top: 8px; }
   .qt-seg2 button { white-space: nowrap; flex:1; min-height: 42px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; color: var(--muted); font-size: 14px; font-weight: 600; cursor:pointer; padding: 0 6px; }
-  .qt-srow.tone-accent .qt-seg2 button.on { color: var(--wm-accent); border-color: var(--wm-accent); background: var(--wm-accent-soft); }
-  .qt-srow.tone-violet .qt-seg2 button.on { color: #B57BFF; border-color: #B57BFF; background: rgba(181,123,255,.12); }
-  .qt-srow.tone-ready .qt-seg2 button.on { color: #7D9BFF; border-color: var(--wm-ready, #3D6BFF); background: rgba(61,107,255,.14); }
+  /* CHOSEN IS CHOSEN, AND IT IS ONE COLOUR. This was three, two of them
+     fixed hexes, so the same control looked different from row to row for
+     no reason a user could name. Selected is the accent, everywhere. */
+  .qt-seg2 button.on { color: var(--wm-accent); border-color: var(--wm-accent); background: var(--wm-accent-soft); }
   .qt-srow .qt-su { margin-top: 6px; }
   .qt-move2 { text-align:left; }
   /* THE EXERCISE CARD, step 2: the home's row look */

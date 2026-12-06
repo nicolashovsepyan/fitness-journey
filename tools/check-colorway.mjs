@@ -38,6 +38,15 @@ let bad = 0;
 
 const dist = (a, b) => Math.max(...hexToRgb(a).map((v, i) => Math.abs(v - hexToRgb(b)[i]) * 255));
 
+/* CONTRAST, NOT CHANNEL DISTANCE. The first Electric black, #46525F, passed
+   a "20 levels off the card" check at 37 levels and was still invisible as
+   a button: 1.9:1 against the card it stood on. Channel distance does not
+   know that a dark colour on a dark ground has nowhere to go. This is the
+   real measure, and it is what the palette check below is held to. */
+const lin = v => v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+const relY = h => { const [r, g, b] = hexToRgb(h).map(lin); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const contrast = (a, b) => { const [x, y] = [relY(a), relY(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+
 function near(what, got, want, tol = TOL_CORE) {
   const d = dist(got, want);
   const ok = d <= tol;
@@ -64,13 +73,18 @@ for (const p of theme.palettes) {
      centre runs to white, which is all the contrast it has. */
   const lit = dist(c.body, c.core);
   const climb = dist(c.ramp[0], c.ramp[2]);
-  /* A dark colour must not read as the app's own card, or a button
-     disappears into the sheet behind it. */
-  const vsCard = dist(p.hex, theme.base.card);
-  const ok = lit >= 14 && climb >= 4 && vsCard >= 20;
+  /* A FILLED BUTTON HAS TO BE A SHAPE, AND ITS LABEL HAS TO BE READABLE.
+     Three ratios, and a dark palette cannot make all three comfortable:
+     push it lighter and the white label fades, push it darker and the
+     button dissolves into the card. These are the floors Electric black
+     sits on — 2.9, 3.4 and 4.5 — so moving it either way trips one. */
+  const vsCard = contrast(p.hex, theme.base.card);
+  const vsBg = contrast(p.hex, theme.base.bg);
+  const label = contrast(c.ink, p.hex);
+  const ok = lit >= 14 && climb >= 4 && vsCard >= 2.85 && vsBg >= 3.3 && label >= 4.4;
   if (!ok) bad++;
   console.log(`${ok ? 'ok  ' : 'FAIL'}  ${p.id.padEnd(9)} ${o.C < C_FLAT ? 'glass ' : 'hue   '} body ${c.body} core ${c.core} ink ${c.ink}` +
-    `   lit +${lit.toFixed(0)}, ramp +${climb.toFixed(0)}, off the card ${vsCard.toFixed(0)}`);
+    `   lit +${lit.toFixed(0)}, ramp +${climb.toFixed(0)}, vs card ${vsCard.toFixed(2)}:1, vs ground ${vsBg.toFixed(2)}:1, label ${label.toFixed(2)}:1`);
 }
 
 console.log();

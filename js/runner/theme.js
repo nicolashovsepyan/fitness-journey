@@ -121,6 +121,11 @@ function injectStyle() {
   html.wm {
     --bg: #171A1E; --bg-2: #1E232A; --box: #212630; --box-2: #282E38;
     --line: #2F3640; --text: #ECEFF3; --muted: #A9B2BC; --faint: #858E99;
+    /* THE LABEL INK. One step brighter than --muted (L .82 against .76),
+       for the small uppercase captions that used to be coloured. They
+       carry the setup screen now, so the base has to be able to hold
+       them; --muted is written for text you are allowed to skip. */
+    --wm-label: #BCC5D0;
     --accent: var(--wm-accent); --accent-dim: var(--wm-accent-soft);
     --on-accent: var(--wm-on, #0C1512);   /* the shell's 13 accent-filled rules follow the slot */
     --good: var(--wm-neon); --warn: var(--wm-ready); --wm-ready: #3D6BFF; --wm-ready-wash: rgba(61,107,255,.28);
@@ -182,9 +187,15 @@ function injectStyle() {
   html.wm .wm-vrow { padding: 12px 2px; border-top: 1px solid var(--line); }
   html.wm .wm-vl { display:flex; flex-direction:column; margin-bottom: 10px; }
   html.wm .wm-vl b { font-size: 16px; } html.wm .wm-vl small { color: var(--muted); font-size: 13px; margin-top: 2px; }
-  /* was .wm-sw6 when there were six. It wraps, so the count is not its business. */
-  html.wm .wm-sws { display:flex; gap: 10px; flex-wrap: wrap; }
-  html.wm .wm-dot { width: 38px; height: 38px; border-radius: 50%; border: 2px solid transparent; background: var(--c); cursor:pointer;
+  /* was .wm-sw6 when there were six. It wraps, so the count is not its
+     business — but eight 38px dots at a 10px gap came to 384px and left
+     the eighth alone on a second line on a 375px phone. 6px brings the
+     row to 339 and all eight sit together, tap target untouched. */
+  html.wm .wm-sws { display:flex; gap: 6px; flex-wrap: wrap; }
+  /* The dots share the row instead of each claiming 38px, so a ninth
+     palette one day shrinks them rather than dropping one onto a line of
+     its own. 38 is the ceiling, so six or seven still look as they did. */
+  html.wm .wm-dot { flex: 1 1 0; min-width: 28px; max-width: 38px; aspect-ratio: 1; border-radius: 50%; border: 2px solid transparent; background: var(--c); cursor:pointer;
     box-shadow: 0 0 12px color-mix(in srgb, var(--c) 45%, transparent); }
   html.wm .wm-dot.on { border-color: var(--text); outline: 2px solid var(--c); outline-offset: 2px; }
   html.wm .wm-rings { display:grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -224,7 +235,7 @@ function injectStyle() {
   html.wm .wm-stl { padding: 0 16px; color: var(--muted); font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 8px; }
   html.wm .wm-swipe { display:flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; padding: 4px 16px 8px; scrollbar-width: none; }
   html.wm .wm-swipe::-webkit-scrollbar { display:none; }
-  html.wm .wm-swipe .wm-dot { flex: none; width: 52px; height: 52px; scroll-snap-align: start; position: relative; }
+  html.wm .wm-swipe .wm-dot { flex: none; width: 52px; height: 52px; min-width: 0; max-width: none; scroll-snap-align: start; position: relative; }
   html.wm .wm-swipe .wm-dot span { position:absolute; top: 58px; left: 50%; transform: translateX(-50%); color: var(--muted); font-size: 11px; white-space: nowrap; }
   html.wm .wm-swipe { padding-bottom: 26px; }
   html.wm .wm-look-bar { padding: 8px 16px 0; }
