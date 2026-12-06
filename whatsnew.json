@@ -1,6 +1,8 @@
 {
-  "version": "2026-12-06.1",
+  "version": "2026-12-06.2",
   "notes": [
+    "Electric black is a dark steel now instead of a grey. The old one sat almost exactly on the app's own borders, so a button filled with it looked switched off. This one is Electric with the power off, which is what the name says.",
+    "The small words on the timer setup, WORK, REST, ROUNDS, are plain now. They used to be 4 different colors, and 2 of them ignored the colors you picked.",
     "Settings and workout setup screens stay where you left off when you change something, like picking a color. No more jumping back to the top on every tap.",
     "Coach console: the headline says when the build you are looking at was published - the day, the time and the version.",
     "Test yourself looks like picking a timer now: one exercise big in the middle with its name, swipe for the next. Its tests sit under it, slim, with a picture each. Search and Random are the two icons at the top.",
