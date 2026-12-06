@@ -13,6 +13,7 @@ import { openMeSheet, meLine } from './me-sheet.js';
 import { vibeOptions, setVibe } from './theme.js';
 import { checkForUpdate, runningVersion } from '../update-banner.js';
 import { PRESETS, designFor, ringChoice, chooseRing, ringHTML, ringBaseCss, setRingProgress } from './ring.js';
+import { redraw } from '../core/keepscroll.js';
 
 const KEY = 'workModePrefs';
 const DEFAULTS = { voice: true, beeps: true, flash: true, ready: 8, silent: false, voiceKind: 'm', cues: true };
@@ -149,7 +150,7 @@ function refreshRings() { document.dispatchEvent(new CustomEvent('fj-ring-change
 /* the settings sheet, on top of whatever is on screen */
 export function openPrefs(host) {
   const ov = document.createElement('div'); ov.className = 'wm-sheet';
-  const draw = () => {
+  const draw = () => redraw(ov, () => {
     ov.innerHTML = `<div class="wm-sheet-card">
       <div class="wm-sheet-h">${t('Timer settings')}</div>
       <button class="wm-lookrow" id="wmMe"><span><b>${t('You')}</b><small>${meLine()}</small></span><i>›</i></button>
@@ -204,7 +205,7 @@ export function openPrefs(host) {
     });
     ov.querySelectorAll('[data-vglow]').forEach(b => b.addEventListener('click', () => { setVibe({ glow: b.dataset.vglow }); draw(); }));
     ov.querySelector('[data-vshuffle]')?.addEventListener('click', () => { const v = vibeOptions(); setVibe({ themeRandom: !v.vibe.themeRandom, slots: v.pick }); draw(); });
-  };
+  }, '.wm-sheet-card');
   const close = () => { ov.classList.remove('open'); setTimeout(() => ov.remove(), 180); };
   ov.addEventListener('click', e => { if (e.target === ov) close(); });
   draw();

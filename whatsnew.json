@@ -1,6 +1,7 @@
 {
-  "version": "2026-11-09.1",
+  "version": "2026-12-06.1",
   "notes": [
+    "Settings and workout setup screens stay where you left off when you change something, like picking a color. No more jumping back to the top on every tap.",
     "Coach console: the headline says when the build you are looking at was published - the day, the time and the version.",
     "Test yourself looks like picking a timer now: one exercise big in the middle with its name, swipe for the next. Its tests sit under it, slim, with a picture each. Search and Random are the two icons at the top.",
     "Coach console: nine modes instead of six, and the mode is a drop-down with the timer own pictures. New: Rep goal, Ladder, Death By, Test yourself and VO2 max.",

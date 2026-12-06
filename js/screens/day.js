@@ -7,6 +7,7 @@ import { resolveSession, describeItem, alternatives, blockMinutes, libraryFor } 
 import { FORMATS } from '../data/formats.js';
 import { EXERCISES } from '../data/exercises.js';
 import { store } from '../store.js';
+import { redraw } from '../core/keepscroll.js';
 
 const DURATIONS = [20, 30, 45, 60];
 const DUR_LABEL = { 20: 'Quick', 30: 'Short', 45: 'Full', 60: 'Long' };
@@ -30,7 +31,7 @@ export function renderDay(host, sessionId, { onBack, onStart, duration = 30, ses
     fillerSwaps: store.getFillerSwaps(sessionId),
   });
 
-  function draw() {
+  function draw() { redraw(host, () => {
     const rp = plan();
     const tags = [rp.category && rp.category.replace('_', ' '), rp.coreDominant ? 'core-dominant' : null, rp.variant].filter(Boolean);
     const total = rp.blocks.reduce((t, b) => t + blockMinutes(b), 0);
@@ -89,7 +90,7 @@ export function renderDay(host, sessionId, { onBack, onStart, duration = 30, ses
       const names = [...host.querySelectorAll('.block-card[data-id]')].map(c => c.dataset.id);
       store.setBlockOrder(sessionId, names);
     }));
-  }
+  }); }
 
   function blockCard(b) {
     const tag = blockTag(b);

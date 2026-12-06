@@ -6,6 +6,7 @@
 import { getMe, setMe, markMeAsked, toUnit, fromUnit } from '../me.js';
 import { t, lang } from '../i18n.js';
 import { attachSheet } from './sheet-close.js';
+import { redraw } from '../core/keepscroll.js';
 
 export function openMeSheet(host = document.body, { first = false, onDone } = {}) {
   const me = getMe();
@@ -13,7 +14,7 @@ export function openMeSheet(host = document.body, { first = false, onDone } = {}
   let wt = me.weightKg ? Math.round(toUnit(me.weightKg, u)) : '', age = me.age || '';
   const ov = document.createElement('div'); ov.className = 'wm-sheet';
   const seg = (attr, opts, cur) => `<div class="wm-seg3">${opts.map(([v, l]) => `<button class="${cur === v ? 'on' : ''}" data-${attr}="${v}">${l}</button>`).join('')}</div>`;
-  const draw = () => {
+  const draw = () => redraw(ov, () => {
     ov.innerHTML = `<div class="wm-sheet-card me-card">
       <div class="wm-sheet-h">${t(first ? 'Set up your timer' : 'You')}</div>
       ${first ? `<p class="me-intro">${t('Five quick answers, so every timer shows your weights and counts your load the right way.')}</p>` : ''}
@@ -42,7 +43,7 @@ export function openMeSheet(host = document.body, { first = false, onDone } = {}
       setMe({ unit: u, weightKg: kg, age: Math.max(0, Math.min(110, Math.round(Number(age) || 0))), sex, lang: lg });
       markMeAsked(); close(); onDone?.();
     });
-  };
+  }, '.wm-sheet-card');
   const close = () => { ov.classList.remove('open'); setTimeout(() => ov.remove(), 180); };
   /* the first time, it is answered (Let's go), not dismissed by a stray tap; it can still be swiped away */
   ov.addEventListener('click', e => { if (e.target === ov && !first) close(); });
