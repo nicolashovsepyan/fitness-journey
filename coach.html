@@ -7057,7 +7057,7 @@ function nbPickerHTML(bi, ii, m){
         title="Every movement in the database, nothing filtered out">All ${MOVES.length}</button>
       <button class="nbchip fund ${nbPickFund?'on':''}"
         onclick="event.stopPropagation();nbPickFilter(${bi},${ii},'fund')"
-        title="Only the 25 movements the method is built on">★ Fundamentals</button>
+        title="Only the ${MOVES.filter(x=>x.f).length} movements the method is built on">★ Fundamentals</button>
       ${NB_AREAS.map(x=>`<button class="nbchip ${nbPickArea===x?'on':''}"
         onclick="event.stopPropagation();nbPickFilter(${bi},${ii},'area','${x}')">${esc(x)}</button>`).join('')}
     </div>
