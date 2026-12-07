@@ -1,6 +1,8 @@
 {
-  "version": "2026-12-07.3",
+  "version": "2026-12-07.4",
   "notes": [
+    "Coach console: Open a program is a browser now, not a dropdown. Cards grouped by what you are reaching for: this client's own programs first with the newest marked, other clients, Start here, One goal, Written for someone, and your own weeks. Every card says the days, the minutes and who it was written for, instead of a sentence the list cut in half.",
+    "Coach console: Back to Basics 1, 2 and 3 are one card with three levels under it, because that is what they are.",
     "Coach console: it tells you when the page you are looking at is older than the build that is live, with one button that reloads onto the new one. It used to show the live version number while serving you an older page, which read as confirmation that a fix was in front of you when it was not.",
     "Partner's week is 2 lifting days and 2 mobility days now: Day 1 Full Body on Monday, mobility Tuesday, Day 2 Circuit Saturday, mobility Sunday. It is built around soccer Wednesday and Friday and basketball Thursday.",
     "Day 1 is a full body day: 4 supersets, 3 rounds each. One of them is 3 moves instead of 2, assisted dip into dumbbell Romanian deadlift into lateral raise, then the rest.",

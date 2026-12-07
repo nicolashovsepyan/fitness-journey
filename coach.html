@@ -1383,6 +1383,41 @@ body.nbdragblock .nbtrash.over{ border-style:solid;
 .nbsheetft{ display:flex; align-items:center; gap:10px; padding:11px 15px;
   border-top:1px solid var(--line) }
 .nbsheetft .sp{ flex:1 }
+
+/* ---- the program picker: cards, grouped, levels stacked ---- */
+.nbsheet.pps{ width:min(760px,100%) }
+.libpickbtn{ display:flex; align-items:center; gap:10px; text-align:left; cursor:pointer }
+.libpickbtn span{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.libpickbtn i{ flex:none; font-style:normal; font:600 10px ui-monospace,monospace;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--ink4) }
+.libpickbtn:hover i{ color:var(--accent) }
+.ppgroup{ padding:12px 0 2px; border-bottom:1px solid var(--line) }
+.ppgroup:last-child{ border-bottom:0 }
+.pplabel{ font:600 9.5px ui-monospace,monospace; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink4); margin-bottom:9px }
+.pplabel em{ display:block; font:400 11px/1.4 ui-sans-serif,system-ui; letter-spacing:0;
+  text-transform:none; color:var(--ink3); margin-top:3px }
+.ppgrid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(216px,1fr)); gap:9px }
+.ppcard{ display:block; text-align:left; padding:11px 12px; border-radius:12px; cursor:pointer;
+  border:1px solid var(--line2); background:var(--card2,var(--card)); color:var(--ink); width:100% }
+.ppcard:hover{ border-color:var(--accent) }
+.ppcard.on{ border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent) }
+.ppcard b{ display:block; font:650 14px/1.25 ui-sans-serif,system-ui }
+.ppcard span{ display:block; margin-top:3px; font:500 11.5px/1.35 ui-sans-serif,system-ui; color:var(--ink3) }
+.ppcard small{ display:block; margin-top:4px; font:400 11px/1.35 ui-sans-serif,system-ui; color:var(--ink4) }
+.ppcard .pptag{ float:right; margin-left:8px; font:600 9px ui-monospace,monospace; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--accent); font-style:normal }
+.ppcard.stack{ cursor:default; grid-column:1/-1 }
+.ppcard.stack:hover{ border-color:var(--line2) }
+.pplevels{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:7px; margin-top:9px }
+.pplevel{ display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:9px; cursor:pointer;
+  border:1px solid var(--line2); background:transparent; color:var(--ink); text-align:left }
+.pplevel:hover{ border-color:var(--accent) }
+.pplevel.on{ border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent) }
+.pplevel i{ flex:none; width:21px; height:21px; border-radius:50%; display:grid; place-items:center;
+  font:700 11px ui-monospace,monospace; font-style:normal; background:var(--line2); color:var(--ink2) }
+.pplevel.on i{ background:var(--accent); color:#fff }
+.pplevel span{ flex:1; min-width:0; font:500 11.5px/1.3 ui-sans-serif,system-ui; color:var(--ink3) }
 .nbbig{ padding:12px 0; border-bottom:1px solid var(--line) }
 .nbbig:last-child{ border-bottom:0 }
 .nbbig > label{ display:block; font:600 9.5px ui-monospace,monospace; letter-spacing:.12em;
@@ -3192,7 +3227,10 @@ function openProgram(key){
   if(!key) return;
   if(progDirty() && !confirm(
       `${PROG.name || 'The open program'} has changes that are not saved. Open something else anyway?`)){
-    const sel = document.getElementById('libPick'); if(sel) sel.value = PROG.savedId || PROG.from || '';
+    /* the picker is a button showing what IS open, so backing out of this
+       needs no putting-back - but the sheet has to close, or the answer
+       looks like it did nothing */
+    progPick = false; drawProgram();
     return;
   }
   const sp = savedById(key);
@@ -3311,19 +3349,153 @@ function progHistoryRow(){
   return `<p class="micro" style="margin-top:8px">
     <b>${who}'s programs</b> \u00B7 ${mine.length}
     ${mine.map((p, i) => `<br><span style="opacity:${i ? '.65' : '1'}">${
-      i ? '&nbsp;&nbsp;was&nbsp;' : '<b>now</b>&nbsp;'}${esc(p.name)} \u00B7 ${
+      i ? '&nbsp;&nbsp;before&nbsp;' : '<b>newest</b>&nbsp;'}${esc(p.name)} \u00B7 ${
       Object.keys(p.days || {}).length} days${nbWhen(p)}</span>`).join('')}
   </p>`;
 }
 
+/* ============================================================
+   THE SHELF, ARRANGED THE WAY A COACH LOOKS FOR IT.
+
+   It was one dropdown holding everything, ordered by internal id, with
+   the "written for" sentence running on until the browser cut it off
+   mid-word. Three things were wrong with that and only one of them was
+   the order: a live client program (Come Back Strong, written for
+   Partner) sat in "Templates" as if it were a blank to start from; Back
+   to Basics 1, 2 and 3 are one program at three levels and read as
+   three unrelated ones; and nothing said how long any of them takes,
+   which is the first thing you want to know.
+
+   So: cards, grouped by what you are reaching for, with the levels of
+   one program stacked under its own name. The client's own programs
+   come first, because the usual reason to open this is to look at what
+   they are already on.
+   ============================================================ */
+const PROG_GROUPS = [
+  { key:'client', label:null,                  hint:'What this client has been on' },
+  { key:'others', label:'Other clients',       hint:'Saved for somebody else' },
+  { key:'start',  label:'Start here',          hint:'A first program, before anything is known' },
+  { key:'goal',   label:'One goal',            hint:'Short and single-minded' },
+  { key:'person', label:'Written for someone', hint:'Built around one person, kept as a shape to start from' },
+  { key:'mine',   label:'Nicolas’s own',  hint:'The weeks Nicolas runs himself' },
+];
+function progGroupOf(t){
+  if(t.family === 'back_to_basics') return 'start';
+  if(t.family === 'challenge' || t.family === 'leo') return 'goal';
+  if(String(t.who || '').trim() === 'Nicolas') return 'mine';
+  return 'person';
+}
+const progDays = p => Object.keys((p && p.days) || {}).length;
+/* the first clause of "who", which is the part that identifies it. The
+   rest is a paragraph and belongs on the card's title, not in the list. */
+function progFor(t){
+  const w = String((t && t.who) || '').split(/[.(]/)[0].trim();
+  return w.length > 52 ? w.slice(0, 50).trim() + '…' : w;
+}
+function progMins(t){ return t && t.duration ? t.duration + ' min' : ''; }
+function progLabel(id){
+  const sp = (typeof savedById === 'function') && savedById(id);
+  if(sp) return sp.name + ' · ' + progDays(sp) + ' days';
+  const t = LIBRARY[id];
+  return t ? t.name + ' · ' + progDays(t) + ' days' : 'Pick a program';
+}
+
+let progPick = false;
+function progPickOpen(){ progPick = true; drawProgram(); }
+function progPickClose(){ progPick = false; drawProgram(); }
+function progPickChoose(id){ progPick = false; openProgram(id); }
+
+function progPickSheet(){
+  if(!progPick) return '';
+  const open  = PROG.savedId || PROG.from || '';
+  const mine  = programsFor(CLIENT_ID, (A && A.name) || null);
+  const mineIds = new Set(mine.map(p => p.id));
+  const others  = savedPrograms().filter(p => !mineIds.has(p.id));
+
+  const card = ({ id, title, line1, line2, tag }) => `
+    <button type="button" class="ppcard ${open === id ? 'on' : ''}" onclick="progPickChoose('${esc(id)}')">
+      ${tag ? `<em class="pptag">${esc(tag)}</em>` : ''}
+      <b>${esc(title)}</b>
+      <span>${esc(line1)}</span>
+      ${line2 ? `<small>${esc(line2)}</small>` : ''}
+    </button>`;
+
+  const savedCard = (pp, markNewest, theirs) => card({
+    id: pp.id, title: pp.name,
+    line1: progDays(pp) + ' days' + (nbWhen(pp) || ''),
+    /* inside their own group, "built for Ozzy" on every card is noise */
+    line2: !theirs && pp.bornFor ? 'built for ' + pp.bornFor : '',
+    /* NEWEST, not "on this now": this is the last one saved, and what a
+       client is actually running is whatever was released to their
+       phone. The two are usually the same and the day they are not is
+       the day you need the label to have been honest. */
+    tag: markNewest ? 'newest' : '',
+  });
+
+  /* ONE PROGRAM AT THREE LEVELS IS ONE CARD. Back to Basics 1, 2 and 3
+     share a family and differ by level, which is the whole point of
+     them, and three cards in a row hid it. */
+  const fam = {};
+  Object.keys(LIBRARY).forEach(id => {
+    const t = LIBRARY[id];
+    if(t.family && t.level != null) (fam[t.family] = fam[t.family] || []).push(id);
+  });
+  const stacked = new Set(Object.values(fam).filter(a => a.length > 1).flat());
+
+  function famCard(ids){
+    ids = ids.slice().sort((a, b) => (LIBRARY[a].level || 0) - (LIBRARY[b].level || 0));
+    const first = LIBRARY[ids[0]];
+    const base  = first.name.replace(/\s*\d+$/, '');
+    const mins  = ids.map(id => LIBRARY[id].duration).filter(Boolean);
+    const span  = mins.length ? Math.min(...mins) + ' to ' + Math.max(...mins) + ' min' : '';
+    return `<div class="ppcard stack ${ids.includes(open) ? 'on' : ''}">
+      <b>${esc(base)}</b>
+      <span>${esc([progDays(first) + ' days', span, first.weeks ? first.weeks + ' weeks' : ''].filter(Boolean).join(' · '))}</span>
+      <div class="pplevels">${ids.map(id => `
+        <button type="button" class="pplevel ${open === id ? 'on' : ''}" onclick="progPickChoose('${esc(id)}')">
+          <i>${esc(String(LIBRARY[id].level))}</i><span>${esc(progFor(LIBRARY[id]))}</span></button>`).join('')}</div>
+    </div>`;
+  }
+
+  const groups = PROG_GROUPS.map(g => {
+    let html = '';
+    if(g.key === 'client') html = mine.map((pp, i) => savedCard(pp, i === 0, true)).join('');
+    else if(g.key === 'others') html = others.map(pp => savedCard(pp, false, false)).join('');
+    else {
+      const ids = Object.keys(LIBRARY).filter(id => progGroupOf(LIBRARY[id]) === g.key);
+      const done = new Set();
+      html = ids.map(id => {
+        const t = LIBRARY[id];
+        if(stacked.has(id)){
+          if(done.has(t.family)) return '';
+          done.add(t.family);
+          return famCard(fam[t.family]);
+        }
+        return card({ id, title: t.name,
+          line1: [progDays(t) + ' days', progMins(t), t.weeks ? t.weeks + ' weeks' : ''].filter(Boolean).join(' · '),
+          line2: progFor(t) });
+      }).join('');
+    }
+    if(!html) return '';
+    const label = g.key === 'client' ? esc((A && A.name) || 'This client') : esc(g.label);
+    return `<div class="ppgroup"><div class="pplabel">${label}<em>${esc(g.hint)}</em></div>
+      <div class="ppgrid">${html}</div></div>`;
+  }).join('');
+
+  return `<div class="nbsheetwrap" onclick="if(event.target===this)progPickClose()">
+    <div class="nbsheet wide pps">
+      <div class="nbsheethd"><span><b>Open a program</b>
+        <small>${esc(Object.keys(LIBRARY).length + ' on the shelf')}</small></span>
+        <button type="button" class="btn" onclick="progPickClose()">Close</button></div>
+      <div class="nbsheetbody">${groups}</div>
+    </div></div>`;
+}
+
 function libRow(){
-  const tpl   = Object.keys(LIBRARY);
   const saved = savedPrograms();
   const open  = PROG.savedId || PROG.from || '';
   const dirty = progDirty();
   const has   = Object.keys((PROG && PROG.days) || {}).length;
-
-  const opt = (v, t, on) => `<option value="${esc(v)}" ${on?'selected':''}>${esc(t)}</option>`;
   return `<div class="panel"><div class="pad">
     <div class="pbar">
       <label class="pbn">Program
@@ -3340,29 +3512,15 @@ function libRow(){
 
     <div class="pgrid" style="margin-top:10px">
       <label>Open a program
-        <select class="pin" id="libPick">
-          ${opt('', ' - pick one - ', !open)}
-          ${(() => {
-            const mine = programsFor(CLIENT_ID, (A && A.name) || null);
-            const mineIds = new Set(mine.map(p => p.id));
-            const others = saved.filter(p => !mineIds.has(p.id));
-            const row = (p, markNow) => opt(p.id, `${markNow ? '\u25CF ' : ''}${p.name} \u00B7 ${
-              Object.keys(p.days||{}).length} days${
-              p.bornFor && !markNow && !mineIds.has(p.id) ? ' \u00B7 built for ' + p.bornFor : ''}${nbWhen(p)}`, open===p.id);
-            return (mine.length ? `<optgroup label="${esc((A && A.name) || 'This client')}">${
-                      mine.map((p, i) => row(p, i === 0)).join('')}</optgroup>` : '')
-                 + (others.length ? `<optgroup label="Other clients">${
-                      others.map(p => row(p, false)).join('')}</optgroup>` : '');
-          })()}
-          <optgroup label="Templates">${tpl.map(id =>
-            opt(id, `${LIBRARY[id].name} \u00B7 ${Object.keys(LIBRARY[id].days).length} days \u00B7 written for ${
-              LIBRARY[id].who}`, open===id)).join('')}</optgroup>
-        </select></label>
+        <button type="button" class="pin libpickbtn" id="libPick" onclick="progPickOpen()">
+          <span>${open ? esc(progLabel(open)) : 'Pick a program'}</span>
+          <i>Browse</i></button></label>
       <label style="align-self:end">
         <button class="btn" id="libGo" style="width:100%" ${has?'':'disabled'}>Give it to ${
           esc(A.name||CLIENT_ID)}</button></label>
     </div>
     ${progHistoryRow()}
+    ${progPickSheet()}
     <!-- THREE PARAGRAPHS EXPLAINING THE TWO BUTTONS ABOVE THEM. They were
          true and they were read once. What is left is the actions
          themselves, on one line, with the explanations moved onto their
@@ -3424,12 +3582,6 @@ function libWire(){
   const dl = document.getElementById('progDel');
   if(dl) dl.onclick = () => PROG.savedId ? deleteSavedProgram(PROG.savedId)
                                          : toast('This one is not saved, so there is nothing to delete');
-
-  /* PICKING ONE OPENS IT. This used to do nothing at all until the button
-     beside it was pressed, so selecting a program left the blocks below
-     showing the previous one and the page looked broken. */
-  const pick = document.getElementById('libPick');
-  if(pick) pick.onchange = () => openProgram(pick.value);
 
   const go = document.getElementById('libGo');
   if(go) go.onclick = () => {
@@ -5243,7 +5395,9 @@ function nbToggleLock(bi){ nbAt(bi); const b=PROG.days[PDAY].blocks[bi]; b.locke
 function nbJumpToPicker(){
   const el = document.getElementById('libPick'); if(!el) return;
   el.scrollIntoView({behavior:'smooth', block:'center'});
-  setTimeout(()=>{ el.focus(); }, 320);
+  /* and open it: being shown where the button is, then having to press
+     it, is two steps for one intention */
+  setTimeout(() => { el.focus(); progPickOpen(); }, 320);
 }
 /* BIGGER, WHEN YOU ASK. One element, reused, removed on any click or
    Escape — a drawing you cannot see the shape of is not doing its job. */
