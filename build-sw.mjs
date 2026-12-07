@@ -17,7 +17,7 @@ import { statSync, readFileSync, writeFileSync, rmSync, mkdirSync, copyFileSync 
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { join, relative, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 // fileURLToPath, not .pathname — the folder name has spaces and parentheses
 const ROOT = fileURLToPath(new URL('.', import.meta.url));
@@ -93,16 +93,32 @@ const SKIP_PREFIX = ['test/', 'docs/', 'ARCHIVE/', 'lab/', 'native-ios/',   /* t
 
    Asking git removes the question. If a file is not committed, it is not on
    the live site, so it must not be in the shell. */
-function listFiles() {
+export function inShell(rel) {
+  return KEEP_EXT.test(rel) && !SKIP_FILE.has(rel) && !SKIP_PREFIX.some(p => rel.startsWith(p));
+}
+export function listFiles() {
   const out = execFileSync('git', ['ls-files', '-z'], { cwd: ROOT, encoding: 'buffer' });
   return out.toString('utf8').split('\0')
     .filter(Boolean)
-    .filter(rel => KEEP_EXT.test(rel) && !SKIP_FILE.has(rel))
-    .filter(rel => !SKIP_PREFIX.some(p => rel.startsWith(p)))
+    .filter(inShell)
     // deleted-but-still-tracked files would 404 exactly like an untracked one
     .filter(rel => { try { return statSync(join(ROOT, rel)).isFile(); } catch { return false; } });
 }
+/* The version hash, factored out so the guard (tools/check-sw.mjs) computes it
+   the exact same way this builder does — one source of truth, so the two can
+   never drift and re-open the "stale sw.js" update loop. */
+export function hashFiles(files, read) {
+  const h = createHash('sha1');
+  for (const f of [...files].sort()) h.update(f).update(read(f));
+  return h.digest('hex').slice(0, 10);
+}
 
+/* Build only when invoked directly (node build-sw.mjs). Imported for the
+   exports above, this module reads and writes nothing. */
+const isMain = import.meta.url === pathToFileURL(process.argv[1] || '').href;
+if (isMain) build();
+
+function build() {
 const files = listFiles().sort();
 
 /* Precache the app SHELL only. The hero images are 2–3 MB each; downloading
@@ -134,9 +150,7 @@ const precache = files.filter(keep);
 const deferred = files.filter(f => !keep(f));
 
 // version = hash of every file's content, so a byte change anywhere busts the cache
-const h = createHash('sha1');
-for (const f of files) h.update(f).update(readFileSync(join(ROOT, f)));
-const VERSION = h.digest('hex').slice(0, 10);
+const VERSION = hashFiles(files, f => readFileSync(join(ROOT, f)));
 
 const sw = `/* ============================================================
    SERVICE WORKER — offline app shell.
@@ -332,3 +346,4 @@ for (const f of [...files, 'sw.js']) {
   copyFileSync(join(ROOT, f), dest);
 }
 console.log(`dist/ built — ${files.length + 1} files, ready to upload`);
+}

@@ -31,6 +31,7 @@ const CHECKS = [
   ['tools/check-demands.mjs', 'no movement is missing an injury tag its family carries'],
   ['tools/check-timer.mjs', 'every js file parses, no local t hides the translate function'],
   ['tools/check-lab.mjs', 'the lab is the current dashboard, not last week'],
+  ['tools/check-sw.mjs', 'the offline worker (sw.js) is current with the files it ships'],
 ];
 
 const tests = readdirSync(join(root, 'test'))
