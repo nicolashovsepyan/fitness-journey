@@ -1391,8 +1391,10 @@ body.nbdragblock .nbtrash.over{ border-style:solid;
   background:color-mix(in oklch, var(--warn,#E0A23C) 13%, transparent) }
 .progstale > div{ flex:1; min-width:220px }
 .progstale b{ display:block; font:650 13px/1.3 ui-sans-serif,system-ui; color:var(--ink) }
-.progstale span{ display:block; margin-top:3px; font:400 11.5px/1.45 ui-sans-serif,system-ui; color:var(--ink2) }
-.progstale .btn{ flex:none }
+.progstale span{ display:block; margin-top:3px; font:400 11.5px/1.45 ui-sans-serif,system-ui; color:var(--ink2);
+  overflow-wrap:anywhere; word-break:break-word }
+.progstale b{ overflow-wrap:anywhere }
+.progstale .btn{ flex:none; min-height:44px }
 .nbsheet.pps{ width:min(760px,100%) }
 .libpickbtn{ display:flex; align-items:center; gap:10px; text-align:left; cursor:pointer }
 .libpickbtn span{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
@@ -3257,6 +3259,7 @@ function openProgram(key){
   if(sp){
     PROG = structuredClone({ savedId:sp.id, from:sp.from||null, name:sp.name,
                              version:sp.version||1, days:sp.days,
+                             ...(sp.fromShape != null ? { fromShape:sp.fromShape } : {}),
                              ...(sp.trainDays ? { trainDays:sp.trainDays } : {}),
                              ...(sp.sportDays ? { sportDays:sp.sportDays } : {}),
                              ...(sp.weekSlots ? { weekSlots:sp.weekSlots } : {}) });
@@ -3269,6 +3272,8 @@ function openProgram(key){
        the Wednesday. */
     PROG = structuredClone({ savedId:null, from:key, name:src.name,
                              version:src.version, days:src.days,
+                             /* how many days the shelf had at this moment: see progStale */
+                             fromShape:Object.keys(src.days || {}).length,
                              ...(src.trainDays ? { trainDays:src.trainDays } : {}) });
   }
   nbNormalise(PROG.days);
@@ -3278,14 +3283,31 @@ function openProgram(key){
   toast(`Opened ${PROG.name}`);
 }
 
+/* The fields that say WHEN the week happens, as opposed to what is in it.
+   One list, so the two save paths cannot drift apart again. */
+function progWeekFields(){
+  const out = {};
+  for(const k of ['trainDays','sportDays','weekSlots'])
+    if(PROG && PROG[k] != null) out[k] = structuredClone(PROG[k]);
+  if(PROG && PROG.fromShape != null) out.fromShape = PROG.fromShape;
+  return out;
+}
+
 function saveProgram(){
   if(!PROG || !Object.keys(PROG.days||{}).length) return toast('Nothing to save yet');
   const list = savedPrograms();
   if(PROG.savedId){
     const i = list.findIndex(x => x.id === PROG.savedId);
     if(i >= 0){
+      /* THE WEEK IS PART OF THE PROGRAM. `openProgram` reads trainDays,
+         sportDays, weekSlots and fromShape off a saved record, and nothing
+         here wrote them, so the first Save after "Take the new one" threw
+         away the days the template had just installed and the week fell
+         back to whatever the client last answered. */
       list[i] = Object.assign({}, list[i], { name:PROG.name, days:structuredClone(PROG.days),
         savedAt:new Date().toISOString(),
+        from:PROG.from || list[i].from || null, version:PROG.version || list[i].version || 1,
+        ...progWeekFields(),
         forId:list[i].forId || CLIENT_ID || null,
         bornFor:list[i].bornFor || (A && A.name) || CLIENT_ID || null });
       writeSaved(list); save(1); drawProgram();
@@ -3304,6 +3326,7 @@ function saveProgramAs(suggested){
   const now = new Date().toISOString();
   const rec = { id:'sp_' + Date.now(), name, from:PROG.from || null, version:PROG.version || 1,
                 days:structuredClone(PROG.days), madeAt:now, savedAt:now,
+                ...progWeekFields(),
                 bornFor:(A && A.name) || CLIENT_ID || null,
                 forId:CLIENT_ID || null };
   list.unshift(rec); writeSaved(list);
@@ -3419,6 +3442,15 @@ function progLabel(id){
   const t = LIBRARY[id];
   return t ? t.name + ' · ' + progDays(t) + ' days' : 'Pick a program';
 }
+/* WHAT IS OPEN, NOT WHAT IT CAME FROM. The button under "Open a program"
+   is the one line a coach reads to know where they are, and for an unsaved
+   copy of a template it reported the TEMPLATE's day count: a copy you had
+   just added a day to said 4 while the header said 5. */
+function progOpenLabel(id){
+  if(PROG && !PROG.savedId && PROG.from && PROG.from === id && progDays(PROG))
+    return (PROG.name || LIBRARY[id].name) + ' · ' + progDays(PROG) + ' days';
+  return progLabel(id);
+}
 
 let progPick = false;
 function progPickOpen(){ progPick = true; drawProgram(); }
@@ -3432,20 +3464,30 @@ function progPickChoose(id){ progPick = false; openProgram(id); }
    update did not land". `progRefresh` existed for exactly this and was a
    link with the explanation hidden on its title attribute.
 
-   Compare the open copy's days against the shelf's. Different count or
-   different names means the thing it came from has moved on. */
+   The question is whether THE SHELF moved, not whether the two differ.
+   Day names were the first answer and were wrong: renaming a day is
+   ordinary coach work. Day count was the second and was wrong the same
+   way, in both directions - deleting a day from your own copy raised the
+   band, and ADDING one raised it saying you were looking at something
+   older when you were looking at something newer.
+
+   So the copy carries `fromShape`, how many days the shelf had the moment
+   the copy was taken. Edit your copy all you like: that number does not
+   move. It moves when somebody rewrites the template, which is the only
+   case the band is for. A copy made before `fromShape` existed has no
+   such mark, and for those the band only ever fires when the shelf has
+   MORE days than the copy - the direction Partner's week actually went. */
 function progStale(){
   const src = PROG && PROG.from && LIBRARY[PROG.from];
   if(!src) return null;
-  const mine   = Object.keys(PROG.days || {}).length;
-  const theirs = Object.keys(src.days  || {}).length;
-  if(!mine || !theirs) return null;
-  /* Day COUNT, not day names: renaming a day in your own copy is ordinary
-     coach work, and comparing names flagged it as stale. Version covers a
-     rewrite that kept the same number of days. */
+  const mine  = Object.keys(PROG.days || {}).length;
+  const now   = Object.keys(src.days  || {}).length;
+  if(!mine || !now) return null;
+  const was   = Number(PROG.fromShape);
+  const grew  = Number.isFinite(was) ? (now !== was) : (now > mine);
   const newer = (Number(src.version) || 1) > (Number(PROG.version) || 1);
-  if(mine === theirs && !newer) return null;
-  return { name: src.name, from: PROG.from, mine, days: theirs, sameCount: mine === theirs,
+  if(!grew && !newer) return null;
+  return { name: src.name, from: PROG.from, mine, days: now, sameCount: mine === now,
            names: Object.values(src.days || {}).map(d => String(d.name || '')) };
 }
 function progStaleRow(){
@@ -3456,7 +3498,7 @@ function progStaleRow(){
   return `<div class="progstale">
     <div>
       <b>You are looking at an older copy of ${esc(st.name)}.</b>
-      <span>${what} ${esc(st.names.join(' \u00B7 '))}</span>
+      <span>${what} ${esc(st.names.join(', '))}</span>
     </div>
     <button class="btn primary" id="progTakeNew">Take the new one</button>
   </div>`;
@@ -3572,7 +3614,7 @@ function libRow(){
     <div class="pgrid" style="margin-top:10px">
       <label>Open a program
         <button type="button" class="pin libpickbtn" id="libPick" onclick="progPickOpen()">
-          <span>${open ? esc(progLabel(open)) : 'Pick a program'}</span>
+          <span>${open ? esc(progOpenLabel(open)) : 'Pick a program'}</span>
           <i>Browse</i></button></label>
       <label style="align-self:end">
         <button class="btn" id="libGo" style="width:100%" ${has?'':'disabled'}>Give it to ${
@@ -3637,6 +3679,7 @@ function libWire(){
     const keepId = PROG.savedId, keepName = PROG.name;
     PROG = structuredClone({ savedId:keepId, from:PROG.from, name:keepName,
                              version:src.version, days:src.days,
+                             fromShape:Object.keys(src.days || {}).length,
                              /* the days a program was written for travel with it;
                                 without this a 4-day week landed on whatever the
                                 client last answered */
@@ -4485,18 +4528,14 @@ function nbNormalise(days){
       if(b.type === 'Straight') b.type = 'Sets';
       /* a block the writer built as one continuous round */
       if(b.joinAll && (b.items || []).length > 1){
-        const sg = Date.now() % 100000 + Math.floor(Math.random()*997);
-        for(const it of b.items) it.sg = sg;
+        for(const it of b.items) it.sg = 1;
         delete b.joinAll;
       }
       else if(b.type === 'Superset' || b.type === 'Circuit'){
         const its = b.items || [], n = its.length;
         const rounds = b.cfg.rounds != null ? b.cfg.rounds : 3;
         const rest   = b.cfg.rest;
-        if(n > 1){
-          const sg = Date.now() % 100000 + Math.floor(Math.random()*997);
-          for(const it of its) it.sg = sg;
-        }
+        if(n > 1) for(const it of its) it.sg = 1;
         for(const it of its){
           const pr = nbParse(it.pres);
           if(pr.val != null && !pr.told){ pr.sets = rounds; pr.told = true; it.pres = nbFmt(pr); }
@@ -4517,12 +4556,40 @@ function nbNormalise(days){
       for(const it of (b.items || []))
         if(it.rest == null){ const r = nbRestFromNote(it); if(r != null) it.rest = r; }
     }
+  /* GROUP IDS ARE POSITIONS, NOT TIMESTAMPS. They used to be
+     `Date.now() % 100000 + Math.random()*997`, which meant normalising the
+     same program twice produced two different documents - so `progDirty`,
+     which normalises a fresh clone of the original to compare against,
+     called every untouched copy of every program with a superset in it
+     CHANGED. The chip read "not saved yet" on a copy nobody had touched,
+     and the new ?prog= link hit a false "unsaved changes" gate. `nbGroups`
+     only needs consecutive rows of one run to agree, so a counter does the
+     whole job and does it the same way every time. */
+  let gid = 0;
+  for(const d of Object.values(days || {}))
+    for(const b of (d.blocks || [])){
+      const its = b.items || [];
+      for(let i = 0; i < its.length; ){
+        if(its[i].sg == null){ i++; continue; }
+        const was = its[i].sg, now = ++gid;
+        let j = i;
+        while(j < its.length && its[j].sg === was){ its[j].sg = now; j++; }
+        i = j;
+      }
+    }
   return days;
 }
 function nbWork(it){
   const m = MV(it.ex), p = nbParse(it.pres);
   const per = p.hold ? p.val : p.val * (m.spr || NB_SPR);
-  return per * ((p.side || m.lat === 'unilateral') ? 2 : 1);
+  /* DOUBLE ONLY WHEN THE ROW SAYS THE NUMBER IS PER SIDE. A row written
+     "3 x 30s left" IS one side and the other side has its own row beside
+     it; a coach who writes "10" under a cue of "5 each side" has already
+     written the total. Doubling on the catalog's `laterality`, or on a
+     bare "left" / "right", charged both of those twice: 3 minutes onto
+     the core circuit, 2 onto the Core block, 11 onto Partner's week. */
+  const perSide = /each side|per side|each way/i.test(String(it.pres || ''));
+  return per * (perSide ? 2 : 1);
 }
 function nbGroups(b){
   const out = [];

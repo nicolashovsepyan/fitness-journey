@@ -1,7 +1,11 @@
 {
-  "version": "2026-12-07.6",
+  "version": "2026-12-07.7",
   "notes": [
-    "Coach console: a movement with no rest says nothing instead of \"0s rest\". The warm-up circuit is continuous by design and every row in it was reading like a field somebody forgot to fill.",
+    "Coach console: the week itself now survives a Save. Training days, sport days and week slots were read back when you opened a saved program and never written when you saved one, so the first Save after taking a fresh copy threw away the days that copy had just installed.",
+    "Coach console: the older-copy band only fires when the SHELF changed. Adding or deleting a day in your own copy used to raise it, and adding one raised it claiming your copy was older when it was newer.",
+    "Coach console: an untouched copy of a program says so again. Every program with a superset in it was marked \"not saved yet\" the moment it opened, because the group ids written while opening it were built from the clock and a random number, so the same program never normalised to the same thing twice.",
+    "Coach console: session lengths no longer count a one-sided movement twice. A row written \"3 x 30s left\" is one side and the other side has its own row; the estimate was charging both. Partner's week reads 101 minutes instead of 112, within a minute of what the app tells him.",
+    "Coach console: a movement with no rest says nothing instead of \"0s rest\". A continuous warm-up circuit has no rest inside a round by design, and the row that carried the zero was reading like a field somebody forgot to fill.",
     "Coach console: when the program open in front of you is an older copy than the one on the shelf, a band says so, names the days the new one has, and gives you one button to take it. Opening a template makes a copy, and a copy does not know its original changed, so Partner's week could go to 4 days on the shelf while the console went on showing the 3-day copy saved weeks earlier with nothing on the page saying why.",
     "Coach console: coach.html?client=<id>&prog=<id> opens straight onto that program. A link is how you hand somebody a program.",
     "Coach console: taking a fresh copy of a template now brings its training days with it, so a 4-day week no longer lands on whatever days the client last answered.",
