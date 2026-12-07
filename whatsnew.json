@@ -1,6 +1,7 @@
 {
-  "version": "2026-12-07.2",
+  "version": "2026-12-07.3",
   "notes": [
+    "Coach console: it tells you when the page you are looking at is older than the build that is live, with one button that reloads onto the new one. It used to show the live version number while serving you an older page, which read as confirmation that a fix was in front of you when it was not.",
     "Partner's week is 2 lifting days and 2 mobility days now: Day 1 Full Body on Monday, mobility Tuesday, Day 2 Circuit Saturday, mobility Sunday. It is built around soccer Wednesday and Friday and basketball Thursday.",
     "Day 1 is a full body day: 4 supersets, 3 rounds each. One of them is 3 moves instead of 2, assisted dip into dumbbell Romanian deadlift into lateral raise, then the rest.",
     "Both mobility days finish with core. One works hips and lower back, the other shoulders and upper back.",

@@ -207,6 +207,16 @@ header:after{
 .mast .grow{flex:1;min-width:260px}
 .mast .mastbuild{margin-top:5px;font:600 9.5px ui-monospace,monospace;letter-spacing:.06em;
   text-transform:uppercase;color:var(--ink4);min-height:12px}
+/* THE PAGE IN FRONT OF YOU IS OLDER THAN THE ONE THE SITE HAS. Not a
+   toast: a toast goes away, and this is true until you reload. */
+.mast .maststale{margin-top:7px;display:inline-flex;align-items:center;gap:7px;
+  padding:5px 11px;border-radius:999px;cursor:pointer;border:1px solid var(--warn,#E0A23C);
+  background:color-mix(in oklch, var(--warn,#E0A23C) 16%, transparent);
+  color:var(--ink,#EEF1F5);font:600 11px/1 ui-sans-serif,system-ui;letter-spacing:.01em}
+.mast .maststale:hover{background:color-mix(in oklch, var(--warn,#E0A23C) 26%, transparent)}
+/* the class sets display, so it beats the UA sheet's [hidden] rule and the
+   button sat there on a page that was perfectly up to date */
+.mast .maststale[hidden]{display:none}
 .mast .meter{flex:none;text-align:right}
 .mast .meter .big{font-size:34px;font-weight:550;letter-spacing:-.03em;line-height:1}
 .mast .meter .big i{font-style:normal;color:var(--ink3);font-size:17px}
@@ -1542,7 +1552,10 @@ body.nbdragblock .nbtrash.over{ border-style:solid;
            when something NEW is waiting; this says what you are standing on,
            which is the other half of the question. Day, time and version of
            the build the site is serving right now. -->
-      <div class="mastbuild" id="mastBuild" title="The build this console is running"></div></div>
+      <div class="mastbuild" id="mastBuild" title="The build this console is running"></div>
+      <button class="maststale" id="mastStale" hidden
+        title="This page was loaded before the newest build went up. Reloading gets it.">
+        &#8635; A newer build is live. Reload the console.</button></div>
     <!-- WHAT THE BIGGEST NUMBER ON THE PAGE IS FOR.
 
          It was "0/10 LAYERS AGREED", set at 34px above everything else.
@@ -3277,8 +3290,15 @@ function nbWhen(p){
    they were born for, so nothing written earlier drops out of the story. */
 function programsFor(id, name){
   if(!id && !name) return [];
+  /* The fallback has to be generous or the feature looks broken on the
+     machine it was built for: `bornFor` was whatever the console knew at
+     the time, which could be the client's NAME or, with no answers
+     loaded, their ID. Match either, and ignore case and spacing so a
+     "Partner " typed once does not hide a block of work. */
+  const norm = v => String(v == null ? '' : v).trim().toLowerCase();
+  const want = [norm(id), norm(name)].filter(Boolean);
   return savedPrograms()
-    .filter(p => (p.forId && p.forId === id) || (!p.forId && name && p.bornFor === name))
+    .filter(p => p.forId ? p.forId === id : want.includes(norm(p.bornFor)))
     .sort((a, b) => String(b.madeAt || b.savedAt || '').localeCompare(String(a.madeAt || a.savedAt || '')));
 }
 
@@ -8411,7 +8431,46 @@ addEventListener('visibilitychange', function(){
       el.textContent = 'Updated ' + [when, w.version].filter(Boolean).join(' \u00B7 ');
     }catch(e){}
   }
-  show(); setInterval(show, 60000);
+
+  /* IS THIS PAGE THE BUILD THE SITE IS SERVING?
+
+     The line above reads the version off the SERVER with the cache turned
+     off, so it says "Updated 07-Dec-26 - 2026-12-07.2" even when the HTML
+     you are reading was fetched an hour before that build went up. Which
+     is worse than saying nothing: it reads as confirmation that the fix
+     is in front of you.
+
+     GitHub Pages serves this page with `cache-control: max-age=600`, so
+     for ten minutes after you first open it a reload does not even ask
+     the server. That is the whole failure, and nothing on the page said
+     so. Ask the server when ITS copy of this page last changed, compare
+     it with the copy the browser handed us, and when they differ say it
+     out loud with the one button that fixes it. */
+  const stale = document.getElementById('mastStale');
+  async function freshness(){
+    if(!stale || !location.protocol.startsWith('http')) return;
+    try{
+      const r = await fetch(location.pathname + '?live=' + Date.now(), { cache:'no-store', method:'HEAD' });
+      const lm = r.headers.get('Last-Modified'); if(!lm) return;
+      const live = new Date(lm).getTime(), mine = new Date(document.lastModified).getTime();
+      /* a few seconds of slack: Last-Modified has no sub-second part, and
+         document.lastModified is local time off the same header */
+      stale.hidden = !(live > mine + 5000);
+    }catch(e){}
+  }
+  if(stale) stale.addEventListener('click', () => {
+    /* ?live= goes round the service worker (see sw.js) and a query the
+       browser has never seen goes round the disk cache, so this really
+       does fetch the new one. KEEP THE REST OF THE QUERY: the console is
+       opened at ?client=<id>, and dropping it reloaded onto whoever was
+       last saved rather than the client you were looking at. */
+    const q = new URLSearchParams(location.search);
+    q.set('live', Date.now());
+    location.replace(location.pathname + '?' + q + location.hash);
+  });
+
+  show(); freshness();
+  setInterval(() => { show(); freshness(); }, 60000);
 })();
 </script>
 
