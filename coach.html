@@ -1385,6 +1385,14 @@ body.nbdragblock .nbtrash.over{ border-style:solid;
 .nbsheetft .sp{ flex:1 }
 
 /* ---- the program picker: cards, grouped, levels stacked ---- */
+/* the open copy is older than the thing it came off */
+.progstale{ margin-top:10px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+  padding:11px 13px; border-radius:12px; border:1px solid var(--warn,#E0A23C);
+  background:color-mix(in oklch, var(--warn,#E0A23C) 13%, transparent) }
+.progstale > div{ flex:1; min-width:220px }
+.progstale b{ display:block; font:650 13px/1.3 ui-sans-serif,system-ui; color:var(--ink) }
+.progstale span{ display:block; margin-top:3px; font:400 11.5px/1.45 ui-sans-serif,system-ui; color:var(--ink2) }
+.progstale .btn{ flex:none }
 .nbsheet.pps{ width:min(760px,100%) }
 .libpickbtn{ display:flex; align-items:center; gap:10px; text-align:left; cursor:pointer }
 .libpickbtn span{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
@@ -3131,6 +3139,18 @@ async function loadProgram(){
     PROG.name = (PROG.from && LIBRARY[PROG.from] && LIBRARY[PROG.from].name) || 'Untitled program';
   PDAY = PDAY || Object.keys(PROG.days)[0] || null;
   drawProgram();
+
+  /* ?prog=<id> OPENS IT. A link is how you hand somebody a program: "go
+     to the console, press Browse, find it under Written for someone" is
+     three steps and a hunt, and the console already opens at
+     ?client=<id>. Takes a shelf id or a saved one. Only when nothing is
+     open, or when it names something other than what is open, so a
+     refresh of a link does not throw away work in progress. */
+  const wanted = new URLSearchParams(location.search).get('prog');
+  if(wanted && (LIBRARY[wanted] || savedById(wanted))){
+    const open = PROG.savedId || PROG.from || '';
+    if(open !== wanted) setTimeout(() => openProgram(wanted), 0);
+  }
 }
 
 const mvName = id => (CAT[id] && CAT[id].name) || id;
@@ -3405,6 +3425,43 @@ function progPickOpen(){ progPick = true; drawProgram(); }
 function progPickClose(){ progPick = false; drawProgram(); }
 function progPickChoose(id){ progPick = false; openProgram(id); }
 
+/* OPENING A TEMPLATE MAKES A COPY, AND A COPY DOES NOT KNOW ITS ORIGINAL
+   CHANGED. Partner's week went from 3 days to 4 on the shelf while the
+   console went on showing the 3-day copy saved weeks earlier - correctly,
+   it is his copy - and nothing on the page said so, so it read as "the
+   update did not land". `progRefresh` existed for exactly this and was a
+   link with the explanation hidden on its title attribute.
+
+   Compare the open copy's days against the shelf's. Different count or
+   different names means the thing it came from has moved on. */
+function progStale(){
+  const src = PROG && PROG.from && LIBRARY[PROG.from];
+  if(!src) return null;
+  const mine   = Object.keys(PROG.days || {}).length;
+  const theirs = Object.keys(src.days  || {}).length;
+  if(!mine || !theirs) return null;
+  /* Day COUNT, not day names: renaming a day in your own copy is ordinary
+     coach work, and comparing names flagged it as stale. Version covers a
+     rewrite that kept the same number of days. */
+  const newer = (Number(src.version) || 1) > (Number(PROG.version) || 1);
+  if(mine === theirs && !newer) return null;
+  return { name: src.name, from: PROG.from, mine, days: theirs, sameCount: mine === theirs,
+           names: Object.values(src.days || {}).map(d => String(d.name || '')) };
+}
+function progStaleRow(){
+  const st = progStale(); if(!st) return '';
+  const what = st.sameCount
+    ? `The one on the shelf has been rewritten since yours was made. It now reads:`
+    : `Yours has ${st.mine} day${st.mine === 1 ? '' : 's'}. The one on the shelf now has ${st.days}:`;
+  return `<div class="progstale">
+    <div>
+      <b>You are looking at an older copy of ${esc(st.name)}.</b>
+      <span>${what} ${esc(st.names.join(' \u00B7 '))}</span>
+    </div>
+    <button class="btn primary" id="progTakeNew">Take the new one</button>
+  </div>`;
+}
+
 function progPickSheet(){
   if(!progPick) return '';
   const open  = PROG.savedId || PROG.from || '';
@@ -3510,6 +3567,8 @@ function libRow(){
       <button class="btn" id="progSaveAs" ${has?'':'disabled'}>Save as new</button>
     </div>
 
+    ${progStaleRow()}
+
     <div class="pgrid" style="margin-top:10px">
       <label>Open a program
         <button type="button" class="pin libpickbtn" id="libPick" onclick="progPickOpen()">
@@ -3566,18 +3625,27 @@ function libWire(){
 
      One button, no cleverness: take the shelf copy again. It asks first,
      because it throws away whatever was done to this one. */
+  const takeNew = document.getElementById('progTakeNew');
+  if(takeNew) takeNew.onclick = () => document.getElementById('progRefresh')
+    ? document.getElementById('progRefresh').click()
+    : progTakeFresh();
   const rf = document.getElementById('progRefresh');
-  if(rf) rf.onclick = () => {
+  if(rf) rf.onclick = () => progTakeFresh();
+  function progTakeFresh(){
     const src = LIBRARY[PROG.from]; if(!src) return;
     if(!confirm(`Replace this with a fresh copy of ${src.name}? Anything changed here is lost.`)) return;
     const keepId = PROG.savedId, keepName = PROG.name;
     PROG = structuredClone({ savedId:keepId, from:PROG.from, name:keepName,
-                             version:src.version, days:src.days });
+                             version:src.version, days:src.days,
+                             /* the days a program was written for travel with it;
+                                without this a 4-day week landed on whatever the
+                                client last answered */
+                             ...(src.trainDays ? { trainDays:src.trainDays } : {}) });
     PDAY = Object.keys(PROG.days)[0] || null;
     nbSel=null; nbOpen=null; nbSwap=null; nbPeek=new Set();
     S.program = PROG; save(1); drawProgram();
     toast(`Fresh copy of ${src.name}`);
-  };
+  }
 
   const dl = document.getElementById('progDel');
   if(dl) dl.onclick = () => PROG.savedId ? deleteSavedProgram(PROG.savedId)
