@@ -12,6 +12,7 @@ import {
   PROGRAM, HABITS, DAY_LABEL, DAY_IMG, weekDates, workoutsDone, habitCount,
   weekStreak, didSessionThisWeek, todaysSession, nextTrainingDay,
   scheduleId, beginnerPlan,
+  strengthDone, strengthTotal, mobilityDone, mobilityTotal,
 } from '../beginner.js';
 import { blockMinutes } from '../core/resolve.js';
 import { USERS, activeUser, switchUser } from '../users.js';
@@ -98,7 +99,8 @@ export function renderBHome(host, { onOpenDay, onOpenSummary, onOpenHistory }) {
           <div class="sc-top">
             <div><div class="sc-big">${streak}</div><div class="sc-lbl">week streak</div></div>
             <div class="sc-right">
-              <div class="sc-row"><span>Gym</span><b>${done} / ${PROGRAM.week.length}</b></div>
+              <div class="sc-row"><span>Lifts</span><b>${strengthDone(0)} / ${strengthTotal()}</b></div>
+              <div class="sc-row"><span>Mobility</span><b>${mobilityDone(0)} / ${mobilityTotal()}</b></div>
               <div class="sc-row"><span>Habits</span><b>${h.pct}%</b></div>
               <div class="sc-row"><span>Sport</span><b>${h.sport ? '✓' : '–'}</b></div>
             </div>

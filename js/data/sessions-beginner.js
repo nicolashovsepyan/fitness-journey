@@ -215,6 +215,73 @@ export const BEGINNER_SESSIONS = {
       },
     ],
   },
+
+  /* ================= MOBILITY A - HIPS AND LOWER BACK =================
+     The brief: hips, lower back, shoulders. This one owns hips and lower
+     back. Tight hip flexors tilt the pelvis and load the lumbar, weak
+     glutes make the lower back do their job, and a hip that will not
+     rotate makes the spine rotate instead, so those three are the spine
+     of the session. Nothing bends the knee deeply under load. */
+  b_mob_hips: {
+    id: 'b_mob_hips', name: 'Mobility - Hips and Lower Back', category: 'mobility', pattern: 'full',
+    fixed: true, coachMode: true, locked: true, mobility: true, tags: ['mobility', 'hips', 'lower back'],
+    blocks: [
+      {
+        role: 'Work', format: 'circuit', name: 'Hips and Lower Back Flow',
+        note: '2 rounds, straight through. Easy pace, breathe out as you go into each one. Nothing should pinch. If it does, use less range.',
+        rounds: 2, transition: 8, roundRest: 0, anchor: true,
+        items: [
+          { ex: 'cat_cow', reps: 10, noPR: true,
+            cue: 'On hands and knees. Round your back up to the ceiling, then let it sag and lift your chest. Slow, follow your breath. This wakes the lower back up.' },
+          { ex: 'hip_90_90', reps: 8, noPR: true,
+            cue: 'Sit with both knees bent to about 90 degrees, one shin in front, one out to the side. Rotate your hips to swap sides. A hip that rotates means the lower back does not have to.',
+            subs: ['worlds_greatest_stretch'] },
+          { ex: 'hip_flexor_stretch', hold: 40, noPR: true,
+            cue: 'Half-kneeling, back knee on something soft. Squeeze the back glute and push your hips forward a little. 20 seconds each side. Tight hip flexors pull the lower back into an arch, so this one matters most.' },
+          { ex: 'glute_bridge', reps: 12, noPR: true,
+            cue: 'On your back, knees bent, feet flat. Push through your heels and lift your hips, squeeze the glutes hard at the top, lower slow. Strong glutes take the work off your lower back.' },
+          { ex: 'bird_dog', reps: 10, noPR: true,
+            cue: 'On hands and knees. Reach one arm forward and the opposite leg back, hold 2 seconds, swap. Keep the hips level. This is the best thing there is for a lower back.' },
+          { ex: 'lunge_to_forward_fold', reps: 6, noPR: true,
+            cue: 'Step one foot forward, sink into an easy lunge, then straighten the front leg and fold over it. Rock between the two. Hamstrings and hips, 3 each side.',
+            subs: ['worlds_greatest_stretch'] },
+        ],
+      },
+    ],
+  },
+
+  /* ================= MOBILITY B - SHOULDERS AND UPPER BACK =================
+     Owns shoulders, and keeps working the back: a stiff upper back makes
+     the lower back rotate in its place, so thoracic rotation belongs in
+     the lower-back answer too. */
+  b_mob_upper: {
+    id: 'b_mob_upper', name: 'Mobility - Shoulders and Back', category: 'mobility', pattern: 'upper',
+    fixed: true, coachMode: true, locked: true, mobility: true, tags: ['mobility', 'shoulders', 'back'],
+    blocks: [
+      {
+        role: 'Work', format: 'circuit', name: 'Shoulders and Back Flow',
+        note: '2 rounds, straight through. Easy pace. Never force a shoulder, go to the edge and breathe.',
+        rounds: 2, transition: 8, roundRest: 0, anchor: true,
+        items: [
+          { ex: 'arm_circles', reps: 20, noPR: true,
+            cue: 'One arm at a time. 10 big slow circles forward, 10 backward. Wakes the shoulder up before you stretch it.' },
+          { ex: 'thoracic_rotation', reps: 10, noPR: true,
+            cue: 'On hands and knees, one hand behind your head. Rotate that elbow down under you, then open it up to the ceiling. 5 each side. A stiff upper back makes the lower back twist instead.' },
+          { ex: 'down_dog_up_dog', reps: 5, noPR: true,
+            cue: 'Hips high in an upside-down V, then sweep the chest through and forward until the arms are straight. Hold 5 seconds at each end.',
+            subs: ['down_dog_up_dog_bar'] },
+          { ex: 'scorpion_reach', reps: 8, noPR: true,
+            cue: 'Face down, arms out wide. Reach one foot across and behind toward the opposite hand. Keep both shoulders on the floor. Opens the front of the shoulder and unwinds the lower back.' },
+          { ex: 'chest_stretch', hold: 40, noPR: true,
+            cue: 'Forearm on a doorframe, elbow at shoulder height. Step through until the chest opens. 20 seconds each side. This is the one that undoes all the pressing.' },
+          { ex: 'shoulder_stretch', hold: 40, noPR: true,
+            cue: 'Reach both arms overhead and lean back a little, ribs down. Opens the lats and the overhead position.' },
+          { ex: 'cat_cow', reps: 10, noPR: true,
+            cue: 'Finish on hands and knees. Round up, then sag and lift the chest. Slow, with your breath.' },
+        ],
+      },
+    ],
+  },
 };
 
 /* Progression rules — shown on every beginner workout screen. */

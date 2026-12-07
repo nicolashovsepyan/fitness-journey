@@ -88,6 +88,20 @@ export function workoutsDone(offsetWeeks = 0) {
   return PROGRAM.week.filter(d => didSessionThisWeek(d.sessionId, offsetWeeks)).length;
 }
 
+/* Lifting and mobility are counted separately. The week is 2 lifts + 2
+   mobility, and calling all four "gym" both mislabels the mobility days and
+   makes the streak a stricter promise than the one he actually made. */
+const strengthDays = () => PROGRAM.week.filter(d => d.kind !== 'mobility');
+const mobilityDays = () => PROGRAM.week.filter(d => d.kind === 'mobility');
+export function strengthTotal() { return strengthDays().length; }
+export function mobilityTotal() { return mobilityDays().length; }
+export function strengthDone(offsetWeeks = 0) {
+  return strengthDays().filter(d => didSessionThisWeek(d.sessionId, offsetWeeks)).length;
+}
+export function mobilityDone(offsetWeeks = 0) {
+  return mobilityDays().filter(d => didSessionThisWeek(d.sessionId, offsetWeeks)).length;
+}
+
 /* ---- habits ------------------------------------------------ */
 export function habitCount(offsetWeeks = 0) {
   const dates = weekDates(offsetWeeks);
@@ -104,7 +118,9 @@ export function habitCount(offsetWeeks = 0) {
 
 /* A week "counts" when he trained all three days. That is the promise
    he made himself, so that — not the habits — is what the streak tracks. */
-export function weekCounts(offsetWeeks) { return workoutsDone(offsetWeeks) >= PROGRAM.week.length; }
+/* A week counts on the two lifting days. Mobility is support, not the promise,
+   so missing a stretch session never breaks a streak he earned in the gym. */
+export function weekCounts(offsetWeeks) { return strengthDone(offsetWeeks) >= strengthTotal(); }
 export function weekStreak() {
   // the current week only extends a streak once it's complete; either way we
   // then count backwards from last week, so a mid-week check-in never reads 0
@@ -140,6 +156,8 @@ export const DAY_IMG = {
   b_upper_1: 'images/day-hyp.png',       // muscular torso — upper
   b_upper_2: 'images/day-strength.png',  // belt + plates — upper/strength
   b_full_3:  'images/day-cond.png',      // conditioning — full body
+  b_mob_hips:  'images/day-leg.png',     // mobility, hips and legs
+  b_mob_upper: 'images/day-core.png',    // mobility, upper and spine
 };
 /* per-block hero: reuse the day image, plus a couple of accents for finishers */
 export function blockImg(sessionId, block) {

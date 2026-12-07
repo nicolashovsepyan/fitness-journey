@@ -59,15 +59,19 @@ export const BEGINNER_PROGRAM = {
   defaultDuration: 45,
   fixed: true,                         // never rescaled by a duration picker
   introWeeks: 2,                       // weeks 1-2: the extra pairs default to "skip" (still visible)
+  /* 2 lifting days + 2 mobility days. Each mobility day sits the day AFTER a
+     lift, so it doubles as recovery. b_upper_2 stays in the library and can be
+     swapped in for either lifting slot without touching code. */
   week: [
-    { day: 1, sessionId: 'b_upper_1' },
-    { day: 2, sessionId: 'b_upper_2' },
-    { day: 3, sessionId: 'b_full_3' },
+    { day: 1, sessionId: 'b_upper_1',  kind: 'strength' },
+    { day: 2, sessionId: 'b_mob_hips', kind: 'mobility' },
+    { day: 3, sessionId: 'b_full_3',   kind: 'strength' },
+    { day: 4, sessionId: 'b_mob_upper', kind: 'mobility' },
   ],
-  /* which weekdays the three sessions land on (0 = Sunday). He picks one. */
+  /* which weekdays the four sessions land on (0 = Sunday), in week order. */
   schedules: {
-    mwf: { label: 'Mon · Wed · Fri', days: [1, 3, 5] },
-    tts: { label: 'Tue · Thu · Sat', days: [2, 4, 6] },
+    mwf: { label: 'Mon · Tue · Thu · Fri', days: [1, 2, 4, 5] },
+    tts: { label: 'Tue · Wed · Fri · Sat', days: [2, 3, 5, 6] },
   },
   defaultSchedule: 'mwf',
   habits: [
