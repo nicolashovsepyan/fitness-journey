@@ -1,0 +1,241 @@
+{
+ "id": "leo_primal_10",
+ "version": 1,
+ "name": "Leo 10",
+ "family": "leo",
+ "level": 1,
+ "who": "Anyone, every day. Also the ten-minute warm-up in front of a longer session.",
+ "source": "Built 22 Nov 2026 from LeoMoves' own channel — the stiffness video (033pbnejSdI), the crawl video (i5Y170IVxdc), the four flows (0x4JmD4bQDM) and the level-zero four (28v68ICEaXo). Leo teaches four movements per upload and then puts them together; this is that shape, held to ten minutes.",
+ "duration": 10,
+ "fixed": true,
+ "trainDays": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7
+ ],
+ "units": "lb",
+ "equipment": [
+  "bw"
+ ],
+ "weeks": 4,
+ "entryIf": "No entry test. If you can get to the floor and back up, you can do week 1.",
+ "methods": [
+  {
+   "name": "Flow",
+   "what": "Four movements, one after the other, no rest between them. Rest only at the end of a round.",
+   "why": "Leo's whole method: the transition between two shapes is the training, not an interruption of it. Stopping to rest between movements removes the part that teaches coordination."
+  }
+ ],
+ "arc": [
+  {
+   "week": 1,
+   "focus": "Learn the four shapes",
+   "rule": "Two rounds, stop between them for as long as you like. Slow enough that nothing is a surprise."
+  },
+  {
+   "week": 2,
+   "focus": "Join them up",
+   "rule": "Same four, but no stopping inside a round. Rest 60s between rounds."
+  },
+  {
+   "week": 3,
+   "focus": "Three rounds",
+   "rule": "Add the third round. Rest 45s. If the last round is scrappy, go back to two."
+  },
+  {
+   "week": 4,
+   "focus": "Add the ground",
+   "rule": "Swap day 4's finisher in. Three rounds, rest 30s. You should finish warm and loose, never wrecked."
+  }
+ ],
+ "constraints": {
+  "space": "A mat's worth of floor. Nothing overhead, nothing to hold on to.",
+  "impact": "Zero. No jumping, no landing. This runs on a bad-knee day."
+ },
+ "goals": [
+  "Get on the floor every day for four weeks",
+  "Own a crawl walkout with the hips quiet",
+  "Get the backs of the hands to the floor in the wrist work",
+  "Finish a round without stopping"
+ ],
+ "habits": [],
+ "days": {
+  "d1": {
+   "name": "The Ten",
+   "tag": "mobility · ground",
+   "why": "The four pieces Leo opens with, in his order: hips, then the back line, then wrists, then the whole thing moving. It is a warm-up when you put a session behind it and a session when you do not.",
+   "blocks": [
+    {
+     "role": "Prime",
+     "name": "Open the hips",
+     "note": "Slow. Nothing forced. Breathe out at the end of each rep.",
+     "mins": 3,
+     "type": "Straight",
+     "items": [
+      {
+       "ex": "knee_fold_to_down_dog",
+       "pres": "6 each side",
+       "note": "Sit back on the folded knee, then push the hips up and back."
+      },
+      {
+       "ex": "hip_90_90",
+       "pres": "8 switches",
+       "note": "Stay tall. The hips turn, the chest does not fall back."
+      },
+      {
+       "ex": "lunge_to_forward_fold",
+       "pres": "5 each side",
+       "note": "Front leg bends, then straightens. Hands stay down."
+      }
+     ]
+    },
+    {
+     "role": "Work",
+     "name": "Wrists and spine",
+     "note": "The two things every other session asks for and nothing else trains.",
+     "mins": 3,
+     "type": "Straight",
+     "items": [
+      {
+       "ex": "wrist_prep",
+       "pres": "8 rocks",
+       "note": "Palms flat, fingers back at the knees, rock the hips back."
+      },
+      {
+       "ex": "reverse_wrist_pushup",
+       "pres": "6",
+       "note": "Backs of the hands down. Tiny range the first week."
+      },
+      {
+       "ex": "scorpion_reach",
+       "pres": "6 each side",
+       "note": "Both shoulders stay on the floor. Only the hip turns."
+      },
+      {
+       "ex": "thoracic_rotation",
+       "pres": "6 each side",
+       "note": "Hips square. The rotation is in the upper back."
+      }
+     ]
+    },
+    {
+     "role": "Work",
+     "name": "Get it moving",
+     "note": "No stopping inside this one. Straight from the last rep of one into the first of the next.",
+     "mins": 4,
+     "type": "Straight",
+     "items": [
+      {
+       "ex": "crawl_walkout",
+       "pres": "5",
+       "note": "Hands walk out to a long plank and back. Hips quiet."
+      },
+      {
+       "ex": "table_taps",
+       "pres": "8 taps",
+       "note": "Hips up to a table, tap the opposite shoulder, do not let the hip drop."
+      },
+      {
+       "ex": "bear_hold",
+       "pres": "20s",
+       "note": "Knees a fist off the floor. Back flat."
+      },
+      {
+       "ex": "inchworm",
+       "pres": "5",
+       "note": "Legs straight. Walk out, walk back."
+      }
+     ]
+    }
+   ]
+  },
+  "d2": {
+   "name": "The Ten + Finisher",
+   "tag": "mobility · conditioning",
+   "why": "Week 4 version, and the one to use when Leo is the killer at the end of someone else's session rather than the start of yours.",
+   "blocks": [
+    {
+     "role": "Prime",
+     "name": "Open the hips",
+     "note": "As day 1.",
+     "mins": 3,
+     "type": "Straight",
+     "items": [
+      {
+       "ex": "knee_fold_to_down_dog",
+       "pres": "6 each side",
+       "note": ""
+      },
+      {
+       "ex": "hip_90_90",
+       "pres": "8 switches",
+       "note": ""
+      },
+      {
+       "ex": "lunge_to_forward_fold",
+       "pres": "5 each side",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "role": "Work",
+     "name": "Get it moving",
+     "note": "Continuous.",
+     "mins": 3,
+     "type": "Straight",
+     "items": [
+      {
+       "ex": "crawl_walkout",
+       "pres": "5",
+       "note": ""
+      },
+      {
+       "ex": "table_taps",
+       "pres": "8 taps",
+       "note": ""
+      },
+      {
+       "ex": "cross_plank_steps",
+       "pres": "6 each side",
+       "note": "Hips level. Foot travels right under you and out the far side."
+      }
+     ]
+    },
+    {
+     "role": "Finish",
+     "name": "Five minutes on the floor",
+     "note": "Five rounds, 40s work, 20s rest, rotating through the four. This is the killer — it should be hard to talk by round three.",
+     "mins": 4,
+     "type": "Straight",
+     "items": [
+      {
+       "ex": "elbow_side_kick",
+       "pres": "40s",
+       "note": "Kick through and across. Chest turns with the leg."
+      },
+      {
+       "ex": "sit_through",
+       "pres": "40s",
+       "note": "Thread the leg under, finish facing up."
+      },
+      {
+       "ex": "low_gait_squat_turn",
+       "pres": "40s",
+       "note": "Stay low the whole time. Quarter turn each rep."
+      },
+      {
+       "ex": "crab_reach",
+       "pres": "40s",
+       "note": "Hips high, reach back over the head, chest to the ceiling."
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

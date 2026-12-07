@@ -59,26 +59,30 @@ export const BEGINNER_PROGRAM = {
   defaultDuration: 45,
   fixed: true,                         // never rescaled by a duration picker
   introWeeks: 2,                       // weeks 1-2: the extra pairs default to "skip" (still visible)
-  /* 2 lifting days + 2 mobility days. Each mobility day sits the day AFTER a
-     lift, so it doubles as recovery. b_upper_2 stays in the library and can be
-     swapped in for either lifting slot without touching code. */
+  /* 2 lifting days + 2 mobility days, placed around his sport.
+     He plays soccer Wednesday and Friday and basketball Thursday, so the
+     midweek is already three hard days on his legs. That leaves Mon, Tue,
+     Sat, Sun, and the order puts a lift first and the mobility day right
+     after it, which is also the day before the sport block starts. */
   week: [
-    { day: 1, sessionId: 'b_upper_1',  kind: 'strength' },
-    { day: 2, sessionId: 'b_mob_hips', kind: 'mobility' },
-    { day: 3, sessionId: 'b_full_3',   kind: 'strength' },
-    { day: 4, sessionId: 'b_mob_upper', kind: 'mobility' },
+    { day: 1, sessionId: 'b_upper_1',   kind: 'strength' },   // Mon
+    { day: 2, sessionId: 'b_mob_hips',  kind: 'mobility' },   // Tue
+    { day: 3, sessionId: 'b_full_3',    kind: 'strength' },   // Sat
+    { day: 4, sessionId: 'b_mob_upper', kind: 'mobility' },   // Sun
   ],
-  /* which weekdays the four sessions land on (0 = Sunday), in week order. */
+  /* weekday per week slot (0 = Sunday), in week order. */
   schedules: {
-    mwf: { label: 'Mon · Tue · Thu · Fri', days: [1, 2, 4, 5] },
-    tts: { label: 'Tue · Wed · Fri · Sat', days: [2, 3, 5, 6] },
+    sport: { label: 'Mon · Tue · Sat · Sun', days: [1, 2, 6, 0],
+             note: 'Around soccer Wed and Fri, basketball Thu' },
+    open:  { label: 'Mon · Tue · Thu · Sat', days: [1, 2, 4, 6],
+             note: 'For a week with no sport' },
   },
-  defaultSchedule: 'mwf',
+  defaultSchedule: 'sport',
   habits: [
     { id: 'walk',    label: '20 min walk after a meal',    daily: true },
     { id: 'no8pm',   label: 'No eating after 8pm',         daily: true },
     { id: 'protein', label: 'First meal was high protein', daily: true },
-    { id: 'sport',   label: 'Sport session',               daily: false, note: 'weekly — tick it on the day you do it' },
+    { id: 'sport',   label: 'Sport session',               daily: false, note: 'soccer Wed and Fri, basketball Thu' },
   ],
   longWalk: 'One 1-hour walk on Saturday or Sunday',
 };

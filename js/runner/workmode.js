@@ -11,7 +11,7 @@ import { videoEmbed } from '../data/exercise-videos.js';
 import { store } from '../store.js';
 import { EXERCISES } from '../data/exercises.js';
 import '../data/exercises-cardio.js';   // the cardio and boxing drills join the library
-import { alternatives } from '../core/resolve.js';
+import { alternatives, blockMinutes } from '../core/resolve.js';
 import { applyWorkTheme, clearWorkTheme } from './theme.js';
 import { installHold } from './hold.js';
 import { achieveImg, paintAchievements } from './achieve.js';
@@ -2699,10 +2699,16 @@ function finishSession(opts = {}) {
   else say(pick('done') || t('Workout complete. Strong work.'));
   const prHtml = prs.length ? `<div class="card"><div class="eyebrow">${t('New PRs')}</div>${prs.map(p => `<div class="row" style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);"><span>${p.name}</span><span class="pr-flash">${prText(p)}</span></div>`).join('')}</div>` : '';
   const effHtml = effs.length ? `<div class="card"><div class="eyebrow">${t('Pace')}</div>${effs.map(e => `<div class="eff-row"><span class="eff-ico">${e.icon}</span><span>${e.text}</span></div>`).join('')}</div>` : '';
+  /* A fixed plan was never scaled to the duration picker, so "45 min plan"
+     on a 20 minute mobility day is just the program default talking. Add
+     up what the blocks actually come to instead. */
+  const planMin = S.plan.fixed
+    ? Math.max(5, Math.round((S.plan.blocks || []).reduce((n, b) => n + blockMinutes(b), 0) / 5) * 5)
+    : S.plan.duration;
   host.innerHTML = `<div class="screen fade-in center ${S.plan.coachMode ? 'bgn' : ''}">
     ${achieveImg(prs.length || test?.newBest ? 'best' : 'done', 'fin')}
     <h1 style="font-size:28px;">${t(prs.length ? 'New records!' : partial ? 'Saved.' : 'Done.')}</h1>
-    <p class="muted">${S.plan.name} · ${fmt(elapsed)}${partial ? ` · ${t('ended early')}` : S.plan.quick ? '' : ` · ${t('{n} min plan', { n: S.plan.duration })}`}</p>
+    <p class="muted">${S.plan.name} · ${fmt(elapsed)}${partial ? ` · ${t('ended early')}` : S.plan.quick ? '' : ` · ${t('{n} min plan', { n: planMin })}`}</p>
     <div style="height:16px;"></div>${test ? test.html : ''}${resultHtml}${S.btSummary ? biteStatsHtml(S.btSummary) : ''}${tally ? tally.html : ''}${prHtml}${effHtml}${dayHtml}${dayOn ? '<div style="height:70px"></div>' : ''}
     <div class="actionbar day-bar">${dayOn ? `<button class="btn secondary" id="dayMore">+ ${t('Keep going: add a block')}</button>` : ''}<button class="btn lg" id="home">${day ? t('Done for today') : t(S.plan.finishLabel || 'Back to week')}</button></div></div>`;
   if (tally) tally.wire();

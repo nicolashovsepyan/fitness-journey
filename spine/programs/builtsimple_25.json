@@ -1,0 +1,246 @@
+{
+ "id": "builtsimple_25",
+ "version": 1,
+ "name": "25 Pull-Ups",
+ "family": "challenge",
+ "level": 3,
+ "who": "Anyone who can already do a strict pull-up and has stalled. Works at 3 and works at 20 — the numbers move, the structure does not.",
+ "source": "Built 22 Nov 2026 from BUILTSIMPLE (Markus), 'If I Wanted 25 Pull-Ups, This Is All I'd Do' (AvyPcg3LnZc) and 'Copy This Training Style, It'll Blow Up Your Reps' (UylSwblT23E). His argument: most pull-up plans are bodybuilding programs with pull-ups in them — low reps, high effort, long rest — and that builds size, not repeats.",
+ "duration": 35,
+ "fixed": true,
+ "trainDays": [
+  2,
+  5
+ ],
+ "units": "lb",
+ "equipment": [
+  "bw",
+  "pullupbar",
+  "band"
+ ],
+ "weeks": 8,
+ "entryIf": "Test one honest max set of strict pull-ups before week 1. That single number sets every prescription in the program. Re-test at the end of week 4 and week 8, never in between.",
+ "methods": [
+  {
+   "name": "Big sets",
+   "what": "Four sets descending from about 90% of your max, long rest between them.",
+   "why": "Repeat capacity is partly a skill: the body has to learn what a big number in one go feels like. Scattered small sets never teach it."
+  },
+  {
+   "name": "Volume at low intensity",
+   "what": "EMOMs and circuits at 15–25% of your max set, many rounds, never close to failure.",
+   "why": "It feels too easy, which is why most people skip it, and it is the base the hard work sits on. Target across the session is roughly 500% of your max — if your max is 10, about 50 reps."
+  }
+ ],
+ "arc": [
+  {
+   "week": 1,
+   "focus": "Find the numbers",
+   "rule": "Run both sessions off your tested max. Nothing to failure except the one set on day 2."
+  },
+  {
+   "week": 2,
+   "focus": "Same numbers, cleaner",
+   "rule": "Identical prescription. Every rep from a dead hang, chin over the bar, no kip."
+  },
+  {
+   "week": 3,
+   "focus": "One more round",
+   "rule": "Add a round to the day 2 EMOM. Day 1 is unchanged."
+  },
+  {
+   "week": 4,
+   "focus": "Test",
+   "rule": "Day 1 as written. Replace day 2 with one honest max set, fully rested. Write the number down."
+  },
+  {
+   "week": 5,
+   "focus": "Reset to the new max",
+   "rule": "Recalculate every prescription off the new number. It will feel harder than week 1 — it should."
+  },
+  {
+   "week": 6,
+   "focus": "Raise the volume",
+   "rule": "Day 2 target goes to 600% of max. Still nothing near failure."
+  },
+  {
+   "week": 7,
+   "focus": "Hold it",
+   "rule": "Repeat week 6 exactly. This is the week the adaptation lands."
+  },
+  {
+   "week": 8,
+   "focus": "Test",
+   "rule": "Two easy days, then one max set. That number is the program's answer."
+  }
+ ],
+ "constraints": {
+  "frequency": "Two sessions a week and nothing else for pulling. Adding a third is the most common way this program fails.",
+  "failure": "Exactly one set per week goes to failure, on day 2. Everything else stops short on purpose."
+ },
+ "goals": [
+  "Add reps to one honest max set",
+  "Finish day 2 able to train again in three days",
+  "Hold strict form at every rep count",
+  "Learn that volume below failure is the engine"
+ ],
+ "habits": [],
+ "days": {
+  "d1": {
+   "name": "Big Sets",
+   "tag": "pull · strength",
+   "why": "Four sets, the first at about 90% of your max, then stepping down. Long rest. You should walk away able to train again in a few days — that is the point, not the pump.",
+   "blocks": [
+    {
+     "role": "Prime",
+     "name": "Shoulders and bar",
+     "note": "Straight through, twice.",
+     "mins": 5,
+     "type": "Straight",
+     "items": [
+      {
+       "ex": "arm_circles",
+       "pres": "20",
+       "note": ""
+      },
+      {
+       "ex": "scap_pullup",
+       "pres": "8",
+       "note": "Elbows stay locked. Only the shoulder blades move."
+      },
+      {
+       "ex": "dead_hang",
+       "pres": "20s",
+       "note": "Shoulders pulled down, not hanging off the joint."
+      },
+      {
+       "ex": "active_hang",
+       "pres": "8",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "role": "Work",
+     "name": "A · Pull-Up, descending ladder",
+     "note": "Four sets at roughly 90 / 80 / 70 / 60 percent of your max set. Rest 3 minutes between them. If your max is 10 that is 9, 8, 7, 6.",
+     "mins": 18,
+     "type": "Straight",
+     "items": [
+      {
+       "ex": "pullup",
+       "pres": "4 sets · 90/80/70/60% of max",
+       "note": "3 min rest · dead hang start, chin over, no kip"
+      }
+     ]
+    },
+    {
+     "role": "Work",
+     "name": "B · Row",
+     "note": "3 × 10, rest 90s. Horizontal pulling so the back gets work the bar does not give it.",
+     "mins": 7,
+     "type": "Straight",
+     "items": [
+      {
+       "ex": "ring_row",
+       "pres": "3 × 10",
+       "note": "90s rest · body straight, rings to the lower ribs"
+      }
+     ]
+    },
+    {
+     "role": "Finish",
+     "name": "Hang",
+     "note": "Three hangs, as long as the grip holds, 60s between.",
+     "mins": 4,
+     "type": "Straight",
+     "items": [
+      {
+       "ex": "dead_hang",
+       "pres": "3 × max",
+       "note": "Stop when the shape goes, not when the hands do."
+      }
+     ]
+    }
+   ]
+  },
+  "d2": {
+   "name": "One Hard Set, Then Volume",
+   "tag": "pull · capacity",
+   "why": "One overreaching set is the only truly hard moment of the week. Everything after it is small chunks, many rounds, never close to failure — the base that makes next month's big sets bigger.",
+   "blocks": [
+    {
+     "role": "Prime",
+     "name": "Shoulders and bar",
+     "note": "Straight through, twice.",
+     "mins": 5,
+     "type": "Straight",
+     "items": [
+      {
+       "ex": "arm_circles",
+       "pres": "20",
+       "note": ""
+      },
+      {
+       "ex": "scap_pullup",
+       "pres": "8",
+       "note": ""
+      },
+      {
+       "ex": "active_hang",
+       "pres": "8",
+       "note": ""
+      }
+     ]
+    },
+    {
+     "role": "Work",
+     "name": "A · One set to failure, then band-assisted to failure",
+     "note": "One strict set until the chin stops clearing. Step straight into a band and go to failure again. No rest between the two. This is the only set of the week that goes all the way.",
+     "mins": 6,
+     "type": "Straight",
+     "items": [
+      {
+       "ex": "pullup",
+       "pres": "1 × max",
+       "note": "strict, dead hang, no kip"
+      },
+      {
+       "ex": "band_assisted_pullup",
+       "pres": "1 × max",
+       "note": "straight into it, no rest"
+      }
+     ]
+    },
+    {
+     "role": "Work",
+     "name": "B · EMOM volume",
+     "note": "Every minute on the minute, a small set at 15–25% of your max. Keep going until the session total is about 500% of your max set. If your max is 10 that is 2–3 reps a minute for 20 minutes.",
+     "mins": 20,
+     "type": "EMOM",
+     "items": [
+      {
+       "ex": "pullup",
+       "pres": "EMOM · 15–25% of max per minute",
+       "note": "should feel easy every single minute — if it does not, cut the reps"
+      }
+     ]
+    },
+    {
+     "role": "Finish",
+     "name": "Hollow",
+     "note": "The trunk is what stops a big set going soft in the middle.",
+     "mins": 4,
+     "type": "Straight",
+     "items": [
+      {
+       "ex": "hollow_hold",
+       "pres": "3 × 30s",
+       "note": "45s rest · lower back flat"
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

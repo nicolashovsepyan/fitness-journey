@@ -39,11 +39,13 @@ const WARMUP_A = [
       { ex: 'dead_hang', hold: 20, noPR: true, cue: 'Just hang from the bar with straight arms and let your shoulders stretch out. Feet can touch the floor if you need them to.' },
       { ex: 'banded_pullapart', reps: 12, repsText: '10-15', noPR: true, cue: 'Band in both hands, arms straight out in front. Pull it apart until your arms are wide, squeezing your shoulder blades together. Slow back. No band? Swap to the Superman.', subs: ['superman'] },
       { ex: 'mountain_climber', reps: 10, noPR: true, cue: 'Push-up position. Bring one knee toward your chest, then swap. Keep your hips low. Swap it for the standing march if this bothers the knee.', subs: ['high_knee_march'] },
+      { ex: 'glute_bridge', reps: 12, noPR: true,
+        cue: 'On your back, knees bent, feet flat. Push through the heels, lift the hips, squeeze the glutes at the top. Wakes the hips up before you squat and hinge.' },
     ],
   },
 ];
 
-/* ---- Warm-up B (Day 3) ---- */
+/* ---- Warm-up B (Day 2 circuit) ---- */
 const WARMUP_B = [
   {
     role: 'Primer', format: 'circuit', name: 'Warm-up B · Sequence 1', note: 'Flow straight through, no stopping.',
@@ -74,8 +76,8 @@ export const BEGINNER_SESSIONS = {
 
   /* ================= DAY 1 · UPPER ================= */
   b_upper_1: {
-    id: 'b_upper_1', name: 'Day 1 · Upper', category: 'upper', pattern: 'upper',
-    fixed: true, coachMode: true, locked: true, tags: ['upper', 'supersets'],
+    id: 'b_upper_1', name: 'Day 1 · Full Body', category: 'full_body', pattern: 'full',
+    fixed: true, coachMode: true, locked: true, tags: ['full body', 'supersets'],
     blocks: [
       ...WARMUP_A,
       {
@@ -84,37 +86,40 @@ export const BEGINNER_SESSIONS = {
         rounds: 3, rest: 75, transition: 5, anchor: true, optional: true,
         items: [
           { ex: 'straight_bar_push_up', pair: 'A1', reps: 12, repsText: '10-15', name: 'Straight Bar Push-Up', load: 'bw',
-            note: 'Bar in the squat rack. Lower the bar one notch when 15 gets easy.',
             cue: 'Set a bar in the rack about waist height. Hands on the bar, body straight, walk your feet back. Chest to the bar, press away. The lower the bar, the harder it gets.',
             subs: ['pushup_on_dumbbells', 'incline_push_up', 'knee_push_up'] },
           { ex: 'lat_pulldown', pair: 'A2', reps: 10 },
         ],
       },
       {
-        role: 'Work', format: 'superset', name: 'B · Assisted Dip + Cable Row',
+        role: 'Work', format: 'superset', name: 'B · Bench Squat + Cable Row',
         note: 'B1 straight into B2 with no rest, then rest 75 sec.',
         rounds: 3, rest: 75, transition: 5, anchor: true, optional: true,
         items: [
-          { ex: 'assisted_dip', pair: 'B1', reps: 8, note: 'Take one plate off the assist when 8 feels easy.' },
+          { ex: 'box_squat', pair: 'B1', name: 'Bench Squat', reps: 10,
+            cue: 'Stand in front of a bench, feet a bit wider than the hips. Sit back until you just touch it, then stand. Touch, do not drop. The bench sets the depth so the knee never goes deeper than it should.',
+            subs: ['wall_sit', 'spanish_squat'] },
           { ex: 'seated_cable_row', pair: 'B2', reps: 10 },
         ],
       },
       {
-        role: 'Work', format: 'superset', name: 'C · Lateral Raise + Pushdown',
-        note: 'C1 into C2, no rest, then 75 sec.', optional: true, extra: true,
-        rounds: 3, rest: 75, transition: 5,
+        role: 'Work', format: 'superset', name: 'C · Dip + RDL + Lateral Raise',
+        note: 'Three in a row, no rest between them, then rest 75 sec. Nothing here fights the others, so it is one long effort rather than three hard ones.',
+        rounds: 3, rest: 75, transition: 5, anchor: true, optional: true,
         items: [
-          { ex: 'lateral_raise', pair: 'C1', reps: 12 },
-          { ex: 'triceps_pushdown', pair: 'C2', reps: 12 },
+          { ex: 'assisted_dip', pair: 'C1', reps: 8, note: 'Take one plate off the assist when 8 feels easy.' },
+          { ex: 'db_rdl', pair: 'C2', reps: 10, name: 'DB Romanian Deadlift',
+            cue: 'Push your hips back and slide the dumbbells down the front of your legs. Knees almost straight. Feel the stretch behind your thighs, then stand tall.' },
+          { ex: 'lateral_raise', pair: 'C3', reps: 12 },
         ],
       },
       {
         role: 'Work', format: 'superset', name: 'D · Reverse Fly + Curl',
-        note: 'D1 into D2, no rest, then 75 sec. Reverse fly is never heavy — light and slow.', optional: true, extra: true,
-        rounds: 2, rest: 75, transition: 5,
+        note: 'D1 into D2, no rest, then 75 sec. Reverse fly is never heavy, light and slow.',
+        rounds: 3, rest: 75, transition: 5, optional: true, extra: true,
         items: [
           { ex: 'reverse_fly', pair: 'D1', reps: 12, repsText: '12-15',
-            cue: 'Chest flat on an incline bench, light dumbbells hanging. Arms almost straight — raise them out wide to the sides, squeeze the back of your shoulders, lower slowly. Light weight, always.',
+            cue: 'Chest flat on an incline bench, light dumbbells hanging. Arms almost straight, raise them out wide to the sides, squeeze the back of your shoulders, lower slowly. Light weight, always.',
             subs: ['rear_delt_row', 'face_pull', 'cable_rear_delt_fly', 'prone_ytw'] },
           { ex: 'barbell_curl', pair: 'D2', reps: 12 },
         ],
@@ -123,7 +128,7 @@ export const BEGINNER_SESSIONS = {
         role: 'Finisher', format: 'circuit', name: 'Finisher · Kettlebell Swings',
         note: '3 rounds of 12, rest 20 sec between rounds.', optional: true,
         rounds: 3, transition: 0, roundRest: 20,
-        items: [{ ex: 'kb_swing', reps: 12, note: 'Snap the hips — the arms are just rope. Start 12-16 kg.' }],
+        items: [{ ex: 'kb_swing', reps: 12, note: 'Snap the hips. The arms are just rope. Start 12-16 kg.' }],
       },
     ],
   },
@@ -174,9 +179,9 @@ export const BEGINNER_SESSIONS = {
     ],
   },
 
-  /* ================= DAY 3 · FULL BODY CIRCUIT ================= */
+  /* ================= DAY 2 · FULL BODY CIRCUIT (the HIIT-ish day) ================= */
   b_full_3: {
-    id: 'b_full_3', name: 'Day 3 · Full Body', category: 'full_body', pattern: 'full',
+    id: 'b_full_3', name: 'Day 2 · Circuit', category: 'full_body', pattern: 'full',
     fixed: true, coachMode: true, locked: true, tags: ['full body', 'circuit'],
     blocks: [
       ...WARMUP_B,
@@ -223,7 +228,7 @@ export const BEGINNER_SESSIONS = {
      rotate makes the spine rotate instead, so those three are the spine
      of the session. Nothing bends the knee deeply under load. */
   b_mob_hips: {
-    id: 'b_mob_hips', name: 'Mobility - Hips and Lower Back', category: 'mobility', pattern: 'full',
+    id: 'b_mob_hips', name: 'Mobility - Hips, Back + Core', category: 'mobility', pattern: 'full',
     fixed: true, coachMode: true, locked: true, mobility: true, tags: ['mobility', 'hips', 'lower back'],
     blocks: [
       {
@@ -247,6 +252,19 @@ export const BEGINNER_SESSIONS = {
             subs: ['worlds_greatest_stretch'] },
         ],
       },
+      {
+        role: 'Finisher', format: 'circuit', name: 'Core',
+        note: '2 rounds, 30 sec each, no rest between them, 30 sec between rounds. Slow and braced, this is not a race.',
+        rounds: 2, transition: 8, roundRest: 30, optional: true,
+        items: [
+          { ex: 'dead_bug', measure: 'hold', hold: 30,
+            cue: 'On your back, arms up, knees over hips. Lower one arm and the opposite leg slowly, then swap. Low back stays pressed into the floor the whole time.' },
+          { ex: 'side_plank', measure: 'hold', hold: 30, side: 'L',
+            cue: 'On your side, elbow under the shoulder, knees bent at 90 degrees. Lift the hip so the body is one line.', subs: ['incline_side_plank'] },
+          { ex: 'side_plank', measure: 'hold', hold: 30, side: 'R',
+            cue: 'On your side, elbow under the shoulder, knees bent at 90 degrees. Lift the hip so the body is one line.', subs: ['incline_side_plank'] },
+        ],
+      },
     ],
   },
 
@@ -255,7 +273,7 @@ export const BEGINNER_SESSIONS = {
      the lower back rotate in its place, so thoracic rotation belongs in
      the lower-back answer too. */
   b_mob_upper: {
-    id: 'b_mob_upper', name: 'Mobility - Shoulders and Back', category: 'mobility', pattern: 'upper',
+    id: 'b_mob_upper', name: 'Mobility - Shoulders + Core', category: 'mobility', pattern: 'upper',
     fixed: true, coachMode: true, locked: true, mobility: true, tags: ['mobility', 'shoulders', 'back'],
     blocks: [
       {
@@ -278,6 +296,19 @@ export const BEGINNER_SESSIONS = {
             cue: 'Reach both arms overhead and lean back a little, ribs down. Opens the lats and the overhead position.' },
           { ex: 'cat_cow', reps: 10, noPR: true,
             cue: 'Finish on hands and knees. Round up, then sag and lift the chest. Slow, with your breath.' },
+        ],
+      },
+      {
+        role: 'Finisher', format: 'circuit', name: 'Core',
+        note: '2 rounds, 30 sec each, no rest between them, 30 sec between rounds.',
+        rounds: 2, transition: 8, roundRest: 30, optional: true,
+        items: [
+          { ex: 'forearm_plank', measure: 'hold', hold: 30, name: 'Plank Hold',
+            cue: 'Elbows under the shoulders, body in one line. Squeeze the glutes so the hips do not sag. Breathe.', subs: ['incline_plank'] },
+          { ex: 'bird_dog', measure: 'hold', hold: 30,
+            cue: 'On hands and knees. Reach one arm forward and the opposite leg back, hold 2 seconds, swap. Hips stay level.' },
+          { ex: 'lying_leg_raise', measure: 'hold', hold: 30, name: 'Leg Raises',
+            cue: 'On your back, hands under the hips. Lift both legs, lower slowly. Stop before the low back lifts off the floor.' },
         ],
       },
     ],
