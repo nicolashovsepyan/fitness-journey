@@ -1488,8 +1488,13 @@ body.nbdragblock .nbtrash.over{ border-style:solid;
 .nbchip.all{ color:var(--ink); border-color:var(--ink4) }
 .nbchip.all.on{ background:var(--ink); border-color:var(--ink); color:var(--bg) }
 
-.nbpicklbl{ margin:9px 0 5px; font:600 9.5px ui-monospace,monospace; letter-spacing:.12em;
-  text-transform:uppercase; color:var(--ink4) }
+/* THE NUMBER THIS WHOLE CHANGE EXISTS TO TELL THE TRUTH ABOUT was set
+   in 9.5px uppercase monospace in var(--ink4) - the dimmest token in
+   the system, about 3.1:1 against the dialog, under AA, and the exact
+   typography named as the problem when the filters were moved out of
+   it. Same language, readable: up a size and two steps of ink. */
+.nbpicklbl{ margin:9px 0 5px; font:600 11px ui-monospace,monospace; letter-spacing:.09em;
+  text-transform:uppercase; color:var(--ink2) }
 /* WHAT IS NARROWING THE LIST, AT A SIZE THAT CAN BE READ. The count line
    above is 9.5px uppercase monospace in the dimmest ink there is, which
    is the right weight for a count and the wrong one for the reason a
@@ -1498,9 +1503,13 @@ body.nbdragblock .nbtrash.over{ border-style:solid;
    not say so. */
 .nbfilterbar{ display:flex; flex-wrap:wrap; align-items:center; gap:5px;
   margin:9px 0 2px; padding-bottom:8px; border-bottom:1px solid var(--line) }
-.nbfilter{ display:inline-flex; align-items:center; gap:2px;
+.nbfilter{ display:inline-flex; align-items:center; gap:2px; max-width:100%;
   font:600 11.5px inherit; color:var(--accent-on); background:var(--accent);
   border:1px solid var(--accent); border-radius:20px; padding:3px 4px 3px 10px }
+/* a 300-character query pushed its own x past the edge of the dialog,
+   so the one control that clears it could not be reached */
+.nbfilter i{ font-style:normal; overflow:hidden; text-overflow:ellipsis;
+  white-space:nowrap; min-width:0 }
 .nbfilter button{ all:unset; cursor:pointer; display:grid; place-items:center;
   width:30px; height:30px; border-radius:50%; font-size:15px; line-height:1;
   color:var(--accent-on); opacity:.75 }
@@ -1520,7 +1529,7 @@ body.nbdragblock .nbtrash.over{ border-style:solid;
   font:600 11.5px inherit; color:var(--ink2);
   background:var(--sunk); border:1px solid var(--line); border-radius:8px }
 .nbpickmore:hover{ border-color:var(--accent); color:var(--ink) }
-/* 240px against a 54px row is a 4-row keyhole, for the one task this
+/* 240px against a 57px row is a 4-row keyhole, for the one task this
    dialog exists to do. */
 #nbaltlist{ max-height:min(46vh, 330px); overflow-y:auto }
 /* the one already in the slot: named as such, and not offered as a change */
@@ -3940,7 +3949,7 @@ function genScale(id, target, kit, avoid, seen){
          for a beginner offered the wall walk above it as readily as
          the version below it. */
       const fit = genFit(mv, target);
-      const gap = fit < GEN_UNKNOWN ? fit * 10 + depth : GEN_UNKNOWN;
+      const gap = fit < GEN_UNKNOWN ? fit * 10 + depth : fit;
       if(gap < bestGap){ bestGap = gap; best = mv; }
     }
     walk(mv.ez, depth + 1);
@@ -3958,15 +3967,32 @@ function genScale(id, target, kit, avoid, seen){
    Unknown difficulty is not average difficulty. Treating a null as 3
    let "Freestanding Handstand Attempts", which carries no score, beat
    every scored movement for a deconditioned beginner and land as the
-   main push of the day. Unknown now sorts last.
+   main push of the day. Unknown sorts last.
 
    And nothing more than 2 rungs above target is offered at all. Too
    easy costs a rep. Too hard costs the session, and sometimes more
-   than the session. */
-const GEN_UNKNOWN = 99;
+   than the session.
+
+   SORTS LAST AND IS DROPPED ARE NOT THE SAME THING, and this said the
+   first while doing the second. Both cases returned GEN_UNKNOWN, and
+   both genPick and genAny end `.filter(... < GEN_UNKNOWN)` - so the 39
+   movements the catalog has not scored were not ranked low, they were
+   not candidates at all. genPick only ever looks at fundamentals, and
+   4 of the 24 carry no score (jump squat, Romanian deadlift, hip
+   thrust, nordic curl), so a sixth of the shelf the writer picks from
+   was invisible to it, silently, with nothing in the notes saying so.
+
+   The two reasons are separate numbers now. Out of reach stays out:
+   a movement 3 rungs above somebody is not a question of ranking. No
+   score ranks below every scored movement and is still offered, which
+   is what the paragraph above always claimed and is strictly better
+   than an empty slot. The real fix is scoring those 39 in the catalog;
+   this only stops the gap from deciding anything on its own. */
+const GEN_UNKNOWN     = 99;    // no score: ranks below everything, still a candidate
+const GEN_UNREACHABLE = 999;   // more than 2 rungs above target: not a candidate
 function genFit(mv, target){
   if(mv.df == null) return GEN_UNKNOWN;
-  if(mv.df > target + 2) return GEN_UNKNOWN;      // out of reach, not a candidate
+  if(mv.df > target + 2) return GEN_UNREACHABLE;
   return Math.abs(mv.df - target);
 }
 
@@ -3980,7 +4006,7 @@ function genPick(slot, target, kit, avoid, used){
     if(m && !used.has(m.id)) out.push({ mv: m, from: c, swapped: m.id !== c.id });
   });
   out.sort((x,y) => genFit(x.mv, target) - genFit(y.mv, target));
-  return out.filter(x => genFit(x.mv, target) < GEN_UNKNOWN);
+  return out.filter(x => genFit(x.mv, target) < GEN_UNREACHABLE);
 }
 
 /* Anything at all in this slot, for when no fundamental survives the
@@ -3991,7 +4017,7 @@ function genAny(slot, target, kit, avoid, used){
     .filter(m => (m.p||[]).some(p => pats.includes(p)) && m.role !== 'joint-prep'
                  && genAllowed(m, kit, avoid) && !used.has(m.id))
     .sort((x,y) => genFit(x, target) - genFit(y, target))
-    .filter(m => genFit(m, target) < GEN_UNKNOWN);
+    .filter(m => genFit(m, target) < GEN_UNREACHABLE);
 }
 
 /* Prime is joint prep, chosen for what the day is about to ask for. */
@@ -5514,7 +5540,7 @@ function nbAddPanel(bi){
     <p class="nbaddlbl">${searching
       ? (hid > 0
           ? `Showing ${list.length} of ${pool.length} matches &middot; keep typing to narrow it`
-          : `${pool.length} match${pool.length===1?'':'es'}`)
+          : (pool.length ? `${pool.length} match${pool.length===1?'':'es'}` : 'Nothing matches'))
       : `${list.length} that fit this slot &middot; fundamentals first, patterns this day is missing first &middot; type to search all ${MOVES.length}`}</p>
     ${list.length ? `<div class="nbaddlist">${list.map(m=>`
       <div class="nbalt ${nbFlagCls(m)}" style="--c:${NBC(m.g)}"
@@ -6846,14 +6872,15 @@ function nbAlts(bi,ii){
        the largest number the expression can produce - the distance from
        level 1 to level 10. So every movement the catalog has not scored
        sorted below every movement it has, as though a missing number
-       were proof of a bad match. 39 of the 338 carry diff:null, and four
+       were proof of a bad match. 39 of the 322 carry diff:null, and four
        of them are fundamentals: jump squat, Romanian deadlift, hip
        thrust, nordic curl. Key 4 was burying what key 3 exists to lift.
 
        This key is a DISTANCE, so its neutral value is the typical
        distance, which is measurable rather than a taste: across the 299
-       scored movements the mean |diff - target| is 1.98 to 2.22 and the
-       median is 2 at every mid target. So 2 means "as far from this slot
+       scored movements the mean |diff - target| runs 1.98 to 2.29 for
+       targets 3 to 6, and the median is 2 at every one of those. So 2
+       means "as far from this slot
        as an average movement is". Not 0: rewarding a missing number
        would park unscored movements above the genuinely closest swap,
        which trades a false worst for a false perfect. The row says
@@ -6867,7 +6894,7 @@ function nbAlts(bi,ii){
   /* NO CUT HERE. This used to end .slice(0,40), which made the
      truncation invisible to every caller - so no caller could be honest
      about it, and the picker counted the list it had already shortened
-     and told you "40 matches" when there were 112. The view caps; the
+     and told you "40 matches" over a pool of 105. The view caps; the
      pool stays whole, because the pool is what gets counted. The sort
      already ran on all of it, so nothing here got slower. */
   });
@@ -6942,15 +6969,35 @@ function nbLadder(bi,ii){
     at = fam.findIndex(x=>x.id===m.id);
   }
 
+  /* ONE DIALOG, TWO VERBS, AND THE WRONG ONE WAS ON TOP.
+
+     `nbAltsHTML` has always switched its click handler on `nbAdding`
+     - add appends, replace swaps - and this never did: every rung was
+     hard-wired to `nbSwapTo` at the `ii` that `nbSheetAdd` picked to
+     RANK against, which is the LAST movement already in the block. So
+     "+ Add a movement", then a rung from the ladder, destroyed that
+     movement instead of appending one. The ladder is the picker's
+     opening screen whenever nothing is filtering, which is the state
+     the add dialog opens in, so this was the default path, and the
+     toast said "Swapped in" under a header reading "Adding to".
+
+     Same switch as the list now. In add mode nothing already in the
+     block is offered, because adding a second copy of a movement to
+     the same block is not a thing anybody means. */
+  const ladderTake = nbAdding
+    ? id => `nbSheetAddTo('${id}')`
+    : id => `nbSwapTo(${bi},${ii},'${id}')`;
+  const inBlock = new Set(((PROG.days[PDAY].blocks[bi] || {}).items || []).map(x => x.ex));
   return `<div class="nbladder">
     <p class="nblbl">${esc(m.fml ? m.fml.replace(/[-_]/g,' ') : 'this movement')} &middot; ${
       total > fam.length ? `${fam.length} of ${total} levels` : `${total} levels`}</p>
     ${fam.map((a,i)=>{
-      const here = a.id === m.id;
+      const here = nbAdding ? inBlock.has(a.id) : a.id === m.id;
       const dir = i < at ? '↓' : i > at ? '↑' : '●';
-      const lab = here ? 'in the program now' : i < at ? 'easier' : 'harder';
+      const lab = here ? (nbAdding ? 'already in this block' : 'in the program now')
+                : i < at ? 'easier' : 'harder';
       return `<div class="nbrung ${nbFlagCls(a)} ${here?'here':''}" style="--c:${NBC(a.g)}"
-        ${here ? '' : `onclick="event.stopPropagation();nbSwapTo(${bi},${ii},'${a.id}')"`}>
+        ${here ? '' : `onclick="event.stopPropagation();${ladderTake(a.id)}"`}>
         ${a.art
           ? `<button class="nbaltpic sm" title="See it bigger"
                onclick="event.stopPropagation();nbZoom('${esc(a.art)}','${esc(a.n)}')"
@@ -6960,7 +7007,8 @@ function nbLadder(bi,ii){
         <small>${lab}${a.df!=null?` · level ${a.df}`:''}${nbFlagWhy(a)?' · '+esc(nbFlagWhy(a)):''}</small></span>
         ${a.vid ? `<button class="nbaltvid" title="Watch it"
             onclick="event.stopPropagation();nbPlay('${esc(a.vid)}','${esc(a.n)}')">&#9654;</button>` : ''}
-        ${here ? '<span class="go in">in the slot</span>' : '<span class="go">use</span>'}</div>`;
+        ${here ? `<span class="go in">${nbAdding ? 'in this block' : 'in the slot'}</span>`
+               : `<span class="go">${nbAdding ? 'add' : 'use'}</span>`}</div>`;
     }).join('')}</div>`;
 }
 /* ============================================================
@@ -6985,7 +7033,13 @@ let nbAdding = false;
    how this picker came to look like it had no database behind it. Every
    label below names both. */
 function nbPickerHTML(bi, ii, m){
-  const searching = !!nbSwapQ;
+  /* THE LABEL AND THE POOL HAVE TO ASK THE SAME QUESTION. This read
+     `!!nbSwapQ` while nbAlts reads `nbWords(nbSwapQ).length`, so a
+     query of nothing but spaces left the pool untouched at 41 and the
+     label called those same 41 "matches", dropped the ladder, and drew
+     a token with a visible x and no words in it. That is this change's
+     own defect, one predicate further down. */
+  const searching = nbWords(nbSwapQ).length > 0;
   /* `narrowed` is a filter that takes movements away. `nbPickAll` is the
      one that does not - it only widens the pool from this movement's own
      group to the whole catalog - so the two count differently and the
@@ -7017,7 +7071,7 @@ function nbPickerHTML(bi, ii, m){
 
      Two chips intersect. The only place that was ever said was a suffix
      on the count line, set in 9.5px uppercase monospace in the dimmest
-     ink in the system, which is why 25 fundamentals becoming 4 read as a
+     ink in the system, which is why 24 fundamentals becoming 4 read as a
      broken database rather than as an instruction being followed. The
      chips row does not carry it either: eleven items with flex-wrap, so
      the one that is `on` can sit on another line from where you look.
@@ -7026,10 +7080,17 @@ function nbPickerHTML(bi, ii, m){
      between the tokens, and an x on each. The query is a token too,
      because it ANDs in exactly the same way and was exactly as silent. */
   const tok = (label, off, aria) =>
-    '<span class="nbfilter">' + label +
+    '<span class="nbfilter"><i>' + label + '</i>' +
     '<button aria-label="' + aria + '" onclick="event.stopPropagation();' + off + '">&#215;</button></span>';
   const toks = [];
-  if(nbPickAll)  toks.push(tok('All ' + MOVES.length, `nbPickFilter(${bi},${ii},'all')`, 'Go back to what fits this slot'));
+  /* ALL IS NOT A TERM IN AN INTERSECTION. The moment any other filter
+     is on, the pool is already the whole catalog, so a token reading
+     "All 322 and legs" asserted a narrowing that did none of the
+     narrowing - and a bar whose entire job is to explain why 24
+     became 4 must not print a term that had no part in it. The chip
+     stays lit, because the catalog IS in play. It just stops
+     claiming to be one of the reasons. */
+  if(nbPickAll && !narrowed) toks.push(tok('All ' + MOVES.length, `nbPickFilter(${bi},${ii},'all')`, 'Go back to what fits this slot'));
   if(nbPickFund) toks.push(tok('★ Fundamentals', `nbPickFilter(${bi},${ii},'fund')`, 'Remove the fundamentals filter'));
   if(nbPickArea) toks.push(tok(esc(nbPickArea), `nbPickFilter(${bi},${ii},'area','${esc(nbPickArea)}')`, 'Remove the ' + esc(nbPickArea) + ' filter'));
   if(searching)  toks.push(tok('“' + esc(nbSwapQ) + '”', `nbSwapSearch(${bi},${ii},'')`, 'Clear the search words'));
@@ -7037,7 +7098,9 @@ function nbPickerHTML(bi, ii, m){
     '<div class="nbfilterbar">' + toks.join('<span class="nbfand">and</span>') +
     (toks.length > 1 ? `<button class="nbfclear" onclick="event.stopPropagation();nbPickClear(${bi},${ii})">Clear filters</button>` : '') +
     '</div>';
-  return `<div class="nbpick" role="dialog" aria-label="Replace ${esc(m.n)}"
+  return `<div class="nbpick" role="dialog" aria-label="${nbAdding
+      ? 'Add a movement to ' + esc(PROG.days[PDAY].blocks[bi].name || 'this block')
+      : 'Replace ' + esc(m.n)}"
       onclick="event.stopPropagation()">
     <div class="nbpickhd">
       <span>${nbAdding ? 'Adding to' : 'Replacing'}<b>${esc(nbAdding
@@ -7084,7 +7147,7 @@ function nbPickClear(bi, ii){ nbPickReset(); nbPickRedraw(bi, ii); }
 
 /* A NEW FILTER IS A NEW LIST, so the render cap goes back to the top.
    Growing it is the only thing that does not. 40 rows at a time, because
-   338 in one popup is not browsing: #nbaltlist is a scroll window a few
+   322 in one popup is not browsing: #nbaltlist is a scroll window a few
    rows tall, and every keystroke rebuilds the whole list, so an uncapped
    list would re-render the catalog per character typed. */
 function nbPickMore(bi, ii){
@@ -7116,8 +7179,21 @@ function nbPickKey(e, bi, ii){
   };
   if(e.key === 'ArrowDown'){ e.preventDefault(); go(at < 0 ? 0 : at+1); }
   else if(e.key === 'ArrowUp'){ e.preventDefault(); go(at < 0 ? opts.length-1 : at-1); }
-  else if(e.key === 'Enter'){ e.preventDefault(); (opts[at] || opts[0])?.click(); }
-  else if(e.key === 'Escape'){ e.preventDefault(); nbAdding=false; nbPickReset(); nbSwap=null; drawProgram(); }
+  /* ENTER TAKES WHAT IS HIGHLIGHTED, OR NOTHING. This read
+     `opts[at] || opts[0]`, and the list is rebuilt on every keystroke,
+     so the highlight is destroyed by the next character typed and `at`
+     falls back to -1. Arrow down to the 4th row, type one more letter,
+     press Enter, and it swapped in row 1. Typing and then pressing
+     Enter with no arrowing at all silently committed the top-ranked
+     movement, which is a swap nobody chose. */
+  else if(e.key === 'Enter'){ e.preventDefault(); if(at >= 0) opts[at].click(); }
+  /* The window listener closes the block sheet on Escape when no
+     picker is open, and it tests `nbSheet && !nbSwap` - which this
+     handler has just made true. Without stopping the bubble one
+     Escape closed the picker and the sheet behind it, which the
+     listener's own comment says it must never do. */
+  else if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation();
+    nbAdding=false; nbPickReset(); nbSwap=null; drawProgram(); }
 }
 
 /* Typing redraws only the inside of the picker, never the page: a full
