@@ -15,7 +15,7 @@
    Training data lives in localStorage, not here, so an update never
    touches a logged session.
    ============================================================ */
-const VERSION = 'a5a5639f1d';
+const VERSION = '0a44382b01';
 const CACHE = 'fj-' + VERSION;
 const ASSETS = [
   "./audio/voice-f/c-as-many-rounds-as-possible.mp3",
@@ -532,9 +532,11 @@ const ASSETS = [
   "./spine/programs/back_to_basics_2.json",
   "./spine/programs/back_to_basics_3.json",
   "./spine/programs/beginner_return.json",
+  "./spine/programs/builtsimple_25.json",
   "./spine/programs/five_and_soccer.json",
   "./spine/programs/fundamentals.json",
   "./spine/programs/index.json",
+  "./spine/programs/leo_primal_10.json",
   "./spine/programs/levers_and_lifts.json",
   "./spine/programs/main.json",
   "./spine/theme.json",

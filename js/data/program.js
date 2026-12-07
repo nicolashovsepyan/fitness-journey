@@ -48,9 +48,12 @@ export const FILLERS = {
 export const ANTAGONIST = { push: 'pull', pull: 'push', upper: 'lower', lower: 'core', quad: 'core', hinge: 'core', glute: 'core' };
 
 /* ---- SECOND USER · beginner program ----
-   Three fixed gym days on non-consecutive days, plus one sport session
-   and daily walks tracked as habits (not as sessions). Deliberately the
-   SAME three workouts every week — nothing to memorise, nothing to choose. */
+   2 lifting days + 2 mobility days, plus sport and daily walks tracked as
+   habits (not as sessions). Deliberately the SAME 4 workouts every week:
+   nothing to memorise, nothing to choose. They are not all on
+   non-consecutive days any more, because the midweek belongs to his sport,
+   so the schedule pairs Mon/Tue and Sat/Sun, a lift first and the mobility
+   day after it. */
 export const BEGINNER_PROGRAM = {
   id: 'beginner_return',
   name: 'Come Back Strong',
@@ -119,7 +122,7 @@ export const BEGINNER_PROFILE = {
   equipment: ['bw', 'db', 'bb', 'band', 'bench', 'rack', 'pullupbar', 'machine', 'cable', 'kb', 'mat'],
   constraints: { knee: 'no running, no jumping, no deep knee flexion under load' },
   goals: [
-    { id: 'habit',    name: 'Show up three times a week',   focus: 'high' },
+    { id: 'habit',    name: 'Show up 4 times a week',        focus: 'high' },
     { id: 'muscle',   name: 'Build muscle, armour the joints', focus: 'high' },
     { id: 'fat_loss', name: 'Lose weight over time',        focus: 'med' },
   ],

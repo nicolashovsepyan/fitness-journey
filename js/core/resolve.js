@@ -108,6 +108,11 @@ export function resolveSession(sessionId, { duration = 30, sessionIndex = 0, swa
         // a session may override the library measure (e.g. Dead Bug held for 30s
         // instead of counted in reps) — keep the display unit consistent with it
         r.unit = UNIT[r.measure] || r.unit;
+        /* A SIDE BELONGS IN THE NAME. `side: 'L'` / `'R'` was carried in the
+           data and read by nothing, so a block with both sides showed two
+           rows called "Side Plank" on the runner, the log and in history,
+           with no way to tell which one you had just done. */
+        if (r.side && !it.name) r.name = `${r.name} · ${r.side === 'L' ? 'left' : 'right'}`;
         return r;
       });
     const add = (added[b.name] || []).map(ai => ({ ...meta(ai.ex), ...ai, exId: ai.ex, added: true }));
@@ -217,6 +222,19 @@ export function blockMinutes(b) {
     sec += sets * (itemWorkSec(it) + rest);
   }
   return Math.max(1, Math.round(sec / 60));
+}
+
+/* HOW LONG A SESSION SAYS IT IS, for every screen that prints a number.
+   A duration-picker plan carries the number the user chose. A `fixed` plan
+   was never scaled by that picker, so its blocks are the only truth: they
+   get summed and rounded to the nearest 5, in ONE place, so the day card,
+   the finish screen and history can never show three numbers for one
+   session. Pass the blocks actually being run (skipped ones removed). */
+export function planMinutes(plan, blocks = null) {
+  if (!plan) return 0;
+  if (!plan.fixed) return plan.duration;
+  const list = blocks || plan.blocks || [];
+  return Math.max(5, Math.round(list.reduce((n, b) => n + blockMinutes(b), 0) / 5) * 5);
 }
 
 /* addable exercises of a given measure (for "+ Add exercise"), forearm-aware */

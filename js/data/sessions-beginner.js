@@ -12,26 +12,26 @@
      repsText  display string for a rep range ('10-15') — the numeric
                `reps` stays as the pre-filled default in the logger
      pair      'A1' | 'A2' … superset pairing label
-     zone      grouping + equipment name for the Day 3 circuit
+     zone      grouping + equipment name for the Day 2 circuit
      subs      explicit swap options offered before the generic library
      name      overrides the library name for this session only
      measure   overrides the library measure (e.g. a rep move held for time)
      fromWeek  block only appears from that week onward (ramp-in)
    ============================================================ */
 
-/* ---- Warm-up A (Days 1 and 2) ---- */
+/* ---- Warm-up A (Day 1, and the upper day in the library) ---- */
 const WARMUP_A = [
   {
-    role: 'Primer', format: 'circuit', name: 'Warm-up A · Loosen up', note: 'Never rushed, but no stopping — flow straight through. This is the part that protects the joints.',
+    role: 'Primer', format: 'circuit', name: 'Warm-up A · Loosen up', note: 'Never rushed, but no stopping. Flow straight through. This is the part that protects the joints.',
     rounds: 1, transition: 8, roundRest: 0,
     items: [
-      { ex: 'arm_circles', reps: 20, noPR: true, note: '10 forward, 10 back — one arm at a time' },
+      { ex: 'arm_circles', reps: 20, noPR: true, note: '10 forward, 10 back, one arm at a time' },
       { ex: 'down_dog_up_dog', reps: 5, noPR: true, note: '5 sec hold at each end', subs: ['down_dog_up_dog_bar'] },
       { ex: 'hip_90_90', reps: 8, noPR: true, note: 'Knee-friendly hip opener', subs: ['worlds_greatest_stretch', 'cat_cow'] },
     ],
   },
   {
-    role: 'Primer', format: 'circuit', name: 'Warm-up A · Circuit', note: '3 rounds, continuous — no rest inside a round',
+    role: 'Primer', format: 'circuit', name: 'Warm-up A · Circuit', note: '3 rounds, continuous. No rest inside a round',
     rounds: 3, transition: 8, roundRest: 0,
     items: [
       { ex: 'pushup', reps: 4, repsText: '3-5', noPR: true,
@@ -51,13 +51,13 @@ const WARMUP_B = [
     role: 'Primer', format: 'circuit', name: 'Warm-up B · Sequence 1', note: 'Flow straight through, no stopping.',
     rounds: 1, transition: 8, roundRest: 0,
     items: [
-      { ex: 'arm_circles', reps: 20, noPR: true, note: '10 forward, 10 back — one arm at a time' },
+      { ex: 'arm_circles', reps: 20, noPR: true, note: '10 forward, 10 back, one arm at a time' },
       { ex: 'down_dog_up_dog', reps: 5, noPR: true, note: '5 sec hold at each end', subs: ['down_dog_up_dog_bar'] },
       { ex: 'hip_90_90', reps: 8, noPR: true, note: 'Knee-friendly hip opener', subs: ['worlds_greatest_stretch', 'cat_cow'] },
     ],
   },
   {
-    role: 'Primer', format: 'circuit', name: 'Warm-up B · Sequence 2', note: '2 rounds, continuous — no rest inside a round',
+    role: 'Primer', format: 'circuit', name: 'Warm-up B · Sequence 2', note: '2 rounds, continuous. No rest inside a round',
     rounds: 2, transition: 8, roundRest: 0,
     items: [
       { ex: 'banded_sidewalk', name: 'Banded Side-Step March', hold: 60, noPR: true,
@@ -74,7 +74,7 @@ const WARMUP_B = [
 
 export const BEGINNER_SESSIONS = {
 
-  /* ================= DAY 1 · UPPER ================= */
+  /* ================= DAY 1 · FULL BODY ================= */
   b_upper_1: {
     id: 'b_upper_1', name: 'Day 1 · Full Body', category: 'full_body', pattern: 'full',
     fixed: true, coachMode: true, locked: true, tags: ['full body', 'supersets'],
@@ -104,7 +104,7 @@ export const BEGINNER_SESSIONS = {
       },
       {
         role: 'Work', format: 'superset', name: 'C · Dip + RDL + Lateral Raise',
-        note: 'Three in a row, no rest between them, then rest 75 sec. Nothing here fights the others, so it is one long effort rather than three hard ones.',
+        note: '3 in a row, no rest between them, then rest 75 sec. Nothing here fights the others, so it is one long effort rather than 3 hard ones.',
         rounds: 3, rest: 75, transition: 5, anchor: true, optional: true,
         items: [
           { ex: 'assisted_dip', pair: 'C1', reps: 8, note: 'Take one plate off the assist when 8 feels easy.' },
@@ -133,9 +133,12 @@ export const BEGINNER_SESSIONS = {
     ],
   },
 
-  /* ================= DAY 2 · UPPER ================= */
+  /* ================= UPPER · MACHINES (in the library, out of the week)
+     Not named for a day slot any more: the week's second lifting day is the
+     circuit, and two sessions both called "Day 2" is how the wrong one gets
+     released. ================= */
   b_upper_2: {
-    id: 'b_upper_2', name: 'Day 2 · Upper', category: 'upper', pattern: 'upper',
+    id: 'b_upper_2', name: 'Upper · Machines', category: 'upper', pattern: 'upper',
     fixed: true, coachMode: true, locked: true, tags: ['upper', 'supersets'],
     blocks: [
       ...WARMUP_A,
@@ -155,7 +158,7 @@ export const BEGINNER_SESSIONS = {
         items: [
           { ex: 'shoulder_press_machine', pair: 'B1', reps: 10 },
           { ex: 'db_pullover', pair: 'B2', reps: 12,
-            cue: 'Lie on the bench, elbows slightly bent and fixed. Lower the dumbbell to about head level only — feel the stretch in the lats and ribs, not deep in the shoulder. Start light, 20-25 lb.' },
+            cue: 'Lie on the bench, elbows slightly bent and fixed. Lower the dumbbell to about head level only. Feel the stretch in the lats and ribs, not deep in the shoulder. Start light, 20-25 lb.' },
         ],
       },
       {
@@ -164,12 +167,12 @@ export const BEGINNER_SESSIONS = {
         rounds: 3, rest: 75, transition: 5,
         items: [
           { ex: 'back_extension_45', pair: 'C1', reps: 12 },
-          { ex: 'dip_support_hold', pair: 'C2', hold: 20, cue: 'Hold yourself up on the dip bars with your arms locked straight. Shoulders pushed down, chest tall. Just hold — no bending.' },
+          { ex: 'dip_support_hold', pair: 'C2', hold: 20, cue: 'Hold yourself up on the dip bars with your arms locked straight. Shoulders pushed down, chest tall. Just hold, no bending.' },
         ],
       },
       {
         role: 'Finisher', format: 'circuit', name: "Finisher · Farmer's Carry",
-        note: '4 rounds · walk 30-40 m · rest 45-60 sec between rounds. No straps — grip is the point. Start 40-50 lb per hand.', optional: true,
+        note: '4 rounds · walk 30-40 m · rest 45-60 sec between rounds. No straps, grip is the point. Start 40-50 lb per hand.', optional: true,
         rounds: 4, transition: 0, roundRest: 60,
         items: [
           { ex: 'farmers_carry', hold: 40, name: "Farmer's Carry", noPR: true,
@@ -187,7 +190,7 @@ export const BEGINNER_SESSIONS = {
       ...WARMUP_B,
       {
         role: 'Work', format: 'circuit', name: 'Full Body Circuit',
-        note: 'Straight through, 3-5 rounds. Rest 90 sec between rounds ONLY — no rest between exercises. One pair of dumbbells: start 25-30 lb per hand (the shoulder press is the limiter). The RDL and row will feel light on purpose for now — that is fine for the first month.',
+        note: 'Straight through, 3-5 rounds. Rest 90 sec between rounds ONLY, no rest between exercises. One pair of dumbbells: start 25-30 lb per hand (the shoulder press is the limiter). The RDL and row will feel light on purpose for now, and that is fine for the first month.',
         rounds: 4, transition: 8, roundRest: 90, anchor: true, optional: true,
         items: [
           { ex: 'db_rdl', reps: 8, name: 'DB Romanian Deadlift',
@@ -202,7 +205,7 @@ export const BEGINNER_SESSIONS = {
           { ex: 'forearm_plank', hold: 30, name: 'Plank Hold',
             cue: 'Elbows under your shoulders, body in one straight line. Squeeze your glutes so your hips do not sag. Breathe.', subs: ['incline_plank'] },
           { ex: 'wall_sit', hold: 30, name: 'Wall Sit',
-            cue: 'Back flat on the wall, slide down until your thighs are somewhere comfortable — the higher you stay, the easier on the knee. Hold still.',
+            cue: 'Back flat on the wall, slide down until your thighs are somewhere comfortable. The higher you stay, the easier on the knee. Hold still.',
             subs: ['spanish_squat', 'banded_tke'] },
         ],
       },
@@ -254,7 +257,7 @@ export const BEGINNER_SESSIONS = {
       },
       {
         role: 'Finisher', format: 'circuit', name: 'Core',
-        note: '2 rounds, 30 sec each, no rest between them, 30 sec between rounds. Slow and braced, this is not a race.',
+        note: '2 rounds, 30 sec each, a few seconds to set up between them, 30 sec between rounds. Slow and braced, this is not a race.',
         rounds: 2, transition: 8, roundRest: 30, optional: true,
         items: [
           { ex: 'dead_bug', measure: 'hold', hold: 30,
@@ -317,12 +320,12 @@ export const BEGINNER_SESSIONS = {
 
 /* Progression rules — shown on every beginner workout screen. */
 export const BEGINNER_RULES = [
-  'Stop every set with 2–3 reps left in the tank. Never train to failure.',
+  'Stop every set with 2 to 3 reps left in the tank. Never train to failure.',
   'Hit the top rep number on all sets? Add the smallest weight increment next session.',
   'Nothing should hurt the knee. If a movement pinches, skip it and flag it.',
 ];
 export const BEGINNER_RULES_FINE = [
-  'Push-ups progress by lowering the bar one notch — not by adding reps.',
+  'Push-ups progress by lowering the bar one notch, not by adding reps.',
   'Dips progress by taking one plate off the assistance.',
-  'Holds progress by making the movement harder — never by holding longer.',
+  'Holds progress by making the movement harder, never by holding longer.',
 ];

@@ -30,7 +30,7 @@
     "knee": "no running, no jumping, no deep knee flexion under load"
   },
   "goals": [
-    "Show up three times a week",
+    "Show up 4 times a week",
     "Build muscle, armour the joints",
     "Lose weight over time"
   ],
@@ -66,7 +66,7 @@
         {
           "role": "Prime",
           "name": "Warm-up A · Loosen up",
-          "note": "Never rushed, but no stopping — flow straight through. This is the part that protects the joints.",
+          "note": "Never rushed, but no stopping. Flow straight through. This is the part that protects the joints.",
           "type": "Circuit",
           "cfg": {
             "rounds": 1,
@@ -94,7 +94,7 @@
         {
           "role": "Prime",
           "name": "Warm-up A · Circuit",
-          "note": "3 rounds, continuous — no rest inside a round",
+          "note": "3 rounds, continuous. No rest inside a round",
           "type": "Circuit",
           "cfg": {
             "rounds": 3,
@@ -182,7 +182,7 @@
         {
           "role": "Work",
           "name": "C · Dip + RDL + Lateral Raise",
-          "note": "Three in a row, no rest between them, then rest 75 sec. Nothing here fights the others, so it is one long effort rather than three hard ones.",
+          "note": "3 in a row, no rest between them, then rest 75 sec. Nothing here fights the others, so it is one long effort rather than 3 hard ones.",
           "type": "Superset",
           "cfg": {
             "rounds": 3,
@@ -306,7 +306,7 @@
         {
           "role": "Finish",
           "name": "Core",
-          "note": "2 rounds, 30 sec each, no rest between them, 30 sec between rounds. Slow and braced, this is not a race.",
+          "note": "2 rounds, 30 sec each, a few seconds to set up between them, 30 sec between rounds. Slow and braced, this is not a race.",
           "type": "Circuit",
           "cfg": {
             "rounds": 2,
@@ -369,7 +369,7 @@
         {
           "role": "Prime",
           "name": "Warm-up B · Sequence 2",
-          "note": "2 rounds, continuous — no rest inside a round",
+          "note": "2 rounds, continuous. No rest inside a round",
           "type": "Circuit",
           "cfg": {
             "rounds": 2,
@@ -407,7 +407,7 @@
         {
           "role": "Work",
           "name": "Full Body Circuit",
-          "note": "Straight through, 3-5 rounds. Rest 90 sec between rounds ONLY — no rest between exercises. One pair of dumbbells: start 25-30 lb per hand (the shoulder press is the limiter). The RDL and row will feel light on purpose for now — that is fine for the first month.",
+          "note": "Straight through, 3-5 rounds. Rest 90 sec between rounds ONLY, no rest between exercises. One pair of dumbbells: start 25-30 lb per hand (the shoulder press is the limiter). The RDL and row will feel light on purpose for now, and that is fine for the first month.",
           "type": "Circuit",
           "cfg": {
             "rounds": 4,
@@ -443,7 +443,7 @@
             {
               "ex": "wall_sit",
               "pres": "30s",
-              "note": "Wall Sit · Back flat on the wall, slide down until your thighs are somewhere comfortable — the higher you stay, the easier on the knee."
+              "note": "Wall Sit · Back flat on the wall, slide down until your thighs are somewhere comfortable."
             }
           ]
         },

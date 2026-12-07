@@ -2,14 +2,14 @@
    SCREEN — BEGINNER DAY.
    The workout, laid out the way he will actually read it:
      · supersets drawn as a visually joined pair, not a flat list
-     · Day 3 grouped by zone with the equipment named
+     · the Day 2 circuit grouped by zone with the equipment named
      · a checkbox per set, so it works as a paper checklist too
      · a VIDEO button on every single row — warm-ups, holds, finishers
      · the plain-language cue always visible under the name
      · notes + knee flag on every exercise
      · the three progression rules pinned at the top
    ============================================================ */
-import { blockMinutes } from '../core/resolve.js';
+import { blockMinutes, planMinutes } from '../core/resolve.js';
 import { EXERCISES } from '../data/exercises.js';
 import { BEGINNER_RULES, BEGINNER_RULES_FINE } from '../data/sessions-beginner.js';
 import { store } from '../store.js';
@@ -55,7 +55,7 @@ export function renderBDay(host, sessionId, { onBack, onStart }) {
   function draw() {
     const plan = beginnerPlan(sessionId);
     const active = plan.blocks.filter(b => !b.skipped);
-    const total = active.reduce((t, b) => t + blockMinutes(b), 0);
+    const total = planMinutes(plan, active);
     const anySkippable = plan.blocks.some(b => b.skippable);
 
     host.innerHTML = `
@@ -77,7 +77,7 @@ export function renderBDay(host, sessionId, { onBack, onStart }) {
         </div>
 
         ${anySkippable ? `<div class="callout soft"><span class="ico">🌱</span><span class="txt">
-          <b>Do the warm-up, the two main pairs, and the finisher.</b> The extra pairs are here whenever you feel good — tap <b>Do it</b> to add one, or leave it on <b>Skip</b>.</span></div>` : ''}
+          <b>Everything switched on is the workout.</b> Anything marked Skip is extra, here whenever you feel good. Tap <b>Do it</b> to add one, or leave it on <b>Skip</b>.</span></div>` : ''}
 
         ${plan.blocks.map(blockCard).join('')}
 

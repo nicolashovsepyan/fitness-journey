@@ -8,7 +8,8 @@ import { store } from '../store.js';
 import { EXERCISES } from '../data/exercises.js';
 import {
   PROGRAM, HABITS, DAY_LABEL, weekStartMs, weekDates,
-  workoutsDone, habitCount, weekStreak, sessionsInWeek,
+  habitCount, weekStreak, sessionsInWeek,
+  strengthDone, strengthTotal, mobilityDone, mobilityTotal,
 } from '../beginner.js';
 import { buildReport, sendReport, downloadReport } from '../coach.js';
 import { activeUser } from '../users.js';
@@ -28,7 +29,6 @@ export function renderBSummary(host, { onBack }) {
     const fb = store.feedbackSince(start).filter(f => inWeek(new Date(f.date + 'T00:00:00').getTime()));
     const sessions = sessionsInWeek(offset);
     const h = habitCount(offset);
-    const done = workoutsDone(offset);
     const dates = weekDates(offset);
 
     host.innerHTML = `
@@ -56,7 +56,8 @@ export function renderBSummary(host, { onBack }) {
           <div class="sc-top">
             <div><div class="sc-big">${weekStreak()}</div><div class="sc-lbl">week streak</div></div>
             <div class="sc-right">
-              <div class="sc-row"><span>Gym</span><b>${done} / ${PROGRAM.week.length}</b></div>
+              <div class="sc-row"><span>Lifts</span><b>${strengthDone(offset)} / ${strengthTotal()}</b></div>
+              <div class="sc-row"><span>Mobility</span><b>${mobilityDone(offset)} / ${mobilityTotal()}</b></div>
               <div class="sc-row"><span>Habits</span><b>${h.daily} / ${h.dailyPossible}</b></div>
               <div class="sc-row"><span>Sport</span><b>${h.sport ? '✓' : '–'}</b></div>
             </div>

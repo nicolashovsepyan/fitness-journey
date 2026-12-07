@@ -11,7 +11,7 @@ import { videoEmbed } from '../data/exercise-videos.js';
 import { store } from '../store.js';
 import { EXERCISES } from '../data/exercises.js';
 import '../data/exercises-cardio.js';   // the cardio and boxing drills join the library
-import { alternatives, blockMinutes } from '../core/resolve.js';
+import { alternatives, planMinutes } from '../core/resolve.js';
 import { applyWorkTheme, clearWorkTheme } from './theme.js';
 import { installHold } from './hold.js';
 import { achieveImg, paintAchievements } from './achieve.js';
@@ -293,7 +293,14 @@ function openWorkoutSwap(at = null, after = null) {
     ? `<div class="swap-divider first">${t('Swap it for')}</div>` + subs.map(id =>
         `<div class="swap-opt sub" data-id="${id}"><span>${EXERCISES[id].name}</span><span class="muted">${t('recommended')}</span></div>`).join('')
     : '';
-  const alts = alternatives(from, { constraint: S.plan.constraint }, used.concat(subs));
+  /* A COACHED PROGRAM OFFERS ONLY WHAT THE COACH WROTE. `alternatives`
+     filters on equipment and on the forearm constraint, and on nothing
+     else — so Partner, whose knee rules out jumping, was being offered Jump
+     Squats under "recommended" the moment Day 1 gained a quad movement.
+     The day screen has always offered the designed `subs` only; the live
+     runner now matches it. Free-mode and the pro program are unchanged. */
+  const alts = S.plan.coachMode ? []
+    : alternatives(from, { constraint: S.plan.constraint }, used.concat(subs));
   let dividerInserted = false;
   const rows = alts.map(a => {
     let pre = '';
@@ -670,7 +677,7 @@ function shell(inner, { progress = true } = {}) {
     <div class="screen run fade-in ${S.plan.coachMode ? 'bgn' : ''} ${S.plan.blocks.length === 1 ? 'single' : ''}">
       <div class="run-head">
         <button class="x back" id="backBtn" ${S.bi <= 0 ? 'disabled' : ''}>‹</button>
-        <div class="blk">${t(b.role)} · ${t(b.name)}</div>
+        <div class="blk">${new RegExp(`^${b.role}\\b`, 'i').test(b.name) ? t(b.name) : `${t(b.role)} · ${t(b.name)}`}</div>
         <div class="right"><span class="sessclock" id="sessClock">${fmt(R.sessionElapsed(S))}</span><button class="x pausebtn" id="pauseBtn" aria-label="Pause"><svg width="14" height="16" viewBox="0 0 14 16" fill="currentColor"><rect x="1" y="1" width="4" height="14" rx="1.2"/><rect x="9" y="1" width="4" height="14" rx="1.2"/></svg></button><button class="x" id="exitBtn">✕</button></div>
       </div>
       <div class="wprog-row">
@@ -2668,7 +2675,9 @@ function finishSession(opts = {}) {
     .map(e => e.exId ? e : { ...e, rounds: true });
   const session = {
     date: new Date().toISOString(), name: S.plan.name, sessionId: S.plan.sessionId,
-    duration: S.plan.duration, seconds: elapsed,
+    /* the plan's REAL length, not the program default: history printed
+       "45 min plan" on a 10 minute mobility day until this */
+    duration: planMinutes(S.plan), seconds: elapsed,
     ...(partial ? { partial: true } : {}),
     blocks: S.plan.blocks.map(b => ({ id: b.id, type: b.role, name: b.name, format: b.format, seconds: S.blockTimes[b.id] || 0, entries: entriesOf(b) }))
       .filter(b => !partial || b.entries.length),
@@ -2699,12 +2708,7 @@ function finishSession(opts = {}) {
   else say(pick('done') || t('Workout complete. Strong work.'));
   const prHtml = prs.length ? `<div class="card"><div class="eyebrow">${t('New PRs')}</div>${prs.map(p => `<div class="row" style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);"><span>${p.name}</span><span class="pr-flash">${prText(p)}</span></div>`).join('')}</div>` : '';
   const effHtml = effs.length ? `<div class="card"><div class="eyebrow">${t('Pace')}</div>${effs.map(e => `<div class="eff-row"><span class="eff-ico">${e.icon}</span><span>${e.text}</span></div>`).join('')}</div>` : '';
-  /* A fixed plan was never scaled to the duration picker, so "45 min plan"
-     on a 20 minute mobility day is just the program default talking. Add
-     up what the blocks actually come to instead. */
-  const planMin = S.plan.fixed
-    ? Math.max(5, Math.round((S.plan.blocks || []).reduce((n, b) => n + blockMinutes(b), 0) / 5) * 5)
-    : S.plan.duration;
+  const planMin = planMinutes(S.plan);
   host.innerHTML = `<div class="screen fade-in center ${S.plan.coachMode ? 'bgn' : ''}">
     ${achieveImg(prs.length || test?.newBest ? 'best' : 'done', 'fin')}
     <h1 style="font-size:28px;">${t(prs.length ? 'New records!' : partial ? 'Saved.' : 'Done.')}</h1>

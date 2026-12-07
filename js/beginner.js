@@ -3,8 +3,8 @@
    Pure functions over the store + the resolved plan. No DOM.
 
    The two ideas that live here:
-     1. RAMP-IN. Weeks 1 and 2 are warm-up + the A and B pairs only.
-        Coming back three times matters more than finishing everything.
+     1. RAMP-IN. Weeks 1 and 2 leave the last pair out. Coming back for
+        the 2 lifting days matters more than finishing everything.
      2. STREAKS. Habits and workouts, Monday-anchored, so "this week"
         means the same thing everywhere in the app.
    ============================================================ */
@@ -32,10 +32,10 @@ export function weekDates(offsetWeeks = 0) {
    Every block is SHOWN — nothing is hidden. Each one carries a `skipped`
    flag so the day screen can offer a Do-it / Skip toggle. The default:
      · the warm-up and the two main pairs are always on
-     · the "extra" pairs (C, D) default to skipped in the intro weeks, then
-       default on — but the user's explicit choice always wins
+     · an "extra" pair defaults to skipped in the intro weeks, then
+       defaults on — but the user's explicit choice always wins
      · finishers default on
-   The Day-3 circuit still runs a lighter 2 rounds during the intro weeks. */
+   The Day 2 circuit still runs a lighter 2 rounds during the intro weeks. */
 export function beginnerPlan(sessionId, { week = store.programWeek() } = {}) {
   const plan = resolveSession(sessionId, {
     duration: PROGRAM.defaultDuration,
@@ -116,9 +116,7 @@ export function habitCount(offsetWeeks = 0) {
   return { daily, dailyPossible, sport, pct: dailyPossible ? Math.round((daily / dailyPossible) * 100) : 0 };
 }
 
-/* A week "counts" when he trained all three days. That is the promise
-   he made himself, so that — not the habits — is what the streak tracks. */
-/* A week counts on the two lifting days. Mobility is support, not the promise,
+/* A week counts on the 2 lifting days. Mobility is support, not the promise,
    so missing a stretch session never breaks a streak he earned in the gym. */
 export function weekCounts(offsetWeeks) { return strengthDone(offsetWeeks) >= strengthTotal(); }
 export function weekStreak() {
@@ -130,9 +128,19 @@ export function weekStreak() {
 }
 
 /* ---- schedule ---------------------------------------------- */
-export function scheduleId() { return store.getSetting('schedule', PROGRAM.defaultSchedule); }
+/* THE SAVED ID CAN BE ONE THAT NO LONGER EXISTS. The ids were renamed
+   (mwf / tts -> sport / open) when the week went to 2 lifts + 2 mobility,
+   and the choice is persisted per phone. Reading `.days` off an undefined
+   schedule threw on every home render, so the old ids map across and
+   anything unrecognised falls back to the default. */
+const SCHEDULE_WAS = { mwf: 'sport', tts: 'open' };
+export function scheduleId() {
+  const saved = store.getSetting('schedule', PROGRAM.defaultSchedule);
+  const id = SCHEDULE_WAS[saved] || saved;
+  return PROGRAM.schedules[id] ? id : PROGRAM.defaultSchedule;
+}
 export function scheduleDays() { return PROGRAM.schedules[scheduleId()].days; }
-/* which program day (1-3) belongs to a given weekday, or null for a rest day */
+/* which program day (1-4) belongs to a given weekday, or null for a rest day */
 export function programDayFor(date = new Date()) {
   const i = scheduleDays().indexOf(date.getDay());
   return i < 0 ? null : PROGRAM.week[i];
@@ -150,7 +158,7 @@ export function nextTrainingDay() {
 
 export const DAY_LABEL = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-/* Nicolas's own moody hero images, mapped to the three days so the beginner
+/* Nicolas's own moody hero images, mapped to the days so the beginner
    app looks like his original, not a spreadsheet. */
 export const DAY_IMG = {
   b_upper_1: 'images/day-hyp.png',       // muscular torso — upper

@@ -14,7 +14,7 @@ import {
   scheduleId, beginnerPlan,
   strengthDone, strengthTotal, mobilityDone, mobilityTotal,
 } from '../beginner.js';
-import { blockMinutes } from '../core/resolve.js';
+import { planMinutes } from '../core/resolve.js';
 import { USERS, activeUser, switchUser } from '../users.js';
 import { weeklyPromptDue } from '../coach.js';
 import { isInstalled, canPromptInstall, promptInstall, installGuidance, onInstallStateChange,
@@ -36,7 +36,7 @@ export function renderBHome(host, { onOpenDay, onOpenSummary, onOpenHistory }) {
     const heroSession = today ? BEGINNER_SESSIONS[today.sessionId] : null;
     const heroPlan = today ? beginnerPlan(today.sessionId, { week }) : null;
     const heroActive = heroPlan ? heroPlan.blocks.filter(b => !b.skipped) : [];
-    const heroMins = heroActive.reduce((t, b) => t + blockMinutes(b), 0);
+    const heroMins = heroPlan ? planMinutes(heroPlan, heroActive) : 0;
 
     host.innerHTML = `
       <div class="screen fade-in bgn">
@@ -53,8 +53,8 @@ export function renderBHome(host, { onOpenDay, onOpenSummary, onOpenHistory }) {
 
         ${week <= PROGRAM.introWeeks ? `
           <div class="callout soft"><span class="ico">🌱</span><span class="txt">
-            <b>Week ${week} of ${PROGRAM.introWeeks} — easing in.</b> Just the main pairs for now.
-            More gets added in week ${PROGRAM.introWeeks + 1}. Turning up three times is the whole job right now.
+            <b>Week ${week} of ${PROGRAM.introWeeks} — easing in.</b> The last pair sits out for now.
+            It gets added in week ${PROGRAM.introWeeks + 1}. Turning up for the 2 lifting days is the whole job right now.
           </span></div>` : ''}
 
         ${weeklyPromptDue() ? `<div class="callout act" id="weeklyNudge"><span class="ico">📤</span><span class="txt">
@@ -118,8 +118,8 @@ export function renderBHome(host, { onOpenDay, onOpenSummary, onOpenHistory }) {
           </div>
         </div>
 
-        <!-- THE THREE WORKOUTS -->
-        <div class="section-title">Your three workouts</div>
+        <!-- THE WEEK: 2 lifting days + 2 mobility days -->
+        <div class="section-title">Your week</div>
         ${PROGRAM.week.map((d, i) => {
           const s = BEGINNER_SESSIONS[d.sessionId];
           const dn = didSessionThisWeek(d.sessionId);
@@ -183,7 +183,7 @@ export function renderBHome(host, { onOpenDay, onOpenSummary, onOpenHistory }) {
         <div class="goal-row" style="margin-top:14px;"><span class="goal-name">Who's training</span></div>
         <div class="choice-grid">
           ${Object.values(USERS).map(u =>
-            `<button class="choice ${u.id === activeUser().id ? 'on' : ''}" data-user="${u.id}">${u.name}</button>`).join('')}
+            `<button class="choice ${u.id === activeUser().id ? 'on' : ''}" data-user="${u.id}">${u.displayName || u.name || u.id}</button>`).join('')}
         </div>
 
         <div class="goal-row" style="margin-top:14px;"><span class="goal-name">Back up my training</span></div>

@@ -14,7 +14,8 @@
 import { store, dayKey } from './store.js';
 import { EXERCISES } from './data/exercises.js';
 import {
-  PROGRAM, HABITS, weekStartMs, weekDates, workoutsDone,
+  PROGRAM, HABITS, weekStartMs, weekDates,
+  strengthDone, strengthTotal, mobilityDone, mobilityTotal,
   habitCount, weekStreak, sessionsInWeek,
 } from './beginner.js';
 import { activeUser } from './users.js';
@@ -59,10 +60,11 @@ export function buildReport({ offsetWeeks = 0 } = {}) {
   L.push('');
 
   /* --- consistency --- */
-  const done = workoutsDone(offsetWeeks);
+  const lifts = strengthDone(offsetWeeks), mob = mobilityDone(offsetWeeks);
   const h = habitCount(offsetWeeks);
   L.push('## Consistency');
-  L.push(`- Gym sessions: **${done} / ${PROGRAM.week.length}**`);
+  L.push(`- Lifting days: **${lifts} / ${strengthTotal()}**`);
+  L.push(`- Mobility days: **${mob} / ${mobilityTotal()}**`);
   L.push(`- Daily habits: **${h.daily} / ${h.dailyPossible}** ticked (${h.pct}%)`);
   L.push(`- Sport session: ${h.sport ? 'yes ✅' : 'not yet'}`);
   L.push(`- Week streak: **${weekStreak()}**`);
