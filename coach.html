@@ -1485,10 +1485,44 @@ body.nbdragblock .nbtrash.over{ border-style:solid;
   border:1px solid color-mix(in srgb, var(--gold) 45%, transparent);
   border-radius:4px; padding:1px 4px; margin-left:6px }
 
+.nbchip.all{ color:var(--ink); border-color:var(--ink4) }
+.nbchip.all.on{ background:var(--ink); border-color:var(--ink); color:var(--bg) }
+
 .nbpicklbl{ margin:9px 0 5px; font:600 9.5px ui-monospace,monospace; letter-spacing:.12em;
   text-transform:uppercase; color:var(--ink4) }
-.nbpickmore{ margin:7px 0 2px; font-size:11px; color:var(--ink4) }
-#nbaltlist{ max-height:240px; overflow-y:auto }
+/* WHAT IS NARROWING THE LIST, AT A SIZE THAT CAN BE READ. The count line
+   above is 9.5px uppercase monospace in the dimmest ink there is, which
+   is the right weight for a count and the wrong one for the reason a
+   count is small. This sits directly above it at body size, with the
+   word "and" spelled out, because two chips multiply and a middot does
+   not say so. */
+.nbfilterbar{ display:flex; flex-wrap:wrap; align-items:center; gap:5px;
+  margin:9px 0 2px; padding-bottom:8px; border-bottom:1px solid var(--line) }
+.nbfilter{ display:inline-flex; align-items:center; gap:2px;
+  font:600 11.5px inherit; color:var(--accent-on); background:var(--accent);
+  border:1px solid var(--accent); border-radius:20px; padding:3px 4px 3px 10px }
+.nbfilter button{ all:unset; cursor:pointer; display:grid; place-items:center;
+  width:30px; height:30px; border-radius:50%; font-size:15px; line-height:1;
+  color:var(--accent-on); opacity:.75 }
+.nbfilter button:hover{ opacity:1; background:rgba(0,0,0,.18) }
+.nbfand{ font:400 11px inherit; color:var(--ink3) }
+.nbfclear{ all:unset; cursor:pointer; margin-left:auto; font:600 11px inherit;
+  color:var(--ink3); text-decoration:underline; min-height:30px; padding:0 4px;
+  display:inline-flex; align-items:center }
+.nbfclear:hover{ color:var(--ink) }
+
+/* THE REST OF THE LIST IS A BUTTON. It was a sentence that said "32
+   more. Type to search all 338." - which is a dead end dressed as a
+   hint, since the 32 are right there and typing is not how you reach
+   something you cannot name. */
+.nbpickmore{ all:unset; cursor:pointer; display:block; width:100%;
+  margin:7px 0 2px; padding:8px; min-height:34px; text-align:center;
+  font:600 11.5px inherit; color:var(--ink2);
+  background:var(--sunk); border:1px solid var(--line); border-radius:8px }
+.nbpickmore:hover{ border-color:var(--accent); color:var(--ink) }
+/* 240px against a 54px row is a 4-row keyhole, for the one task this
+   dialog exists to do. */
+#nbaltlist{ max-height:min(46vh, 330px); overflow-y:auto }
 /* the one already in the slot: named as such, and not offered as a change */
 .nbalt.isnow{ background:var(--accent-soft); border:1px solid var(--accent); cursor:default }
 .nbalt.isnow .go{ color:var(--accent) }
@@ -5461,20 +5495,27 @@ function nbAddPanel(bi){
   const searching = w.length > 0;
   const b = PROG.days[PDAY].blocks[bi] || {};
   const here = new Set((b.items||[]).map(x=>x.ex));
-  const list = searching
+  /* Count the pool, cap the view - the same fix as the swap picker and
+     for the same reason: this sliced to 40 and then printed list.length,
+     so it could never report more than 40 and never said it had cut. */
+  const pool = searching
     /* same ranking as the swap list: both are the same question asked from
        two places, and they gave two different answers before this */
     ? MOVES.filter(m => !here.has(m.id) && nbMatch(m, w))
-           .sort((a,c)=>nbRel(a,w)-nbRel(c,w)||a.n.localeCompare(c.n)).slice(0,40)
+           .sort((a,c)=>nbRel(a,w)-nbRel(c,w)||a.n.localeCompare(c.n))
     : nbSuggest(bi);
+  const list = searching ? pool.slice(0, 40) : pool;
+  const hid = pool.length - list.length;
 
   return `<div class="nbaddpanel" onclick="event.stopPropagation()">
     <input class="nbsearch" id="nbaddq" autocomplete="off"
       placeholder="Search all ${MOVES.length}, or take one of these"
       value="${esc(nbAddQ)}" oninput="nbAddSearch(${bi}, this.value)">
     <p class="nbaddlbl">${searching
-      ? `${list.length} match${list.length===1?'':'es'}`
-      : 'Fits this slot'}${searching ? '' : ' &middot; fundamentals first, patterns this day is missing first'}</p>
+      ? (hid > 0
+          ? `Showing ${list.length} of ${pool.length} matches &middot; keep typing to narrow it`
+          : `${pool.length} match${pool.length===1?'':'es'}`)
+      : `${list.length} that fit this slot &middot; fundamentals first, patterns this day is missing first &middot; type to search all ${MOVES.length}`}</p>
     ${list.length ? `<div class="nbaddlist">${list.map(m=>`
       <div class="nbalt ${nbFlagCls(m)}" style="--c:${NBC(m.g)}"
         onclick="event.stopPropagation();nbAdd('${m.id}')">
@@ -6761,6 +6802,16 @@ function nbCard(m, extra){
    together. */
 const NB_AREAS = ['legs','glutes','core','chest','back','shoulders','arms','carry','conditioning'];
 let nbPickArea = null, nbPickFund = false;
+/* THE WHOLE DATABASE, REACHABLE. `nbPickAll` is the one filter that
+   narrows nothing: it says "stop guessing what fits this slot and show
+   me the catalog". Without it the only way out of the movement's own
+   group was to type, and a coach who does not yet know the name of the
+   thing they want has nothing to type.
+
+   `nbPickCap` is how many rows are rendered. It is view state, not a
+   filter: the pool is always whole and always counted whole, and this
+   only says how much of it is on screen. Null means the default. */
+let nbPickAll = false, nbPickCap = null;
 
 function nbAlts(bi,ii){
   /* ADDING TO AN EMPTY BLOCK HAS NO MOVEMENT TO RANK AGAINST, and this
@@ -6776,7 +6827,7 @@ function nbAlts(bi,ii){
   /* Any filter at all means the whole catalogue is in play. Without
      words or chips the question is still "what else fits this slot", so
      the pool stays the movement's own group. */
-  const filtering = searching || aw.length > 0 || nbPickFund;
+  const filtering = searching || aw.length > 0 || nbPickFund || nbPickAll;
   const pool = filtering
     ? MOVES.filter(x => !here.has(x.id)
         && (!searching || nbMatch(x, w))
@@ -6791,13 +6842,35 @@ function nbAlts(bi,ii){
     nbForbidden(x) ? 1 : 0,
     by.length ? nbRel(x, by) : ((x.p || []).some(p => pats.has(p)) ? 0 : 1),
     by.length ? 0 : (x.f ? 0 : 1),
-    (df != null && x.df != null) ? Math.abs(x.df - df) : 9,
+    /* UNKNOWN DIFFICULTY IS NOT MAXIMUM DIFFICULTY, and this key read 9,
+       the largest number the expression can produce - the distance from
+       level 1 to level 10. So every movement the catalog has not scored
+       sorted below every movement it has, as though a missing number
+       were proof of a bad match. 39 of the 338 carry diff:null, and four
+       of them are fundamentals: jump squat, Romanian deadlift, hip
+       thrust, nordic curl. Key 4 was burying what key 3 exists to lift.
+
+       This key is a DISTANCE, so its neutral value is the typical
+       distance, which is measurable rather than a taste: across the 299
+       scored movements the mean |diff - target| is 1.98 to 2.22 and the
+       median is 2 at every mid target. So 2 means "as far from this slot
+       as an average movement is". Not 0: rewarding a missing number
+       would park unscored movements above the genuinely closest swap,
+       which trades a false worst for a false perfect. The row says
+       "level not set" so the position never looks arbitrary. */
+    (df != null && x.df != null) ? Math.abs(x.df - df) : 2,
   ];
   return pool.sort((a,c) => {
     const ra = rank(a), rc = rank(c);
     for(let i=0;i<ra.length;i++) if(ra[i] !== rc[i]) return ra[i] - rc[i];
     return a.n.localeCompare(c.n);
-  }).slice(0,40);
+  /* NO CUT HERE. This used to end .slice(0,40), which made the
+     truncation invisible to every caller - so no caller could be honest
+     about it, and the picker counted the list it had already shortened
+     and told you "40 matches" when there were 112. The view caps; the
+     pool stays whole, because the pool is what gets counted. The sort
+     already ran on all of it, so nothing here got slower. */
+  });
 }
 /* The three movement lists all ask the same two questions of a flag: what
    class does the row wear, and what does the small print say. */
@@ -6821,7 +6894,8 @@ function nbAltsHTML(bi,ii,given){
          ><img src="${esc(a.art)}" alt="" loading="lazy" decoding="async"></button>`
       : `<span class="nbaltpic none" aria-hidden="true">${esc(a.n.charAt(0))}</span>`}
     <span class="nbaltnm"><b>${esc(a.n)}</b>${a.f?'<u class="fundtag">Fundamental</u>':''}<br>
-      <small>${esc(nbFlagWhy(a) || [a.g,(a.mus||[]).slice(0,2).join('/'),a.mod].filter(Boolean).join(' · '))}</small>
+      <small>${esc(nbFlagWhy(a) || [a.g,(a.mus||[]).slice(0,2).join('/'),a.mod,
+        a.df != null ? 'level ' + a.df : 'level not set'].filter(Boolean).join(' · '))}</small>
     </span>
     ${a.vid ? `<button class="nbaltvid" title="Watch it"
         onclick="event.stopPropagation();nbPlay('${esc(a.vid)}','${esc(a.n)}')">&#9654;</button>` : ''}
@@ -6906,11 +6980,63 @@ function nbLadder(bi,ii){
 const NB_PICK_SHOW = 6;
 
 let nbAdding = false;
+/* WHAT IS ON SCREEN AND WHAT IS IN THE POOL ARE TWO NUMBERS, and saying
+   only the first one while printing it as though it were the second is
+   how this picker came to look like it had no database behind it. Every
+   label below names both. */
 function nbPickerHTML(bi, ii, m){
   const searching = !!nbSwapQ;
-  const all = nbAlts(bi, ii);
-  const list = searching ? all : all.slice(0, NB_PICK_SHOW);
-  const more = all.length - list.length;
+  /* `narrowed` is a filter that takes movements away. `nbPickAll` is the
+     one that does not - it only widens the pool from this movement's own
+     group to the whole catalog - so the two count differently and the
+     label has to say "matches" for one and "movements" for the other. */
+  const narrowed  = searching || !!nbPickArea || nbPickFund;
+  const filtering = narrowed || nbPickAll;
+  const all   = nbAlts(bi, ii);
+  const cap   = nbPickCap || (filtering ? 40 : NB_PICK_SHOW);
+  const list  = all.slice(0, cap);
+  const total = all.length, shown = list.length, left = total - shown;
+  /* NAME THE POOL FROM THE SLOT, NOT FROM THE ARGUMENT. `m` is whatever
+     the caller passed and it can disagree with what nbAlts actually
+     ranked, because nbAlts reads the slot itself. On an empty block the
+     caller passes MV(undefined), which is a mobility-coloured stub,
+     while nbAlts correctly offers the fundamentals - so the label said
+     "41 mobility movements" over a list of fundamentals. Read the slot. */
+  const slot = ((PROG.days[PDAY].blocks[bi] || {}).items || [])[ii];
+  const sm   = slot ? MV(slot.ex) : null;
+  const noun = narrowed  ? 'match'
+             : nbPickAll ? 'movement'
+             : sm        ? sm.g + ' movement'
+             :             'fundamental';
+  const many = k => k === 1 ? noun : (noun === 'match' ? 'matches' : noun + 's');
+  const countLbl = total === 0 ? 'Nothing matches'
+    : left > 0   ? 'Showing ' + shown + ' of ' + total + ' ' + many(total)
+    : total === 1 ? '1 ' + noun
+    :              'All ' + total + ' ' + many(total);
+  /* THE FILTERS, IN WORDS, WITH THE WORD "and" IN THEM.
+
+     Two chips intersect. The only place that was ever said was a suffix
+     on the count line, set in 9.5px uppercase monospace in the dimmest
+     ink in the system, which is why 25 fundamentals becoming 4 read as a
+     broken database rather than as an instruction being followed. The
+     chips row does not carry it either: eleven items with flex-wrap, so
+     the one that is `on` can sit on another line from where you look.
+
+     So: body weight, directly above the number, the literal word "and"
+     between the tokens, and an x on each. The query is a token too,
+     because it ANDs in exactly the same way and was exactly as silent. */
+  const tok = (label, off, aria) =>
+    '<span class="nbfilter">' + label +
+    '<button aria-label="' + aria + '" onclick="event.stopPropagation();' + off + '">&#215;</button></span>';
+  const toks = [];
+  if(nbPickAll)  toks.push(tok('All ' + MOVES.length, `nbPickFilter(${bi},${ii},'all')`, 'Go back to what fits this slot'));
+  if(nbPickFund) toks.push(tok('★ Fundamentals', `nbPickFilter(${bi},${ii},'fund')`, 'Remove the fundamentals filter'));
+  if(nbPickArea) toks.push(tok(esc(nbPickArea), `nbPickFilter(${bi},${ii},'area','${esc(nbPickArea)}')`, 'Remove the ' + esc(nbPickArea) + ' filter'));
+  if(searching)  toks.push(tok('“' + esc(nbSwapQ) + '”', `nbSwapSearch(${bi},${ii},'')`, 'Clear the search words'));
+  const filterBar = !toks.length ? '' :
+    '<div class="nbfilterbar">' + toks.join('<span class="nbfand">and</span>') +
+    (toks.length > 1 ? `<button class="nbfclear" onclick="event.stopPropagation();nbPickClear(${bi},${ii})">Clear filters</button>` : '') +
+    '</div>';
   return `<div class="nbpick" role="dialog" aria-label="Replace ${esc(m.n)}"
       onclick="event.stopPropagation()">
     <div class="nbpickhd">
@@ -6922,23 +7048,26 @@ function nbPickerHTML(bi, ii, m){
     <input class="nbsearch sm" id="nbpickq" role="combobox" aria-expanded="true"
            aria-controls="nbaltlist" aria-autocomplete="list" autocomplete="off"
            value="${esc(nbSwapQ)}"
-           placeholder="${nbAdding ? 'Type to search all ' : 'Type to search all '}${MOVES.length}"
+           placeholder="Type to search all ${MOVES.length}"
            oninput="nbSwapSearch(${bi},${ii},this.value)"
            onkeydown="nbPickKey(event,${bi},${ii})">
     <div class="nbchips">
+      <button class="nbchip all ${nbPickAll?'on':''}"
+        onclick="event.stopPropagation();nbPickFilter(${bi},${ii},'all')"
+        title="Every movement in the database, nothing filtered out">All ${MOVES.length}</button>
       <button class="nbchip fund ${nbPickFund?'on':''}"
         onclick="event.stopPropagation();nbPickFilter(${bi},${ii},'fund')"
         title="Only the 25 movements the method is built on">★ Fundamentals</button>
       ${NB_AREAS.map(x=>`<button class="nbchip ${nbPickArea===x?'on':''}"
         onclick="event.stopPropagation();nbPickFilter(${bi},${ii},'area','${x}')">${esc(x)}</button>`).join('')}
     </div>
-    ${(searching || nbPickArea || nbPickFund) ? '' : nbLadder(bi,ii)}
-    <p class="nbpicklbl">${(searching || nbPickArea || nbPickFund)
-      ? `${all.length} match${all.length===1?'':'es'}${
-          nbPickFund ? ' \u00B7 fundamentals' : ''}${nbPickArea ? ' \u00B7 '+esc(nbPickArea) : ''}`
-      : `Closest in the same pattern`}</p>
+    ${filtering ? filterBar : nbLadder(bi,ii)}
+    <p class="nbpicklbl">${countLbl}${filtering ? '' : ' \u00B7 closest in the same pattern'}</p>
     <div id="nbaltlist" role="listbox" aria-label="Movements">${nbAltsHTML(bi,ii,list)}</div>
-    ${more > 0 ? `<p class="nbpickmore">${more} more. Type to search all ${MOVES.length}.</p>` : ''}
+    ${left > 0 ? `<button class="nbpickmore"
+        onclick="event.stopPropagation();nbPickMore(${bi},${ii})">${
+        left > 40 ? 'Show 40 more' : (left === 1 ? 'Show the last one' : 'Show the last ' + left)
+      }</button>` : ''}
   </div>`;
 }
 
@@ -6950,12 +7079,26 @@ function nbPickerHTML(bi, ii, m){
 /* A filter belongs to the picking, not to the console. Left set, the
    next movement you open would open pre-narrowed by a choice made about
    a different slot. */
-function nbPickReset(){ nbSwapQ=''; nbPickArea=null; nbPickFund=false; }
+function nbPickReset(){ nbSwapQ=''; nbPickArea=null; nbPickFund=false; nbPickAll=false; nbPickCap=null; }
+function nbPickClear(bi, ii){ nbPickReset(); nbPickRedraw(bi, ii); }
+
+/* A NEW FILTER IS A NEW LIST, so the render cap goes back to the top.
+   Growing it is the only thing that does not. 40 rows at a time, because
+   338 in one popup is not browsing: #nbaltlist is a scroll window a few
+   rows tall, and every keystroke rebuilds the whole list, so an uncapped
+   list would re-render the catalog per character typed. */
+function nbPickMore(bi, ii){
+  const filtering = !!nbSwapQ || !!nbPickArea || nbPickFund || nbPickAll;
+  nbPickCap = (nbPickCap || (filtering ? 40 : NB_PICK_SHOW)) + 40;
+  nbPickRedraw(bi, ii);
+}
 
 function nbPickFilter(bi, ii, kind, val){
-  if(kind === 'fund') nbPickFund = !nbPickFund;
+  if(kind === 'fund')     nbPickFund = !nbPickFund;
+  else if(kind === 'all') nbPickAll  = !nbPickAll;
   else nbPickArea = (nbPickArea === val) ? null : val;
-  nbSwapSearch(bi, ii, nbSwapQ);
+  nbPickCap = null;
+  nbPickRedraw(bi, ii);
 }
 
 function nbPickKey(e, bi, ii){
@@ -6980,16 +7123,29 @@ function nbPickKey(e, bi, ii){
 /* Typing redraws only the inside of the picker, never the page: a full
    redraw would rebuild the input and the caret would jump to the end
    after every character. */
-function nbSwapSearch(bi,ii,v){
-  nbSwapQ = v;
+function nbSwapSearch(bi,ii,v){ nbSwapQ = v; nbPickCap = null; nbPickRedraw(bi, ii); }
+
+/* THE FIRST KEYSTROKE IN AN EMPTY BLOCK USED TO THROW.
+
+   nbSheetAdd opens the picker on an empty block with ii = max(0, 0-1),
+   so ii is 0 while items is [] - and this read items[ii].ex straight
+   through. nbAlts tolerates that (it guards with `it ? MV(it.ex) :
+   null`) and so does the sheet header, but this did not: the TypeError
+   came before the replaceWith, so the list never updated and the search
+   box looked like it was typing into nothing. Which is exactly what "I
+   am trying to find an exercise and I do not see the full list" looks
+   like from the outside. MV of nothing returns the stub, same as the
+   sheet header does. */
+function nbPickRedraw(bi, ii){
   const pick = document.querySelector('.nbpick');
   if(!pick) return;
   const q = pick.querySelector('#nbpickq'), at = q && q.selectionStart;
-  const html = nbPickerHTML(bi, ii, MV(PROG.days[PDAY].blocks[bi].items[ii].ex));
+  const items = (PROG.days[PDAY].blocks[bi] || {}).items || [];
+  const html = nbPickerHTML(bi, ii, MV((items[ii] || {}).ex));
   const tmp = document.createElement('div'); tmp.innerHTML = html;
   pick.replaceWith(tmp.firstElementChild);
   const q2 = document.getElementById('nbpickq');
-  if(q2){ q2.focus(); try{ q2.setSelectionRange(at ?? v.length, at ?? v.length); }catch(e){} }
+  if(q2){ q2.focus(); try{ q2.setSelectionRange(at ?? nbSwapQ.length, at ?? nbSwapQ.length); }catch(e){} }
 }
 
 /* ---- the three columns ---- */

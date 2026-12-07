@@ -1,6 +1,11 @@
 {
-  "version": "2026-12-07.7",
+  "version": "2026-12-07.8",
   "notes": [
+    "Coach console: the movement picker tells you the truth about how many movements it found. It cut the list to 40 and then counted the list it had already cut, so 112 matches read as \"40 matches\" and nothing said anything was hidden. It now says \"Showing 40 of 112 matches\", and the rest is a button.",
+    "Coach console: an All 338 chip puts the whole database in the picker. Without a filter the list was only the open movement own group, 6 of them, and the only way out was to type the name of something you were trying to find.",
+    "Coach console: the filters say what they are doing, in words, with \"and\" between them. Two chips multiply - 25 fundamentals and legs is 14, not 25 - and the only place that was ever said was a suffix on the count line in the smallest, dimmest type in the console.",
+    "Coach console: a movement the database has not scored for difficulty no longer sorts last. Unknown difficulty was counting as the maximum distance, the same as level 1 against level 10, so 39 movements sank below every scored one - including 4 fundamentals, and most of the loaded functional lifts. Every row now says its level, or says the level is not set.",
+    "Coach console: typing in the picker on an empty block no longer throws on the first keystroke, which made the search box look like it had no database behind it.",
     "Coach console: the week itself now survives a Save. Training days, sport days and week slots were read back when you opened a saved program and never written when you saved one, so the first Save after taking a fresh copy threw away the days that copy had just installed.",
     "Coach console: the older-copy band only fires when the SHELF changed. Adding or deleting a day in your own copy used to raise it, and adding one raised it claiming your copy was older when it was newer.",
     "Coach console: an untouched copy of a program says so again. Every program with a superset in it was marked \"not saved yet\" the moment it opened, because the group ids written while opening it were built from the clock and a random number, so the same program never normalised to the same thing twice.",
