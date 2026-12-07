@@ -7203,7 +7203,7 @@ function nbMiddle(){
                 onclick="event.stopPropagation();nbOpenMoveSheet(${bi},${ii})">
               <span class="dot" style="--c:${NBC(m.g)}"></span>
               <b>${esc(m.n)}${m.f?'<u class="fundtag">Fundamental</u>':''}</b>
-              <em>${esc(it.pres||'')}${it.rest!=null?` · ${it.rest}s rest`:''}${
+              <em>${esc(it.pres||'')}${it.rest?` \u00B7 ${it.rest}s rest`:''}${
                    it.weight!=null?` · ${it.weight} lb`:''}</em>
             </li>`;
           }).join('')}</ol>

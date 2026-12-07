@@ -1,6 +1,7 @@
 {
-  "version": "2026-12-07.5",
+  "version": "2026-12-07.6",
   "notes": [
+    "Coach console: a movement with no rest says nothing instead of \"0s rest\". The warm-up circuit is continuous by design and every row in it was reading like a field somebody forgot to fill.",
     "Coach console: when the program open in front of you is an older copy than the one on the shelf, a band says so, names the days the new one has, and gives you one button to take it. Opening a template makes a copy, and a copy does not know its original changed, so Partner's week could go to 4 days on the shelf while the console went on showing the 3-day copy saved weeks earlier with nothing on the page saying why.",
     "Coach console: coach.html?client=<id>&prog=<id> opens straight onto that program. A link is how you hand somebody a program.",
     "Coach console: taking a fresh copy of a template now brings its training days with it, so a 4-day week no longer lands on whatever days the client last answered.",
