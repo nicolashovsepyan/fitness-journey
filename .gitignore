@@ -52,3 +52,8 @@ native-ios/ios/App/App/public/
 native-ios/ios/App/build/
 native-ios/ios/DerivedData/
 Training_Timer_Icons_Export*.zip
+
+# Client program reviews and anything naming a real client.
+# This repository is PUBLIC (GitHub Pages serves it), so a document with a
+# client name, their injuries or their program never goes in it.
+_clients/
