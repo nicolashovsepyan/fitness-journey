@@ -5397,14 +5397,26 @@ function nbSetTempo(bi,ii,raw){ nbAt(bi);
   nbSave();
 }
 function nbSetBlock(bi,k,v){ nbAt(bi); const b=PROG.days[PDAY].blocks[bi];
-  b[k] = (k==='mins') ? Math.max(0,parseInt(v,10)||0) : v;
   /* A NAME YOU TYPED IS YOURS. Typing one locks the block out of
      automatic titling for good; emptying the field is how you ask for the
-     automatic title back, and it fills in on the spot. */
+     automatic title back, and it fills in on the spot.
+
+     A field holding three spaces is an empty field, and it used to store
+     three spaces: truthy, so the block showed no title at all and was
+     locked out of automatic titling into the bargain.
+
+     THE LETTER IS NOT PART OF THE TITLE. "A · " says where the block sits
+     in the day, and nbReletter only ever touches a block that already
+     carries a letter, so one cleared along with the field never comes
+     back. Clearing the field asks for the automatic title, not for the
+     block to lose its place. */
   if(k === 'name'){
-    if(String(v || '').trim()) b.nm = 1;
-    else { delete b.nm; nbRetitle(b); }
+    const typed = String(v == null ? '' : v).trim();
+    b.name = typed || nbTitleSplit(b.name || '')[0];
+    if(typed) b.nm = 1; else { delete b.nm; nbRetitle(b); }
+    nbSave(); return;
   }
+  b[k] = (k==='mins') ? Math.max(0,parseInt(v,10)||0) : v;
   nbSave(); }
 function nbSetCfg(bi,k,v){ nbAt(bi); const b=PROG.days[PDAY].blocks[bi];
   (b.cfg ||= {})[k] = v==='' ? null : Math.max(0,parseInt(v,10)||0); nbSave(); }
@@ -5555,7 +5567,12 @@ function nbSetType(bi,t){ nbAt(bi); const b=PROG.days[PDAY].blocks[bi]; b.type=t
   nbSel=bi; nbSave(); }
 function nbDel(bi,ii){ nbAt(bi); const b=PROG.days[PDAY].blocks[bi];
   b.items.splice(ii,1);
-  if(!b.items.length) PROG.days[PDAY].blocks.splice(bi,1); else nbRetitle(b);
+  /* Removing the last movement removes the block, and a day that has lost
+     its A has to be relettered - otherwise it reads B, C. "Delete this
+     block" already did this; taking the same block apart one movement at
+     a time did not. */
+  if(!b.items.length){ PROG.days[PDAY].blocks.splice(bi,1); nbReletter(); }
+  else nbRetitle(b);
   nbSel=null; nbOpen=null; nbSave(); }
 function nbAdd(id){
   if(nbSel==null || !PROG.days[PDAY].blocks[nbSel])
@@ -5694,7 +5711,7 @@ function nbPickInto(bi){ nbAt(bi);
   return;
 }
 function nbNewBlock(){ (PROG.days[PDAY].blocks ||= [])
-  .push({ role:'Work', name:'New block', note:'', type:'Sets', cfg:{}, items:[] });
+  .push({ role:'Work', name:'', note:'', type:'Sets', cfg:{}, items:[] });
   nbSel = PROG.days[PDAY].blocks.length-1; nbAt(nbSel); nbSave(); toast('Now pick movements on the right'); }
 function nbToggleCard(bi,ii){ nbAt(bi); const k=bi+':'+ii;
   nbOpen = (nbOpen===k) ? null : k; if(nbOpen!==k) nbSwap=null; drawProgram(); }
@@ -5815,7 +5832,9 @@ const NB_NAME_MAX = 52;
    movement off the line. */
 const nbShortName = n => String(n || '').replace(/\s*\([^)]*\)\s*$/, '').trim();
 function nbAutoName(items){
-  const ns = (items||[]).map(it => nbShortName(MV(it.ex).n)).filter(Boolean);
+  /* Two Suitcase Carries in one block is one name, not "Suitcase Carry
+     + Suitcase Carry". */
+  const ns = [...new Set((items||[]).map(it => nbShortName(MV(it.ex).n)).filter(Boolean))];
   if(!ns.length) return '';
   for(let k = Math.min(3, ns.length); k >= 1; k--){
     const left = ns.length - k;
@@ -5851,19 +5870,48 @@ function nbAutoName(items){
    both pieces do - and that is exactly the title that was lying. */
 const nbTWords = s => String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ')
   .trim().split(' ').filter(Boolean).map(w => w.replace(/s$/,''));
-let NB_TVOCAB = null;
+const nbTKey = s => nbTWords(s).join(' ');
+let NB_TVOCAB = null, NB_TNAMES = null;
 function nbTVocab(){
-  if(!NB_TVOCAB) NB_TVOCAB = MOVES.map(m => new Set(nbTWords(m.n)));
+  if(!NB_TVOCAB){
+    NB_TVOCAB = MOVES.map(m => new Set(nbTWords(m.n)));
+    NB_TNAMES = new Set();
+    for(const m of MOVES){ NB_TNAMES.add(nbTKey(m.n)); NB_TNAMES.add(nbTKey(nbShortName(m.n))); }
+    NB_TNAMES.delete('');
+  }
   return NB_TVOCAB;
 }
-/* "Cable Row" is not what the database calls the seated cable row, and a
-   coach writing a title will always shorten. So a piece names a movement
-   when every word it uses is in that movement's name, plurals aside. */
-function nbPieceNames(piece){
+/* THE "+" IS WHAT MAKES IT A LIST.
+
+   The first version asked only whether every word of a piece appeared
+   somewhere in some movement's name. With 338 movements that vocabulary
+   is most of the English gym vocabulary, so a block the coach had named
+   "Grip" was read as a generated list and retitled "Dead Hang" the next
+   time a movement was added to it. Measured against the shipped library,
+   31 titles would have been rewritten that way, and 7 of them were a
+   single word somebody chose: Hold, Hang, Carry, Hollow, Grip, Row,
+   Front Lever.
+
+   Every one of those 7 has no "+" in it, and the generator never writes
+   a multi-movement title without one. So the rule splits:
+
+     two or more pieces - the loose test, because a coach writing a list
+     abbreviates ("Dip + RDL + Lateral Raise" for Assisted Dip, Romanian
+     Deadlift and Lateral Raise), and that abbreviated list is exactly
+     the title that was lying about Partner's Day 1;
+
+     one piece - it has to BE a movement's name, brackets and plurals
+     aside. A lone gym word is a heading, not a list of one.
+
+   Measured on the library: 72 titles are read as generated, 82 are left
+   alone, and all 7 of the one-word titles above are among the 82. */
+function nbPieceNames(piece, lone){
   const w = nbTWords(piece);
   if(!w.length) return false;
   if(/^\d+( more)?$/.test(String(piece).trim())) return true;
-  return nbTVocab().some(set => w.every(x => set.has(x)));
+  const vocab = nbTVocab();
+  if(lone) return NB_TNAMES.has(nbTKey(piece));
+  return vocab.some(set => w.every(x => set.has(x)));
 }
 /* "A · " and "Warm-up A · " are the block's place in the day and
    survive any retitling. The split is at the last separator that has
@@ -5874,20 +5922,25 @@ function nbTitleSplit(name){
   const re = /\s[\u00B7\u2013\u2014-]\s/g;
   let m;
   while((m = re.exec(s))) cut = m.index + m[0].length;
-  return cut > 0 && cut < s.length ? [s.slice(0, cut), s.slice(cut)] : ['', s];
+  return cut > 0 ? [s.slice(0, cut), s.slice(cut)] : ['', s];
 }
 function nbNameIsList(name){
   const rest = nbTitleSplit(name)[1].trim();
   if(!rest) return false;
   const parts = rest.split('+').map(x => x.trim()).filter(Boolean);
-  return parts.length > 0 && parts.every(nbPieceNames);
+  const lone = parts.length < 2;
+  return parts.length > 0 && parts.every(p => nbPieceNames(p, lone));
 }
 /* Returns true if it changed the name. Safe to call after any edit. */
 function nbRetitle(b){
   if(!b || b.nm || !(b.items||[]).length) return false;
   const cur = String(b.name || '');
-  if(cur && !nbNameIsList(cur)){ b.nm = 1; return false; }
-  const next = nbTitleSplit(cur)[0] + nbAutoName(b.items);
+  const [pre, rest] = nbTitleSplit(cur);
+  /* A name that is nothing but the letter - "A � " - says where the
+     block sits in the day and nothing about what is in it. Nobody chose
+     those words, so it gets filled in rather than frozen. */
+  if(rest.trim() && !nbNameIsList(cur)){ b.nm = 1; return false; }
+  const next = pre + nbAutoName(b.items);
   if(next === cur) return false;
   b.name = next;
   return true;
@@ -6864,7 +6917,10 @@ function nbTrashDrop(e){
    lettered in the order they now appear. A warm-up called "Knee armour"
    stays "Knee armour" - having no letter is a decision somebody made,
    and this is not the place to overturn it. */
-const NB_LET = /^([A-Z])(\s*[\u00B7\-]\s*)/;
+/* The separator has to carry a space, the way nbTitleSplit insists on
+   one: "A-Skip drills" is a movement the coach named, and relettering it
+   to "D-Skip drills" on an unrelated reorder mangles their words. */
+const NB_LET = /^([A-Z])(\s+[\u00B7\-]\s*|\s*[\u00B7\-]\s+)/;
 function nbReletter(){
   const blocks = (PROG.days[PDAY] || {}).blocks || [];
   let n = 0;
@@ -6970,9 +7026,12 @@ function nbDrop(e,bi,ii){
   const [m] = src.splice(from.ii, 1);
   if(!m) return;
   /* Same block, dropping below where it came from: the splice above has
-     already shifted everything up by one. */
+     already shifted everything up by one, so a target worked out from a
+     row index is one too high. A drop on the block's empty floor is not:
+     dst.length is read after the splice and already counts correctly, and
+     taking one off it sent the row back where it started. */
   let at = (ii == null) ? dst.length : ii + (after ? 1 : 0);
-  if(from.bi === bi && from.ii < at) at--;
+  if(ii != null && from.bi === bi && from.ii < at) at--;
   dst.splice(Math.max(0, Math.min(at, dst.length)), 0, m);
   /* A MOVE BETWEEN BLOCKS CHANGES WHAT OWNS THE NUMBERS. In a straight
      block the sets live on the row; in a superset or a circuit the rounds
@@ -7001,6 +7060,16 @@ function nbDrop(e,bi,ii){
   /* both ends: the block it left names one movement fewer, the block it
      landed in names one more */
   nbRetitle(blocks[from.bi]); nbRetitle(blocks[bi]);
+  /* THE BLOCK IT LEFT WAS EMPTY AND STAYED ON SCREEN. Dragging the only
+     movement out of "C � Bench Press" left C there with nothing in it,
+     still called Bench Press, still adding its stored minutes to the day
+     and the week. Deleting the last movement removes the block; dragging
+     it out has to do the same. */
+  if(from.bi !== bi && !blocks[from.bi].items.length){
+    blocks.splice(from.bi, 1);
+    if(nbSel === from.bi) nbSel = null; else if(nbSel > from.bi) nbSel--;
+    nbReletter();
+  }
   nbOpen = null; nbSwap = null; nbSave();
 }
 

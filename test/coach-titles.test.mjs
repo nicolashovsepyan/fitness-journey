@@ -36,7 +36,7 @@ const byId = new Map(MOVES.map(m => [m.id, m]));
 const MV = id => byId.get(id) || { id, n: id };
 
 const api = new Function('MOVES', 'MV', src + `
-  return { nbAutoName, nbTitleSplit, nbPieceNames, nbNameIsList, nbRetitle };
+  return { nbAutoName, nbTitleSplit, nbPieceNames, nbNameIsList, nbRetitle, nbShortName };
 `)(MOVES, MV);
 
 let fails = 0;
@@ -138,6 +138,75 @@ console.log('\n--- the flag');
 {
   const b = { name: 'A · Push-ups', items: items(['pushup']) };
   t('no change reports false', api.nbRetitle(b), false);
+}
+
+/* ============================================================
+   WHAT THE QA RUN FOUND, AND MUST NOT FIND AGAIN.
+
+   Six of these were graded major. All six were at the edges of the rules
+   rather than in the middle of them, which is the only reason the feature
+   shipped looking sound: the common path works, and the uncommon paths
+   were where a coach's words got overwritten or a block went missing.
+   ============================================================ */
+
+console.log('\n--- a lone gym word is a heading, not a list of one');
+for(const name of ['Hold', 'Hang', 'Carry', 'Hollow', 'Grip', 'Front Lever',
+                   'B · Row', 'Push', 'Pull', 'Legs', 'Squat', 'Press', 'Abs',
+                   'Plank', 'Rows', 'Curls', 'Holds', 'Bench', 'Chest'])
+  t(`coach  ${name}`, api.nbNameIsList(name), false);
+t('and the abbreviated list it was protecting is still a list',
+  api.nbNameIsList('C · Dip + RDL + Lateral Raise'), true);
+t('a lone piece that IS the whole name is still a list',
+  api.nbNameIsList('A · Back Squat'), true);
+t('plurals and the bracket do not save it',
+  api.nbNameIsList('Push-Ups'), true);
+
+console.log('\n--- a name that is only its letter belongs to nobody');
+t('the split hands back the whole prefix', api.nbTitleSplit('A · '), ['A · ', '']);
+t('and a prefix with words after it still splits the same',
+  api.nbTitleSplit('Warm-up A · Loosen up'), ['Warm-up A · ', 'Loosen up']);
+{
+  const b = { name: 'A · ', items: items(['bulgarian_split', 'romanian_deadlift', 'goblet_squat']) };
+  api.nbRetitle(b);
+  t('"A · " fills in instead of freezing as a bare letter',
+    [b.name, b.nm || null],
+    ['A · Bulgarian Split Squat + Romanian Deadlift + 1 more', null]);
+}
+{
+  const b = { name: 'Finisher · ', items: items(['kb_swing']) };
+  api.nbRetitle(b);
+  t('so does "Finisher · "', b.name, 'Finisher · Kettlebell Swing');
+}
+{
+  const b = { name: '   ', items: items(['pushup']) };
+  api.nbRetitle(b);
+  t('and so does a field holding nothing but spaces',
+    [b.name, b.nm || null], ['Push-ups', null]);
+}
+
+console.log('\n--- the same movement twice is named once');
+t('two suitcase carries',
+  api.nbAutoName(items(['suitcase_carry', 'suitcase_carry'])), 'Suitcase Carry');
+t('and the duplicate does not inflate the count',
+  api.nbAutoName(items(['horse_stance', 'side_plank', 'side_plank'])),
+  'Horse Stance + Side Plank');
+
+console.log('\n--- the library, measured');
+{
+  const fs2 = fs, p2 = join(ROOT, 'spine', 'programs');
+  let lists = 0, kept = 0, protectedOnes = [];
+  for(const f of fs2.readdirSync(p2).filter(x => x.endsWith('.json'))){
+    const p = JSON.parse(fs2.readFileSync(join(p2, f), 'utf8'));
+    for(const d of Object.values(p.days || {}))
+      for(const b of (d.blocks || [])){
+        if(!b.name) continue;
+        if(api.nbNameIsList(b.name)) lists++;
+        else { kept++; if(!b.name.includes('+') && !/\s[·–—-]\s/.test(b.name)) protectedOnes.push(b.name); }
+      }
+  }
+  t('no one-word title in the shipped library is read as a list',
+    protectedOnes.filter(n => api.nbNameIsList(n)), []);
+  console.log(`      (${lists} titles read as generated, ${kept} left to the coach)`);
 }
 
 console.log(fails ? `\n${fails} FAILING` : '\nall green');
