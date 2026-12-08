@@ -1,6 +1,7 @@
 {
-  "version": "2026-12-07.9",
+  "version": "2026-12-07.10",
   "notes": [
+    "Coach console: a block's title keeps up with what is in the block. Partner's Day 1 was showing \"A - Push-Ups + Lat Pulldown\" over an overhead press and a lat pulldown, and four of its five station titles named a movement that was no longer there. Renaming only ever happened on a swap; adding a movement, deleting one and dragging one into another block left the title naming the old contents. A block you have not named is now titled from what is in it after every edit, a title you typed is kept for good, and emptying the name field asks for the automatic one back.",
     "Coach console: adding a movement from the ladder no longer replaces one. Every rung was wired to swap, at the slot of the last movement in the block, so \"+ Add a movement\" and then a rung destroyed that movement instead of appending. The ladder is the first thing the add dialog shows you, so this was the ordinary path, and the toast said \"Swapped in\" under a header saying \"Adding to\".",
     "Coach console: Enter in the movement picker takes the row you highlighted, or does nothing. It used to fall back to the top row, and the list is rebuilt on every keystroke, so arrowing to a movement and then typing one more letter committed a different one.",
     "Coach console: Escape closes the picker without also closing the block behind it.",

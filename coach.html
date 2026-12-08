@@ -5291,7 +5291,15 @@ function nbSetTempo(bi,ii,raw){ nbAt(bi);
   nbSave();
 }
 function nbSetBlock(bi,k,v){ nbAt(bi); const b=PROG.days[PDAY].blocks[bi];
-  b[k] = (k==='mins') ? Math.max(0,parseInt(v,10)||0) : v; nbSave(); }
+  b[k] = (k==='mins') ? Math.max(0,parseInt(v,10)||0) : v;
+  /* A NAME YOU TYPED IS YOURS. Typing one locks the block out of
+     automatic titling for good; emptying the field is how you ask for the
+     automatic title back, and it fills in on the spot. */
+  if(k === 'name'){
+    if(String(v || '').trim()) b.nm = 1;
+    else { delete b.nm; nbRetitle(b); }
+  }
+  nbSave(); }
 function nbSetCfg(bi,k,v){ nbAt(bi); const b=PROG.days[PDAY].blocks[bi];
   (b.cfg ||= {})[k] = v==='' ? null : Math.max(0,parseInt(v,10)||0); nbSave(); }
 /* ============================================================
@@ -5440,7 +5448,8 @@ function nbSetType(bi,t){ nbAt(bi); const b=PROG.days[PDAY].blocks[bi]; b.type=t
   }
   nbSel=bi; nbSave(); }
 function nbDel(bi,ii){ nbAt(bi); const b=PROG.days[PDAY].blocks[bi];
-  b.items.splice(ii,1); if(!b.items.length) PROG.days[PDAY].blocks.splice(bi,1);
+  b.items.splice(ii,1);
+  if(!b.items.length) PROG.days[PDAY].blocks.splice(bi,1); else nbRetitle(b);
   nbSel=null; nbOpen=null; nbSave(); }
 function nbAdd(id){
   if(nbSel==null || !PROG.days[PDAY].blocks[nbSel])
@@ -5448,6 +5457,7 @@ function nbAdd(id){
   nbAt(nbSel);
   const b = PROG.days[PDAY].blocks[nbSel], m = MV(id), no = nbForbidden(m);
   b.items.push({ ex:id, pres: m.meas==='hold' ? '3 × 30s' : '3 × 8', note:'' });
+  nbRetitle(b);
   nbSave();
   toast(!no ? `${m.n} → ${b.name||'block'}`
         : no.level === 'breaks' ? `${m.n} added — but it breaks: ${no.why}`
@@ -5684,26 +5694,116 @@ function nbNameRef(cur, full){
   return null;
 }
 
-/* The name this block would be given if nobody had typed one. */
+/* The name this block would be given if nobody had typed one.
+
+   Three movements at most, and only while they still fit on the line a
+   block header gives them. "Bench Squat + Reverse Fly + 45-Degree Back
+   Extension" is 52 characters and wraps into the meter; the same block
+   reads better as two names and a count. */
+const NB_NAME_MAX = 52;
+/* The database says "Assisted Dip (machine)" and "Reverse Fly
+   (chest-supported)" because it has to tell them apart from the other
+   dips and flys. A title does not: the block already says which one by
+   what is in it, and the bracket is the first thing that pushes a third
+   movement off the line. */
+const nbShortName = n => String(n || '').replace(/\s*\([^)]*\)\s*$/, '').trim();
 function nbAutoName(items){
-  const ns = (items||[]).map(it => MV(it.ex).n);
-  return ns.slice(0,3).join(' + ') + (ns.length > 3 ? ` +${ns.length-3}` : '');
+  const ns = (items||[]).map(it => nbShortName(MV(it.ex).n)).filter(Boolean);
+  if(!ns.length) return '';
+  for(let k = Math.min(3, ns.length); k >= 1; k--){
+    const left = ns.length - k;
+    const out = ns.slice(0,k).join(' + ') + (left ? ` + ${left} more` : '');
+    if(k === 1 || out.length <= NB_NAME_MAX) return out;
+  }
+}
+
+/* ============================================================
+   A TITLE THAT CANNOT GO STALE.
+
+   "A · Push-Ups + Lat Pulldown" held an overhead press and a lat
+   pulldown. The push-up had been swapped out weeks earlier and the title
+   went on naming it, in the one place the client reads before he starts.
+   Four of the five titles on that day named a movement that was no longer
+   in the block.
+
+   Renaming on a swap was already handled. What was not: adding a
+   movement, deleting one, and dragging one into another block. Those are
+   the three edits a day actually gets, and none of them touched the name.
+
+   So the title is a derived field now. A block the coach has named keeps
+   that name for ever - `nm` records that somebody typed it - and every
+   other block is titled from what is in it, after every edit.
+
+   WHICH OF THE TWO AN OLD BLOCK IS, nobody wrote down, because the flag
+   did not exist until now. It is decided once, on evidence, the first
+   time the block is edited: a title whose pieces all name movements is a
+   list the builder would have generated, and a title with a word no
+   movement name uses is a coach's. "Loosen up", "Full Body Circuit" and
+   "Core" keep their names because loosen, circuit and core appear in no
+   movement in the database. "Bench Squat + Cable Row" does not, because
+   both pieces do - and that is exactly the title that was lying. */
+const nbTWords = s => String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ')
+  .trim().split(' ').filter(Boolean).map(w => w.replace(/s$/,''));
+let NB_TVOCAB = null;
+function nbTVocab(){
+  if(!NB_TVOCAB) NB_TVOCAB = MOVES.map(m => new Set(nbTWords(m.n)));
+  return NB_TVOCAB;
+}
+/* "Cable Row" is not what the database calls the seated cable row, and a
+   coach writing a title will always shorten. So a piece names a movement
+   when every word it uses is in that movement's name, plurals aside. */
+function nbPieceNames(piece){
+  const w = nbTWords(piece);
+  if(!w.length) return false;
+  if(/^\d+( more)?$/.test(String(piece).trim())) return true;
+  return nbTVocab().some(set => w.every(x => set.has(x)));
+}
+/* "A · " and "Warm-up A · " are the block's place in the day and
+   survive any retitling. The split is at the last separator that has
+   spaces around it, so the hyphen inside "Warm-up" is not one. */
+function nbTitleSplit(name){
+  const s = String(name || '');
+  let cut = 0;
+  const re = /\s[\u00B7\u2013\u2014-]\s/g;
+  let m;
+  while((m = re.exec(s))) cut = m.index + m[0].length;
+  return cut > 0 && cut < s.length ? [s.slice(0, cut), s.slice(cut)] : ['', s];
+}
+function nbNameIsList(name){
+  const rest = nbTitleSplit(name)[1].trim();
+  if(!rest) return false;
+  const parts = rest.split('+').map(x => x.trim()).filter(Boolean);
+  return parts.length > 0 && parts.every(nbPieceNames);
+}
+/* Returns true if it changed the name. Safe to call after any edit. */
+function nbRetitle(b){
+  if(!b || b.nm || !(b.items||[]).length) return false;
+  const cur = String(b.name || '');
+  if(cur && !nbNameIsList(cur)){ b.nm = 1; return false; }
+  const next = nbTitleSplit(cur)[0] + nbAutoName(b.items);
+  if(next === cur) return false;
+  b.name = next;
+  return true;
+}
+function nbRetitleAt(bi){
+  const b = ((PROG.days[PDAY] || {}).blocks || [])[bi];
+  return nbRetitle(b);
 }
 function nbSwapTo(bi,ii,id){
   nbAt(bi);
   const b = PROG.days[PDAY].blocks[bi];
   const oldName = MV(b.items[ii].ex).n, newName = MV(id).n;
   const cur = String(b.name || '');
-  /* "A · " or "B - " is the BLOCK'S letter and survives any rename */
-  const pre = (cur.match(/^([A-Z]\s*[\u00B7\-]\s*)/) || [])[1] || '';
-  const wasAuto = !!cur && cur === pre + nbAutoName(b.items);
 
   b.items[ii].ex = id;
 
-  let renamed = false;
-  const ref = cur ? nbNameRef(cur, oldName) : null;
-  if(ref){ b.name = cur.replace(ref, newName); renamed = true; }
-  else if(wasAuto){ b.name = pre + nbAutoName(b.items); renamed = true; }
+  /* An automatic title rebuilds itself. A coach's title keeps its own
+     words, and only the movement it names by name is replaced. */
+  let renamed = nbRetitle(b);
+  if(!renamed && cur){
+    const ref = nbNameRef(cur, oldName);
+    if(ref){ b.name = cur.replace(ref, newName); renamed = true; }
+  }
 
   nbSwap = null; nbPickReset(); nbOpen = bi + ':' + ii; nbSave();
   toast(`Swapped in ${newName}${renamed ? ` \u2014 block is now "${b.name}"` : ''}`);
@@ -6511,6 +6611,7 @@ function nbSheetAddTo(id){
     pr.sets = first.sets; pr.told = true;
     b.items[b.items.length-1].pres = nbFmt(pr);
   }
+  nbRetitle(b);
   const no = nbForbidden(m);
   nbAdding = false; nbSwap = null; nbPickReset();
   nbSheet = { bi, ii:b.items.length - 1 };
@@ -6742,6 +6843,9 @@ function nbDrop(e,bi,ii){
     }
     if(!rowOwned(was) && rowOwned(now) && m.rest == null) m.rest = blocks[from.bi].cfg?.rest ?? null;
   }
+  /* both ends: the block it left names one movement fewer, the block it
+     landed in names one more */
+  nbRetitle(blocks[from.bi]); nbRetitle(blocks[bi]);
   nbOpen = null; nbSwap = null; nbSave();
 }
 
@@ -7975,8 +8079,10 @@ function moveBlock(i,dir){ const b=PROG.days[PDAY].blocks, j=i+dir;
   if(j<0||j>=b.length) return; [b[i],b[j]]=[b[j],b[i]]; S.program=PROG; save(1); drawProgram(); }
 function addItem(bi){ const first=Object.keys(CAT)[0]||'';
   (PROG.days[PDAY].blocks[bi].items ||= []).push({ex:first,pres:'',note:''});
+  nbRetitleAt(bi);
   S.program=PROG; save(1); drawProgram(); }
 function delItem(bi,ii){ PROG.days[PDAY].blocks[bi].items.splice(ii,1);
+  nbRetitleAt(bi);
   S.program=PROG; save(1); drawProgram(); }
 
 function drawDock(){
