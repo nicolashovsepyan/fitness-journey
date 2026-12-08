@@ -7245,6 +7245,17 @@ function nbSheetDrop(e, ii){
   if(from < at) at--;
   if(from === at) return;
   nbAt(bi);
+  /* AND THE ROW HAS TO HAND ITS REST BACK ON THE WAY OUT. nbDrop calls
+     nbRunRestOut before it lifts the row; this called nbRunRestIn after
+     and nothing before, and nbRunRestIn gives up the moment the run it is
+     repairing already has a rest on its last row (`its[r.z].rest != null`)
+     - which is exactly the case here. Measured on the live build, the same
+     drag through the two doors: nbDrop left rests [-, -, 45, 60] and 10
+     min, the sheet left [60, -, 45, -] and 11 min, with that 60 sitting in
+     the MIDDLE of a run where nothing reads it. One reorder, two answers,
+     and the one minute was the clock charging its default for a rest the
+     coach had written. */
+  nbRunRestOut(PROG.days[PDAY].blocks[bi], from);
   const [moved] = its.splice(from, 1);
   its.splice(Math.max(0, Math.min(at, its.length)), 0, moved);
   nbRegroup(its, moved);                     /* the group it lands in decides */

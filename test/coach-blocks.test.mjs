@@ -488,5 +488,54 @@ console.log('\n--- a movement joins the group it lands in, inside one block too'
   }
 }
 
+/* ------------------------------------------------------------------
+   AND THE SAME REORDER THROUGH THE TWO DOORS HAS TO GIVE ONE ANSWER.
+   nbDrop hands a departing row's rest back before it lifts it; the sheet
+   lifted the row and then asked nbRunRestIn to sort it out, and
+   nbRunRestIn gives up when the run it is repairing already carries a
+   rest on its last row - which is the case every time the row lands in
+   a run that has one. Measured on the live build: [-, -, 45, 60] and 10
+   min through nbDrop, [60, -, 45, -] and 11 min through the sheet, with
+   that 60 in the MIDDLE of a run where nothing reads it.
+   ------------------------------------------------------------------ */
+console.log('\n--- one reorder, one answer, whichever door it came through');
+{
+  const two = () => day([{ role:'Work', name:'A', type:'Sets', cfg:{}, items: [
+    { ex:'pushup',   pres:'3 x 8', sg:1 },
+    { ex:'dip',      pres:'3 x 8', sg:1, rest:45 },
+    { ex:'burpee',   pres:'3 x 8', sg:2 },
+    { ex:'kb_swing', pres:'3 x 8', sg:2, rest:60 },
+  ] }]);
+  const rests = b => b.items.map(i => i.rest ?? null);
+
+  api.set(two());
+  api.drag({ bi: 0, ii: 3 });
+  api.nbDrop(evt(), 0, 0);
+  const viaDrop = { sg: api.day()[0].items.map(i => i.sg ?? null), rest: rests(api.day()[0]) };
+
+  api.set(two());
+  api.sheetDrop(0, 3, 0, false);
+  const viaSheet = { sg: api.day()[0].items.map(i => i.sg ?? null), rest: rests(api.day()[0]) };
+
+  t('the sheet groups the rows the way the day list does', viaSheet.sg, viaDrop.sg);
+  t('and places the rest the way the day list does',       viaSheet.rest, viaDrop.rest);
+  t('the row that moved carries no rest of its own any more', viaSheet.rest[0], null);
+  t('the run it joined keeps the rest already written on it',
+    api.nbRestOf(api.day()[0].items[2], api.day()[0]), 45);
+  t('and the run it left did not lose the number it was given',
+    viaSheet.rest.filter(r => r != null).sort((a,b)=>a-b), [45, 60]);
+
+  /* a row leaving a run of two, through the sheet, hands its rest back */
+  api.set(day([{ role:'Work', name:'A', type:'Sets', cfg:{}, items: [
+    { ex:'pushup', pres:'3 x 8', sg:1 },
+    { ex:'dip',    pres:'3 x 8', sg:1, rest:45 },
+    { ex:'burpee', pres:'3 x 8' },
+  ] }]));
+  api.sheetDrop(0, 1, 2, true);
+  t('a row dragged out of a pair in the sheet leaves its rest behind',
+    api.day()[0].items.map(i => [i.ex, i.rest ?? null]),
+    [['pushup', 45], ['burpee', null], ['dip', null]]);
+}
+
 console.log(fails ? `\n${fails} FAILING` : '\nall green');
 process.exit(fails ? 1 : 0);
