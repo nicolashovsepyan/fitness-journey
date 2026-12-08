@@ -55,6 +55,60 @@ export function cloudAdapter() {
 /** Who we are to the server, without asking it. Null when signed out. */
 export function cloudUserId() { return cloud()?.userId ?? null; }
 
+/** IS THE DATABASE THERE AT ALL.
+ *
+ *  Every function in this file was written to fail calmly, and they all
+ *  do - but the console decided whether a client was reachable from the
+ *  SHAPE OF THEIR ID, which is a fact about this computer, and then said
+ *  "their app is linked" with total confidence. When the project behind
+ *  the url stopped existing, that sentence stayed on screen and the only
+ *  sign of trouble was a toast at the end of a failed send, phrased as
+ *  though the send were the problem.
+ *
+ *  This is the question nobody was asking. One request, no session
+ *  needed, cached for the life of the page, and it separates the three
+ *  answers that matter:
+ *
+ *    ok           - the project answered. Publishing can work.
+ *    gone         - the host could not be reached at all. A deleted or
+ *                   renamed Supabase project resolves to nothing, and no
+ *                   amount of retrying changes that; neither does being
+ *                   offline, which looks identical from here and is also
+ *                   worth saying out loud.
+ *    refused      - it answered and said no. Configured, reachable, and
+ *                   something about the key or the policies is wrong.
+ *
+ *  The anon key alone reads nothing (supabase/03-verify-rls.sql proves
+ *  it), so a 401 here is the expected shape of "up", not a failure. */
+let _ping = null;
+export function cloudPingCached() { return _ping; }
+export async function cloudPing({ timeout = 7000, fresh = false } = {}) {
+  if (!backendConfigured()) return { ok: false, reason: 'no backend configured', unset: true };
+  if (_ping && !fresh) return _ping;
+  const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+  const bell = ctl ? setTimeout(() => ctl.abort(), timeout) : null;
+  try {
+    const r = await fetch(BACKEND.url + '/rest/v1/', {
+      method: 'GET',
+      headers: { apikey: BACKEND.anonKey },
+      signal: ctl ? ctl.signal : undefined,
+      cache: 'no-store',
+    });
+    /* ANY answer means the project is there. 200, 401, 404 - all of them
+       are the server talking. */
+    return (_ping = { ok: true, status: r.status });
+  } catch (e) {
+    const aborted = e && (e.name === 'AbortError' || /abort/i.test(e.message || ''));
+    return (_ping = { ok: false, gone: true, timedOut: !!aborted,
+      host: String(BACKEND.url).replace(/^https?:\/\//, ''),
+      reason: aborted
+        ? 'the database did not answer in time'
+        : 'the database could not be reached' });
+  } finally {
+    if (bell) clearTimeout(bell);
+  }
+}
+
 /** Sign in if we are not already, the way the survey does: no email, no
  *  password, a real id from the first second. See docs/BACKEND.md for
  *  why this and not a magic link. */

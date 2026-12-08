@@ -869,6 +869,27 @@ button.nbwsport:hover{ border-style:solid; border-color:var(--gold); color:var(-
 /* the shape of the work, on a folded block: circuit, EMOM, how many rounds */
 .nbfold .nbshape{ display:block; font:600 10px ui-monospace,monospace; letter-spacing:.04em;
   color:var(--ink3); padding-left:0; margin-top:2px; }
+/* ROUNDS, THE JOIN, THE REST. Three chips, not one grey sentence. The
+   shape chip wears the block's role colour because the shape IS what the
+   role means; the other two are quiet, because they are numbers you read
+   rather than things you notice. */
+.nbrib{ display:flex; flex-wrap:wrap; align-items:center; gap:4px; margin-top:3px }
+.nbrib b{ font:650 10px ui-monospace,monospace; letter-spacing:.03em; cursor:default;
+  padding:2px 6px; border-radius:5px; white-space:nowrap;
+  color:var(--ink2); background:var(--sunk); border:1px solid var(--line2) }
+.nbrib b.rshape{ text-transform:uppercase; letter-spacing:.07em; color:var(--rc);
+  border-color:color-mix(in srgb, var(--rc) 45%, transparent);
+  background:color-mix(in srgb, var(--rc) 14%, transparent) }
+.nbrib b.rrounds{ color:var(--ink); border-color:var(--line2) }
+.nbrib b.rrest{ color:var(--ink3) }
+/* WATCH IT FROM THE DAY. Same disc as the picker's, smaller, and it only
+   appears when the database has a clip - an empty circle on every row
+   would be a list of what is missing rather than a list of the workout. */
+.nbfoldvid{ flex:none; width:19px; height:19px; border-radius:50%; cursor:pointer;
+  border:1px solid var(--line2); background:var(--sunk); color:var(--ink3);
+  font-size:8px; line-height:1; display:grid; place-items:center; padding:0 }
+.nbfoldvid:hover{ color:var(--accent); border-color:var(--accent); background:var(--accent-soft) }
+.nbfoldlist li .nbfoldvid{ width:19px; height:19px }
 .nbctl{ display:flex; align-items:center; gap:6px; }
 .nbtype{ appearance:none; cursor:pointer; border:1px solid var(--line2); border-radius:6px;
          font:600 10px ui-monospace,monospace; letter-spacing:.05em; text-transform:uppercase;
@@ -1076,7 +1097,14 @@ button.nbnum.jump:hover{ opacity:1; border-color:var(--accent); color:var(--acce
                 flex-direction:column; gap:10px; align-items:center }
 #nbzoom img{ max-width:100%; max-height:76vh; object-fit:contain;
              background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px }
-#nbzoom figcaption{ font:650 15px inherit; color:var(--ink) }
+#nbzoom figcaption{ font:650 15px inherit; color:var(--ink);
+  display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; justify-content:center }
+/* OUT TO THE SOURCE. The embed answers "is this the movement"; whose
+   channel it came from is the other half of approving a clip, and that
+   is on YouTube and nowhere else. */
+.nbytout{ font:600 11px ui-monospace,monospace; letter-spacing:.04em; color:var(--ink3);
+  text-decoration:none; border:1px solid var(--line2); border-radius:6px; padding:3px 9px }
+.nbytout:hover{ color:var(--accent); border-color:var(--accent) }
 .nbwatch{ float:right; font:600 9px ui-monospace,monospace; letter-spacing:.08em;
           text-transform:uppercase; color:var(--accent); text-decoration:none;
           border:1px solid var(--accent); border-radius:5px; padding:3px 6px }
@@ -1263,6 +1291,14 @@ button.nbnum.jump:hover{ opacity:1; border-color:var(--accent); color:var(--acce
   .nbmline{ flex-wrap:wrap }
   .nbmnm{ flex:1 1 100%; order:-1 }
   .nbmfields{ flex:1 1 100%; gap:10px }
+  /* ON A PHONE THE NAME TAKES THE WHOLE ROW, so the three chips under it
+     have somewhere to sit side by side. Sharing the row with the meter
+     and the minutes left them about 140px and they stacked one per line,
+     which turned a one-line banner into a four-line one - and the point
+     of the banner is that a day is a list you scan. */
+  .nbfold .nbnw{ flex:1 1 100%; order:-1 }
+  .nbrib{ flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none }
+  .nbrib::-webkit-scrollbar{ display:none }
 }
 .nbgrpbar .nbrq{ margin:0 2px 0 4px }
 .nbmrow + .nbgrpbar{ margin-top:4px }
@@ -3023,6 +3059,12 @@ function sendToApp(quiet){
     if(typeof window.fjPublishProgram !== 'function'){
       return toast('Saved here. No connection to the app right now, so use Send it');
     }
+    /* THE DATABASE BEING GONE IS NOT A FAILED SEND, and telling somebody
+       their send failed when the project behind the url does not exist
+       sends them looking at the program. */
+    if(nbCloudUp() === false)
+      return toast('Saved here. ' + (nbCloudWhy() || 'The database is unreachable')
+        + ', so nothing can reach a phone by itself - use the link under Send it');
     const r = await window.fjPublishProgram({ clientId: CLIENT_ID, program: PROG, released: S.released || null, clientName: A.name || null });
     if(r && r.ok) return toast(quiet ? 'Live in ' + who + "'s app" : (PROG.name || 'The program') + ' is live in ' + who + "'s app");
     if(r && r.unlinked) return toast(who + ' is not linked to the app (no survey from their phone). Use Send it');
@@ -4601,6 +4643,15 @@ function nbRestFromNote(it){
   const m = String(it.note||'').match(/(\d+)\s*s(?:ec)?\s*rest|rest\s*(\d+)/i);
   return m ? +(m[1]||m[2]) : null;
 }
+/* "superset B2" at the front of a note: which run, and where in it. The
+   letter is allowed to be missing, because "superset 1 / superset 2" is
+   how some of them are written. */
+function nbProseJoin(it){
+  const m = String(it.note || '')
+    .match(/^\s*(superset|tri-?set|circuit)\s*([A-Za-z])?\s*(\d+)\b/i);
+  return m ? { kind: m[1].toLowerCase().replace('-', ''),
+               tag: (m[2] || '').toUpperCase(), n: +m[3] } : null;
+}
 function nbRestOf(it, b){
   return it.rest != null ? it.rest : nbRestFromNote(it);
 }
@@ -4656,6 +4707,43 @@ function nbNormalise(days){
       }
       for(const it of (b.items || []))
         if(it.rest == null){ const r = nbRestFromNote(it); if(r != null) it.rest = r; }
+
+      /* A SUPERSET WRITTEN IN THE NOTES IS STILL A SUPERSET.
+
+         Seven blocks across five shipped templates say "superset B1" and
+         "superset B2" in the row notes and carry no `sg` at all. So they
+         were three straight sets of the dip, a rest, then three straight
+         sets of the row - which is not the block, and is not what the
+         block is NAMED either. It cost the day real minutes (a rest after
+         every set of both, instead of one rest after each round) and it
+         is exactly the lie the ribbon now prints in 10px uppercase on
+         every line of the week.
+
+         Same rule as nbRestFromNote one loop above: the coach wrote it
+         down, in the only place the old editor gave them, and reading it
+         is not guessing. Narrow on purpose - consecutive rows, the same
+         keyword, the same letter, and the numbers running 1, 2, 3 - and
+         it never fires on a block that carries a join already, because an
+         explicit `sg` is the coach saying it with the control.
+
+         Deterministic, so normalising twice gives the same document and
+         progDirty keeps working: the ids below are positions, and the
+         sweep at the end of this function renumbers them all anyway. */
+      if(!(b.items || []).some(it => it.sg != null)){
+        const its = b.items || [];
+        for(let i = 0; i < its.length; ){
+          const a = nbProseJoin(its[i]);
+          if(!a){ i++; continue; }
+          let j = i + 1;
+          while(j < its.length){
+            const z = nbProseJoin(its[j]);
+            if(!z || z.kind !== a.kind || z.tag !== a.tag || z.n !== a.n + (j - i)) break;
+            j++;
+          }
+          if(j - i > 1) for(let k = i; k < j; k++) its[k].sg = i + 1;
+          i = j;
+        }
+      }
     }
   /* GROUP IDS ARE POSITIONS, NOT TIMESTAMPS. They used to be
      `Date.now() % 100000 + Math.random()*997`, which meant normalising the
@@ -5529,6 +5617,87 @@ function nbShape(b){
     }
   }
 }
+
+/* ROUNDS, THE JOIN AND THE REST, ON THE LINE YOU ACTUALLY READ.
+
+   The ribbon said "superset \u00B7 3 rounds" in 10px monospace in the dimmest
+   ink in the system, tucked under the name, and said nothing at all about
+   the rest - which is the number that decides whether a superset is
+   strength or conditioning. Three things a coach scans a day for, and two
+   of them were missing from the one line that is always on screen.
+
+   So: chips. What shape the block is, how many times through, and how
+   long you stand there between them. Each one read off the block, so none
+   of them can disagree with what the block does.
+
+   HONEST WHEN THE BLOCK IS NOT UNIFORM. A Sets block holds one group per
+   join, and two groups can carry different rounds and different rest. A
+   single number would be a lie about the other group, so a spread prints
+   as a spread. And a block whose rows never stated a count prints no
+   rounds chip at all rather than inventing the 1 that nbParse defaults
+   to - the same rule nbFmt follows, for the same reason. */
+function nbSpread(xs){
+  const got = xs.filter(x => x != null);
+  if(!got.length) return null;
+  const lo = Math.min(...got), hi = Math.max(...got);
+  return lo === hi ? String(lo) : lo + '-' + hi;
+}
+function nbRibbon(b){
+  const g = k => nbCfg(b, k);
+  const its = b.items || [];
+  const out = [];
+  const add = (cls, txt, tip) => { if(txt) out.push({ cls, txt, tip: tip || '' }); };
+  /* A TYPE THE CONSOLE DOES NOT KNOW IS NOT A CLOCK.
+
+     Three blocks in the shipped library carry types that predate the
+     mode list: two "Tempo" and one "Rest-pause". NB_SPEC has no entry
+     for either, so nbModeName falls back to Sets and the switch below
+     matches nothing - the ribbon printed the word "Sets" and then no
+     rounds and no rest at all, over blocks whose rows carry both. An
+     unrecognised mode is read the way Sets is read, because its rows
+     are shaped the way Sets rows are shaped. */
+  const type = NB_SPEC[b.type] ? b.type : 'Sets';
+  if(type !== 'Sets'){
+    /* every other mode is a clock, and the clock IS the shape */
+    add('shape', nbModeName(type), (NB_SPEC[type] || NB_SPEC.Sets).blurb);
+    switch(type){
+      case 'EMOM':    add('rounds', g('mins') + ' min', 'How long it runs');
+                      add('rest', 'every ' + g('interval') + 's',
+                          'One movement on the top of each interval; the rest is whatever is left of it'); break;
+      case 'AMRAP':   add('rounds', 'as many rounds', 'However many you get through');
+                      add('rest', g('cap') + ' min cap', 'The clock stops there'); break;
+      case 'Tabata':  add('rounds', g('rounds') + ' rounds', 'Times through');
+                      add('rest', g('work') + 's on, ' + g('off') + 's off', 'The whole protocol'); break;
+      case 'Ladder':  add('rounds', g('rounds') + ' rungs', 'Climbing +' + g('step') + ' each time');
+                      if(g('interval')) add('rest', 'every ' + g('interval') + 's', 'One rung per interval'); break;
+      case 'DeathBy': add('rounds', '+' + g('step') + ' each round', 'Until somebody fails');
+                      add('rest', 'every ' + g('interval') + 's', 'One round per interval'); break;
+      case 'VO2':     add('rounds', g('rounds') + ' rounds', 'Times through');
+                      add('rest', g('hard') + ' min hard, ' + g('easy') + ' easy', 'The interval'); break;
+      case 'Goal':    if(g('cap')) add('rest', g('cap') + ' min cap', 'The clock stops there'); break;
+    }
+    return out;
+  }
+  const gs = nbGroups(b);
+  const big = gs.length ? Math.max(...gs.map(x => x.idx.length)) : 0;
+  const pair = big >= 2;
+  add('shape', big >= 3 ? 'Circuit' : big === 2 ? 'Superset' : its.length ? 'Straight sets' : null,
+      big >= 3 ? big + ' movements back to back, then the rest'
+    : big === 2 ? 'Two movements back to back, then the rest'
+    : 'One movement at a time, rest after every set');
+  const word = pair ? 'round' : 'set';
+  const rounds = nbSpread(gs.map(grp => {
+    const told = grp.idx.map(i => its[i]).filter(it => nbParse(it.pres).told);
+    return told.length ? Math.max(...told.map(it => nbParse(it.pres).sets || 1)) : null;
+  }));
+  add('rounds', rounds ? rounds + ' ' + word + (rounds === '1' ? '' : 's') : null,
+      'How many times through' + (pair ? ' the ' + (big === 2 ? 'pair' : 'group') : ''));
+  const rest = nbSpread(gs.map(grp => nbRestOf(its[grp.idx[grp.idx.length - 1]], b)));
+  add('rest', its.length ? (rest ? rest + 's rest' : 'rest not set') : null,
+      rest ? 'Taken after each ' + word + ', not between the movements inside it'
+           : 'Nothing written on the rows, so the clock assumes ' + (NB_REST[b.role] ?? 60) + 's');
+  return out;
+}
 function nbSetType(bi,t){ nbAt(bi); const b=PROG.days[PDAY].blocks[bi]; b.type=t;
   /* KEEP ONLY WHAT THIS TYPE OWNS. This filled in the new type's missing
      settings and never removed the old type's, so a block moved Superset
@@ -5703,6 +5872,20 @@ function nbAddSearch(bi, v){
   else panel.querySelector('.nbempty')?.replaceWith(nl || document.createElement('div'));
 }
 
+/* "+ ADD A MOVEMENT" WAS A DEAD BUTTON.
+
+   It called nbPickInto, which selects the block and leaves nbAddPanel to
+   be drawn - and nbAddPanel is drawn by the block editor, which has not
+   been the live view since the banner became the only view. So the one
+   button in the console that says exactly what it does did nothing you
+   could see. It opens the block's own picker now, which is the one with
+   the filter chips on it. */
+function nbAddInto(bi){
+  nbAt(bi);
+  nbSheet = { bi, ii:null };
+  nbModeOpen = false;
+  nbSheetAdd();
+}
 function nbPickInto(bi){ nbAt(bi);
   nbAddQ = '';
   nbSel = (nbSel === bi) ? null : bi;
@@ -5771,7 +5954,9 @@ function nbPlay(id, name){
     encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1" title="${esc(name)}"
     allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"
     referrerpolicy="strict-origin-when-cross-origin"></iframe>
-    <figcaption>${esc(name)}</figcaption></figure>`;
+    <figcaption>${esc(name)}<a class="nbytout" target="_blank" rel="noopener noreferrer"
+      href="https://www.youtube.com/watch?v=${encodeURIComponent(id)}"
+      onclick="event.stopPropagation()">Open on YouTube</a></figcaption></figure>`;
   el.classList.add('on');
 }
 
@@ -6915,6 +7100,23 @@ function nbSheetAddTo(id){
     b.items[b.items.length-1].pres = nbFmt(pr);
   }
   nbJoinTail(b);
+  /* THE REST BELONGS TO THE RUN, NOT TO THE ROW THAT HAPPENS TO END IT.
+
+     A joined run takes its rest off its LAST row, which is where the rest
+     is actually taken. So adding a fourth movement to a three-movement
+     circuit moved the end of the run onto a row with no rest on it, and
+     the block's 90 seconds vanished - silently, because nothing on screen
+     said what a block's rest was. The ribbon says it now, which is how
+     this was found. The set count already travels this way, one block up;
+     the rest travels with it. */
+  {
+    const its = b.items, n = its.length;
+    if(n > 1 && its[n-1].sg != null && its[n-2].sg === its[n-1].sg
+       && its[n-1].rest == null && its[n-2].rest != null){
+      its[n-1].rest = its[n-2].rest;
+      delete its[n-2].rest;
+    }
+  }
   nbRetitle(b);
   const no = nbForbidden(m);
   nbAdding = false; nbSwap = null; nbPickReset();
@@ -6978,6 +7180,11 @@ function nbSheetGrpRest(a, z, v){
 }
 
 function nbBlockKey(e, bi){
+  /* THE RIBBON IS A BUTTON NOW, and a div with an onclick is not reachable
+     by keyboard however many tabindexes it has. */
+  if(e.key === 'Enter' || e.key === ' '){
+    e.preventDefault(); return nbOpenBlockSheet(bi);
+  }
   if(!e.altKey) return;
   if(e.key === 'ArrowUp'){ e.preventDefault(); nbMoveBlock(bi, -1); }
   else if(e.key === 'ArrowDown'){ e.preventDefault(); nbMoveBlock(bi, 1); }
@@ -7266,7 +7473,32 @@ function nbCard(m, extra){
    the letters b-a-c-k - so this adds a way IN to the engine and not a
    second engine beside it. Type, tap a chip, or both; they narrow
    together. */
-const NB_AREAS = ['legs','glutes','core','chest','back','shoulders','arms','carry','conditioning'];
+/* MOBILITY LEADS, because it is not a body part and because it is the
+   drawer you open first: the warm-up is the first block of the day. Last
+   in the row it wrapped onto a second line and sat below the fold of the
+   picker, which for a chip somebody asked for by name is the same as not
+   having it. */
+const NB_AREAS = ['mobility','legs','glutes','core','chest','back','shoulders','arms','carry','conditioning'];
+/* MOBILITY IS A JOB, NOT A WORD.
+
+   He asked for a mobility tab beside the body parts, holding "all warm up
+   and mobility type of exercises". The other chips are word searches over
+   the haystack and that is enough for them, because "legs" is in what a
+   leg movement is made of. It is not enough here: the 8 movements whose
+   whole purpose is warming something up - Banded Pull-Aparts, Scapular
+   Push-Up, Scapular Pull-ups, Scorpion Reach, Inchworm, Hip Escape Taps,
+   Leg Swings, Face Pull - are filed under pull, push, core, carry and
+   lower, because that is the pattern they train. A word search finds the
+   22 in the mobility group and misses every one of those.
+
+   The database already answers it twice: `pattern: mobility`, and
+   `role` carrying joint-prep or activation. Either one is the chip. 30
+   movements, measured against the shipped catalog. */
+const nbIsMobility = m => m.g === 'mobility'
+  || (m.p || []).includes('mobility')
+  || /joint-prep|activation/.test(m.role || '');
+const NB_AREA_TIP = { mobility:
+  'Warm-up, joint prep and mobility - every movement whose job is to open something up rather than load it' };
 let nbPickArea = null, nbPickFund = false;
 /* THE WHOLE DATABASE, REACHABLE. `nbPickAll` is the one filter that
    narrows nothing: it says "stop guessing what fits this slot and show
@@ -7294,16 +7526,23 @@ function nbAlts(bi,ii){
      words or chips the question is still "what else fits this slot", so
      the pool stays the movement's own group. */
   const filtering = searching || aw.length > 0 || nbPickFund || nbPickAll;
+  /* the mobility chip is a predicate, not a word - see nbIsMobility */
+  const areaHit = nbPickArea === 'mobility'
+    ? (x => nbIsMobility(x))
+    : (x => !aw.length || nbMatch(x, aw));
   const pool = filtering
     ? MOVES.filter(x => !here.has(x.id)
         && (!searching || nbMatch(x, w))
-        && (!aw.length || nbMatch(x, aw))
+        && areaHit(x)
         && (!nbPickFund || x.f))
     : MOVES.filter(x => (m ? x.g === m.g : x.f) && !here.has(x.id));
   const pats = new Set((m && m.p) || []);
   const df = m ? m.df : null;
-  /* Whatever was asked for ranks it: typed words first, then the chip. */
-  const by = searching ? w : aw;
+  /* Whatever was asked for ranks it: typed words first, then the chip.
+     The mobility chip ranks by nothing, because its words are not what
+     selected the list - ranking the 30 by how often "mobility" appears in
+     them would put the 8 warm-up movements it exists to include last. */
+  const by = searching ? w : (nbPickArea === 'mobility' ? [] : aw);
   const rank = x => [
     nbForbidden(x) ? 1 : 0,
     by.length ? nbRel(x, by) : ((x.p || []).some(p => pats.has(p)) ? 0 : 1),
@@ -7561,7 +7800,8 @@ function nbPickerHTML(bi, ii, m){
       <button class="nbchip fund ${nbPickFund?'on':''}"
         onclick="event.stopPropagation();nbPickFilter(${bi},${ii},'fund')"
         title="Only the ${MOVES.filter(x=>x.f).length} movements the method is built on">★ Fundamentals</button>
-      ${NB_AREAS.map(x=>`<button class="nbchip ${nbPickArea===x?'on':''}"
+      ${NB_AREAS.map(x=>`<button class="nbchip ${x==='mobility'?'mob ':''}${nbPickArea===x?'on':''}"
+        ${NB_AREA_TIP[x]?`title="${esc(NB_AREA_TIP[x])}"`:''}
         onclick="event.stopPropagation();nbPickFilter(${bi},${ii},'area','${x}')">${esc(x)}</button>`).join('')}
     </div>
     ${filtering ? filterBar : nbLadder(bi,ii)}
@@ -7916,15 +8156,25 @@ function nbMiddle(){
          not protected, just folded - and "Open all" puts the whole
          workout back in one go. */
       const peek = !nbPeek.has(bi);
+      /* THE RIBBON IS THE DOOR. Nicolas: "when i click on the ribbon
+         itself it should open the edit mode automatically." It was a
+         gear in the corner - 22 pixels of target on the one row that is
+         always on screen - while the whole bar already lit up on hover
+         as though it were a button. Now it is one. The chevron, the gear
+         and the delete all stop the click, so folding is still folding
+         and nothing opens by accident. */
+      const RIB = nbRibbon(b);
+      const ribbon = RIB.length ? `<span class="nbrib">${RIB.map(c =>
+          `<b class="r${c.cls}" title="${esc(c.tip)}">${c.txt}</b>`).join('')}</span>` : '';
       h += `<div class="nbblock locked fold ${peek?'peek':''}" data-bi="${bi}" style="--rc:${RC}"
         ondragover="nbDragOver(event)" ondrop="nbDrop(event,${bi},null)">
-        <div class="nbfold" draggable="true"
-          title="Drag to reorder. Alt with the arrow keys does the same."
+        <div class="nbfold" draggable="true" role="button"
+          title="Open this block. Drag to reorder - alt with the arrow keys does the same."
+          onclick="nbOpenBlockSheet(${bi})"
           ondragstart="nbBlockDrag(event,${bi})" ondragend="nbBlockEnd()"
           onkeydown="nbBlockKey(event,${bi})" tabindex="0">
           ${stamp}
-          <span class="nbnw"><b class="nbfn">${esc(b.name||'Block')}</b>${
-            nbShape(b) ? `<small class="nbshape">${nbShape(b)}</small>` : ''}</span>
+          <span class="nbnw"><b class="nbfn">${esc(b.name||'Block')}</b>${ribbon}</span>
           ${meter}
           <span class="nbmin"><b>${nbMins(b)}</b><em>min</em></span>
           <button class="nbchevbtn" title="${peek?'Fold this block away':'Open it'}"
@@ -7936,6 +8186,12 @@ function nbMiddle(){
         </div>
         <ol class="nbfoldlist">${(b.items||[]).map((it,ii)=>{
             const m = MV(it.ex);
+            /* WATCH IT FROM THE DAY, not only from the picker. He is
+               approving clips against his own list of channels, and the
+               place he reads the week is this list - so the clip opens
+               from here, and the overlay carries the link out to YouTube
+               itself, because whose channel it is from is the thing
+               being approved. */
             return `<li class="nbfi" draggable="true"
                 ondragstart="nbDragStart(event,${bi},${ii})" ondragend="nbDragEnd()"
                 ondragover="nbDragOver(event)" ondrop="nbDrop(event,${bi},${ii})"
@@ -7944,9 +8200,12 @@ function nbMiddle(){
               <b>${esc(m.n)}${m.f?'<u class="fundtag">Fundamental</u>':''}</b>
               <em>${esc(it.pres||'')}${it.rest?` \u00B7 ${it.rest}s rest`:''}${
                    it.weight!=null?` · ${it.weight} lb`:''}</em>
+              ${m.vid ? `<button class="nbfoldvid" title="Watch ${esc(m.n)}"
+                  onclick="event.stopPropagation();nbPlay('${esc(m.vid)}','${esc(m.n)}')"
+                  aria-label="Watch ${esc(m.n)}">&#9654;</button>` : ''}
             </li>`;
           }).join('')}</ol>
-        <button class="nbaddit" onclick="event.stopPropagation();nbPickInto(${bi})">+ Add a movement</button>
+        <button class="nbaddit" onclick="event.stopPropagation();nbAddInto(${bi})">+ Add a movement</button>
         ${b.note ? `<div class="nbbnote">${esc(b.note)}</div>` : ''}
       </div>`;
       return;
@@ -9072,7 +9331,18 @@ function drawRelease2(){
      Until now that refusal arrived as a toast at the moment of release,
      after the work, phrased as a failure. The state is knowable before you
      start, so it is stated before you start. */
-  const linked = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(CLIENT_ID);
+  /* TWO SEPARATE QUESTIONS, ASKED SEPARATELY.
+
+     `linked` is about this person: do they have a database identity, which
+     is a fact about how their survey was filled in. `up` is about the
+     database itself, and it was never asked - so when the Supabase project
+     behind the url stopped existing, this panel went on saying "their app
+     is linked" and the only sign was a toast after a send that could not
+     possibly have worked. Both have to be true before anything here can
+     reach a phone, and when one of them is false the panel says WHICH. */
+  const hasId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(CLIENT_ID);
+  const up = nbCloudUp();
+  const linked = hasId && up !== false;
   const sentAt = (S.sentAt && new Date(S.sentAt)) || null;
   /* RECEIVED IS NOT THE SAME FACT AS SENT. One is about this computer,
      the other is about them, and only the second one means the work
@@ -9081,9 +9351,19 @@ function drawRelease2(){
   const got = S.sentId && NB_SEEN[CLIENT_ID] === S.sentId;
   host.innerHTML = `
     <div class="nbsend ${linked?'on':'off'}">
-      <b>${linked ? 'Their app is linked' : 'Their app is not linked'}</b>
+      <b>${linked ? (up === true ? 'Their app is linked' : 'Checking the database\u2026')
+        : up === false ? 'The database is unreachable'
+        : 'Their app is not linked'}</b>
       <small>${linked
-        ? `Releasing a day sends it straight to ${esc(A.name||'them')}. Their app takes it on the next open.`
+        ? (up === true
+            ? `Releasing a day sends it straight to ${esc(A.name||'them')}. Their app takes it on the next open.`
+            : `Asking whether the database is there. The link below works either way.`)
+        : up === false
+        ? `${esc(nbCap(nbCloudWhy()) || 'It could not be reached')}. ${esc(A.name||CLIENT_ID)} has a database
+           identity and nothing is wrong with the program - there is no server answering, so no release,
+           no notification and no receipt can happen until there is. <b>Use the link below, which needs
+           no server at all.</b> If this is not a dropped connection, the Supabase project named in
+           js/config.js is gone and a new one has to be pointed at: supabase/SETUP.md is the recipe.`
         : `${esc(A.name||CLIENT_ID)} has a local record, not a database one, so nothing here can reach a
            phone by itself. That happens when the survey was filled in anywhere other than on their own
            phone. Either have them fill it there, or use the link below, which works regardless.`}</small>
@@ -9108,8 +9388,12 @@ function drawRelease2(){
       <button class="btn" id="relCopy">Copy the link</button>
       <button class="btn" id="relOpen">Open it here</button>
     </div>
-    <p class="micro" style="margin-top:9px">Message or AirDrop it to yourself. It carries the program,
-      so it is long - that is the trade for not having a server yet.</p>`;
+    <p class="micro" style="margin-top:9px">${up === false
+      ? `<b>This is the way through right now.</b> Message or AirDrop it to ${esc(A.name||'them')} and
+         have them open it on their phone. It carries the whole program and the profile, so it provisions
+         the app from nothing and survives a reinstall. It is long - that is the trade for needing no server.`
+      : `Message or AirDrop it to yourself. It carries the program, so it is long - that is the trade for
+         not having a server yet.`}</p>`;
   /* A DELIVERY YOU CAN ASK FOR, rather than only a side effect of
      flicking a release switch. Reports what happened either way, and
      records when, so the panel can say it afterwards. */
@@ -9118,6 +9402,15 @@ function drawRelease2(){
     if(!days) return toast('There is no program to send yet');
     if(typeof window.fjPublishProgram !== 'function')
       return toast('No connection to the app right now. Use the link below.');
+    /* re-asked on the press, because a connection can come back between
+       opening the console and pressing this */
+    if(typeof window.fjCloudPing === 'function'){
+      push.disabled = true; push.textContent = 'Checking\u2026';
+      const p = await window.fjCloudPing({ fresh: true });
+      push.disabled = false; push.textContent = 'Send the program now';
+      if(!p.ok){ drawRelease2(); return toast((p.reason || 'The database is unreachable')
+        + ' - copy the link instead'); }
+    }
     push.disabled = true; push.textContent = 'Sending…';
     const r = await window.fjPublishProgram({ clientId: CLIENT_ID, program: PROG,
       released: S.released || null, clientName: A.name || null });
@@ -9347,6 +9640,24 @@ function drawWhoami(){
 }
 
 window.fjOnCloudReady = function(){ pullFromCloud(false); drawWhoami(); };
+/* the reachability answer landed - the Send panel is the only thing that
+   reads it, and it is cheap to redraw */
+window.fjOnPing = function(){
+  if(typeof drawRelease2 === 'function') drawRelease2();
+  if(typeof drawRelease === 'function') drawRelease();
+};
+/* null while the question is still out, then true or false. Everything
+   that talks about reaching the app reads this rather than guessing from
+   the shape of an id. */
+function nbCloudUp(){
+  const p = typeof window.fjCloudPingCached === 'function' ? window.fjCloudPingCached() : null;
+  return p ? !!p.ok : null;
+}
+const nbCap = x => x ? x.charAt(0).toUpperCase() + x.slice(1) : x;
+function nbCloudWhy(){
+  const p = typeof window.fjCloudPingCached === 'function' ? window.fjCloudPingCached() : null;
+  return (p && !p.ok && p.reason) ? p.reason + (p.host ? ' (' + p.host + ')' : '') : null;
+}
 
 /* And again whenever the coach comes back to the tab, because the
    common case is exactly this: the console is open on a laptop while
@@ -9456,9 +9767,12 @@ addEventListener('visibilitychange', function(){
      open whether or not there is a database behind it.
      ============================================================ -->
 <script type="module">
-  import { pullClients, cloudUserId, cloudSignIn, cloudAttachEmail, cloudSendLink, notify, publishProgram }
+  import { pullClients, cloudUserId, cloudSignIn, cloudAttachEmail, cloudSendLink, notify,
+           publishProgram, cloudPing, cloudPingCached }
     from './js/core/backend.js';
   window.fjPullClients = pullClients;
+  window.fjCloudPing = cloudPing;
+  window.fjCloudPingCached = cloudPingCached;
   window.fjPublishProgram = publishProgram;
   window.fjCloudUserId = cloudUserId;
   window.fjCloudSignIn = cloudSignIn;
@@ -9481,6 +9795,15 @@ addEventListener('visibilitychange', function(){
   /* The console is already drawn by now — see the note beside
      fjOnCloudReady. This is the handshake back. */
   if (typeof window.fjOnCloudReady === 'function') window.fjOnCloudReady();
+
+  /* ASK THE DATABASE WHETHER IT IS THERE, BEFORE ANYBODY PRESSES SEND.
+     The answer changes what the Send panel says, so the panel is redrawn
+     once it lands. Deliberately not awaited by anything: a console opens
+     whether or not there is a backend, which is the rule this whole file
+     is built on. */
+  cloudPing().then(() => {
+    if (typeof window.fjOnPing === 'function') window.fjOnPing();
+  }).catch(() => {});
 </script>
 </body>
 </html>
