@@ -70,11 +70,20 @@ export function cloudUserId() { return cloud()?.userId ?? null; }
  *  answers that matter:
  *
  *    ok           - the project answered. Publishing can work.
- *    gone         - the host could not be reached at all. A deleted or
- *                   renamed Supabase project resolves to nothing, and no
- *                   amount of retrying changes that; neither does being
- *                   offline, which looks identical from here and is also
- *                   worth saying out loud.
+ *    gone         - the host could not be reached at all, and this does
+ *                   NOT say which reason. Supabase's troubleshooting page
+ *                   for NXDOMAIN (supabase.com/kb/troubleshooting/
+ *                   nxdomain-error-connecting-to-a-supabase-project,
+ *                   last updated 2026-11-03) lists a paused project - it
+ *                   "stops serving its hostname, so connections to it
+ *                   resolve as NXDOMAIN even though the project still
+ *                   exists" - a deleted one, and a network whose own
+ *                   resolver is failing. Being offline looks identical
+ *                   from here too. So the console says the host does not
+ *                   answer and sends the coach to the dashboard; it must
+ *                   never conclude the project is gone, because acting on
+ *                   that guess destroys a database a resume would have
+ *                   brought back.
  *    unset        - there is no project in js/config.js to ask about.
  *
  *  There is deliberately no "it answered and said no" shape: the

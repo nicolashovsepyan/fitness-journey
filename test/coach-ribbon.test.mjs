@@ -232,15 +232,29 @@ const mob = MOVES.filter(nbIsMobility);
 console.log(`  (${mob.length} of ${MOVES.length} movements are in the mobility chip)`);
 ok(mob.length >= 20 && mob.length < MOVES.length / 3,
    `the chip holds a plausible slice of the catalog, not all of it or none (${mob.length} of ${MOVES.length})`);
-/* The eight that a word search would have missed, by name. If the
-   catalog changes these, this test is the place that says so. */
-const WARMUPS = ['Banded Pull-Aparts','Scapular Push-Up','Scapular Pull-ups','Scorpion Reach',
-                 'Inchworm','Hip Escape Taps','Leg Swings','Face Pull'];
+/* DERIVED, NOT LISTED. This was a hardcoded list of 8 names, and that
+   made the test RED on a clean checkout of what is committed: Hip Escape
+   Taps exists only in another session's uncommitted catalog, so the
+   committed tree has 7 of them and the test failed on somebody else's
+   work in progress. The same mistake the hardcoded `mob.length === 30`
+   was removed for, one line further down.
+
+   What has to hold is the RULE, which is tree-independent: a movement in
+   the chip but not in the mobility group is there because its `role`
+   says it prepares a joint, and every such movement is in the chip. */
 const got = new Set(mob.map(m => m.n));
-for(const n of WARMUPS)
+const outside = mob.filter(m => m.g !== 'mobility');
+console.log('  (' + outside.length + ' from outside the mobility group: '
+  + outside.map(m => m.n).join(', ') + ')');
+ok(outside.length > 0, 'the chip reaches past the mobility group at all');
+ok(outside.every(m => /joint-prep|activation/.test(m.role)),
+   'and every one it reaches is there because its role prepares a joint, not by luck');
+ok(MOVES.filter(m => /joint-prep|activation/.test(m.role)).every(m => got.has(m.n)),
+   'no movement whose role prepares a joint is left out of the chip');
+/* the ones that were on the hardcoded list and are in BOTH trees */
+for(const n of ['Banded Pull-Aparts','Scapular Push-Up','Scapular Pull-ups','Scorpion Reach',
+                'Inchworm','Leg Swings','Face Pull'])
   ok(got.has(n), `${n} is in the mobility chip though its pattern is not mobility`);
-ok(mob.filter(m => m.g !== 'mobility').length === WARMUPS.length,
-   'and those eight are the only ones from outside the mobility group');
 ok(!got.has('Back Squat') && !got.has('Bench Press'),
    'a working lift is not warm-up, however many joints it prepares');
 /* DELETED: `MOVES.filter(m => m.g === 'mobility').every(nbIsMobility)`.
@@ -342,7 +356,12 @@ ok(chip(nbNormalise(two).d1.blocks[0], 'rounds') === '3-4 rounds',
 head('over the shipped programs, the ribbon holds up');
 const LIB = join(ROOT, 'spine', 'programs');
 let blocks = 0, withRounds = 0, withRest = 0, ranges = 0, shapes = {};
-const files = fs.existsSync(LIB) ? fs.readdirSync(LIB).filter(f => f.endsWith('.json')) : [];
+/* index.json IS A MANIFEST, NOT A PROGRAM. It holds `built`, `programs`
+   and `movements` and no `days` at all, so it contributed 0 blocks while
+   being counted in the "11 program files" this used to print. Ten
+   programs, 154 blocks. */
+const files = (fs.existsSync(LIB) ? fs.readdirSync(LIB).filter(f => f.endsWith('.json')) : [])
+  .filter(f => f !== 'index.json');
 for(const f of files){
   let p; try { p = JSON.parse(fs.readFileSync(join(LIB, f), 'utf8')); } catch { continue; }
   try { nbNormalise(p.days || {}); } catch(e){ console.log('  normalise threw on ' + f + ': ' + e.message); }

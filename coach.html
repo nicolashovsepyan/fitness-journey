@@ -3032,11 +3032,14 @@ function drawInbox(){
   const box = (S.inbox||[]).filter(m=>m.unread);
   const panel=document.getElementById('inboxPanel');
   panel.style.display = box.length ? '' : 'none';
+  /* ESCAPED. Every one of these three arrives from the phone, through
+     the same record a `#fj=` link writes, so they are not ours to trust
+     any more than a program document is. */
   document.getElementById('inbox').innerHTML = box.map((m,i)=>`
     <div class="inbox-it">
-      <b>${m.title}</b>
-      <div class="ib-l">Change now</div><p>${m.now}</p>
-      <div class="ib-l">Next block</div><p>${m.next}</p>
+      <b>${esc(m.title)}</b>
+      <div class="ib-l">Change now</div><p>${esc(m.now)}</p>
+      <div class="ib-l">Next block</div><p>${esc(m.next)}</p>
       <button class="btn" data-seen="${i}">Got it</button>
     </div>`).join('');
   document.querySelectorAll('[data-seen]').forEach(b=>b.onclick=()=>{
@@ -3046,12 +3049,31 @@ function drawInbox(){
   });
 }
 
+/* A PROGRAM DOCUMENT ARRIVES BY LINK, AND THIS PANEL IS BUILT OUT OF IT.
+
+   `t` and `s` come from syncRelease, which reads `d.name` and `d.tag`
+   straight out of PROG.days - and importIntake writes PROG verbatim from
+   the base64url payload of a `#fj=` address. So a day named
+   `Day<img src=x onerror=...>` ran, with no interaction, on the open of
+   the link. This origin holds `fj.session`, which carries a live Supabase
+   access and refresh token, and every client intake in the console. That
+   is credential and client-data theft from a link somebody forwards.
+
+   `strip` was not protection either: it removes tags and leaves quotes,
+   so a name of `Legs" onfocus="..." autofocus data-z="` closed the
+   aria-label attribute and added a real handler to the switch.
+
+   The ribbon chips were escaped for exactly this reason in 2026-12-08.2
+   and the sweep stopped one panel short. Everything interpolated here is
+   escaped now, the aria-label included, and nothing in this file puts a
+   program value into markup unescaped - checked by scanning every
+   interpolation for the taint, not by reading the diff. */
 function drawRelease(){
   document.getElementById('release').innerHTML = RELEASE.map(([id,t,s])=>`
     <div class="rel">
-      <div class="tx"><b>${t}</b><small>${s}</small></div>
+      <div class="tx"><b>${esc(t)}</b><small>${esc(s)}</small></div>
       <button class="sw ${S.released[id]?'on':''}" data-rel="${id}"
-        aria-pressed="${!!S.released[id]}" aria-label="Release ${strip(t)} to ${esc(A.name||CLIENT_ID)}"></button>
+        aria-pressed="${!!S.released[id]}" aria-label="Release ${esc(strip(t))} to ${esc(A.name||CLIENT_ID)}"></button>
     </div>`).join('');
   document.querySelectorAll('[data-rel]').forEach(b=>b.onclick=()=>{
     const id=b.dataset.rel;
@@ -3630,7 +3652,7 @@ function progPickSheet(){
   const others  = savedPrograms().filter(p => !mineIds.has(p.id));
 
   const card = ({ id, title, line1, line2, tag }) => `
-    <button type="button" class="ppcard ${open === id ? 'on' : ''}" onclick="progPickChoose('${esc(id)}')">
+    <button type="button" class="ppcard ${open === id ? 'on' : ''}" onclick="progPickChoose('${nbQ(id)}')">
       ${tag ? `<em class="pptag">${esc(tag)}</em>` : ''}
       <b>${esc(title)}</b>
       <span>${esc(line1)}</span>
@@ -3669,7 +3691,7 @@ function progPickSheet(){
       <b>${esc(base)}</b>
       <span>${esc([progDays(first) + ' days', span, first.weeks ? first.weeks + ' weeks' : ''].filter(Boolean).join(' · '))}</span>
       <div class="pplevels">${ids.map(id => `
-        <button type="button" class="pplevel ${open === id ? 'on' : ''}" onclick="progPickChoose('${esc(id)}')">
+        <button type="button" class="pplevel ${open === id ? 'on' : ''}" onclick="progPickChoose('${nbQ(id)}')">
           <i>${esc(String(LIBRARY[id].level))}</i><span>${esc(progFor(LIBRARY[id]))}</span></button>`).join('')}</div>
     </div>`;
   }
@@ -4407,7 +4429,7 @@ function genOpen(floating){
   host.innerHTML = `<div class="genwrap">
     <div class="genread">
       <b>What I am working from.</b>
-      ${A.days && A.length ? `${A.days} sessions of ${A.length} minutes. ` : 'No time budget answered, so this assumes 3 by 45. '}
+      ${A.days && A.length ? `${esc(A.days)} sessions of ${esc(A.length)} minutes. ` : 'No time budget answered, so this assumes 3 by 45. '}
       Difficulty aimed at <b>${target} of 10</b>${A.tierName ? ` (${esc(A.tierName)})` : ''}.
       ${dose.why.charAt(0).toUpperCase() + dose.why.slice(1)}, so <b>${dose.reps[0]} to ${dose.reps[1]} reps</b>,
       <b>${dose.rest}s rest</b>, <b>${dose.sets} sets</b>.
@@ -4717,7 +4739,23 @@ function nbRunRestOut(b, ii){
   const r = nbRunOf(its, ii);
   if(r.n < 2 || r.z !== ii) return;
   if(its[ii].rest == null) return;
-  its[ii - 1].rest = its[ii].rest;
+  /* IT MOVES. The first version of this copied and did not delete, and
+     the comment above said "steps back onto the row that will end the run
+     INSTEAD" - instead is a move, and the code was a copy. Two rows then
+     held the same number, which is the one case nbRunRestIn refuses to
+     resolve (`held.length !== 1`), so the SECOND reorder of the same
+     block read "rest not set" over two rows that both said 45, and the
+     clock charged its default: 8 min read as 9. The same copy also let a
+     row dragged out of a circuit carry the circuit's rest into the block
+     it landed in, which is the third thing this was written to stop.
+
+     AND IT NEVER OVERWRITES. `its[ii-1].rest = ...` was unconditional, so
+     deleting the last row of pushup(30) / dip(45) / burpee(60) left
+     pushup(30) / dip(60) and dip's 45 was gone. A number the coach wrote
+     on the row that will end the run is already the right answer; the
+     departing row's rest is only needed when there is none. */
+  if(its[ii - 1].rest == null) its[ii - 1].rest = its[ii].rest;
+  delete its[ii].rest;
 }
 function nbRunRestIn(b){
   const its = (b && b.items) || [];
@@ -4917,8 +4955,15 @@ const nbDef = (type, k) => ((NB_MDEF[type] || {})[k] != null ? NB_MDEF[type][k] 
 const nbCfg = (b, k) => (b.cfg && b.cfg[k] != null) ? b.cfg[k] : nbDef(b.type, k);
 function nbBlockSec(b){
   const items = b.items || [];
-  if(b.type==='VO2') return nbCfg(b,'rounds') * (nbCfg(b,'hard') + nbCfg(b,'easy')) * 60;
+  /* NOTHING IN IT IS NO MINUTES. This test used to sit BELOW the VO2
+     branch, so an empty VO2 returned its default 4 x (4+3) minutes - 28
+     minutes of a day, over an empty list - and the same hole let a block
+     carrying a stored `mins` report that number through nbTotalSec after
+     its movements were all deleted. The ribbon was taught to print
+     nothing for an empty block in 2026-12-08.2 and the clock beside it
+     was not, so the two halves of the banner disagreed. */
   if(!items.length) return 0;
+  if(b.type==='VO2') return nbCfg(b,'rounds') * (nbCfg(b,'hard') + nbCfg(b,'easy')) * 60;
   if(b.type==='EMOM')   return nbCfg(b,'mins')*60;
   if(b.type==='AMRAP')  return nbCfg(b,'cap')*60;
   if(b.type==='Tabata') return nbCfg(b,'rounds')*items.length*(nbCfg(b,'work')+nbCfg(b,'off'));
@@ -5059,8 +5104,13 @@ const nbDerivable = b => (b.items||[]).some(it => nbParse(it.pres).told)
    the load meter divided by nbBlockSec instead — two different answers to
    "how long is this block", which is how the meter came to read 100% for
    a block whose written length was five times its derived one. */
-const nbTotalSec = b => (!nbDerivable(b) && +b.mins > 0) ? +b.mins * 60 : nbBlockSec(b);
-const nbMins = b => Math.max(1, Math.round(nbTotalSec(b)/60));
+/* An empty block has no stored duration to fall back on either, and no
+   floor of 1: 0 movements is 0 minutes, in the block, the day and the
+   week. */
+const nbEmpty = b => !((b && b.items) || []).length;
+const nbTotalSec = b => nbEmpty(b) ? 0
+  : (!nbDerivable(b) && +b.mins > 0) ? +b.mins * 60 : nbBlockSec(b);
+const nbMins = b => nbEmpty(b) ? 0 : Math.max(1, Math.round(nbTotalSec(b)/60));
 const nbDayMins = d => (d && d.blocks || []).reduce((t,b)=>t+nbMins(b),0);
 
 /* ---- search: every word against everything a movement IS ---- */
@@ -5797,7 +5847,13 @@ function nbRibbon(b){
     .map(i => nbParse(its[i].pres))
     .filter(p => p.told)
     .map(p => p.sets || 1)));
+  /* WHEN IT IS A RANGE, THE MINUTES BESIDE IT ARE THE LONGEST OF THEM.
+     nbBlockSec takes Math.max over a group's set counts, because a clock
+     has to produce one number and the longer one is the safe one to plan
+     against. The chip is the only place the disagreement is visible, so
+     the chip is where it gets said. */
   add('rounds', rounds ? rounds + ' ' + word + (rounds === '1' ? '' : 's') : null,
+      /^\d+-/.test(rounds || '') ? 'These rows disagree. The minutes beside this are the longest of them' :
       'How many times through' + (pair ? ' the ' + (big === 2 ? 'pair' : 'group') : ''));
   const rest = nbSpread(gs.map(grp => nbRestOf(its[grp.idx[grp.idx.length - 1]], b)));
   add('rest', its.length ? (rest ? rest + 's rest' : 'rest not set') : null,
@@ -7543,7 +7599,25 @@ const NB_CHANNEL = [
 
    The catalog wins where it has an answer, because that is where the
    curation is going; this is the floor underneath it. */
-const nbVid = m => (m && (m.vid || (window.FJ_VIDEOS || {})[m.id])) || null;
+/* AN ID, WHATEVER SHAPE IT ARRIVES IN.
+
+   `deep_pike_pushup` is the one movement in the shipped catalog whose
+   `video` field is filled in, and what is in it is
+   `https://www.youtube.com/embed/5rncnlcq8Bc` - a whole URL. nbPlay runs
+   its argument through encodeURIComponent to build the embed address, so
+   that became
+   `youtube-nocookie.com/embed/https%3A%2F%2Fwww.youtube.com%2Fembed%2F...`
+   and the player showed nothing. Counted honestly, the play button
+   reached 297 movements and not 298: 1 of the 298 was this. Any of the
+   four shapes YouTube hands out gets reduced to the id. */
+const nbVidId = v => {
+  const s = String(v || '').trim();
+  if(!s) return null;
+  if(!/[\/?]/.test(s)) return s;                       /* already an id */
+  const m = s.match(/(?:v=|\/embed\/|\/shorts\/|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+  return m ? m[1] : null;
+};
+const nbVid = m => (m && nbVidId(m.vid || (window.FJ_VIDEOS || {})[m.id])) || null;
 
 function nbWatch(m){
   /* A BARE YOUTUBE ID IS NOT A URL. This returned `m.vid` straight into
@@ -7822,7 +7896,7 @@ function nbLadder(bi,ii){
         ${here ? '' : `onclick="event.stopPropagation();${ladderTake(a.id)}"`}>
         ${a.art
           ? `<button class="nbaltpic sm" title="See it bigger"
-               onclick="event.stopPropagation();nbZoom('${esc(a.art)}','${esc(a.n)}')"
+               onclick="event.stopPropagation();nbZoom('${nbQ(a.art)}','${nbQ(a.n)}')"
              ><img src="${esc(a.art)}" alt="" loading="lazy" decoding="async"></button>`
           : `<span class="nbaltpic sm none" aria-hidden="true">${esc(dir)}</span>`}
         <span class="nbaltnm"><b>${esc(a.n)}</b>${a.f?'<u class="fundtag">Fundamental</u>':''}<br>
@@ -9488,6 +9562,14 @@ function drawRelease2(){
      reach a phone, and when one of them is false the panel says WHICH. */
   const hasId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(CLIENT_ID);
   const up = nbCloudUp();
+  /* NO PROJECT AT ALL IS NOT AN UNREACHABLE ONE. Caching the unset answer
+     (so the card stops saying "Checking" forever) also sent it down the
+     up === false branch, which names a host, says its DNS does not
+     resolve and tells the coach to open a Supabase dashboard - over a
+     build that has no project configured, where supabase/SETUP.md is
+     exactly what applies. */
+  const unset = !!(typeof window.fjCloudPingCached === 'function'
+    && (window.fjCloudPingCached() || {}).unset);
   const linked = hasId && up !== false;
   /* THREE STATES, THREE COLOURS. `linked` was driving the border, and
      `linked` is true while the answer is still out - so the half-second
@@ -9503,20 +9585,29 @@ function drawRelease2(){
   host.innerHTML = `
     <div class="nbsend ${tone}">
       <b>${linked ? (up === true ? 'Their app is linked' : 'Checking the database\u2026')
+        : unset ? 'No database is set up yet'
         : up === false ? 'The database is unreachable'
         : 'Their app is not linked'}</b>
       <small>${linked
         ? (up === true
             ? `Releasing a day sends it straight to ${esc(A.name||'them')}. Their app takes it on the next open.`
             : `Asking whether the database is there. The link below works either way.`)
+        : unset
+        ? `This build has no database in js/config.js, so there is nothing for a release to be sent to and
+           nothing is wrong with the program. <b>Use the link below, which needs no server at all.</b>
+           To give this console a database of its own, supabase/SETUP.md is the recipe from nothing: one
+           project, three SQL files, two keys into js/config.js.`
         : up === false
         ? `${esc(nbCap(nbCloudWhy()) || 'It could not be reached')}, and its host name does not resolve.
            ${esc(A.name||CLIENT_ID)} has a database identity and nothing is wrong with the program - there
            is no server answering, so no release, no notification and no receipt can happen until there is.
            <b>Use the link below, which needs no server at all.</b> Before anything else, open the project
-           in the Supabase dashboard: a project that is paused, or stuck after resuming, can answer this
-           way and is recoverable, and starting a new one would throw it away. Only once the dashboard
-           says it is gone does supabase/SETUP.md apply.`
+           in the Supabase dashboard and look
+           at its status. Supabase's own troubleshooting page for this error says a paused project "stops
+           serving its hostname, so connections to it resolve as NXDOMAIN even though the project still
+           exists" - so this is what a pause looks like from here, and resuming it brings everything back.
+           Starting a new project would throw that away. Only once the dashboard says the project is gone
+           does supabase/SETUP.md apply.`
         : `${esc(A.name||CLIENT_ID)} has a local record, not a database one, so nothing here can reach a
            phone by itself. That happens when the survey was filled in anywhere other than on their own
            phone. Either have them fill it there, or use the link below, which works regardless.`}</small>

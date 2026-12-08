@@ -87,6 +87,8 @@ const src = `
   ${fn('nbRunOf')}
   ${fn('nbRunRestOut')}
   ${fn('nbRunRestIn')}
+  ${fn('nbRestFromNote')}
+  ${fn('nbRestOf')}
   ${fn('nbDel')}
   ${fn('nbDrop')}
   return {
@@ -98,7 +100,8 @@ const src = `
     anchor: () => nbAnchorBi,
     toasts: () => { const t = toasts.slice(); toasts.length = 0; return t; },
     drag: (v, after) => { nbDrag = v; nbDropAfter = !!after; },
-    nbReletter, nbNewBlock, nbSetBlock, nbDel, nbDrop, nbRetitle
+    nbReletter, nbNewBlock, nbSetBlock, nbDel, nbDrop, nbRetitle,
+    nbRunOf, nbRunRestOut, nbRunRestIn, nbRestOf
   };
 `;
 const api = new Function('MOVES', 'MV', src)(MOVES, MV);
@@ -309,6 +312,93 @@ console.log('\n--- the redraw anchor follows the block it was on');
   t('removing a block in front of the destination moves the anchor down',
     [api.anchor(), api.day().map(b => b.name)],
     [1, ['A \u00b7 Dip', 'B \u00b7 Pull-Up + Bench Press']]);
+}
+
+/* ------------------------------------------------------------------
+   THE REST BELONGS TO THE RUN. This is the behaviour the 8 Dec round
+   was about and it had no assertion anywhere: the suite was green
+   while a rest was being copied instead of moved, and while two drags
+   in a row lost it altogether. Measured: 4 of the 9 assertions below go
+   red against the copy-not-move version, the second-drag case and the
+   overwrite case among them. The other 5 are the behaviour that already
+   held and that these edits must not break.
+   ------------------------------------------------------------------ */
+console.log('\n--- a run keeps its rest on the row that ends it');
+{
+  const run = (...rests) => rests.map((rest, i) => {
+    const it = { ex: ['pushup','dip','burpee'][i] || 'pushup', pres: '3 x 8', sg: 1 };
+    if(rest != null) it.rest = rest;
+    return it;
+  });
+  const restOf = b => api.nbRestOf(b.items[b.items.length - 1], b);
+
+  /* 1. the rest MOVES. A copy leaves two rows holding it, which is the
+        one case nbRunRestIn will not resolve. */
+  {
+    const b = { role:'Work', type:'Sets', cfg:{}, items: run(null, null, 45) };
+    api.nbRunRestOut(b, 2);
+    t('taking the last row out hands its rest back, and does not keep a copy',
+      b.items.map(i => i.rest ?? null), [null, 45, null]);
+  }
+
+  /* 2. two reorders of the same block. This is the case that read
+        "rest not set" over two rows that both said 45. */
+  {
+    const b = { role:'Work', type:'Sets', cfg:{}, items: run(null, null, 45) };
+    const move = (from, to) => { api.nbRunRestOut(b, from);
+      const [m] = b.items.splice(from, 1); b.items.splice(to, 0, m); api.nbRunRestIn(b); };
+    move(2, 0);
+    t('after one drag the run still knows its rest', restOf(b), 45);
+    move(2, 0);
+    t('and after a second one too, which is where it used to vanish', restOf(b), 45);
+    t('and exactly one row carries it', b.items.filter(i => i.rest != null).length, 1);
+  }
+
+  /* 3. a rest the coach wrote on the row that will end the run wins. */
+  {
+    const b = { role:'Work', type:'Sets', cfg:{}, items: run(30, 45, 60) };
+    api.nbRunRestOut(b, 2); b.items.splice(2, 1); api.nbRunRestIn(b);
+    t('deleting the last row does not overwrite a rest already written',
+      b.items.map(i => i.rest ?? null), [30, 45]);
+  }
+
+  /* 4. nbDel is wired to both helpers. */
+  {
+    api.set(day([{ role:'Work', name:'Circuit', type:'Sets', cfg:{}, items: run(null, null, 45) }]));
+    api.nbDel(0, 2);
+    const b = api.day()[0];
+    t('nbDel keeps the run its rest', [b.items.length, restOf(b)], [2, 45]);
+  }
+
+  /* 5. a row dragged OUT of a run leaves the rest behind and arrives
+        without one, so the destination does not inherit a number it
+        never had. */
+  {
+    api.set(day([
+      { role:'Work', name:'A', type:'Sets', cfg:{}, items: run(null, 45) },
+      { role:'Work', name:'B', type:'Sets', cfg:{}, items: [{ ex:'back_squat', pres:'3 x 8' }] },
+    ]));
+    api.drag({ bi: 0, ii: 1 });
+    api.nbDrop(evt(), 1, 0);
+    const [a, b] = api.day();
+    t('the run it left keeps the rest', api.nbRestOf(a.items[a.items.length-1], a), 45);
+    t('and the block it landed in inherits nothing',
+      b.items.map(i => i.rest ?? null).filter(x => x !== null), []);
+  }
+
+  /* 6. a solo row's rest is its own and travels with it. */
+  {
+    api.set(day([
+      { role:'Work', name:'A', type:'Sets', cfg:{}, items:
+        [{ ex:'pushup', pres:'3 x 8' }, { ex:'dip', pres:'3 x 8', rest:75 }] },
+      { role:'Work', name:'B', type:'Sets', cfg:{}, items: [{ ex:'back_squat', pres:'3 x 8' }] },
+    ]));
+    api.drag({ bi: 0, ii: 1 });
+    api.nbDrop(evt(), 1, 0);
+    /* dropped at index 0, so it lands in front of back_squat */
+    t('an unjoined row takes its own rest with it',
+      api.day()[1].items.map(i => i.rest ?? null), [75, null]);
+  }
 }
 
 console.log(fails ? `\n${fails} FAILING` : '\nall green');
