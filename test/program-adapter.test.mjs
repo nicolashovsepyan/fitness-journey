@@ -107,6 +107,23 @@ reads('30s right',   { sets: 1, hold: 30, side: 'right' });
 reads('30s each side',{ sets: 1, hold: 30, perSide: true });
 reads('12 left',     { sets: 1, reps: 12, side: 'left' });
 
+group('scaled to a tested max — open sets, the coach\'s number fills them');
+/* "25 Pull-Ups" and its genre: the prescription is a function of the
+   person's own max set, so there is no fixed number to count. Read as
+   untargeted (an open set the runner already knows how to play), with
+   structured fields kept so a screen shows the coach's phrasing. */
+reads('1 × max',  { sets: 1, maxEffort: true, untargeted: true });
+reads('3 × max',  { sets: 3, maxEffort: true, untargeted: true });
+reads('max',      { sets: 1, maxEffort: true, untargeted: true });
+reads('4 sets · 90/80/70/60% of max',
+  { sets: 4, untargeted: true, pctOfMax: [90, 80, 70, 60] });
+reads('EMOM · 15–25% of max per minute',
+  { sets: 1, untargeted: true, emom: true, pctOfMaxRange: [15, 25] });
+t('a max-effort set is not reported as unparsed',
+  !parsePrescription('3 × max').unparsed);
+t('a percentage-of-max set is not reported as unparsed',
+  !parsePrescription('4 sets · 90/80/70/60% of max').unparsed);
+
 group('what it still refuses to guess at');
 t('empty is unparsed',      parsePrescription('').unparsed === true);
 t('prose is unparsed',      parsePrescription('as many as you can').unparsed === true);

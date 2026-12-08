@@ -158,6 +158,16 @@ export function resolveSession(sessionId, { duration = 30, sessionIndex = 0, swa
 export function describeItem(block, it) {
   const u = it.unit;
   const target = it.repsText || it.reps;      // '10-15' beats a bare 12
+  /* SCALED TO A TESTED MAX. "1 × max", "4 sets · 90/80/70/60% of max",
+     "EMOM · 15–25% of max per minute" carry no fixed number — the person's
+     own max set does. Show the coach's own words rather than an empty count;
+     the item keeps structured fields for the day a resolver fills in reps. */
+  if (it.maxEffort || it.pctOfMax || it.pctOfMaxRange) {
+    if (it.pres) return it.pres;
+    if (it.pctOfMax) return `${it.sets || 1} × ${it.pctOfMax.join('/')}% of max`;
+    if (it.pctOfMaxRange) return `${it.pctOfMaxRange[0]}–${it.pctOfMaxRange[1]}% of max`;
+    return `${it.sets || 1} × max`;
+  }
   // superset — N rounds of the pair, rest only after the pair
   if (block.format === 'superset') {
     const tgt = it.measure === 'hold' ? `${it.hold}s` : `${target} ${u}`;

@@ -76,6 +76,7 @@ const ROLE = {
 const SEP = /\s*[·•|]\s*/;                 // middot, bullet, pipe
 const SIDE = '(?:reps?\\s*)?each\\s+(?:side|way|leg|arm)';
 const X = '\\s*[\\u00d7x*]\\s*';                     // multiplication sign, x, *
+const OF_MAX = /%\s*of\s*max/i;                      // "90/80/70/60% of max"
 
 export function parsePrescription(pres) {
   const raw = String(pres == null ? '' : pres).trim();
@@ -90,6 +91,39 @@ export function parsePrescription(pres) {
   const head = parts[0].trim();
   const cue = parts.slice(1).join(' · ').trim();
   const done = o => (cue ? { ...o, cue, raw } : { ...o, raw });
+
+  /* ---- RELATIVE TO A TESTED MAX --------------------------------------
+     Some programs do not carry a fixed number — the person's own max set
+     does. "25 Pull-Ups" is the whole genre: "that single number sets every
+     prescription." These forms used to come back unparsed, which dropped
+     them to one set of nothing. They are read now as OPEN sets (untargeted,
+     exactly like an AMRAP or an em dash — a thing the runner already knows
+     how to play), and they keep structured fields (maxEffort, pctOfMax,
+     pctOfMaxRange) so a screen can show the coach's own phrasing today and a
+     resolver can turn them into reps the day a max is on file. The grammar
+     stays closed: only the exact shapes the programs write are read. */
+
+  /* anything scaled by "% of max": "4 sets · 90/80/70/60% of max",
+     "EMOM · 15–25% of max per minute". The percentages may sit in the head
+     or the cue, so read the whole string for them. */
+  if (OF_MAX.test(raw)) {
+    const whole = `${head} ${cue}`;
+    const emom = /\bemom\b/i.test(head);
+    const setsM = head.match(/^(\d+)\s*sets?\b/i) || head.match(/^(\d+)\b/);
+    const rangeM = whole.match(/(\d+)\s*[–—-]\s*(\d+)\s*%/);           // "15–25%"
+    const listM = whole.match(/\d+(?:\s*[/,]\s*\d+)+(?=\s*%)/);        // "90/80/70/60%"
+    const o = { sets: emom ? 1 : (setsM ? +setsM[1] : 1), untargeted: true };
+    if (emom) o.emom = true;
+    if (rangeM) o.pctOfMaxRange = [+rangeM[1], +rangeM[2]];
+    else if (listM) o.pctOfMax = listM[0].split(/[/,]/).map(s => +s.trim());
+    return done(o);
+  }
+
+  /* "N × max" / "N sets max" / "max" — N max-effort sets (as many as honest
+     form allows). The tested set the whole program is built from. */
+  const nMax = head.match(new RegExp('^(\\d+)(?:' + X + '|\\s+sets?\\s+)max$', 'i'));
+  if (nMax) return done({ sets: +nMax[1], maxEffort: true, untargeted: true });
+  if (/^max$/i.test(head)) return done({ sets: 1, maxEffort: true, untargeted: true });
 
   /* sets x reps|hold, per side — the most specific form, so it goes first */
   const setsSide = head.match(new RegExp('^(\\d+)' + X + '(\\d+)\\s*(s|sec|secs)?\\s*' + SIDE + '$', 'i'));
@@ -191,6 +225,12 @@ export function adaptDay(dayId, day, catalog = {}) {
         ...(p.repsMax != null ? { repsMax: p.repsMax } : {}),
         ...(p.cue ? { cue: p.cue } : {}),
         ...(p.untargeted ? { untargeted: true } : {}),
+        /* scaled to the person's tested max — carried so the Day screen shows
+           the coach's phrasing and a resolver can turn it into reps later */
+        ...(p.maxEffort ? { maxEffort: true } : {}),
+        ...(p.pctOfMax ? { pctOfMax: p.pctOfMax } : {}),
+        ...(p.pctOfMaxRange ? { pctOfMaxRange: p.pctOfMaxRange } : {}),
+        ...(p.emom ? { emom: true } : {}),
         note: it.note || '',
         pres: p.raw,
         unparsed: !!p.unparsed,

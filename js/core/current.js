@@ -205,6 +205,16 @@ function toSession(dayId, day, fixed) {
          purpose" and "no target by accident" did not survive the trip.
          Nothing reads it yet; carrying it is what makes it possible to. */
       if (p.untargeted) o.untargeted = true;
+      /* SCALED TO A TESTED MAX. "1 × max", "4 sets · 90/80/70/60% of max",
+         "EMOM · 15–25% of max per minute" carry no fixed number — the
+         person's own max set does. The parser reads them as open sets and
+         keeps these fields; carry them so the Day screen shows the coach's
+         own phrasing (describeItem) and a resolver can fill in reps once a
+         max is on file. Dropped here, they never leave the parser. */
+      if (p.maxEffort) o.maxEffort = true;
+      if (p.pctOfMax) o.pctOfMax = p.pctOfMax;
+      if (p.pctOfMaxRange) o.pctOfMaxRange = p.pctOfMaxRange;
+      if (p.emom) o.emom = true;
       if (p.perSide) o.perSide = true;
       /* WHICH SIDE, when the coach named one. `perSide` is one set covering
          both; `side` is a row that IS the left one, with its own row for the

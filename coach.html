@@ -974,6 +974,13 @@ button.nbwsport:hover{ border-style:solid; border-color:var(--gold); color:var(-
         background:var(--sunk); border:1px solid var(--line); border-radius:6px; padding:2px 4px }
 .nbnum.rest{ border-style:dashed }
 .nbnum.off{ opacity:.4 }
+/* A MAX SET, where a number would be. The pill carries the word because
+   the word is the prescription, and tapping it asks for a target back. */
+.nbnum.maxset{ width:84px; justify-content:center }
+.nbmaxpill{ all:unset; cursor:pointer; padding:2px 7px; border-radius:11px;
+  font:700 11px ui-monospace,monospace; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--accent-on); background:var(--accent) }
+.nbmaxpill:hover{ filter:brightness(1.08) }
 /* the one off-cell you can act on: it goes to the field that owns it */
 button.nbnum.jump{ font:inherit; cursor:pointer; opacity:.5 }
 button.nbnum.jump:hover{ opacity:1; border-color:var(--accent); color:var(--accent) }
@@ -4500,8 +4507,40 @@ const NBC = g => ({ lower:'#B3651A', push:'#1D6FC7', pull:'#7B4FCB', core:'#8A6A
    nbFmt puts the tail back exactly as it came in. A range stays a range:
    the box edits its low end and the span is kept, because "make it a bit
    harder" means 10-15 becomes 11-16, not 11. */
+/* ============================================================
+   A REP TARGET IS A RANGE, AND THE RANGE GROWS WITH THE NUMBER.
+
+   Nicolas: "when i put 2,4,6,8,10 it should add a spread of 2 so 8
+   becomes 8-10. at 12 you should go 12 to 15 and then we jump to 20-25."
+
+   A single number is a lie a coach does not mean. Eight reps is eight to
+   ten: the top of the range is where the set stops being honest, and the
+   bottom is where it still counts. The span is not constant either -
+   two reps of room on a set of eight is the same decision as five on a
+   set of twenty, because what a rep is worth falls as the count rises.
+
+   So: 2-4, 4-6, 6-8, 8-10, 10-12, 12-15, 15-20, 20-25.
+
+   Seconds are left alone. A thirty-second hold is thirty seconds. */
+const NB_SPREAD = r => r <= 10 ? 2 : r <= 14 ? 3 : 5;
+/* The rungs he actually writes, for one tap each. */
+const NB_REP_RUNGS = [2, 4, 6, 8, 10, 12, 15, 20, 25, 30];
+/* What a max set costs the clock. It has no number by definition, and the
+   day still has to add up, so this is an estimate and only an estimate:
+   ten reps' worth of work. Written down here rather than hidden in the
+   arithmetic, because it is a guess. */
+const NB_MAX_REPS = 10;
+
 function nbParse(p){
   const s = String(p||'').trim();
+  /* MAX IS A TARGET, NOT A MISSING ONE. "3 \u00D7 max" is three sets of as
+     many as honest form allows - the shape "25 Pull-Ups" is built on. It
+     carries no digits, so the number grammar below cannot see it, and
+     before this it fell through to raw text: the row showed a dash, the
+     clock counted it as nothing, and a set count of three became one. */
+  const mx = s.match(/^(?:(\d+)\s*[\u00D7x*]\s*)?max$/i);
+  if(mx) return { sets: mx[1] ? +mx[1] : 1, val:null, hi:null, hold:false, mins:false,
+                  unit:'', gap:'', side:false, told:!!mx[1], tail:'', max:true, raw:s };
   const m = s.match(/^(?:(\d+)\s*[×x]\s*)?(\d+)(?:\s*[-–]\s*(\d+))?(\s*)(s|sec|secs|seconds|min|mins)?\b\s*([\s\S]*)$/i);
   if(!m) return { sets:1, val:null, hi:null, hold:false, unit:'', gap:'', side:false, told:false, tail:'', raw:s };
   const unit = (m[5] || '');
@@ -4530,6 +4569,8 @@ function nbParse(p){
    believed it. `told` already records whether anybody stated a count;
    this now respects it. */
 const nbFmt = p => {
+  if(p.max) return (p.told === false && (p.sets == null || p.sets === 1))
+    ? 'max' : `${p.sets} \u00D7 max`;
   /* Nothing numeric was ever in there - a Tabata row written "\u2014". Writing
      a number into it should produce a number, not "\u20147". */
   if(p.val == null) return p.raw || '';
@@ -4641,6 +4682,8 @@ function nbNormalise(days){
 }
 function nbWork(it){
   const m = MV(it.ex), p = nbParse(it.pres);
+  /* a max set is open by design; the day still has to add up */
+  if(p.max) return NB_MAX_REPS * (m.spr || NB_SPR);
   const per = p.hold ? p.val : p.val * (m.spr || NB_SPR);
   /* DOUBLE ONLY WHEN THE ROW SAYS THE NUMBER IS PER SIDE. A row written
      "3 x 30s left" IS one side and the other side has its own row beside
@@ -4650,6 +4693,30 @@ function nbWork(it){
      the core circuit, 2 onto the Core block, 11 onto Partner's week. */
   const perSide = /each side|per side|each way/i.test(String(it.pres || ''));
   return per * (perSide ? 2 : 1);
+}
+/* A MOVEMENT ADDED TO A SUPERSET IS PART OF THE SUPERSET.
+
+   Adding carried no group id, so a movement dropped on the end of a
+   joined block arrived outside the join: the finisher went from one
+   3-round circuit to three straight sets, silently, and the block's
+   clock grew by the rest between them. The block it lands in decides,
+   and the join toggle is still there to break it. */
+function nbJoinTail(b){
+  const its = b.items || [];
+  if(its.length < 2) return;
+  const prev = its[its.length - 2], last = its[its.length - 1];
+  if(prev && prev.sg != null && last.sg == null) last.sg = prev.sg;
+}
+/* An id no row in this day is using. Deterministic, because two of these
+   minted from the clock in the same millisecond are the same id, and
+   because normalising twice has to produce the same document. */
+function nbFreshSg(){
+  let top = 0;
+  for(const d of Object.values(PROG.days || {}))
+    for(const b of (d.blocks || []))
+      for(const it of (b.items || []))
+        if(typeof it.sg === 'number' && it.sg > top) top = it.sg;
+  return top + 1;
 }
 function nbGroups(b){
   const out = [];
@@ -5207,6 +5274,55 @@ function nbToggleCol(c){
   drawProgram();
 }
 
+/* THE ONE PLACE A REP NUMBER IS WRITTEN, so the row box and the number
+   sheet cannot disagree about what typing 8 means.
+
+   A range the coach typed himself is his: 8-20 nudged to 9 is 9-21, the
+   span intact. A range this function put there is not, so it is rebuilt
+   for the new number - which is what makes 10-12 become 12-15 instead of
+   12-14 when the target moves up a rung. */
+function nbApplyVal(p, v){
+  const next = Math.max(1, v||1);
+  if(p.hold || p.mins){
+    /* seconds: no spread, and a span the coach set moves with the value */
+    if(p.hi != null && p.val != null) p.hi = Math.max(next, p.hi + (next - p.val));
+  } else {
+    const mine = p.hi != null && p.val != null && (p.hi - p.val) === NB_SPREAD(p.val);
+    if(p.hi == null || mine) p.hi = next + NB_SPREAD(next);
+    else p.hi = Math.max(next, p.hi + (next - p.val));
+  }
+  p.val = next;
+  p.max = false;
+  /* a row that never carried a number now does, so there is no tail left
+     to preserve - "\u2014" is not a suffix to keep on the end of "8" */
+  if(p.raw && !/\d/.test(p.raw)){ p.tail = ''; p.unit = ''; p.gap = ''; p.raw = ''; }
+  return p;
+}
+/* Exactly this many, no range: the way out of the spread. */
+function nbExactVal(p){ p.hi = null; return p; }
+function nbMaxVal(p){
+  p.max = true; p.val = null; p.hi = null; p.hold = false; p.mins = false;
+  p.unit = ''; p.gap = ''; p.tail = '';
+  return p;
+}
+function nbSetExact(bi, ii){ nbAt(bi);
+  const it = PROG.days[PDAY].blocks[bi].items[ii];
+  const p = nbParse(it.pres);
+  if(p.hi == null) return;
+  it.pres = nbFmt(nbExactVal(p));
+  nbSave();
+  toast(`${MV(it.ex).n} is ${p.val} now, not a range`);
+}
+function nbSetMax(bi, ii, on){ nbAt(bi);
+  const it = PROG.days[PDAY].blocks[bi].items[ii];
+  const p = nbParse(it.pres);
+  if(on){ if(p.max) return; nbMaxVal(p); }
+  else  { if(!p.max) return; p.max = false; nbApplyVal(p, 8); }
+  it.pres = nbFmt(p);
+  nbSave();
+  toast(on ? `${MV(it.ex).n} is a max set now` : `${MV(it.ex).n} has a target again`);
+}
+
 /* ---- mutations. Every one ends at nbSave, which is S.program + save(1). ---- */
 function nbSetNum(bi,ii,f,raw){ nbAt(bi);
   const it = PROG.days[PDAY].blocks[bi].items[ii];
@@ -5221,17 +5337,7 @@ function nbSetNum(bi,ii,f,raw){ nbAt(bi);
   const p = nbParse(it.pres);
   /* typing a set count IS stating one, whatever the row said before */
   if(f==='sets'){ p.sets = Math.max(1, v||1); p.told = true; }
-  if(f==='val'){
-    const next = Math.max(1, v||1);
-    /* A RANGE MOVES AS A RANGE. 10-15 nudged up is 11-16, not 11: the
-       span is the coach's judgement about how much room the movement has,
-       and it survives a change of difficulty. */
-    if(p.hi != null && p.val != null) p.hi = Math.max(next, p.hi + (next - p.val));
-    p.val = next;
-    /* a row that never carried a number now does, so there is no tail
-       left to preserve - "—" is not a suffix to keep on the end of "8" */
-    if(p.raw && !/\d/.test(p.raw)){ p.tail = ''; p.unit = ''; p.gap = ''; p.raw = ''; }
-  }
+  if(f==='val') nbApplyVal(p, v);
   it.pres = nbFmt(p);
   if(it.plan) nbFitPlan(it);
   nbSave();
@@ -5457,6 +5563,7 @@ function nbAdd(id){
   nbAt(nbSel);
   const b = PROG.days[PDAY].blocks[nbSel], m = MV(id), no = nbForbidden(m);
   b.items.push({ ex:id, pres: m.meas==='hold' ? '3 × 30s' : '3 × 8', note:'' });
+  nbJoinTail(b);
   nbRetitle(b);
   nbSave();
   toast(!no ? `${m.n} → ${b.name||'block'}`
@@ -5593,9 +5700,9 @@ function nbToggleCard(bi,ii){ nbAt(bi); const k=bi+':'+ii;
   nbOpen = (nbOpen===k) ? null : k; if(nbOpen!==k) nbSwap=null; drawProgram(); }
 function nbToggleJoin(bi,ii){ nbAt(bi);
   const items = PROG.days[PDAY].blocks[bi].items, a=items[ii], b2=items[ii+1];
-  if(a.sg!=null && b2.sg===a.sg){ const old=a.sg, fresh=Date.now()%100000;
+  if(a.sg!=null && b2.sg===a.sg){ const old=a.sg, fresh=nbFreshSg();
     for(let k=ii+1;k<items.length && items[k].sg===old;k++) items[k].sg=fresh; }
-  else { a.sg = a.sg ?? (Date.now()%100000); b2.sg = a.sg; }
+  else { a.sg = a.sg ?? nbFreshSg(); b2.sg = a.sg; }
   nbSave();
 }
 function nbToggleLock(bi){ nbAt(bi); const b=PROG.days[PDAY].blocks[bi]; b.locked=!b.locked;
@@ -6086,7 +6193,8 @@ function nbCloseSheet(){ nbSheet = null; nbModeOpen = false; drawProgram(); }
 const NB_NUMF = {
   sets:     { label:'Sets',      unit:'sets',   lo:1,  hi:20,   step:1  },
   rounds:   { label:'Rounds',    unit:'rounds', lo:1,  hi:30,   step:1  },
-  reps:     { label:'Reps',      unit:'reps',   lo:1,  hi:999,  step:1  },
+  reps:     { label:'Reps',      unit:'reps',   lo:1,  hi:999,  step:1,
+              chips: 'reps' },
   sec:      { label:'Hold',      unit:'sec',    lo:1,  hi:600,  step:5  },
   min:      { label:'For',       unit:'min',    lo:1,  hi:120,  step:1  },
   rest:     { label:'Rest',      unit:'sec',    lo:0,  hi:600,  step:15, none:true },
@@ -6130,7 +6238,8 @@ let nbNumKey = null;                // identifies which value is open, so only t
 function nbVal(key, kind, v, opts){
   const f = NB_NUMF[kind] || NB_NUMF.reps, o = opts || {};
   const unit = o.unit != null ? o.unit : f.unit;
-  const face = (v == null || v === '') ? '–' : String(v);
+  const face = o.face != null ? o.face
+             : (v == null || v === '') ? '–' : String(v);
   /* A WEIGHT SAYS WHAT IT IS HELD IN, because 45 is a bar, a plate, or a
      dumbbell you do not own. */
   const kit = o.kit ? (NB_KIT.find(k => k[0] === o.kit) || null) : null;
@@ -6215,6 +6324,23 @@ function nbNumChips(){
   document.querySelectorAll('#nbnumhost [data-nc]').forEach(b =>
     b.classList.toggle('on', String(b.dataset.nc) === String(nbNumAt && nbNumAt.v)));
 }
+/* THE RUNGS, AS THE RANGE THEY WILL WRITE. A chip reading "8" and a row
+   that then reads "8-10" is a small lie twice over; the chip says
+   "8-10" and sends 8, so what you tap is what you get. */
+function nbNumChipRow(f, v){
+  const chips = f.chips === 'reps' ? NB_REP_RUNGS : (f.chips || []);
+  if(!chips.length) return '';
+  const label = c => f.chips === 'reps' ? `${c}-${c + NB_SPREAD(c)}` : String(c);
+  return `<div class="nbnpc">${chips.map(c =>
+    `<button data-nc="${c}" class="${String(c) === String(v) ? 'on' : ''}"
+      onclick="nbNumChip('${c}')">${esc(label(c))}</button>`).join('')}</div>`;
+}
+function nbNumExact(){
+  if(!nbNumAt || !nbNumAt.exact) return;
+  const run = nbNumAt.exact;
+  nbNumAt = null; nbNumKey = null;
+  run();
+}
 function nbNumHTML(){
   if(!nbNumAt) return '';
   const f = nbNumAt.f, v = nbNumAt.v;
@@ -6241,10 +6367,10 @@ function nbNumHTML(){
         <small>${esc(f.unit)}</small>
         <button type="button" aria-label="Less" onclick="nbNumStep(-1)">&minus;</button>
       </div>`}
-      ${f.text && (f.chips || []).length ? `<div class="nbnpc">${f.chips.map(c =>
-        `<button data-nc="${c}" class="${String(c) === String(v) ? 'on' : ''}"
-          onclick="nbNumChip('${c}')">${c}</button>`).join('')}</div>` : ''}
+      ${nbNumChipRow(f, v)}
       <button class="btn primary wide" onclick="nbNumDone()">Done</button>
+      ${nbNumAt.exact ? `<button class="nbnpfoot" onclick="nbNumExact()">Exactly ${
+        v == null ? '' : v} reps, no range</button>` : ''}
       ${f.none ? `<button class="nbnpfoot" onclick="nbNumClear()">${
         esc(nbNumAt.noneLabel || ('No ' + f.label.toLowerCase()))}</button>` : ''}
     </div></div>`;
@@ -6331,11 +6457,22 @@ function nbSheetHTML(){
           owns.indexOf('val') >= 0 ?
             nbVal(reg('val:' + ii, { kind: pr.hold ? 'sec' : pr.mins ? 'min' : 'reps', v: pr.val,
               label: m.n, apply: x => nbSheetNum('val', ii, x),
-              seg: { opts:[['reps','Reps'],['sec','Seconds']], cur: pr.hold ? 'sec' : 'reps',
-                     pick: id => ({ after: () => { if((id === 'sec') !== !!pr.hold) nbSheetUnit(ii); } }) } }),
+              /* the way out of the spread, and only while there is one */
+              exact: (pr.hi != null && !pr.hold && !pr.mins)
+                ? () => nbSheetExact(ii) : null,
+              /* MAX SITS BESIDE REPS AND SECONDS, because it is the third
+                 answer to the same question and not a special case. */
+              seg: { opts:[['reps','Reps'],['sec','Seconds'],['max','Max']],
+                     cur: pr.max ? 'max' : pr.hold ? 'sec' : 'reps',
+                     pick: id => ({ after: () => {
+                       if(id === 'max') return nbSheetMax(ii, true);
+                       if(pr.max) return nbSheetMax(ii, false);
+                       if((id === 'sec') !== !!pr.hold) nbSheetUnit(ii);
+                     } }) } }),
               pr.hold ? 'sec' : pr.mins ? 'min' : 'reps', pr.val,
-              { unit: pr.side ? '/side' : '',
-                name: type === 'Goal' ? 'Total' : pr.hold ? 'Hold' : pr.mins ? 'For' : 'Reps' }) : '',
+              { unit: pr.max ? '' : pr.side ? '/side' : '',
+                face: pr.max ? 'max' : null,
+                name: type === 'Goal' ? 'Total' : pr.max ? 'Reps' : pr.hold ? 'Hold' : pr.mins ? 'For' : 'Reps' }) : '',
           nbVal(reg('wt:' + ii, { kind:'weight', v: it.weight,
             label: m.n + ' \u00B7 weight', noneLabel:'No weight', kit: it.kit || null,
             kitSet: id => nbSheetKitAt(ii, id),
@@ -6549,6 +6686,12 @@ function nbSheetDrop(e, ii){
 function nbSheetUnit(ii){ if(!nbSheet) return; const k = nbSheet;
   const at = ii != null ? ii : k.ii; if(at == null) return;
   nbToggleUnit(k.bi, at); nbSheet = k; drawProgram(); }
+function nbSheetExact(ii){ if(!nbSheet) return; const k = nbSheet;
+  const at = ii != null ? ii : k.ii; if(at == null) return;
+  nbSetExact(k.bi, at); nbSheet = k; drawProgram(); }
+function nbSheetMax(ii, on){ if(!nbSheet) return; const k = nbSheet;
+  const at = ii != null ? ii : k.ii; if(at == null) return;
+  nbSetMax(k.bi, at, on); nbSheet = k; drawProgram(); }
 function nbSheetJoin(ii){ if(!nbSheet) return; const k = nbSheet;
   nbToggleJoin(k.bi, ii); nbSheet = k; drawProgram(); }
 function nbSheetMove(ii, dir){
@@ -6611,6 +6754,7 @@ function nbSheetAddTo(id){
     pr.sets = first.sets; pr.told = true;
     b.items[b.items.length-1].pres = nbFmt(pr);
   }
+  nbJoinTail(b);
   nbRetitle(b);
   const no = nbForbidden(m);
   nbAdding = false; nbSwap = null; nbPickReset();
@@ -6842,6 +6986,17 @@ function nbDrop(e,bi,ii){
       const p = nbParse(m.pres); p.told = false; p.sets = 1; m.pres = nbFmt(p);
     }
     if(!rowOwned(was) && rowOwned(now) && m.rest == null) m.rest = blocks[from.bi].cfg?.rest ?? null;
+  }
+  /* THE GROUP ID CAME WITH IT AND MEANT NOTHING HERE. A movement dragged
+     out of station B into station A still carried station B's group id,
+     so it sat inside station A as a group of one: a superset by eye, three
+     straight sets by the clock. It takes the group of the row above it,
+     or of the row below if it landed at the top, and otherwise none. */
+  if(from.bi !== bi){
+    const at2 = dst.indexOf(m);
+    const up = dst[at2 - 1], down = dst[at2 + 1];
+    const join = (up && up.sg != null) ? up.sg : (down && down.sg != null) ? down.sg : null;
+    if(join != null) m.sg = join; else delete m.sg;
   }
   /* both ends: the block it left names one movement fewer, the block it
      landed in names one more */
@@ -7694,13 +7849,19 @@ function nbMiddle(){
                  useful. Reps stay at one, because 8 to 9 is a real
                  decision and 8 to 13 is not. The snap on the unit switch
                  already lands on multiples of five, so the two agree. */
-              ? nbNum({a:`b${bi}i${ii}.val`, min:pr.hold?5:1, max:600, val:pr.val,
+              ? (pr.max
+                 /* A NUMBER BOX CANNOT HOLD "max". It rendered empty, which
+                    read as a prescription somebody forgot to write. */
+                 ? `<span class="nbnum maxset" title="As many as honest form allows - tap for a target instead">
+                      <button class="nbmaxpill" onclick="event.stopPropagation();nbSetMax(${bi},${ii},false)"
+                        >max</button><em>reps</em></span>`
+                 : nbNum({a:`b${bi}i${ii}.val`, min:pr.hold?5:1, max:600, val:pr.val,
                        ...(pr.hold ? {step:5} : {}),
                        unit:`<button class="nbunit" title="${pr.hold?'Counted in reps instead':'Held for time instead'}"
                               onclick="event.stopPropagation();nbToggleUnit(${bi},${ii})"
                               >${pr.mins?'min':pr.hold?'sec':'reps'}</button>${pr.side?'/side':''}`,
                        title:pr.hold?'seconds':'reps',
-                       on:`nbSetNum(${bi},${ii},'val',this.value)`})
+                       on:`nbSetNum(${bi},${ii},'val',this.value)`}))
               /* A TABATA'S ROW HAS NO NUMBER OF ITS OWN. The clock decides:
                  twenty seconds on, ten off, and the movement fills them.
                  This box rendered regardless of the block type, so a row
