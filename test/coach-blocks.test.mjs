@@ -82,6 +82,11 @@ const src = `
   ${fn('nbReletter')}
   ${fn('nbNewBlock')}
   ${fn('nbSetBlock')}
+  /* nbDel and nbDrop now keep a run's rest on the row that ends it, so
+     the two helpers that do it have to come along. */
+  ${fn('nbRunOf')}
+  ${fn('nbRunRestOut')}
+  ${fn('nbRunRestIn')}
   ${fn('nbDel')}
   ${fn('nbDrop')}
   return {

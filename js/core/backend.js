@@ -75,15 +75,24 @@ export function cloudUserId() { return cloud()?.userId ?? null; }
  *                   amount of retrying changes that; neither does being
  *                   offline, which looks identical from here and is also
  *                   worth saying out loud.
- *    refused      - it answered and said no. Configured, reachable, and
- *                   something about the key or the policies is wrong.
+ *    unset        - there is no project in js/config.js to ask about.
  *
- *  The anon key alone reads nothing (supabase/03-verify-rls.sql proves
- *  it), so a 401 here is the expected shape of "up", not a failure. */
+ *  There is deliberately no "it answered and said no" shape: the
+ *  anon key alone reads nothing (supabase/03-verify-rls.sql proves it),
+ *  so a 401 here is the expected shape of "up". Any status at all means
+ *  the project is there, which is the only thing this is asked. */
 let _ping = null;
 export function cloudPingCached() { return _ping; }
 export async function cloudPing({ timeout = 7000, fresh = false } = {}) {
-  if (!backendConfigured()) return { ok: false, reason: 'no backend configured', unset: true };
+  /* CACHED LIKE EVERY OTHER ANSWER. cloudPingCached() is what the
+     console reads to decide whether anything can reach a phone, and
+     this branch was the one shape that returned without storing - so on
+     a build with no backend in js/config.js the cache stayed null, which
+     the console reads as "still asking". The Send card sat on
+     "Checking the database..." with the positive styling and a live Send
+     button, forever, over a url that does not exist. */
+  if (!backendConfigured())
+    return (_ping = { ok: false, reason: 'no backend configured', unset: true });
   if (_ping && !fresh) return _ping;
   const ctl = typeof AbortController === 'function' ? new AbortController() : null;
   const bell = ctl ? setTimeout(() => ctl.abort(), timeout) : null;

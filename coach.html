@@ -770,7 +770,11 @@ button.nbwsport:hover{ border-style:solid; border-color:var(--gold); color:var(-
 .nbblock{ background:var(--tint); border:1px solid var(--line);
           border-left:3px solid var(--rc); border-radius:9px; margin-bottom:10px; overflow:hidden; }
 .nbblock.sel{ border-color:var(--rc); box-shadow:0 0 0 2px color-mix(in srgb, var(--rc) 30%, transparent); }
-.nbblock.locked{ opacity:.85 } .nbblock.locked .nbaddit{ display:none }
+/* THE FOLD VIEW IS ALSO `locked`, and this rule hid its Add button. So
+   yesterday's fix repaired the wiring behind a button that has
+   display:none in the only view the console draws. :not(.fold) keeps the
+   rule doing what it was written for, on the editor that no longer runs. */
+.nbblock.locked{ opacity:.85 } .nbblock.locked:not(.fold) .nbaddit{ display:none }
 
 /* WHERE AM I IN THIS SESSION. One segment per block, filled for the ones
    behind you, lit for this one, empty ahead. No numbers, no slash, no box
@@ -2985,6 +2989,28 @@ function startNextBlock(){
    before initialization" and took the whole console down at load. A
    declaration hoists, which is what this position needs. */
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+/* A NAME INSIDE A JS STRING INSIDE AN HTML ATTRIBUTE IS TWO ESCAPES, AND
+   WE WERE ONLY DOING ONE.
+
+   `onclick="nbPlay('${esc(m.n)}')"` looks safe and is not. esc turns the
+   apostrophe into &#39;, the HTML parser decodes it back to ' before the
+   JS is ever parsed, and the string ends there:
+
+     nbPlay('7XheaZERvBQ','World's Greatest Stretch')
+                                 ^ SyntaxError
+
+   Three movements in the database have one - World's Greatest Stretch,
+   Devil's Press, Farmer's Carry (no straps) - and on all three the play
+   button threw instead of playing. Worse: the handler never reached its
+   event.stopPropagation(), so the click fell through to the row and
+   opened the edit sheet, which reads as the button doing the wrong thing
+   rather than as the button being broken.
+
+   Escape for JS FIRST, then for HTML. `\'` HTML-escapes to `\&#39;`,
+   which the parser hands back to JS as `\'`, which is what a quote inside
+   a single-quoted string has to look like. */
+const nbQ = s => esc(String(s==null?'':s)
+  .replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/[\r\n\u2028\u2029]+/g, ' '));
 const strip=h=>String(h).replace(/<[^>]*>/g,'');
 
 /* ============================================================
@@ -3063,7 +3089,7 @@ function sendToApp(quiet){
        their send failed when the project behind the url does not exist
        sends them looking at the program. */
     if(nbCloudUp() === false)
-      return toast('Saved here. ' + (nbCloudWhy() || 'The database is unreachable')
+      return toast('Saved here. ' + (nbCap(nbCloudWhy()) || 'The database is unreachable')
         + ', so nothing can reach a phone by itself - use the link under Send it');
     const r = await window.fjPublishProgram({ clientId: CLIENT_ID, program: PROG, released: S.released || null, clientName: A.name || null });
     if(r && r.ok) return toast(quiet ? 'Live in ' + who + "'s app" : (PROG.name || 'The program') + ' is live in ' + who + "'s app");
@@ -4652,6 +4678,62 @@ function nbProseJoin(it){
   return m ? { kind: m[1].toLowerCase().replace('-', ''),
                tag: (m[2] || '').toUpperCase(), n: +m[3] } : null;
 }
+/* THE REST BELONGS TO THE RUN, NOT TO THE ROW THAT HAPPENS TO END IT.
+
+   nbRestOf reads the LAST row of a joined run, because that is where the
+   rest is taken. Every structural edit can change which row that is, and
+   until now only adding knew it:
+
+     reorder  - drag the row carrying the rest to the top of its own
+                circuit and the block reads "rest not set", while the
+                tooltip says "nothing written on the rows". 45 seconds
+                were written. The clock then charged the block its 90
+                second default instead: 543s became 633s.
+     delete   - remove the last movement of a run and the run's rest goes
+                with it.
+     drag out - the source run loses its rest and the destination inherits
+                a number it never had.
+
+   Two helpers, called around the edits. OUT is before a row leaves:
+   if it ends a run of more than one and carries the rest, the rest steps
+   back onto the row that will end the run instead. IN is after any
+   structural change: if a run's last row has no rest and exactly one row
+   inside the run does, that one moves to the end, which is reorder.
+
+   Deliberately conservative. Two rows inside a run both carrying a rest
+   is a contradiction nobody can resolve from here, so IN leaves it alone
+   and the ribbon goes on reading the last row. */
+function nbRunOf(items, ii){
+  const sg = items[ii] && items[ii].sg;
+  if(sg == null) return { a:ii, z:ii, n:1 };
+  let a = ii, z = ii;
+  while(a > 0 && items[a-1].sg === sg) a--;
+  while(z < items.length - 1 && items[z+1].sg === sg) z++;
+  return { a, z, n: z - a + 1 };
+}
+function nbRunRestOut(b, ii){
+  const its = (b && b.items) || [];
+  if(!its[ii]) return;
+  const r = nbRunOf(its, ii);
+  if(r.n < 2 || r.z !== ii) return;
+  if(its[ii].rest == null) return;
+  its[ii - 1].rest = its[ii].rest;
+}
+function nbRunRestIn(b){
+  const its = (b && b.items) || [];
+  const seen = new Set();
+  for(let i = 0; i < its.length; i++){
+    if(its[i].sg == null || seen.has(its[i].sg)) continue;
+    seen.add(its[i].sg);
+    const r = nbRunOf(its, i);
+    if(r.n < 2 || its[r.z].rest != null) continue;
+    const held = [];
+    for(let k = r.a; k < r.z; k++) if(its[k].rest != null) held.push(k);
+    if(held.length !== 1) continue;
+    its[r.z].rest = its[held[0]].rest;
+    delete its[held[0]].rest;
+  }
+}
 function nbRestOf(it, b){
   return it.rest != null ? it.rest : nbRestFromNote(it);
 }
@@ -4710,14 +4792,17 @@ function nbNormalise(days){
 
       /* A SUPERSET WRITTEN IN THE NOTES IS STILL A SUPERSET.
 
-         Seven blocks across five shipped templates say "superset B1" and
-         "superset B2" in the row notes and carry no `sg` at all. So they
-         were three straight sets of the dip, a rest, then three straight
-         sets of the row - which is not the block, and is not what the
-         block is NAMED either. It cost the day real minutes (a rest after
-         every set of both, instead of one rest after each round) and it
-         is exactly the lie the ribbon now prints in 10px uppercase on
-         every line of the week.
+         Seven blocks across four shipped templates say "superset B1" and
+         "superset B2" in the row notes. Four of the seven also carry
+         `type: "Superset"`, which the branch above already turns into a
+         join, so they ran correctly all along; the three in
+         `fundamentals.json` carry no type and no `sg` from any source,
+         and those three were running as three straight sets of the dip, a
+         rest, then three straight sets of the row - which is not the
+         block, and is not what the block is NAMED either. It cost each of
+         them 156 seconds of rest that is not taken, and it is exactly the
+         lie the ribbon now prints in 10px uppercase on every line of the
+         week.
 
          Same rule as nbRestFromNote one loop above: the coach wrote it
          down, in the only place the old editor gave them, and reading it
@@ -5656,6 +5741,12 @@ function nbRibbon(b){
      rounds and no rest at all, over blocks whose rows carry both. An
      unrecognised mode is read the way Sets is read, because its rows
      are shaped the way Sets rows are shaped. */
+  /* NOTHING TO SAY ABOUT A BLOCK WITH NOTHING IN IT. A fresh EMOM carries
+     the default 12 minutes and a 60 second interval in its cfg, so the
+     banner read "EMOM - 12 min - every 60s" beside a minute count of 1
+     over an empty list. The Sets path already prints nothing when there
+     are no rows; the clock path has to do the same. */
+  if(!its.length) return out;
   const type = NB_SPEC[b.type] ? b.type : 'Sets';
   if(type !== 'Sets'){
     /* every other mode is a clock, and the clock IS the shape */
@@ -5681,15 +5772,31 @@ function nbRibbon(b){
   const gs = nbGroups(b);
   const big = gs.length ? Math.max(...gs.map(x => x.idx.length)) : 0;
   const pair = big >= 2;
-  add('shape', big >= 3 ? 'Circuit' : big === 2 ? 'Superset' : its.length ? 'Straight sets' : null,
-      big >= 3 ? big + ' movements back to back, then the rest'
+  /* THE WORD THE COACH WROTE SURVIVES. Reading an unknown mode as sets
+     is right - its rows are shaped like sets rows - but printing
+     "Straight sets" over a block whose type is "Tempo" replaces his word
+     with ours and asserts something he did not write. Two blocks in the
+     library are Tempo and one is Rest-pause; they now say so, and the
+     rounds and the rest behind them still come from the rows. */
+  const raw = (b.type && !NB_SPEC[b.type]) ? String(b.type) : null;
+  const join = big >= 3 ? 'Circuit' : big === 2 ? 'Superset' : 'Straight sets';
+  add('shape', raw ? raw + (big >= 2 ? ' ' + join.toLowerCase() : '') : join,
+      raw ? 'The console does not know this mode, so it reads the rows the way it reads sets'
+    : big >= 3 ? big + ' movements back to back, then the rest'
     : big === 2 ? 'Two movements back to back, then the rest'
     : 'One movement at a time, rest after every set');
   const word = pair ? 'round' : 'set';
-  const rounds = nbSpread(gs.map(grp => {
-    const told = grp.idx.map(i => its[i]).filter(it => nbParse(it.pres).told);
-    return told.length ? Math.max(...told.map(it => nbParse(it.pres).sets || 1)) : null;
-  }));
+  /* EVERY TOLD COUNT, NOT THE BIGGEST ONE PER RUN. Taking the max inside
+     a group threw away a disagreement that matters: a superset written
+     3x8 over 5x6 is not 5 rounds of anything, and the banner said
+     "5 rounds". A flat spread over all the rows that state a count reads
+     "3-5 rounds", which is the truth and visibly wrong, so it gets
+     fixed instead of trusted. Groups that agree print one number exactly
+     as before. */
+  const rounds = nbSpread(gs.flatMap(grp => grp.idx
+    .map(i => nbParse(its[i].pres))
+    .filter(p => p.told)
+    .map(p => p.sets || 1)));
   add('rounds', rounds ? rounds + ' ' + word + (rounds === '1' ? '' : 's') : null,
       'How many times through' + (pair ? ' the ' + (big === 2 ? 'pair' : 'group') : ''));
   const rest = nbSpread(gs.map(grp => nbRestOf(its[grp.idx[grp.idx.length - 1]], b)));
@@ -5735,7 +5842,9 @@ function nbSetType(bi,t){ nbAt(bi); const b=PROG.days[PDAY].blocks[bi]; b.type=t
   }
   nbSel=bi; nbSave(); }
 function nbDel(bi,ii){ nbAt(bi); const b=PROG.days[PDAY].blocks[bi];
+  nbRunRestOut(b, ii);               /* the run keeps its rest - see above */
   b.items.splice(ii,1);
+  nbRunRestIn(b);
   /* Removing the last movement removes the block, and a day that has lost
      its A has to be relettered - otherwise it reads B, C. "Delete this
      block" already did this; taking the same block apart one movement at
@@ -6834,14 +6943,14 @@ function nbSheetHTML(){
               ondragstart="nbSheetDragStart(event,${ii})" ondragend="nbSheetDragEnd()">&#8942;&#8942;</span>
         ${m.art
           ? `<button class="nbrowpic" title="See it bigger"
-               onclick="event.stopPropagation();nbZoom('${esc(m.art)}','${esc(m.n)}')"
+               onclick="event.stopPropagation();nbZoom('${nbQ(m.art)}','${nbQ(m.n)}')"
              ><img src="${esc(m.art)}" alt="" loading="lazy" decoding="async"></button>`
           : `<span class="nbrowpic none" style="--c:${NBC(m.g)}" aria-hidden="true"></span>`}
         <button class="nbmnm" title="Change this movement"
                 onclick="event.stopPropagation();nbSheetSwap(${ii})"
           >${esc(m.n)}${m.f?'<u class="fundtag">F</u>':''}</button>
-        ${m.vid ? `<button class="nbaltvid" title="Watch it"
-            onclick="event.stopPropagation();nbPlay('${esc(m.vid)}','${esc(m.n)}')">&#9654;</button>` : ''}
+        ${nbVid(m) ? `<button class="nbaltvid" title="Watch it"
+            onclick="event.stopPropagation();nbPlay('${nbQ(nbVid(m))}','${nbQ(m.n)}')">&#9654;</button>` : ''}
         <span class="nbmfields">${fields}</span>
         <button class="nbmmore" title="Remove it from the block"
                 onclick="event.stopPropagation();nbSheetFocus(${on?'null':ii})">${on?'▴':'⋯'}</button>
@@ -7021,6 +7130,7 @@ function nbSheetDrop(e, ii){
   nbAt(bi);
   const [moved] = its.splice(from, 1);
   its.splice(Math.max(0, Math.min(at, its.length)), 0, moved);
+  nbRunRestIn(PROG.days[PDAY].blocks[bi]);   /* the run keeps its rest */
   /* The automatic title names the first movements in order, so a reorder
      changes it. Reordering in the day's list retitled and reordering in
      this sheet did not, which gave one action two answers. */
@@ -7109,14 +7219,7 @@ function nbSheetAddTo(id){
      said what a block's rest was. The ribbon says it now, which is how
      this was found. The set count already travels this way, one block up;
      the rest travels with it. */
-  {
-    const its = b.items, n = its.length;
-    if(n > 1 && its[n-1].sg != null && its[n-2].sg === its[n-1].sg
-       && its[n-1].rest == null && its[n-2].rest != null){
-      its[n-1].rest = its[n-2].rest;
-      delete its[n-2].rest;
-    }
-  }
+  nbRunRestIn(b);
   nbRetitle(b);
   const no = nbForbidden(m);
   nbAdding = false; nbSwap = null; nbPickReset();
@@ -7181,8 +7284,15 @@ function nbSheetGrpRest(a, z, v){
 
 function nbBlockKey(e, bi){
   /* THE RIBBON IS A BUTTON NOW, and a div with an onclick is not reachable
-     by keyboard however many tabindexes it has. */
-  if(e.key === 'Enter' || e.key === ' '){
+     by keyboard however many tabindexes it has.
+
+     ONLY WHEN THE RIBBON ITSELF HAS THE KEY. keydown bubbles, and the
+     chevron, the gear and the delete are children of it - so this
+     swallowed Enter on all three and preventDefault stopped their own
+     activation as well. A keyboard-only coach could not fold a block,
+     open its settings or delete it; every key opened the sheet. */
+  if((e.key === 'Enter' || e.key === ' ') && !(e.target && e.target.closest
+     && e.target.closest('button'))){
     e.preventDefault(); return nbOpenBlockSheet(bi);
   }
   if(!e.altKey) return;
@@ -7337,6 +7447,7 @@ function nbDrop(e,bi,ii){
   if(!blocks[from.bi] || !blocks[bi]) return;
   nbAt(bi);
   const src = blocks[from.bi].items, dst = (blocks[bi].items ||= []);
+  nbRunRestOut(blocks[from.bi], from.ii);    /* the run it leaves keeps its rest */
   const [m] = src.splice(from.ii, 1);
   if(!m) return;
   /* Same block, dropping below where it came from: the splice above has
@@ -7371,6 +7482,7 @@ function nbDrop(e,bi,ii){
     const join = (up && up.sg != null) ? up.sg : (down && down.sg != null) ? down.sg : null;
     if(join != null) m.sg = join; else delete m.sg;
   }
+  nbRunRestIn(blocks[from.bi]); nbRunRestIn(blocks[bi]);
   /* both ends: the block it left names one movement fewer, the block it
      landed in names one more */
   nbRetitle(blocks[from.bi]); nbRetitle(blocks[bi]);
@@ -7414,8 +7526,31 @@ const NB_CHANNEL = [
   [m => m.g === 'mobility',                                        'Strength Side'],
   [m => m.mod === 'bodyweight' || /ring|dip|pull-?up|chin-?up|push-?up/i.test(m.n), 'Calisthenic Movement'],
 ];
+/* THE CLIPS WERE NEVER IN THE CATALOG.
+
+   `spine/catalog.json` carries a `video` field and on the build this
+   console is serving, exactly ONE of its 322 movements has one filled
+   in. The other 307 clips live where they have always lived, in
+   `js/data/exercise-videos.js`, which is committed, live, and read by
+   the app's own demo button - and which this file had never heard of.
+
+   So the play button added today would have appeared on one movement in
+   the whole database, and the measurement that said otherwise was taken
+   against a catalog sitting uncommitted in the working tree, belonging
+   to another chat. Asking the second file closes it: 298 of the 322
+   movements the site actually serves, 93%, with no change to any file
+   this chat does not own.
+
+   The catalog wins where it has an answer, because that is where the
+   curation is going; this is the floor underneath it. */
+const nbVid = m => (m && (m.vid || (window.FJ_VIDEOS || {})[m.id])) || null;
+
 function nbWatch(m){
-  if(m.vid) return m.vid;
+  /* A BARE YOUTUBE ID IS NOT A URL. This returned `m.vid` straight into
+     an href, so "Watch" pointed at a relative path that does not exist.
+     Invisible until now only because one movement had a clip. */
+  const v = nbVid(m);
+  if(v) return 'https://www.youtube.com/watch?v=' + encodeURIComponent(v);
   const hit = NB_CHANNEL.find(([test]) => { try { return test(m); } catch(e){ return false; } });
   const who = hit ? hit[1] : 'Jeff Nippard';
   return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(`${who} ${m.n}`);
@@ -7427,13 +7562,13 @@ function nbCard(m, extra){
      the whole point of having drawn it is to be able to check the shape */
   const pic = m.art
     ? `<div class="nbpic zoom" title="Click to see it bigger"
-         onclick="event.stopPropagation();nbZoom('${esc(m.art)}','${esc(m.n)}')"><img src="${m.art}" alt=""></div>`
+         onclick="event.stopPropagation();nbZoom('${nbQ(m.art)}','${nbQ(m.n)}')"><img src="${esc(m.art)}" alt=""></div>`
     : `<div class="nbpic none" style="--c:${NBC(m.g)}"><span>${(m.p||[])[0]||m.g}</span></div>`;
   return `<div class="nbcard" style="--c:${NBC(m.g)}" onclick="event.stopPropagation()">${pic}
     <div><h4>${esc(m.n)}${m.f?' ★':''}
       <a class="nbwatch" href="${esc(nbWatch(m))}" target="_blank" rel="noopener"
-         onclick="event.stopPropagation()" title="${m.vid ? 'The demo for this movement' : 'Search the coaches you follow'}"
-         >${m.vid ? 'Watch' : 'Find it'} \u2197</a></h4>
+         onclick="event.stopPropagation()" title="${nbVid(m) ? 'The demo for this movement' : 'Search the coaches you follow'}"
+         >${nbVid(m) ? 'Watch' : 'Find it'} \u2197</a></h4>
       <div class="nbchips"><i class="g">${m.g}</i>
         ${(m.p||[]).map(x=>`<i>${esc(x)}</i>`).join('')}
         ${(m.mus||[]).slice(0,4).map(x=>`<i class="mus">${esc(x)}</i>`).join('')}
@@ -7482,18 +7617,26 @@ const NB_AREAS = ['mobility','legs','glutes','core','chest','back','shoulders','
 /* MOBILITY IS A JOB, NOT A WORD.
 
    He asked for a mobility tab beside the body parts, holding "all warm up
-   and mobility type of exercises". The other chips are word searches over
-   the haystack and that is enough for them, because "legs" is in what a
-   leg movement is made of. It is not enough here: the 8 movements whose
-   whole purpose is warming something up - Banded Pull-Aparts, Scapular
-   Push-Up, Scapular Pull-ups, Scorpion Reach, Inchworm, Hip Escape Taps,
-   Leg Swings, Face Pull - are filed under pull, push, core, carry and
-   lower, because that is the pattern they train. A word search finds the
-   22 in the mobility group and misses every one of those.
+   and mobility type of exercises". The movements whose whole purpose is
+   warming something up - Banded Pull-Aparts, Scapular Push-Up, Scapular
+   Pull-ups, Scorpion Reach, Inchworm, Leg Swings, Face Pull - are filed
+   under pull, push, core, carry and lower, because that is the pattern
+   they train, so "in the mobility group" is not the question to ask.
 
-   The database already answers it twice: `pattern: mobility`, and
-   `role` carrying joint-prep or activation. Either one is the chip. 30
-   movements, measured against the shipped catalog. */
+   CORRECTION, and it matters because it was the stated reason for this
+   function: the first version of this comment claimed a word search found
+   22 of the 30 and missed those seven. That was asserted, not measured,
+   and it is false. `NB_SYN.mobility` is ['mobility','joint-prep'] and
+   nbHay includes `role`, so the word search returns the identical set -
+   26 of 26 on the shipped catalog, 30 of 30 on the working tree. Measured
+   both ways, 0 difference either direction.
+
+   The predicate stays, for a smaller and honest reason: it reads the two
+   fields the database actually uses - `pattern: mobility`, and a `role`
+   carrying joint-prep or activation - instead of depending on a synonym
+   entry three hundred lines away that nothing protects. Deleting one
+   string from NB_SYN would silently cost the chip seven movements, and
+   nothing would fail. That is the argument. It is not a coverage win. */
 const nbIsMobility = m => m.g === 'mobility'
   || (m.p || []).includes('mobility')
   || /joint-prep|activation/.test(m.role || '');
@@ -7596,15 +7739,15 @@ function nbAltsHTML(bi,ii,given){
     onclick="event.stopPropagation();${take(a.id)}">
     ${a.art
       ? `<button class="nbaltpic" title="See it bigger"
-           onclick="event.stopPropagation();nbZoom('${esc(a.art)}','${esc(a.n)}')"
+           onclick="event.stopPropagation();nbZoom('${nbQ(a.art)}','${nbQ(a.n)}')"
          ><img src="${esc(a.art)}" alt="" loading="lazy" decoding="async"></button>`
       : `<span class="nbaltpic none" aria-hidden="true">${esc(a.n.charAt(0))}</span>`}
     <span class="nbaltnm"><b>${esc(a.n)}</b>${a.f?'<u class="fundtag">Fundamental</u>':''}<br>
       <small>${esc(nbFlagWhy(a) || [a.g,(a.mus||[]).slice(0,2).join('/'),a.mod,
         a.df != null ? 'level ' + a.df : 'level not set'].filter(Boolean).join(' · '))}</small>
     </span>
-    ${a.vid ? `<button class="nbaltvid" title="Watch it"
-        onclick="event.stopPropagation();nbPlay('${esc(a.vid)}','${esc(a.n)}')">&#9654;</button>` : ''}
+    ${nbVid(a) ? `<button class="nbaltvid" title="Watch it"
+        onclick="event.stopPropagation();nbPlay('${nbQ(nbVid(a))}','${nbQ(a.n)}')">&#9654;</button>` : ''}
     <span class="go">${a.id===here?'in use':nbAdding?'add':'use'}</span></div>`).join('');
 }
 /* THE WHOLE LADDER, NOT THE TWO RUNGS EITHER SIDE.
@@ -7684,8 +7827,8 @@ function nbLadder(bi,ii){
           : `<span class="nbaltpic sm none" aria-hidden="true">${esc(dir)}</span>`}
         <span class="nbaltnm"><b>${esc(a.n)}</b>${a.f?'<u class="fundtag">Fundamental</u>':''}<br>
         <small>${lab}${a.df!=null?` · level ${a.df}`:''}${nbFlagWhy(a)?' · '+esc(nbFlagWhy(a)):''}</small></span>
-        ${a.vid ? `<button class="nbaltvid" title="Watch it"
-            onclick="event.stopPropagation();nbPlay('${esc(a.vid)}','${esc(a.n)}')">&#9654;</button>` : ''}
+        ${nbVid(a) ? `<button class="nbaltvid" title="Watch it"
+            onclick="event.stopPropagation();nbPlay('${nbQ(nbVid(a))}','${nbQ(a.n)}')">&#9654;</button>` : ''}
         ${here ? `<span class="go in">${nbAdding ? 'in this block' : 'in the slot'}</span>`
                : `<span class="go">${nbAdding ? 'add' : 'use'}</span>`}</div>`;
     }).join('')}</div>`;
@@ -7800,7 +7943,7 @@ function nbPickerHTML(bi, ii, m){
       <button class="nbchip fund ${nbPickFund?'on':''}"
         onclick="event.stopPropagation();nbPickFilter(${bi},${ii},'fund')"
         title="Only the ${MOVES.filter(x=>x.f).length} movements the method is built on">★ Fundamentals</button>
-      ${NB_AREAS.map(x=>`<button class="nbchip ${x==='mobility'?'mob ':''}${nbPickArea===x?'on':''}"
+      ${NB_AREAS.map(x=>`<button class="nbchip ${nbPickArea===x?'on':''}"
         ${NB_AREA_TIP[x]?`title="${esc(NB_AREA_TIP[x])}"`:''}
         onclick="event.stopPropagation();nbPickFilter(${bi},${ii},'area','${x}')">${esc(x)}</button>`).join('')}
     </div>
@@ -8164,8 +8307,11 @@ function nbMiddle(){
          and the delete all stop the click, so folding is still folding
          and nothing opens by accident. */
       const RIB = nbRibbon(b);
+      /* ESCAPED. Every chip after the first interpolates nbCfg straight
+         out of the program document, and a program document arrives by
+         link. A cfg value of `<img src=x onerror=...>` ran. */
       const ribbon = RIB.length ? `<span class="nbrib">${RIB.map(c =>
-          `<b class="r${c.cls}" title="${esc(c.tip)}">${c.txt}</b>`).join('')}</span>` : '';
+          `<b class="r${esc(c.cls)}" title="${esc(c.tip)}">${esc(c.txt)}</b>`).join('')}</span>` : '';
       h += `<div class="nbblock locked fold ${peek?'peek':''}" data-bi="${bi}" style="--rc:${RC}"
         ondragover="nbDragOver(event)" ondrop="nbDrop(event,${bi},null)">
         <div class="nbfold" draggable="true" role="button"
@@ -8200,8 +8346,8 @@ function nbMiddle(){
               <b>${esc(m.n)}${m.f?'<u class="fundtag">Fundamental</u>':''}</b>
               <em>${esc(it.pres||'')}${it.rest?` \u00B7 ${it.rest}s rest`:''}${
                    it.weight!=null?` · ${it.weight} lb`:''}</em>
-              ${m.vid ? `<button class="nbfoldvid" title="Watch ${esc(m.n)}"
-                  onclick="event.stopPropagation();nbPlay('${esc(m.vid)}','${esc(m.n)}')"
+              ${nbVid(m) ? `<button class="nbfoldvid" title="Watch ${esc(m.n)}"
+                  onclick="event.stopPropagation();nbPlay('${nbQ(nbVid(m))}','${nbQ(m.n)}')"
                   aria-label="Watch ${esc(m.n)}">&#9654;</button>` : ''}
             </li>`;
           }).join('')}</ol>
@@ -9343,6 +9489,11 @@ function drawRelease2(){
   const hasId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(CLIENT_ID);
   const up = nbCloudUp();
   const linked = hasId && up !== false;
+  /* THREE STATES, THREE COLOURS. `linked` was driving the border, and
+     `linked` is true while the answer is still out - so the half-second
+     that says "Checking the database..." was painted in the accent
+     colour that means it worked. Waiting gets the neutral border. */
+  const tone = !linked ? 'off' : up === true ? 'on' : '';
   const sentAt = (S.sentAt && new Date(S.sentAt)) || null;
   /* RECEIVED IS NOT THE SAME FACT AS SENT. One is about this computer,
      the other is about them, and only the second one means the work
@@ -9350,7 +9501,7 @@ function drawRelease2(){
      users row; this compares it with the id we published. */
   const got = S.sentId && NB_SEEN[CLIENT_ID] === S.sentId;
   host.innerHTML = `
-    <div class="nbsend ${linked?'on':'off'}">
+    <div class="nbsend ${tone}">
       <b>${linked ? (up === true ? 'Their app is linked' : 'Checking the database\u2026')
         : up === false ? 'The database is unreachable'
         : 'Their app is not linked'}</b>
@@ -9359,11 +9510,13 @@ function drawRelease2(){
             ? `Releasing a day sends it straight to ${esc(A.name||'them')}. Their app takes it on the next open.`
             : `Asking whether the database is there. The link below works either way.`)
         : up === false
-        ? `${esc(nbCap(nbCloudWhy()) || 'It could not be reached')}. ${esc(A.name||CLIENT_ID)} has a database
-           identity and nothing is wrong with the program - there is no server answering, so no release,
-           no notification and no receipt can happen until there is. <b>Use the link below, which needs
-           no server at all.</b> If this is not a dropped connection, the Supabase project named in
-           js/config.js is gone and a new one has to be pointed at: supabase/SETUP.md is the recipe.`
+        ? `${esc(nbCap(nbCloudWhy()) || 'It could not be reached')}, and its host name does not resolve.
+           ${esc(A.name||CLIENT_ID)} has a database identity and nothing is wrong with the program - there
+           is no server answering, so no release, no notification and no receipt can happen until there is.
+           <b>Use the link below, which needs no server at all.</b> Before anything else, open the project
+           in the Supabase dashboard: a project that is paused, or stuck after resuming, can answer this
+           way and is recoverable, and starting a new one would throw it away. Only once the dashboard
+           says it is gone does supabase/SETUP.md apply.`
         : `${esc(A.name||CLIENT_ID)} has a local record, not a database one, so nothing here can reach a
            phone by itself. That happens when the survey was filled in anywhere other than on their own
            phone. Either have them fill it there, or use the link below, which works regardless.`}</small>
@@ -9398,6 +9551,12 @@ function drawRelease2(){
      flicking a release switch. Reports what happened either way, and
      records when, so the panel can say it afterwards. */
   const push = document.getElementById('relPush');
+  /* ITS OWN LABEL, not a guess at it. Both paths below put the string
+     'Send the program now' back on the button when they finish, and the
+     button is rendered as "Save and send to <name>" or "Send again" - so
+     one failed ping silently renamed it, and a coach who had already
+     sent once saw a button that read like a first send. */
+  const PUSHED = push ? push.textContent : '';
   if(push) push.onclick = async () => {
     if(!days) return toast('There is no program to send yet');
     if(typeof window.fjPublishProgram !== 'function')
@@ -9407,14 +9566,14 @@ function drawRelease2(){
     if(typeof window.fjCloudPing === 'function'){
       push.disabled = true; push.textContent = 'Checking\u2026';
       const p = await window.fjCloudPing({ fresh: true });
-      push.disabled = false; push.textContent = 'Send the program now';
-      if(!p.ok){ drawRelease2(); return toast((p.reason || 'The database is unreachable')
+      push.disabled = false; push.textContent = PUSHED;
+      if(!p.ok){ drawRelease2(); return toast((nbCap(p.reason) || 'The database is unreachable')
         + ' - copy the link instead'); }
     }
     push.disabled = true; push.textContent = 'Sending…';
     const r = await window.fjPublishProgram({ clientId: CLIENT_ID, program: PROG,
       released: S.released || null, clientName: A.name || null });
-    push.disabled = false; push.textContent = 'Send the program now';
+    push.disabled = false; push.textContent = PUSHED;
     if(r && r.ok){
       S.sentAt = new Date().toISOString(); S.sentId = r.id || null; save(1);
       if(typeof tellThem === 'function') tellThem('program');
@@ -9642,6 +9801,12 @@ function drawWhoami(){
 window.fjOnCloudReady = function(){ pullFromCloud(false); drawWhoami(); };
 /* the reachability answer landed - the Send panel is the only thing that
    reads it, and it is cheap to redraw */
+/* the clips arrived after the first draw, so the play buttons need one
+   more - once, and only if there is a program on screen to put them on */
+window.fjOnVideos = function(){
+  if(typeof drawProgram === 'function' && typeof PROG !== 'undefined'
+     && PROG && PROG.days && Object.keys(PROG.days).length) drawProgram();
+};
 window.fjOnPing = function(){
   if(typeof drawRelease2 === 'function') drawRelease2();
   if(typeof drawRelease === 'function') drawRelease();
@@ -9770,6 +9935,12 @@ addEventListener('visibilitychange', function(){
   import { pullClients, cloudUserId, cloudSignIn, cloudAttachEmail, cloudSendLink, notify,
            publishProgram, cloudPing, cloudPingCached }
     from './js/core/backend.js';
+  /* THE DEMO CLIPS. A classic script cannot import, so the one module
+     this console loads hands them over. See nbVid. */
+  import('./js/data/exercise-videos.js')
+    .then(m => { window.FJ_VIDEOS = m.VIDEOS || {};
+                 if (typeof window.fjOnVideos === 'function') window.fjOnVideos(); })
+    .catch(() => {});
   window.fjPullClients = pullClients;
   window.fjCloudPing = cloudPing;
   window.fjCloudPingCached = cloudPingCached;

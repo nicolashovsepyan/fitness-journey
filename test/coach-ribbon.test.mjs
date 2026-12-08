@@ -30,7 +30,14 @@
 
      4. THE MOBILITY CHIP MISSING THE WARM-UP MOVEMENTS. The 8 whose job
         is warming something up are filed under the pattern they train,
-        not under mobility, so a word search finds 22 of 30.
+        not under mobility, so nothing that reads only `pattern` finds
+        them. The CORRECTION: a word search over the picker's haystack
+        does find all of them, because NB_SYN.mobility carries
+        'joint-prep' and nbHay includes `role`. Measured on the shipped
+        catalog the two sets are identical. The predicate still earns its
+        keep - it makes the chip independent of the synonym list, and it
+        is what the chip actually calls - but it is not rescuing 8
+        movements from invisibility, and this file said it was.
 
    These run the real functions, lifted out of coach.html by name, over
    the real shipped catalog.
@@ -78,6 +85,7 @@ const src = `
   ${take('const nbModeName = ')}
   ${take('const NB_AREAS = ')}
   ${span('const nbIsMobility = ', 'const NB_AREA_TIP')}
+  ${span('const NB_ORDER = [', 'const NB_GROUPS')}
   ${fn('nbParse')}
   ${fn('nbGroups')}
   ${fn('nbRestFromNote')}
@@ -87,10 +95,10 @@ const src = `
   ${fn('nbNormalise')}
   ${fn('nbSpread')}
   ${fn('nbRibbon')}
-  ({ nbRibbon, nbSpread, nbParse, nbGroups, nbIsMobility, nbNormalise, nbProseJoin, NB_AREAS, NB_REST })
+  ({ nbRibbon, nbSpread, nbParse, nbGroups, nbIsMobility, nbNormalise, nbProseJoin, NB_AREAS, NB_REST, NB_ORDER })
 `;
 const API = eval(src);
-const { nbRibbon, nbSpread, nbIsMobility, nbNormalise, nbProseJoin, NB_AREAS, NB_REST } = API;
+const { nbRibbon, nbSpread, nbIsMobility, nbNormalise, nbProseJoin, NB_AREAS, NB_REST, NB_ORDER } = API;
 
 let pass = 0, fail = 0;
 const ok = (c, m) => { if(c){ pass++; console.log('  ok  ' + m); }
@@ -185,7 +193,15 @@ ok(mode('Tabata', {rounds:6, work:30, off:15}).includes('6 rounds | 30s on, 15s 
    'a tabata the coach changed prints what they changed it to');
 
 /* ------------------------------------------------------------------ */
-head('the chips are never HTML, because they are printed unescaped');
+/* THEY ARE ESCAPED NOW. The first version of this header said "because
+   they are printed unescaped", and that was the defect, not the design:
+   every chip after the first interpolates a cfg value out of the program
+   document, and a program document arrives by link. The markup escapes
+   both the text and the class. This section stays, one layer in: a chip
+   that NEEDS escaping is a chip that will read as mojibake even when it
+   is safe, so none of them should contain such a character in the first
+   place. */
+head('no chip needs escaping, and the markup escapes them anyway');
 const all = [];
 for(const t of ['Sets','EMOM','AMRAP','Tabata','Goal','Ladder','DeathBy','Test','VO2'])
   all.push(...nbRibbon(blk([row('3 × 8', {sg:1}), row('3 × 8', {sg:1, rest:75})], {type:t})));
@@ -197,24 +213,25 @@ ok(all.every(c => typeof c.txt === 'string' && c.txt.length > 0 && c.txt.length 
 /* ------------------------------------------------------------------ */
 head('the mobility chip is beside the body parts, and it is a predicate');
 ok(NB_AREAS.includes('mobility'), 'mobility is one of the chips');
+/* NB_ORDER IS LIFTED, NOT RETYPED. A copy of the grouping table in here
+   is a test that goes on passing after the real one changes, which is
+   the opposite of what it is for. nbBuildLibrary walks it exactly this
+   way, mobility-by-default included. */
 const MOVES = Object.values(cat).map(m => {
   const ps = (m.patterns && m.patterns.length ? m.patterns : [m.pattern]).filter(Boolean);
-  const NB_ORDER = [
-    ['power',   ['jump','explosive','conditioning','full','full-body']],
-    ['carry',   ['carry','locomotion','carry-grip']],
-    ['lower',   ['squat','hinge','lunge','quad','glute','hamstring','calf','shin','single-leg']],
-    ['push',    ['h-push','v-push','straight-arm-push','press','push']],
-    ['pull',    ['h-pull','v-pull','straight-arm-pull','pull']],
-    ['core',    ['anti-extension','anti-lateral-flexion','anti-rotation','rotation','flexion',
-                 'extension','compression','core']],
-    ['mobility',['mobility']],
-  ];
   let g = 'mobility';
   for(const [k, keys] of NB_ORDER) if(ps.some(p => keys.includes(p))){ g = k; break; }
   return { id:m.id, n:m.name, g, p:ps, role:m.role || '' };
 });
 const mob = MOVES.filter(nbIsMobility);
-ok(mob.length === 30, `30 movements in the shipped catalog, got ${mob.length}`);
+/* NO HARDCODED COUNT. The catalog is being extended in another session
+   and the number moved from 26 to 30 while this file was being written,
+   so asserting it would only ever fail on somebody else's good work.
+   What has to hold is the RELATIONSHIP: every movement in the mobility
+   group, plus the named warm-ups, and nothing else. */
+console.log(`  (${mob.length} of ${MOVES.length} movements are in the mobility chip)`);
+ok(mob.length >= 20 && mob.length < MOVES.length / 3,
+   `the chip holds a plausible slice of the catalog, not all of it or none (${mob.length} of ${MOVES.length})`);
 /* The eight that a word search would have missed, by name. If the
    catalog changes these, this test is the place that says so. */
 const WARMUPS = ['Banded Pull-Aparts','Scapular Push-Up','Scapular Pull-ups','Scorpion Reach',
@@ -226,20 +243,43 @@ ok(mob.filter(m => m.g !== 'mobility').length === WARMUPS.length,
    'and those eight are the only ones from outside the mobility group');
 ok(!got.has('Back Squat') && !got.has('Bench Press'),
    'a working lift is not warm-up, however many joints it prepares');
-ok(MOVES.filter(m => m.g === 'mobility').every(m => nbIsMobility(m)),
-   'every movement in the mobility group is in the chip');
+/* DELETED: `MOVES.filter(m => m.g === 'mobility').every(nbIsMobility)`.
+   nbIsMobility's first clause IS `m.g === 'mobility'`, so that could not
+   fail whatever either side did, and it was being counted as coverage.
+   What it meant to check is below, against the catalog rather than
+   against the derived group. */
+ok(MOVES.filter(m => (m.p || []).includes('mobility')).every(m => nbIsMobility(m)),
+   'every movement the catalog itself patterns as mobility is in the chip');
 
 /* ------------------------------------------------------------------ */
 head('a mode the console does not know is still read as sets');
 /* two Tempo blocks and one Rest-pause block ship in the library, and
    NB_SPEC has an entry for neither */
 const tempo = blk([row('4 \u00D7 6', {rest:120})], {type:'Tempo'});
-ok(chip(tempo, 'shape') === 'Straight sets',
-   'a Tempo block reads as straight sets, not as the word "Sets"');
+ok(chip(tempo, 'shape') === 'Tempo',
+   'a Tempo block says Tempo, not "Sets" and not "Straight sets"');
 ok(chip(tempo, 'rounds') === '4 sets', 'and its rounds are read off its rows');
 ok(chip(tempo, 'rest') === '120s rest', 'and so is its rest');
-ok(chip(blk([row('3 \u00D7 8', {sg:1}), row('3 \u00D7 8', {sg:1})], {type:'Rest-pause'}), 'shape') === 'Superset',
-   'and its joins still count');
+ok(chip(blk([row('3 \u00D7 8', {sg:1}), row('3 \u00D7 8', {sg:1})], {type:'Rest-pause'}), 'shape')
+   === 'Rest-pause superset',
+   'and its joins still count, behind its own word');
+ok(chip(blk([row('3 \u00D7 8')], {type:'Sets'}), 'shape') === 'Straight sets',
+   'a type the console DOES know is still read the way it always was');
+
+/* ------------------------------------------------------------------ */
+head('an empty block asserts nothing');
+ok(nbRibbon(blk([], {type:'Sets'})).length === 0, 'an empty Sets block prints no chips');
+ok(nbRibbon(blk([], {type:'EMOM', cfg:{}})).length === 0,
+   'and an empty EMOM does not print the 12 minutes its defaults carry');
+ok(nbRibbon(blk([row('3 \u00D7 8')], {type:'EMOM'})).length > 0,
+   'but one movement is enough to describe it');
+
+/* ------------------------------------------------------------------ */
+head('a disagreement inside one run is printed, not flattened');
+ok(chip(blk([row('3 \u00D7 8', {sg:1}), row('5 \u00D7 6', {sg:1, rest:90})]), 'rounds') === '3-5 rounds',
+   '3x8 joined to 5x6 is a range, not the larger of the two');
+ok(chip(blk([row('3 \u00D7 8', {sg:1}), row('3 \u00D7 8', {sg:1, rest:90})]), 'rounds') === '3 rounds',
+   'and a run that agrees still prints one number');
 
 /* ------------------------------------------------------------------ */
 head('a superset written in the notes is joined on open');
@@ -327,6 +367,11 @@ console.log('  shapes: ' + JSON.stringify(shapes));
 console.log(`  ${withRounds} print a round count · ${withRest} print a rest · ${ranges} print a range`);
 ok(blocks > 0, `read ${blocks} real blocks out of the shipped library`);
 
-console.log(`\n${fail ? fail + ' FAILED, ' : ''}${pass} assertions`);
+/* WHAT THE NUMBER IS. Most of it is the sweep: one assertion per shipped
+   block, which is a smoke test that the ribbon does not throw, not 154
+   separate things being checked. The hand-written assertions are the
+   ones that can catch a wrong answer, so they are counted apart. */
+console.log(`\n${fail ? fail + ' FAILED, ' : ''}${pass - blocks} written assertions`
+  + `, plus a sweep over all ${blocks} shipped blocks`);
 console.log(fail ? 'RED' : 'all green');
 process.exit(fail ? 1 : 0);
