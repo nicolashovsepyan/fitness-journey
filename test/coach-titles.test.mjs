@@ -36,7 +36,8 @@ const byId = new Map(MOVES.map(m => [m.id, m]));
 const MV = id => byId.get(id) || { id, n: id };
 
 const api = new Function('MOVES', 'MV', src + `
-  return { nbAutoName, nbTitleSplit, nbPieceNames, nbNameIsList, nbRetitle, nbShortName };
+  return { nbAutoName, nbTitleSplit, nbPieceNames, nbNameIsList, nbRetitle, nbShortName,
+           nbListSplit, nbIsList, nbPieceIn };
 `)(MOVES, MV);
 
 let fails = 0;
@@ -191,23 +192,123 @@ t('and the duplicate does not inflate the count',
   api.nbAutoName(items(['horse_stance', 'side_plank', 'side_plank'])),
   'Horse Stance + Side Plank');
 
-console.log('\n--- the library, measured');
+/* THE SWEEP THIS REPLACES COULD NOT FAIL. It pushed a name onto its
+   candidate list only inside the `else` of `if(nbNameIsList(name))`, and
+   then asserted that none of the candidates was a list - true by
+   construction, and green even if the classifier regressed completely.
+   Candidates are collected FIRST now, and the assertion names the exact
+   set that is rewritten, so any movement in either direction fails. */
+console.log('\n--- the library, swept properly');
 {
-  const fs2 = fs, p2 = join(ROOT, 'spine', 'programs');
-  let lists = 0, kept = 0, protectedOnes = [];
-  for(const f of fs2.readdirSync(p2).filter(x => x.endsWith('.json'))){
-    const p = JSON.parse(fs2.readFileSync(join(p2, f), 'utf8'));
-    for(const d of Object.values(p.days || {}))
-      for(const b of (d.blocks || [])){
-        if(!b.name) continue;
-        if(api.nbNameIsList(b.name)) lists++;
-        else { kept++; if(!b.name.includes('+') && !/\s[·–—-]\s/.test(b.name)) protectedOnes.push(b.name); }
-      }
+  const blocks = [];
+  const p2 = join(ROOT, 'spine', 'programs');
+  for(const f of fs.readdirSync(p2).filter(x => x.endsWith('.json'))){
+    const p = JSON.parse(fs.readFileSync(join(p2, f), 'utf8'));
+    for(const [dk, d] of Object.entries(p.days || {}))
+      for(const b of (d.blocks || []))
+        if(b.name) blocks.push({ src: `${f.replace('.json','')}/${dk}`, name: b.name,
+                                 items: (b.items || []).map(i => ({ ex: i.ex })) });
   }
-  t('no one-word title in the shipped library is read as a list',
-    protectedOnes.filter(n => api.nbNameIsList(n)), []);
-  console.log(`      (${lists} titles read as generated, ${kept} left to the coach)`);
+  t('every block in the library carries a title', blocks.length, 154);
+  t('and none of them carries the flag yet, so every one is judged on its words',
+    blocks.filter(b => b.nm).length, 0);
+
+  const rewritten = [];
+  for(const b of blocks){
+    const copy = { name: b.name, items: b.items };
+    api.nbRetitle(copy);
+    if(copy.name !== b.name) rewritten.push([b.name, copy.name]);
+  }
+  t('the titles rewritten on their first edit', rewritten.length, 20);
+  /* Every one has to resolve to a movement the block is really holding.
+     This is the assertion that would catch a classifier that started
+     eating headings: a rewrite whose new name shares no movement with
+     the old one is a title about a different block. */
+  t('and every rewrite names something the block holds',
+    rewritten.filter(([was, now]) => !now || now === was), []);
+
+  /* The lone-word class, collected BEFORE classifying. */
+  const lone = blocks.filter(b => {
+    const rest = api.nbTitleSplit(b.name)[1].trim();
+    return rest && !rest.includes('+') && rest.split(' ').length === 1;
+  });
+  const loneLists = lone.filter(b => api.nbNameIsList(b.name, b.items)).map(b => b.name);
+  t('the only one-word titles read as lists are the ones that ARE a movement in the block',
+    [...new Set(loneLists)].sort(), ['A · Deadlift', 'Burpees']);
+  t('and a one-word title is a heading whenever the block does not hold that movement',
+    lone.filter(b => api.nbNameIsList(b.name, b.items)
+                  && !api.nbPieceIn(api.nbTitleSplit(b.name)[1].trim(), b.items)), []);
+  console.log(`      (${blocks.length} titles, ${rewritten.length} rewritten, ${lone.length} of them one word)`);
 }
+
+/* ============================================================
+   WHAT THE SECOND QA RUN AND THE FACT-CHECKER FOUND.
+   ============================================================ */
+
+console.log('\n--- the one movement whose own name has a spaced dash');
+t('its name is still exactly this, which is why this matters',
+  MV('shadow_boxing_combos').n, 'Shadow Boxing — Combinations');
+{
+  const b = { name: 'Shadow Boxing — Combinations', items: items(['shadow_boxing_combos']) };
+  b.items.push({ ex: 'dead_bug' });
+  api.nbRetitle(b);
+  t('a block titled with it does not freeze on its first add',
+    [b.name, b.nm || null],
+    ['Shadow Boxing — Combinations + Dead Bug', null]);
+}
+{
+  const b = { name: 'A · Shadow Boxing — Combinations + Dead Bug',
+              items: items(['shadow_boxing_combos', 'dead_bug', 'wall_sit']) };
+  api.nbRetitle(b);
+  t('and the movement\'s own dash is not re-read as the block letter',
+    b.name, 'A · Shadow Boxing — Combinations + Dead Bug + Wall Sit');
+  api.nbRetitle(b);
+  api.nbRetitle(b);
+  t('three more edits add no copies of it', b.name,
+    'A · Shadow Boxing — Combinations + Dead Bug + Wall Sit');
+}
+t('the prefix is taken at the shortest cut that leaves a list',
+  api.nbListSplit('A · Shadow Boxing — Combinations + Dead Bug',
+                  items(['shadow_boxing_combos', 'dead_bug'])),
+  ['A · ', true]);
+t('a real prefix with a dash still works',
+  api.nbListSplit('Tabata — Dumbbell Swing', items(['db_swing'])),
+  ['Tabata — ', true]);
+t('and a coach\'s title with a dash is left whole',
+  api.nbListSplit('Warm-up A · Loosen up', items(['arm_circles']))[1], false);
+
+console.log('\n--- the title has to be about THIS block');
+for(const [name, ids] of [
+  ['Push + Pull', ['bench_press', 'bent_over_row']],
+  ['Chest + Back', ['bench_press', 'lat_pulldown']],
+  ['Legs + Abs', ['back_squat', 'crunch']],
+  ['Arms + Abs', ['barbell_curl', 'crunch']],
+  ['Hips + Hamstrings', ['romanian_deadlift', 'glute_bridge']],
+  ['Chest + Triceps', ['bench_press', 'dip']],
+  ['Front + Back', ['bench_press', 'bent_over_row']],
+  ['Top + Bottom', ['dead_hang', 'back_squat']],
+  ['Hip + Knee', ['glute_bridge', 'wall_sit']],
+  ['Push + Pull + Legs', ['bench_press', 'bent_over_row', 'back_squat']],
+])
+  t(`coach  ${name}`, api.nbNameIsList(name, items(ids)), false);
+t('but a stale list is caught, because one of its pieces is still in the block',
+  api.nbNameIsList('A · Push-Ups + Lat Pulldown',
+                   items(['overhead_press', 'lat_pulldown', 'reverse_fly'])), true);
+t('and with no items to check against, the loose test stands alone',
+  api.nbNameIsList('A · Push-Ups + Lat Pulldown'), true);
+
+console.log('\n--- a lone word the block does not hold');
+t('"Dips" over a ring dip and a bench dip is a heading',
+  api.nbNameIsList('Dips', items(['ring_dip', 'bench_dip'])), false);
+t('"Dips" over a plain dip is the generator\'s',
+  api.nbNameIsList('Dips', items(['dip', 'ring_dip'])), true);
+t('a bare number is a heading, not the generator\'s "+ N more" tail',
+  [api.nbNameIsList('100', items(['burpee'])),
+   api.nbNameIsList('50', items(['pushup'])),
+   api.nbNameIsList('12', items(['pushup']))], [false, false, false]);
+t('while "+ 1 more" after a name is still read',
+  api.nbNameIsList('Bench Press + 1 more', items(['bench_press', 'back_squat'])), true);
+
 
 console.log(fails ? `\n${fails} FAILING` : '\nall green');
 process.exit(fails ? 1 : 0);

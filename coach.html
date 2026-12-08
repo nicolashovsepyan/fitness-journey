@@ -5905,12 +5905,41 @@ function nbTVocab(){
 
    Measured on the library: 72 titles are read as generated, 82 are left
    alone, and all 7 of the one-word titles above are among the 82. */
-function nbPieceNames(piece, lone){
+/* Does the piece name something the block is holding? */
+function nbPieceIn(piece, items){
   const w = nbTWords(piece);
   if(!w.length) return false;
-  if(/^\d+( more)?$/.test(String(piece).trim())) return true;
+  return (items || []).some(it => {
+    const set = new Set(nbTWords(MV(it.ex).n));
+    return w.every(x => set.has(x));
+  });
+}
+function nbPieceNames(piece, lone, items){
+  const w = nbTWords(piece);
+  if(!w.length) return false;
   const vocab = nbTVocab();
-  if(lone) return NB_TNAMES.has(nbTKey(piece));
+  /* A LONE WORD THAT NAMES A MOVEMENT THE BLOCK DOES NOT HOLD IS A
+     HEADING. A block headed "Dips" over a ring dip and a bench dip was
+     being rewritten "Ring Dip + Bench Dip", because "Dips" keys to the
+     plain Dip in the database. The generator writes the names of what is
+     IN the block, so when the items are known the word has to be one of
+     them. 8 single words in the database are reachable this way -
+     burpee, crunch, deadlift, dip, footjab, inchworm, shortie, superman -
+     plus any two-word name a coach might use as a heading.
+
+     "+ 2 more" is the generator's own tail and only ever follows a "+",
+     so the number is allowed in a list and never on its own: a block a
+     coach titles "100" is a heading. */
+  if(lone){
+    const k = nbTKey(piece);
+    if(!NB_TNAMES.has(k)) return false;
+    if(!items) return true;
+    return (items || []).some(it => {
+      const n = MV(it.ex).n;
+      return nbTKey(n) === k || nbTKey(nbShortName(n)) === k;
+    });
+  }
+  if(/^\d+( more)?$/.test(String(piece).trim())) return true;
   return vocab.some(set => w.every(x => set.has(x)));
 }
 /* "A · " and "Warm-up A · " are the block's place in the day and
@@ -5924,24 +5953,98 @@ function nbTitleSplit(name){
   while((m = re.exec(s))) cut = m.index + m[0].length;
   return cut > 0 ? [s.slice(0, cut), s.slice(cut)] : ['', s];
 }
-function nbNameIsList(name){
-  const rest = nbTitleSplit(name)[1].trim();
-  if(!rest) return false;
-  const parts = rest.split('+').map(x => x.trim()).filter(Boolean);
+/* THE TITLE HAS TO BE ABOUT THIS BLOCK.
+
+   The loose test on its own reads most two-word gym headings as a
+   generated list, because a single common word sits inside some long
+   movement name: Push is in Archer Push-Up, Back in 45-Degree Back
+   Extension, Top in Chin-Up Top Hold. Of 80 plausible coach headings put
+   to it, 38 came back as lists and would have been overwritten with no
+   undo - "Push + Pull", "Chest + Back", "Legs + Abs", "Hips +
+   Hamstrings".
+
+   What a stale generated title has that those do not is EVIDENCE: at
+   least one of its pieces still names something in the block. That is
+   the whole shape of the bug this feature exists for. "A · Push-Ups +
+   Lat Pulldown" named an overhead press and a lat pulldown, and the lat
+   pulldown was still there. "Push + Pull" over a bench press and a
+   barbell row names neither of them.
+
+   So a title of two or more pieces needs every piece to name SOME
+   movement, loosely, and at least one piece to name a movement that is
+   in the block right now. With the items unknown the loose test stands
+   alone, which is the old behaviour and only reachable from a caller
+   that has no block to hand. */
+function nbIsList(rest, items){
+  const parts = String(rest || '').split('+').map(x => x.trim()).filter(Boolean);
+  if(!parts.length) return false;
   const lone = parts.length < 2;
-  return parts.length > 0 && parts.every(p => nbPieceNames(p, lone));
+  if(!parts.every(p => nbPieceNames(p, lone, items))) return false;
+  if(lone || !items) return true;
+  return parts.some(p => nbPieceIn(p, items));
 }
+/* ONE MOVEMENT IN THE DATABASE HAS A SPACED DASH IN ITS OWN NAME.
+
+   "Shadow Boxing — Combinations". The prefix was taken as everything up
+   to the LAST separator with spaces around it, so the dash inside that
+   movement's name was read as the block's letter, the rest of the title
+   came out as "Combinations", which names no movement, and the
+   generator's own title was branded as a coach's and frozen for good -
+   on a block nobody had named, two clicks after it was created. Worse,
+   if a title like that was already stored the broken prefix was
+   re-applied on every edit: "Shadow Boxing — Shadow Boxing — Shadow
+   Boxing — Combinations + ...", one copy per edit, with no length cap.
+   Measured by QA at 0.50% of blocks built at random, and 100% of blocks
+   whose first movement is that one. The next name with a spaced dash in
+   it would do the same.
+
+   So the cut is no longer guessed from punctuation. The generated part
+   of a title is a list of movement names, and the prefix is whatever is
+   left in front of it: every candidate cut is tried, SHORTEST PREFIX
+   FIRST, and the first one whose remainder reads as a list wins.
+   Shortest first is the whole point - on "A · Shadow Boxing —
+   Combinations + Dead Bug" the long prefix reads that movement's own
+   dash as the letter a second time and the title grows a copy of it on
+   every edit, while the short one hands back "A · " and a remainder that
+   reads correctly as two movements. If nothing reads as a list the title
+   is the coach's, and the prefix falls back to the LAST separator, so an
+   "A · " with nothing after it still keeps its letter. */
+function nbListSplit(name, items){
+  const str = String(name || '');
+  const cuts = [];
+  const re = /\s[\u00B7\u2013\u2014-]\s/g;
+  let m;
+  while((m = re.exec(str))) cuts.push(m.index + m[0].length);
+  for(const cut of cuts)
+    if(nbIsList(str.slice(cut), items)) return [str.slice(0, cut), true];
+  if(nbIsList(str, items)) return ['', true];
+  return [nbTitleSplit(str)[0], false];
+}
+function nbNameIsList(name, items){ return nbListSplit(name, items)[1]; }
 /* Returns true if it changed the name. Safe to call after any edit. */
 function nbRetitle(b){
   if(!b || b.nm || !(b.items||[]).length) return false;
   const cur = String(b.name || '');
-  const [pre, rest] = nbTitleSplit(cur);
-  /* A name that is nothing but the letter - "A � " - says where the
+  const [pre, isList] = nbListSplit(cur, b.items);
+  /* A name that is nothing but the letter - "A · " - says where the
      block sits in the day and nothing about what is in it. Nobody chose
      those words, so it gets filled in rather than frozen. */
-  if(rest.trim() && !nbNameIsList(cur)){ b.nm = 1; return false; }
+  if(!isList && nbTitleSplit(cur)[1].trim()){ b.nm = 1; return false; }
   const next = pre + nbAutoName(b.items);
   if(next === cur) return false;
+  /* THE FIRST REWRITE OF A TITLE SOMEBODY ELSE STORED IS SAID OUT LOUD.
+
+     A block with a name and no `nm` was named before the flag existed,
+     so whether it is the generator's or the coach's is a judgement made
+     from the words. The judgement is good - 20 of the shipped library's
+     154 titles are rewritten and every one resolves to a movement that
+     is really in the block - but two-word headings built out of movement
+     words ("Grip + Carry" over a dead hang and a farmer's carry) cannot
+     be told apart from an abbreviated list by any rule, and there is no
+     undo in this console. So the one case that could lose somebody's
+     wording announces itself, once, on the edit that does it. */
+  if(cur && typeof toast === 'function')
+    toast(`Block renamed "${next}" - type a name to keep your own`);
   b.name = next;
   return true;
 }
@@ -6733,6 +6836,10 @@ function nbSheetDrop(e, ii){
   nbAt(bi);
   const [moved] = its.splice(from, 1);
   its.splice(Math.max(0, Math.min(at, its.length)), 0, moved);
+  /* The automatic title names the first movements in order, so a reorder
+     changes it. Reordering in the day's list retitled and reordering in
+     this sheet did not, which gave one action two answers. */
+  nbRetitle(PROG.days[PDAY].blocks[bi]);
   const keep = { bi, ii: at };
   nbSave(); nbSheet = keep; drawProgram();
 }
@@ -6920,7 +7027,7 @@ function nbTrashDrop(e){
 /* The separator has to carry a space, the way nbTitleSplit insists on
    one: "A-Skip drills" is a movement the coach named, and relettering it
    to "D-Skip drills" on an unrelated reorder mangles their words. */
-const NB_LET = /^([A-Z])(\s+[\u00B7\-]\s*|\s*[\u00B7\-]\s+)/;
+const NB_LET = /^([A-Z])(\s[\u00B7\-]\s)/;
 function nbReletter(){
   const blocks = (PROG.days[PDAY] || {}).blocks || [];
   let n = 0;
@@ -7061,13 +7168,18 @@ function nbDrop(e,bi,ii){
      landed in names one more */
   nbRetitle(blocks[from.bi]); nbRetitle(blocks[bi]);
   /* THE BLOCK IT LEFT WAS EMPTY AND STAYED ON SCREEN. Dragging the only
-     movement out of "C � Bench Press" left C there with nothing in it,
+     movement out of "B · Bench Press" left B there with nothing in it,
      still called Bench Press, still adding its stored minutes to the day
      and the week. Deleting the last movement removes the block; dragging
      it out has to do the same. */
   if(from.bi !== bi && !blocks[from.bi].items.length){
     blocks.splice(from.bi, 1);
     if(nbSel === from.bi) nbSel = null; else if(nbSel > from.bi) nbSel--;
+    /* nbAt(bi) above marked the destination for the scroll restore, and
+       removing a block in front of it shifts it down one. Without this
+       the one thing that holds still after the redraw is the block after
+       the one you were editing. */
+    if(nbAnchorBi > from.bi) nbAnchorBi--;
     nbReletter();
   }
   nbOpen = null; nbSwap = null; nbSave();

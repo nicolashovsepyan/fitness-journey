@@ -61,13 +61,13 @@ const byId = new Map(MOVES.map(m => [m.id, m]));
 const MV = id => byId.get(id) || { id, n: id };
 
 const src = `
-  let PROG = { days: {} }, PDAY = 'd1';
+  let PROG = { days: {} }, PDAY = 'd1', nbAnchorBi = null;
   let nbSel = null, nbOpen = null, nbSwap = null, nbDrag = null,
       nbDragBlock = null, nbDropAfter = false, nbPeek = new Set();
   let saves = 0, toasts = [];
   const nbSave = () => { saves++; };
   const toast = m => { toasts.push(m); };
-  const nbAt = () => {};
+  const nbAt = bi => { nbAnchorBi = bi; };
   const nbClearMark = () => {};
   const nbBlockDrop = () => {};
   const nbForbidden = () => null;
@@ -90,6 +90,8 @@ const src = `
     day: () => PROG.days[PDAY].blocks,
     names: () => PROG.days[PDAY].blocks.map(b => b.name),
     sel: v => { if(v !== undefined) nbSel = v; return nbSel; },
+    anchor: () => nbAnchorBi,
+    toasts: () => { const t = toasts.slice(); toasts.length = 0; return t; },
     drag: (v, after) => { nbDrag = v; nbDropAfter = !!after; },
     nbReletter, nbNewBlock, nbSetBlock, nbDel, nbDrop, nbRetitle
   };
@@ -254,6 +256,54 @@ console.log('\n--- a letter needs a space after it, or it is a word');
   api.nbReletter();
   t('and real letters are still put in order',
     api.names(), ['A · Back Squat', 'B · Bench Press']);
+}
+
+console.log('\n--- a letter needs a space on both sides of its separator');
+for(const name of ['A-Skip drills', 'A- Skip drills', 'A -Skip drills']){
+  api.set(day([
+    { name, nm: 1, items: items(['pushup']) },
+    { name: 'A \u00b7 Bench Press', items: items(['bench_press']) },
+    { name: 'B \u00b7 Back Squat', items: items(['back_squat']) },
+  ]));
+  api.nbReletter();
+  /* nbTitleSplit refuses all three of these as prefixes, so nbReletter
+     has to refuse them too or the two disagree about what a letter is. */
+  t(`${name} is a movement the coach named, not block A`,
+    api.names(), [name, 'A \u00b7 Bench Press', 'B \u00b7 Back Squat']);
+}
+
+console.log('\n--- the one rewrite nobody can undo says so');
+{
+  api.set(day([{ name: 'A \u00b7 Pull-Up', items: items(['pullup', 'dip']) }]));
+  api.toasts();
+  api.nbRetitle(api.day()[0]);
+  const said = api.toasts();
+  t('a title stored before the flag existed announces its rewrite',
+    [said.length, /renamed/.test(said[0] || '')], [1, true]);
+  api.nbRetitle(api.day()[0]);
+  t('and says it once, not on every edit after', api.toasts(), []);
+}
+{
+  api.set(day([{ name: '', items: items(['pullup']) }]));
+  api.toasts();
+  api.nbRetitle(api.day()[0]);
+  t('a block that never had a title is titled quietly', api.toasts(), []);
+}
+
+console.log('\n--- the redraw anchor follows the block it was on');
+{
+  api.set(day([
+    { name: 'A \u00b7 Pull-Up', items: items(['pullup']) },
+    { name: 'B \u00b7 Dip', items: items(['dip']) },
+    { name: 'C \u00b7 Bench Press', items: items(['bench_press']) },
+  ]));
+  api.drag({ bi: 0, ii: 0 });
+  api.nbDrop(evt(), 2, 0);
+  /* The destination was block 2 and block 0 went with the drag, so the
+     thing the scroll holds still has to be block 1 now. */
+  t('removing a block in front of the destination moves the anchor down',
+    [api.anchor(), api.day().map(b => b.name)],
+    [1, ['A \u00b7 Dip', 'B \u00b7 Pull-Up + Bench Press']]);
 }
 
 console.log(fails ? `\n${fails} FAILING` : '\nall green');
