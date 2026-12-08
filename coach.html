@@ -2117,8 +2117,34 @@ const FIELD_LABELS = {
   parq:{ other:'Something else a doctor told me to be careful with', none:'None of these' },
   sport:{ hiit:'HIIT or bootcamp classes', other:'Something else', none:'Nothing else' }
 };
-const lbl = (v, field) => (field && FIELD_LABELS[field] && FIELD_LABELS[field][v])
-  || SURVEY_LABELS[v] || String(v == null ? '' : v);
+/* THE ANSWERS ARRIVE IN THE LINK TOO, AND I MISSED THEM.
+
+   2026-12-08.3 escaped the program document and the inbox and called the
+   sweep done, on the reading that `LAYERS.said` is a literal in this
+   file. It is not: `layersFor` overrides `said` with `saidFor(F.id, a)`
+   whenever the answers produce anything, and `importIntake` writes `p.a`
+   verbatim out of the `#fj=` payload. The literals further down are only
+   the worked example. So the same link still ran its author's code,
+   through `a.trained`, `a.tierName`, `a.painNote` and twenty more.
+   Measured: a 23-field sweep put 71 live nodes on the page with no
+   interaction.
+
+   THE ESCAPE GOES HERE, AT THE BUILDER, not at the five render sites.
+   `saidFor`, `draftFor`, `factsFor` and `constraintsFor` all produce HTML
+   on purpose - they write their own <b> and <em> - so the render cannot
+   escape the whole string. What is untrusted is the VALUE being
+   interpolated, and nearly every value goes through lbl or lblList.
+
+   Safe for the known tokens: all 115 SURVEY_LABELS and all 7
+   FIELD_LABELS were checked and not one contains &, <, > or a quote. This
+   only ever changes the fall-through `String(v)` branch, which is exactly
+   the branch that carries free text somebody else typed. */
+const lbl = (v, field) => esc((field && FIELD_LABELS[field] && FIELD_LABELS[field][v])
+  || SURVEY_LABELS[v] || String(v == null ? '' : v));
+/* A NUMBER THE SURVEY ANSWERED IS A NUMBER. Every one of these is shown
+   as a figure, so coercing is both the escape and the right reading:
+   anything not finite prints nothing rather than printing itself. */
+const aNum = v => Number.isFinite(+v) ? String(+v) : '';
 const lblList = (xs, max, field) => {
   const a = [].concat(xs || []).filter(Boolean);
   if(!a.length) return null;
@@ -2181,27 +2207,27 @@ function factsFor(a){
   push('Real driver', lblList(a.driver, 3));
   /* `a.trained` is a token — 'new', 'lt1', '1to5' — and this used to append
      the word "years" to it, so a beginner's level read "new years". */
-  push('Level', [a.tierName, a.trained && lbl(a.trained)].filter(Boolean).join(' &middot; '));
+  push('Level', [esc(a.tierName), a.trained && lbl(a.trained)].filter(Boolean).join(' &middot; '));
   push('Experience', a.levels
-    ? [a.levels.gym && 'gym: ' + a.levels.gym, a.levels.body && 'bodyweight: ' + a.levels.body]
+    ? [a.levels.gym && 'gym: ' + esc(a.levels.gym), a.levels.body && 'bodyweight: ' + esc(a.levels.body)]
         .filter(Boolean).join(' &middot; ')
     : lbl(a.history));
   push('The deck', Array.isArray(a.patterns)
-    ? `<b>${a.patterns.length} of ${a.patternsTotal||a.patterns.length}</b> patterns` : null);
+    ? `<b>${aNum(a.patterns.length)} of ${aNum(a.patternsTotal||a.patterns.length)}</b> patterns` : null);
   push('Trains', lblList(a.where));
   push('Kit', lblList(a.kit, 6) || '<em>nothing ticked</em>');
-  push('Week', [a.days && a.days + ' days', a.length && a.length + ' min',
+  push('Week', [a.days && aNum(a.days) + ' days', a.length && aNum(a.length) + ' min',
     Array.isArray(a.trainDays) && a.trainDays.length
-      ? a.trainDays.map(d => DOW[d] || d).join(' ') : null].filter(Boolean).join(' &middot; '));
+      ? esc(a.trainDays.map(d => DOW[d] || d).join(' ')) : null].filter(Boolean).join(' &middot; '));
   push('Timing', lbl(a.when));
   push('Intensity', lbl(a.intensity));
   push('Sleep', lbl(a.sleep));
   /* the survey's own answer to Galpin's quadrant, in his units */
   push('Room for this', a.capacity != null
-    ? `<b>${a.capacity} of 10</b>${a.rods ? ` &middot; ${Math.round(a.rods.training*60)} min a day` : ''}` : null);
+    ? `<b>${aNum(a.capacity)} of 10</b>${a.rods ? ` &middot; ${aNum(Math.round(a.rods.training*60))} min a day` : ''}` : null);
   push('Also does', a.otherAct && a.otherAct.length
     ? lblList(a.otherAct, 3) + (a.otherLoad && a.otherLoad.freq
-        ? ` <em>(${a.otherLoad.freq}&times;, ${a.otherLoad.mins} min)</em>` : '') : null);
+        ? ` <em>(${aNum(a.otherLoad.freq)}&times;, ${aNum(a.otherLoad.mins)} min)</em>` : '') : null);
   push('Stopped before', lblList(a.blockers, 3, 'blockers'));
   return out;
 }
@@ -2223,14 +2249,14 @@ function constraintsFor(a){
     out.push(['No kit', 'Bodyweight only. Load has to come from leverage and tempo.', 0]);
   const budget = (+a.days || 0) * (+a.length || 0);
   if(budget) out.push([budget + ' min a week',
-    `${a.days} &times; ${a.length}. That is the entire training budget, warm-up included.`, 0]);
+    `${aNum(a.days)} &times; ${aNum(a.length)}. That is the entire training budget, warm-up included.`, 0]);
   /* A quadrant answer this low is a hard constraint, not a preference:
      it is the client saying how much of themselves is available. */
   if(a.capacity != null && a.capacity <= 4) out.push(['Low capacity',
-    `<b>${a.capacity} of 10</b> to training. Volume comes off before quality does.`, 0]);
+    `<b>${aNum(a.capacity)} of 10</b> to training. Volume comes off before quality does.`, 0]);
   if(a.otherAct && a.otherAct.length && a.otherLoad && a.otherLoad.freq)
     out.push(['Outside load',
-      `${lblList(a.otherAct,2)}, ${a.otherLoad.freq}&times; a week, ${a.otherLoad.mins} min. That is training too.`, 0]);
+      `${lblList(a.otherAct,2)}, ${aNum(a.otherLoad.freq)}&times; a week, ${aNum(a.otherLoad.mins)} min. That is training too.`, 0]);
   if(!out.length) out.push(['Nothing hard',
     'No medical flags, no pain zones, and the kit is not the limit.', 0]);
   return out;
@@ -2445,28 +2471,28 @@ function saidFor(stepId, a){
          stopped asking. Its honest successors are the jog question and the
          load of whatever else is already in their week - both real answers
          to a real screen, rather than a label for a field nobody fills. */
-      add('Can jog 20 min', lbl(a.aerobic)); add('Years training', a.trained);
-      add('Tier', a.tierName); add('Gym level', a.levels && a.levels.gym);
-      add('Bodyweight level', a.levels && a.levels.body);
-      add('Movement deck', Array.isArray(a.patterns) ? `${a.patterns.length} of ${a.patternsTotal||12}` : null);
+      add('Can jog 20 min', lbl(a.aerobic)); add('Years training', esc(a.trained));
+      add('Tier', esc(a.tierName)); add('Gym level', a.levels && esc(a.levels.gym));
+      add('Bodyweight level', a.levels && esc(a.levels.body));
+      add('Movement deck', Array.isArray(a.patterns) ? `${aNum(a.patterns.length)} of ${aNum(a.patternsTotal||12)}` : null);
       /* THE DECK IS THE ASSESSMENT. It carries real numbers for what the
          client could put one to, and an explicit "test it" for the rest -
          which is exactly what Galpin's step 1 asks for and is far better
          than the "untested across all nine" this step used to assume. */
       const d = deckRead(a);
-      if(d.done.length) add('Measured', d.done.join(' · '));
-      if(d.test.length) add('To test', `${d.test.length}: ` + d.test.join(', '));
-      add('Self-image', a.shape && a.shape.now != null ? a.shape.now + ' of 5' : null);
+      if(d.done.length) add('Measured', esc(d.done.join(' · ')));
+      if(d.test.length) add('To test', `${aNum(d.test.length)}: ` + esc(d.test.join(', ')));
+      add('Self-image', a.shape && a.shape.now != null ? aNum(a.shape.now) + ' of 5' : null);
       break; }
     case 'goals':
       add('Focus', list(a.focus)); add('Driver', list(a.driver));
       add('Ten years out', list(a.horizon));
-      add('Weight now', a.weightKg ? a.weightKg + ' kg' : null);
-      add('Self-image', a.shape && a.shape.now != null ? a.shape.now + ' of 5' : null);
+      add('Weight now', a.weightKg ? aNum(a.weightKg) + ' kg' : null);
+      add('Self-image', a.shape && a.shape.now != null ? aNum(a.shape.now) + ' of 5' : null);
       break;
     case 'defenders':
       add('Stopped before', list(a.blockers, 'blockers')); add('Trains', lbl(a.when));
-      add('In their words', a.note || null);
+      add('In their words', a.note ? esc(a.note) : null);
       break;
     case 'quadrant':
       /* This step used to read "the survey has no question for this", which
@@ -2476,51 +2502,51 @@ function saidFor(stepId, a){
          would have had the console tell you a question was unasked while
          the answer sat two keys away in the same record. */
       if(a.rods){
-        RODS.forEach(o => { if(a.rods[o.k] != null) add(o.n, rodText(o, a.rods[o.k])); });
-        add('Locked', (a.rodLocks||[]).length ? (a.rodLocks||[]).join(' · ') : 'nothing');
+        RODS.forEach(o => { if(a.rods[o.k] != null) add(o.n, esc(rodText(o, a.rods[o.k]))); });
+        add('Locked', (a.rodLocks||[]).length ? esc((a.rodLocks||[]).join(' · ')) : 'nothing');
         add('Preset', a.rodPreset === 'custom' ? 'set by hand' : lbl(a.rodPreset));
       }
       add('Points to training', a.capacity != null
-        ? `${a.capacity} of 10` + (a.rods ? ` (derived from the training rod)` : '') : null);
+        ? `${aNum(a.capacity)} of 10` + (a.rods ? ` (derived from the training rod)` : '') : null);
       if(!a.rods && a.capacity == null) add('Not asked', 'This survey did not collect it');
       break;
     case 'time':
-      add('Days', a.days); add('Length', a.length ? a.length + ' minutes' : null);
-      add('Days chosen', Array.isArray(a.trainDays) ? a.trainDays.map(d=>DOW[d]||d).join(' · ') : null);
-      add('Weekly budget', (+a.days && +a.length) ? (a.days*a.length) + ' minutes' : null);
+      add('Days', aNum(a.days)); add('Length', a.length ? aNum(a.length) + ' minutes' : null);
+      add('Days chosen', Array.isArray(a.trainDays) ? esc(a.trainDays.map(d=>DOW[d]||d).join(' · ')) : null);
+      add('Weekly budget', (+a.days && +a.length) ? aNum(a.days*a.length) + ' minutes' : null);
       add('Other sport', a.otherAct && a.otherAct.length
         ? `${list(a.otherAct)}${a.otherLoad && a.otherLoad.freq
-            ? ` - ${a.otherLoad.freq}× a week, ${a.otherLoad.mins} min` : ''}` : null);
+            ? ` - ${aNum(a.otherLoad.freq)}× a week, ${aNum(a.otherLoad.mins)} min` : ''}` : null);
       add('Sport days', Array.isArray(a.actDays) && a.actDays.length
-        ? a.actDays.map(d=>DOW[d]||d).join(' · ') : null);
+        ? esc(a.actDays.map(d=>DOW[d]||d).join(' · ')) : null);
       break;
     case 'select':
       add('Kit', lblList(a.kit, 12)); add('Pain', list(a.pain));
-      add('Pain note', a.painNote || null); add('Where', list(a.where));
-      add('Wants tested', Array.isArray(a.toTest) && a.toTest.length ? a.toTest.join(' · ') : null);
+      add('Pain note', a.painNote ? esc(a.painNote) : null); add('Where', list(a.where));
+      add('Wants tested', Array.isArray(a.toTest) && a.toTest.length ? esc(a.toTest.join(' · ')) : null);
       break;
     case 'dose':
-      add('Budget', (+a.days && +a.length) ? (a.days*a.length) + ' min/week' : null);
-      add('Intensity', lbl(a.intensity)); add('Sessions', a.days);
-      add('Room for it', a.capacity != null ? a.capacity + ' of 10' : null);
-      add('Tier', a.tierName);
+      add('Budget', (+a.days && +a.length) ? aNum(a.days*a.length) + ' min/week' : null);
+      add('Intensity', lbl(a.intensity)); add('Sessions', aNum(a.days));
+      add('Room for it', a.capacity != null ? aNum(a.capacity) + ' of 10' : null);
+      add('Tier', esc(a.tierName));
       break;
     case 'progress': {
-      add('Experience', a.levels && [a.levels.gym, a.levels.body].filter(Boolean).join(' · '));
-      add('Tier', a.tierName); add('Intensity', lbl(a.intensity));
+      add('Experience', a.levels && esc([a.levels.gym, a.levels.body].filter(Boolean).join(' · ')));
+      add('Tier', esc(a.tierName)); add('Intensity', lbl(a.intensity));
       const d = deckRead(a);
-      add('Known numbers', d.done.length ? d.done.length + ' movements' : null);
-      add('Unknown', d.test.length ? d.test.length + ' need a first number' : null);
+      add('Known numbers', d.done.length ? aNum(d.done.length) + ' movements' : null);
+      add('Unknown', d.test.length ? aNum(d.test.length) + ' need a first number' : null);
       break; }
     case 'recover':
       add('Sleep', lbl(a.sleep));
       add('Recovery rod', a.rods && a.rods.recovery != null
-        ? rodText(RODS[2], a.rods.recovery) : null);
+        ? esc(rodText(RODS[2], a.rods.recovery)) : null);
       add('Health flags', list(a.parq, 'parq')); add('Pain', list(a.pain));
       add('Around the pain', a.painNote ? lbl(a.painNote) : null);
       break;
     case 'review':
-      add('Sessions a week', a.days); add('Session length', a.length ? a.length + ' min' : null);
+      add('Sessions a week', aNum(a.days)); add('Session length', a.length ? aNum(a.length) + ' min' : null);
       break;
   }
   return q;
@@ -2596,7 +2622,7 @@ function draftFor(id, a){
     if(f) say(`Stated focus: <b>${f}</b>. The first one named is the 90 day priority; the rest are what we protect, not what we chase.`);
     if(has(a.driver)) say(`The real driver underneath it is <b>${lblList(a.driver, 3)}</b>, which is what the weekly note should speak to, not the scale.`);
     if(has(a.horizon)) say(`Ten years out they want <b>${lblList(a.horizon, 3)}</b>. That is the thing block 1 has to not get in the way of.`);
-    if(a.weightKg) prop(`<b>Bodyweight ${a.weightKg} kg</b> recorded as the start line. Weighed once a week, same morning, not daily.`);
+    if(a.weightKg) prop(`<b>Bodyweight ${aNum(a.weightKg)} kg</b> recorded as the start line. Weighed once a week, same morning, not daily.`);
     if(f) prop(`<b>Make it measurable:</b> name a number for "${f.split(' · ')[0]}" that can be tested in 12 weeks.`, 'flag');
     prop('<b>1 goal leads.</b> Two priorities inside one 12 week block usually buys neither.');
     break; }
@@ -2646,10 +2672,10 @@ function draftFor(id, a){
     }
     if(has(a.otherAct)){
       const l = a.otherLoad || {};
-      say(`They already do <b>${lblList(a.otherAct, 3)}</b>${l.freq ? `, ${l.freq}x a week for ${l.mins} minutes` : ''}. That is load the program does not get to ignore.`);
+      say(`They already do <b>${lblList(a.otherAct, 3)}</b>${l.freq ? `, ${aNum(l.freq)}x a week for ${aNum(l.mins)} minutes` : ''}. That is load the program does not get to ignore.`);
       prop('<b>Count the other sport as training,</b> not as a bonus. It goes in the recovery maths.', 'flag');
     }
-    if(has(a.trainDays)) prop(`<b>Days fixed as ${(a.trainDays||[]).map(x=>DOW[x]||x).join(', ')}</b>, so no muscle is hit twice inside 48 hours.`);
+    if(has(a.trainDays)) prop(`<b>Days fixed as ${esc((a.trainDays||[]).map(x=>DOW[x]||x).join(', '))}</b>, so no muscle is hit twice inside 48 hours.`);
     break; }
 
   case 'select': {
@@ -2702,7 +2728,7 @@ function draftFor(id, a){
       say(`Health flags: <b>${lblList(a.parq, 5, 'parq')}</b>. These are not footnotes, they set what the program is allowed to ask for.`);
       prop('<b>Medical clearance named here</b> before anything maximal is prescribed.', 'flag');
     }
-    if(a.rods && a.rods.recovery != null) say(`Their own recovery allocation: <b>${rodText(RODS[2], a.rods.recovery)}</b>.`);
+    if(a.rods && a.rods.recovery != null) say(`Their own recovery allocation: <b>${esc(rodText(RODS[2], a.rods.recovery))}</b>.`);
     prop('<b>Deload every 4th week</b>, same movements, about half the volume.');
     prop('<b>48 hours between sessions for the same muscle</b>, which the day split above already respects.');
     if(pains) prop(`<b>${pains} checked at every session</b>. 2 quiet sessions before it progresses, 1 bad one and it comes out.`, 'flag');
@@ -3017,12 +3043,15 @@ const strip=h=>String(h).replace(/<[^>]*>/g,'');
    4 · RENDER
    ============================================================ */
 function drawRail(){
+  /* The VALUES are HTML by design and escaped where they are built, one
+     layer up - see lbl. The KEYS are literals in this file today, and
+     escaping them costs nothing and stops a computed one reopening this. */
   document.getElementById('facts').innerHTML =
-    FACTS.map(([k,v])=>`<div class="fact"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
+    FACTS.map(([k,v])=>`<div class="fact"><span class="k">${esc(k)}</span><span class="v">${v}</span></div>`).join('');
   document.getElementById('constraints').innerHTML =
     CONSTRAINTS.map(([k,v,hard])=>hard
-      ? `<div class="warn"><div><b>${k}</b>${v}</div></div>`
-      : `<div class="fact"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
+      ? `<div class="warn"><div><b>${esc(k)}</b>${v}</div></div>`
+      : `<div class="fact"><span class="k">${esc(k)}</span><span class="v">${v}</span></div>`).join('');
   drawRelease(); drawInbox(); drawHist(); drawBrief();
 }
 
@@ -3158,7 +3187,7 @@ function drawLayers(){
         <div class="step">
           <h4 class="h-said">What ${esc(A.name||'they')} said</h4>
           <div class="quotes">${L.said.length
-            ? L.said.map(([k,v])=>`<span class="q">${k} &middot; <b>${v}</b></span>`).join('')
+            ? L.said.map(([k,v])=>`<span class="q">${esc(k)} &middot; <b>${v}</b></span>`).join('')
             : `<span class="q mut">The survey has no question for this step</span>`}</div>
         </div>
 
@@ -3180,7 +3209,7 @@ function drawLayers(){
         ${(L.prop.length || (!L.read && L.draft && L.draft.prop.length)) ? `<div class="step">
           <h4 class="h-prop">What I propose${L.prop.length ? '' : ' <span class="draftchip">Draft</span>'}</h4>
           <ul class="prop">${(L.prop.length ? L.prop : L.draft.prop)
-            .map(([t,f])=>`<li class="${f}">${t}</li>`).join('')}</ul>
+            .map(([t,f])=>`<li class="${esc(f)}">${t}</li>`).join('')}</ul>
         </div>` : ''}
 
         <div class="step">
@@ -4700,6 +4729,30 @@ function nbProseJoin(it){
   return m ? { kind: m[1].toLowerCase().replace('-', ''),
                tag: (m[2] || '').toUpperCase(), n: +m[3] } : null;
 }
+/* A MOVEMENT JOINS THE GROUP IT LANDS IN, WHICHEVER BLOCK IT CAME FROM.
+
+   This was written for the cross-block case and guarded with
+   `from.bi !== bi`, so a drag INSIDE one block skipped it entirely: move a
+   row from one superset past another and all four rows kept group ids that
+   no longer describe the order they are sitting in. The document said two
+   joined pairs, nbGroups read four groups of one, and the banner and the
+   clock agreed with each other and not with the program - "Superset, 3
+   rounds, 45-60s rest, 11 min" became "Straight sets, 3 sets, 17 min".
+   Six minutes, from one drag, with nothing on screen saying so.
+   Pre-existing since 5c9bf66, whose own title is "a movement joins the
+   group it lands in": the rule was right and only half of it was wired.
+
+   Lifted out so the sheet's reorder can call it too. nbSheetDrop moved
+   rows without ever regrouping, which is the same defect reached through
+   the other door. */
+function nbRegroup(items, m){
+  const at = items.indexOf(m);
+  if(at < 0) return;
+  const up = items[at - 1], down = items[at + 1];
+  const join = (up && up.sg != null) ? up.sg : (down && down.sg != null) ? down.sg : null;
+  if(join != null) m.sg = join; else delete m.sg;
+}
+
 /* THE REST BELONGS TO THE RUN, NOT TO THE ROW THAT HAPPENS TO END IT.
 
    nbRestOf reads the LAST row of a joined run, because that is where the
@@ -6115,12 +6168,20 @@ function nbZoom(src, name){
    still underneath when you come back. */
 function nbPlay(id, name){
   const el = nbZoomEl();
+  /* `id` may be `VIDEOID@seconds`, a chapter inside a longer upload, which
+     is how most of his own coaches publish. Both the player and the link
+     out have to start there, or the clip opens on somebody else's
+     movement. */
+  const [vid, at] = String(id || '').split('@');
+  const start = +at > 0 ? +at : 0;
   el.innerHTML = `<figure class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${
-    encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1" title="${esc(name)}"
+    encodeURIComponent(vid)}?autoplay=1&playsinline=1&rel=0&modestbranding=1${
+    start ? '&start=' + start : ''}" title="${esc(name)}"
     allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"
     referrerpolicy="strict-origin-when-cross-origin"></iframe>
     <figcaption>${esc(name)}<a class="nbytout" target="_blank" rel="noopener noreferrer"
-      href="https://www.youtube.com/watch?v=${encodeURIComponent(id)}"
+      href="https://www.youtube.com/watch?v=${encodeURIComponent(vid)}${
+        start ? '&t=' + start + 's' : ''}"
       onclick="event.stopPropagation()">Open on YouTube</a></figcaption></figure>`;
   el.classList.add('on');
 }
@@ -7186,6 +7247,7 @@ function nbSheetDrop(e, ii){
   nbAt(bi);
   const [moved] = its.splice(from, 1);
   its.splice(Math.max(0, Math.min(at, its.length)), 0, moved);
+  nbRegroup(its, moved);                     /* the group it lands in decides */
   nbRunRestIn(PROG.days[PDAY].blocks[bi]);   /* the run keeps its rest */
   /* The automatic title names the first movements in order, so a reorder
      changes it. Reordering in the day's list retitled and reordering in
@@ -7527,17 +7589,8 @@ function nbDrop(e,bi,ii){
     }
     if(!rowOwned(was) && rowOwned(now) && m.rest == null) m.rest = blocks[from.bi].cfg?.rest ?? null;
   }
-  /* THE GROUP ID CAME WITH IT AND MEANT NOTHING HERE. A movement dragged
-     out of station B into station A still carried station B's group id,
-     so it sat inside station A as a group of one: a superset by eye, three
-     straight sets by the clock. It takes the group of the row above it,
-     or of the row below if it landed at the top, and otherwise none. */
-  if(from.bi !== bi){
-    const at2 = dst.indexOf(m);
-    const up = dst[at2 - 1], down = dst[at2 + 1];
-    const join = (up && up.sg != null) ? up.sg : (down && down.sg != null) ? down.sg : null;
-    if(join != null) m.sg = join; else delete m.sg;
-  }
+  /* The group it lands in decides, in either direction - see nbRegroup. */
+  nbRegroup(dst, m);
   nbRunRestIn(blocks[from.bi]); nbRunRestIn(blocks[bi]);
   /* both ends: the block it left names one movement fewer, the block it
      landed in names one more */
@@ -7610,12 +7663,31 @@ const NB_CHANNEL = [
    and the player showed nothing. Counted honestly, the play button
    reached 297 movements and not 298: 1 of the 298 was this. Any of the
    four shapes YouTube hands out gets reduced to the id. */
+/* AND "VIDEOID@seconds" IS A SHAPE, which I did not know when I wrote
+   this. js/data/exercise-videos.js documents it and exports videoParts /
+   videoEmbed / videoWatch for it: his own coaches teach four movements per
+   upload, so a clip points at a chapter rather than the top of a video.
+   Twelve movements use it, all of them LeoMoves - which the illustration
+   source rule makes exactly the ones that have to play - and
+   `0x4JmD4bQDM@36` was going through encodeURIComponent into
+   `embed/0x4JmD4bQDM%4036`, which plays nothing and loses the offset too.
+
+   Parsed HERE rather than by calling videoEmbed, because what arrives at
+   this point is a VALUE and videoEmbed takes a movement id off VIDEOS, so
+   it would not see the catalog's own `video` field. Same convention, read
+   the same way, and a timestamp inside a pasted URL is picked up as well.
+   Returns `id` or `id@seconds`; nbPlay splits it. */
 const nbVidId = v => {
   const s = String(v || '').trim();
   if(!s) return null;
-  if(!/[\/?]/.test(s)) return s;                       /* already an id */
+  if(!/[\/?]/.test(s)){                                /* an id, maybe @seconds */
+    const m = s.match(/^([A-Za-z0-9_-]{6,})(?:@(\d+))?$/);
+    return m ? (m[2] ? m[1] + '@' + m[2] : m[1]) : null;
+  }
   const m = s.match(/(?:v=|\/embed\/|\/shorts\/|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-  return m ? m[1] : null;
+  if(!m) return null;
+  const t = s.match(/[?&](?:t|start)=(\d+)/);
+  return m[1] + (t ? '@' + t[1] : '');
 };
 const nbVid = m => (m && nbVidId(m.vid || (window.FJ_VIDEOS || {})[m.id])) || null;
 
@@ -8860,7 +8932,13 @@ function checkProgram(){
   const el = document.getElementById('pwarn'); if(!el) return;
   const d = PROG.days[PDAY]; if(!d) return;
   const out = [];
-  const mins = (d.blocks||[]).reduce((t,b)=>t+(+b.mins||0),0);
+  /* nbMins IS THE ONE READING. This counted `b.mins`, the number stored
+     on a block, while the banner, the day and the week all derive theirs
+     from the rows - so this panel said "47 minutes planned against 20
+     asked for" beside a day whose own banners added up to 42, and a block
+     storing 6 that derives 15 was the whole gap. One number derived in one
+     place, or the warning argues with the thing it warns about. */
+  const mins = (d.blocks||[]).reduce((t,b)=>t+nbMins(b),0);
   const want = +(A.length||20);
   if(mins > want)      out.push(`${mins} minutes planned against ${want} asked for.`);
   if(mins && mins < want-4) out.push(`Only ${mins} of the ${want} minutes are used.`);

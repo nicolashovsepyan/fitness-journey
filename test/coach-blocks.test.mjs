@@ -84,6 +84,12 @@ const src = `
   ${fn('nbSetBlock')}
   /* nbDel and nbDrop now keep a run's rest on the row that ends it, so
      the two helpers that do it have to come along. */
+  /* nbDrop and nbSheetDrop both regroup now - the rule is "a movement
+     joins the group it lands in", in either direction. */
+  ${fn('nbRegroup')}
+  ${fn('nbGroups')}
+  let nbSheet = null, nbSheetDragIi = null;
+  const drawProgram = () => {};
   ${fn('nbRunOf')}
   ${fn('nbRunRestOut')}
   ${fn('nbRunRestIn')}
@@ -91,6 +97,7 @@ const src = `
   ${fn('nbRestOf')}
   ${fn('nbDel')}
   ${fn('nbDrop')}
+  ${fn('nbSheetDrop')}
   return {
     set: p => { PROG = p; },
     get: () => PROG,
@@ -101,7 +108,11 @@ const src = `
     toasts: () => { const t = toasts.slice(); toasts.length = 0; return t; },
     drag: (v, after) => { nbDrag = v; nbDropAfter = !!after; },
     nbReletter, nbNewBlock, nbSetBlock, nbDel, nbDrop, nbRetitle,
-    nbRunOf, nbRunRestOut, nbRunRestIn, nbRestOf
+    nbRunOf, nbRunRestOut, nbRunRestIn, nbRestOf, nbRegroup, nbGroups,
+    sheetDrop: (bi, from, ii, after) => {
+      nbSheet = { bi, ii: from }; nbSheetDragIi = from; nbDropAfter = !!after;
+      nbSheetDrop({ preventDefault(){}, stopPropagation(){} }, ii);
+    }
   };
 `;
 const api = new Function('MOVES', 'MV', src)(MOVES, MV);
@@ -398,6 +409,82 @@ console.log('\n--- a run keeps its rest on the row that ends it');
     /* dropped at index 0, so it lands in front of back_squat */
     t('an unjoined row takes its own rest with it',
       api.day()[1].items.map(i => i.rest ?? null), [75, null]);
+  }
+}
+
+/* ------------------------------------------------------------------
+   A MOVEMENT JOINS THE GROUP IT LANDS IN - IN EITHER DIRECTION. The
+   repair was guarded on `from.bi !== bi`, so a drag inside one block
+   left every row carrying a group id that no longer described the
+   order it was sitting in: two joined pairs in the document, four
+   groups of one on the clock, 11 min reading as 17. And nbSheetDrop,
+   which is the other way to reorder, never regrouped at all. Both of
+   those were reachable and neither had a test.
+   ------------------------------------------------------------------ */
+console.log('\n--- a movement joins the group it lands in, inside one block too');
+{
+  const two = () => day([{ role:'Work', name:'A', type:'Sets', cfg:{}, items: [
+    { ex:'pushup',   pres:'3 x 8', sg:1 },
+    { ex:'dip',      pres:'3 x 8', sg:1, rest:45 },
+    { ex:'burpee',   pres:'3 x 8', sg:2 },
+    { ex:'kb_swing', pres:'3 x 8', sg:2, rest:60 },
+  ] }]);
+  const shape = b => api.nbGroups(b).map(g => g.idx.length);
+
+  /* drag kb_swing (3) to the top of the first pair */
+  api.set(two());
+  api.drag({ bi: 0, ii: 3 });
+  api.nbDrop(evt(), 0, 0);
+  {
+    const b = api.day()[0];
+    t('the row that moved takes the group it landed in, not the one it left',
+      b.items.map(i => i.sg ?? null), [1, 1, 1, 2]);
+    t('so the block is still joined rather than four straight sets',
+      shape(b), [3, 1]);
+  }
+
+  /* the same move through the sheet, which never regrouped at all */
+  api.set(two());
+  api.sheetDrop(0, 3, 0, false);
+  {
+    const b = api.day()[0];
+    t('and reordering in the sheet regroups the same way',
+      b.items.map(i => i.sg ?? null), [1, 1, 1, 2]);
+    t('with the run keeping its rest', api.nbRestOf(b.items[2], b), 45);
+  }
+
+  /* a solo row dropped between two rows of a run joins the run */
+  api.set(day([{ role:'Work', name:'A', type:'Sets', cfg:{}, items: [
+    { ex:'pushup', pres:'3 x 8', sg:1 },
+    { ex:'dip',    pres:'3 x 8', sg:1, rest:45 },
+    { ex:'burpee', pres:'3 x 8' },
+  ] }]));
+  api.sheetDrop(0, 2, 0, true);
+  t('a row with no group joins the run it is dropped inside',
+    api.day()[0].items.map(i => i.sg ?? null), [1, 1, 1]);
+
+  /* a row moved out of a run to the end of the block leaves it */
+  api.set(day([{ role:'Work', name:'A', type:'Sets', cfg:{}, items: [
+    { ex:'pushup', pres:'3 x 8', sg:1 },
+    { ex:'dip',    pres:'3 x 8', sg:1, rest:45 },
+    { ex:'burpee', pres:'3 x 8' },
+  ] }]));
+  api.sheetDrop(0, 0, 2, true);
+  t('and a row dropped past the end of every run carries no group',
+    api.day()[0].items.map(i => i.sg ?? null), [1, null, null]);
+
+  /* a run of 4 reordered through the sheet keeps one rest carrier */
+  api.set(day([{ role:'Work', name:'A', type:'Sets', cfg:{}, items: [
+    { ex:'pushup',   pres:'3 x 8', sg:1 },
+    { ex:'dip',      pres:'3 x 8', sg:1 },
+    { ex:'burpee',   pres:'3 x 8', sg:1 },
+    { ex:'kb_swing', pres:'3 x 8', sg:1, rest:45 },
+  ] }]));
+  api.sheetDrop(0, 3, 0, false);
+  {
+    const b = api.day()[0];
+    t('a run of 4 reordered through the sheet still knows its rest',
+      [api.nbRestOf(b.items[3], b), b.items.filter(i => i.rest != null).length], [45, 1]);
   }
 }
 
