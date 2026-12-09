@@ -1,6 +1,11 @@
 {
-  "version": "2026-12-09.7",
+  "version": "2026-12-09.8",
   "notes": [
+    "The rest your coach wrote is the rest you get. Every rest in every program was running as 60 seconds, whatever he typed, and the session length was estimated on that same wrong number.",
+    "A movement written for one side says the right side. Both rows used to say right.",
+    "Edits you make to a session now come with you into the workout. A movement you added, removed, swapped or reordered showed on the day and then did not run, if you started the session from your dashboard.",
+    "A coach note on a movement shows on the day screen, and a tempo no longer hides it.",
+    "A note with a less-than or greater-than sign in it keeps the whole sentence. Anything between the two signs used to disappear.",
     "A movement with a note but no sets and reps no longer shows the note where the prescription belongs. Everything your coach typed now lands in the slot he typed it in.",
     "A block keeps the name your coach gave it, and his note on it, on every screen. Some of them were being renamed to Prime or Work and the note thrown away.",
     "Sessions that would not open now open. The app carried 129 of the 350 movements your program can use, and tapping a day that held any of the other 221 did nothing at all.",

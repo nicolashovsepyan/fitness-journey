@@ -2859,8 +2859,15 @@ function coachProgram(){
        card, in the list, in the picker and in the sheet. Strip the markup
        once, here, where the program is read, instead of in the nine places
        that print a name. */
+    /* ONLY A TAG IS A TAG. `/<[^>]*>/` strips everything between any `<`
+       and the next `>`, which is most of a sentence when a coach is writing
+       about numbers: "Keep <3 min rest, then >5 reps" came out as "Keep 5
+       reps", and "under <90s, over >120s" as "under 120s". The middle of
+       the instruction vanished with nothing to show it had. A tag starts
+       with a letter or a slash; a less-than sign in front of a number is
+       the coach saying less than. */
     const plain = v => String(v == null ? '' : v)
-      .replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+      .replace(/<\/?[A-Za-z][^>]*>/g, '').replace(/\s+/g, ' ').trim();
     const out = {};
     for(const [id,d] of Object.entries(p.days)){
       out[id] = {name:plain(d.name), tag:plain(d.tag), why:plain(d.why),

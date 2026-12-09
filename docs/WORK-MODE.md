@@ -244,4 +244,66 @@ Newest first. One line per shipped change: date, what changed, commit.
 
 ## Requests from other chats
 
-(Empty. Add a line: date, which chat, what you need from Work Mode.)
+**9 Dec 2026 — program-delivery chat — BLOCKER, every beep is dead after the
+first time the app goes to the background.**
+
+Diagnosed and reproduced live on https://nicolashovsepyan.github.io/fitness-journey/ .
+`js/timer.js:372` caches `masterGain` in a module variable and never
+invalidates it. `rebuild()` (`:313`) and `audioRefresh()` (`:340`) both close
+the AudioContext and make a new one, and `audioRefresh()` runs on EVERY return
+to the foreground during a workout (`js/runner/workmode.js:115`,
+`visibilitychange`) — which on an installed iPhone app means the music app,
+the lock screen, Control Center, a notification, a call. After the first one,
+`master()` hands back nodes on a closed context, `gain.connect(out)`
+(`js/timer.js:417`) throws `InvalidAccessError`, and `beep()` (`:433`)
+swallows it. Silent for the rest of the session. The red "Sound paused by your
+iPhone. Tap anywhere" bar calls `rebuild()`, so the documented recovery makes
+it permanent. The voice survives because `js/voice.js:61` already keeps the
+context beside its chain and rebuilds when they disagree; the beep path is the
+one place missing that guard. Evidence is on the user's own phone: Timer
+settings → Sound log will be full of `beep failed: ... different audio
+context`. Regressed 17 Oct 2026 with `2ae8b76` (`audioRefresh`).
+
+The fix, in `js/timer.js`, is the same guard `fxChain` already has:
+
+```js
+let masterGain = null, masterCtx = null;          // :372
+function master() {
+  if (!actx) return null;
+  if (masterGain && masterCtx === actx) return masterGain;   // :375
+  masterCtx = actx;
+  ...
+```
+
+`voiceWarm` (`:149`) is never reset on a context swap either — same latent
+mistake, harmless today only because AudioBuffers are cross-context. Reset it
+in `rebuild()` and `audioRefresh()` while you are in there.
+
+This chat could not apply it: edits to `js/timer.js` were refused by the
+permission classifier in that session. It is a three-line change and it is the
+reason his timer is silent, so it should go in ahead of anything else here.
+
+Two more in the same area, lower severity, both found the same day:
+
+- `js/runner/workmode.js:352` and `:358` call `loadPrefs(); initAudio();`
+  without awaiting `loadPrefs()`. If "Sound on silent mode" is on,
+  `setSessionType()` fires after the context already exists, which
+  `js/timer.js:219-221` warns leaves Safari with an interrupted context that
+  plays nothing. Await it.
+- `js/runner/workmode.js` never prints `block.note` anywhere, so a coach's
+  note on a block is visible on the dashboard and the Day screen and invisible
+  for the whole workout. One line in the get-ready screen would fix it.
+- `renderBenchmark()` (`:2324`) runs and logs `b.items[0]` only. A console
+  block of type `Test` with more than one movement silently drops the rest.
+
+**9 Dec 2026 — program-delivery chat — the session jumps straight into block 1.**
+
+`startWorkout()` (`js/runner/workmode.js:349`) calls `enterBlock(0)`, so the
+first thing a program session shows is a 10 second "Get ready" countdown for
+block 1. Nicolas asked for a session board first: every block visible as its
+own card, in order, and the freedom to start at any one of them, reachable
+during the workout too. His words, 9 Dec: "user has to see each block
+individually but within the workout as well, and he should also have option to
+start with any block he wants. we want him to follow but we still want to have
+the freedom." A design for it is being drawn in that chat; the runner-side
+hook is one line in `startWorkout` plus a new render function.

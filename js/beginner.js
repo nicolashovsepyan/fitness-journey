@@ -9,7 +9,7 @@
         means the same thing everywhere in the app.
    ============================================================ */
 import { resolveSession } from './core/resolve.js';
-import { store, dayKey } from './store.js';
+import { store, dayKey, dayEdits } from './store.js';
 import { BEGINNER_PROGRAM } from './data/program.js';
 import { BEGINNER_SESSIONS } from './data/sessions-beginner.js';
 
@@ -37,10 +37,11 @@ export function weekDates(offsetWeeks = 0) {
      · finishers default on
    The Day 2 circuit still runs a lighter 2 rounds during the intro weeks. */
 export function beginnerPlan(sessionId, { week = store.programWeek() } = {}) {
+  /* every edit, not the two this happened to list: an added movement, a
+     reordered block and a swapped filler were all dropped here */
   const plan = resolveSession(sessionId, {
     duration: PROGRAM.defaultDuration,
-    swaps: store.getSwaps(sessionId),
-    removed: store.getRemoved(sessionId),
+    ...dayEdits(sessionId),
   });
   const intro = week <= PROGRAM.introWeeks;
   plan.week = week;

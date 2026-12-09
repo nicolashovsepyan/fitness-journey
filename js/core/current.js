@@ -235,6 +235,18 @@ function toSession(dayId, day, fixed) {
          ever put one there. */
       if (it.weight != null) o.weight = it.weight;
       if (it.tempo) o.tempo = it.tempo;
+      /* HOW LONG HE RESTS IS A PRESCRIPTION, NOT A PREFERENCE.
+
+         This object is built field by field, and `rest` was simply never
+         among them. Both readers want it: describeItem prints "rest 2:00"
+         and blockMinutes costs the block by it, and with nothing there both
+         fall back to 60 seconds. So every rest a coach has ever typed ran
+         as one minute, silently, and the day screen quoted a length built
+         on the same wrong number. It matters more than it looks: the
+         console moves a block's rest down onto its rows when it normalises
+         a superset or a circuit, so this field is where all coach rests
+         now live. */
+      if (it.rest != null) o.rest = it.rest;
       /* SETS THAT ARE NOT ALL THE SAME. `pres` can only say "four sets of
          five", and a top set with three back-offs is not that. When the
          console has written a per-set plan it travels as one, and the

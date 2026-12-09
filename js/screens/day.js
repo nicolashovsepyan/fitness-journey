@@ -6,7 +6,7 @@
 import { resolveSession, describeItem, alternatives, blockMinutes, libraryFor } from '../core/resolve.js';
 import { FORMATS } from '../data/formats.js';
 import { EXERCISES } from '../data/exercises.js';
-import { store } from '../store.js';
+import { store, dayEdits } from '../store.js';
 import { redraw } from '../core/keepscroll.js';
 
 const DURATIONS = [20, 30, 45, 60];
@@ -25,10 +25,7 @@ export function renderDay(host, sessionId, { onBack, onStart, duration = 30, ses
   let dur = duration;
 
   const plan = () => resolveSession(sessionId, {
-    duration: dur, sessionIndex,
-    swaps: store.getSwaps(sessionId), removed: store.getRemoved(sessionId),
-    order: store.getOrder(sessionId), added: store.getAdded(sessionId),
-    fillerSwaps: store.getFillerSwaps(sessionId),
+    duration: dur, sessionIndex, ...dayEdits(sessionId),
   });
 
   function draw() { redraw(host, () => {
@@ -138,8 +135,13 @@ export function renderDay(host, sessionId, { onBack, onStart, duration = 30, ses
           <button class="drag-handle sm" data-drag title="Move">⋮⋮</button>
           <div class="demo" data-cue="1" title="info">ⓘ</div>
           <div class="exmeta">
-            <div class="exname">${it.name} ${it.swappedFrom ? '<span class="swapped">swapped</span>' : ''}${it.added ? '<span class="swapped">added</span>' : ''}</div>
+            <div class="exname">${it.pair ? `<span class="swapped">${it.pair}</span> ` : ''}${it.name} ${it.swappedFrom ? '<span class="swapped">swapped</span>' : ''}${it.added ? '<span class="swapped">added</span>' : ''}</div>
             <div class="exrx">${describeItem(b, it)}</div>
+            ${/* the coach's own note on this movement. It was carried all the
+                  way here and printed nowhere on a straight block, which is
+                  most of them. The library cue below is the app's words; this
+                  is his. */ ''}
+            ${it.note ? `<div class="bnote">${it.note}</div>` : ''}
             <div class="cue" style="display:none; color:var(--faint); font-size:12px; margin-top:3px;">${cue}</div>
           </div>
           <button class="swap" data-from="${from}" data-block="${b.id}" title="Swap exercise">⇄</button>

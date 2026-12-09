@@ -112,6 +112,32 @@ export function dayKey(d = new Date()) {
   return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`;
 }
 
+/* EVERY EDIT A PERSON HAS MADE TO ONE SESSION, IN ONE ARGUMENT.
+
+   resolveSession takes five separate option bags, and three places call it:
+   the Day screen, the beginner plan, and app.js when the dashboard says
+   "Start the session". Each one wrote out its own list, and two of them
+   wrote out a SHORTER list - app.js passed `duration` alone and beginner.js
+   passed swaps and removed. So an exercise added in the app, a movement
+   removed, a swap, a reordered block: all of it showed on the Day screen
+   and none of it reached the workout you actually started from the
+   dashboard. The person had just watched the app agree with them and then
+   run something else, which reads as the app losing the edit rather than
+   never having been handed it.
+
+   One function, so the next caller cannot take a short list by accident.
+   Found 9 Dec 2026: Nicolas added a movement to a block, started the
+   session from the dashboard, and it was not there. */
+export function dayEdits(sessionId) {
+  return {
+    swaps: store.getSwaps(sessionId),
+    removed: store.getRemoved(sessionId),
+    order: store.getOrder(sessionId),
+    added: store.getAdded(sessionId),
+    fillerSwaps: store.getFillerSwaps(sessionId),
+  };
+}
+
 export const store = {
   get all() { return read(); },
 

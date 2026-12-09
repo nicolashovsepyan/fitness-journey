@@ -128,7 +128,12 @@ export function resolveSession(sessionId, { duration = 30, sessionIndex = 0, swa
            data and read by nothing, so a block with both sides showed two
            rows called "Side Plank" on the runner, the log and in history,
            with no way to tell which one you had just done. */
-        if (r.side && !it.name) r.name = `${r.name} · ${r.side === 'L' ? 'left' : 'right'}`;
+        /* The console's parser writes 'left' / 'right'; the built-in programs
+           write 'L' / 'R'. This only ever tested for 'L', so a coach's "30s
+           left" row was labelled RIGHT, and the row under it, the real right
+           one, said right as well. Two rows with the same label and one of
+           them naming the wrong side of the body. Read both spellings. */
+        if (r.side && !it.name) r.name = `${r.name} · ${/^l/i.test(r.side) ? 'left' : 'right'}`;
         return r;
       });
     const add = (added[b.name] || []).map(ai => ({ ...meta(ai.ex), ...ai, exId: ai.ex, added: true }));
@@ -161,6 +166,10 @@ export function resolveSession(sessionId, { duration = 30, sessionIndex = 0, swa
 
   return {
     name: s.name, sessionId: s.id, pattern: s.pattern, category: s.category,
+    /* the one line saying what the day is FOR. The coach writes it, the
+       dashboard shows it, and it stopped here because the plan never
+       carried it out of the resolver. */
+    why: s.why || '',
     duration, variant: s.variant || null, constraint: s.constraint || null,
     coreDominant: !!s.coreDominant, tags: s.tags || [],
     scalingNote: (s.scaling && s.scaling[duration]) || null,
@@ -191,7 +200,9 @@ export function describeItem(block, it) {
   }
   // circuit / amrap / tabata / emom — single target or interval
   if (['circuit', 'amrap', 'emom'].includes(block.format)) {
-    const extra = it.tempo ? ` · ${it.tempo}` : (it.note ? ` · ${it.note}` : '');
+    /* A tempo and a note are two different things the coach wrote, and this
+       was a choice between them: write both and the note disappeared. */
+    const extra = [it.tempo, it.note].filter(Boolean).map(x => ` · ${x}`).join('');
     if (it.reps != null) return `${target} ${u}${it.perSide ? ' / side' : ''}${extra}`;
     if (it.hold != null) return `${it.hold}s${it.perSide ? ' / side' : ''}${extra}`;
     if (it.target === 'MAX') return `${it.minutes ? it.minutes + ' min · ' : ''}max reps`;
