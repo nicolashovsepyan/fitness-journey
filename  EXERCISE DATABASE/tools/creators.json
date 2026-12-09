@@ -1,0 +1,444 @@
+{
+ "_what": "The approved-influencer roster and the source videos behind it. A demo clip is an ILLUSTRATION of a movement, so it comes from this list first — a technically fine video in the wrong style teaches the wrong thing (Nicolas, 18 Oct). The list in js/data/exercise-videos.js is generated to match this file; keep them in step.",
+ "_added_22nov": "LeoMoves and BUILTSIMPLE, on Nicolas's say-so. They sit at opposite ends and together they cover the app: Leo is ground movement, flows and mobility (warm-ups and finishers); Markus is five movements done for years (the strength spine).",
+ "creators": [
+  {
+   "name": "LeoMoves",
+   "handle": "@LeoMoves",
+   "rank": 1,
+   "what": "Movement coach. Calisthenics, breakdance, acrobatics, gymnastics mixed into his own bodyweight style. Everything on the floor, no equipment, two joints at a time.",
+   "use_for": [
+    "warm-up",
+    "finisher",
+    "mobility",
+    "ground movement",
+    "flows",
+    "wrist and hip work"
+   ],
+   "format_note": "Teaches four movements per upload and then puts them together in a follow-along. That is why his clips are stored as VIDEOID@seconds — the chapter, not the top of the video.",
+   "videos": [
+    {
+     "id": "033pbnejSdI",
+     "title": "If Your Body Feels Stiff, Start Doing These 4 Movements",
+     "chapters": [
+      [
+       30,
+       "Assisted knee fold to down dog",
+       "knee_fold_to_down_dog"
+      ],
+      [
+       117,
+       "Lunge to forward fold",
+       "lunge_to_forward_fold"
+      ],
+      [
+       244,
+       "Reverse wrist push-ups + needle spine twist",
+       "reverse_wrist_pushup"
+      ],
+      [
+       350,
+       "Table taps to active table",
+       "table_taps"
+      ],
+      [
+       447,
+       "How to do it as a workout",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "0x4JmD4bQDM",
+     "title": "No Equipment? Do These 4 Bodyweight Flows",
+     "from_nicolas": true,
+     "chapters": [
+      [
+       36,
+       "Crawl walkout",
+       "crawl_walkout"
+      ],
+      [
+       126,
+       "Table taps to hollow hold",
+       "table_taps"
+      ],
+      [
+       209,
+       "Push-up into loaded beast",
+       "loaded_beast"
+      ],
+      [
+       375,
+       "Workout",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "j_SMQWUPIDU",
+     "title": "Primal Movement Training — Build Strength, Mobility & Body Control Without Equipment",
+     "short": true,
+     "from_nicolas": true,
+     "chapters": []
+    },
+    {
+     "id": "i5Y170IVxdc",
+     "title": "Crawl for 5 Minutes a Day, Your Body Will Change",
+     "chapters": [
+      [
+       117,
+       "Crawl set-up",
+       "bear_crawl"
+      ],
+      [
+       192,
+       "Level 1 — knees on the floor",
+       null
+      ],
+      [
+       215,
+       "Level 2 — pause between steps",
+       null
+      ],
+      [
+       256,
+       "Level 3 — crawl with side kick",
+       "sit_through"
+      ],
+      [
+       351,
+       "Table crawl",
+       "crab_walk"
+      ],
+      [
+       437,
+       "Daily 5-minute routine",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "6fWBuCP89y4",
+     "title": "Instead of Planks, Do These 4 Exercises",
+     "chapters": [
+      [
+       34,
+       "Elbow side kick to tricep extension",
+       "elbow_side_kick"
+      ],
+      [
+       165,
+       "Hip escape taps to sit-up",
+       "hip_escape"
+      ],
+      [
+       317,
+       "Side plank swings",
+       "side_plank_swing"
+      ],
+      [
+       446,
+       "Twist crunches",
+       "russian_twist"
+      ]
+     ]
+    },
+    {
+     "id": "n01LcNYcOyw",
+     "title": "If You Sit All Day, Do These 4 Movements",
+     "chapters": [
+      [
+       32,
+       "Fold, extend and switch",
+       "fold_extend_switch"
+      ],
+      [
+       193,
+       "Crossed-leg glute bridges",
+       "crossed_leg_bridge"
+      ],
+      [
+       368,
+       "Hollow body to bridge",
+       "hollow_to_bridge"
+      ],
+      [
+       513,
+       "Scorpion on floor",
+       "scorpion_reach"
+      ]
+     ]
+    },
+    {
+     "id": "pAQr503CPMU",
+     "title": "Instead of Cardio, Do These 4 Exercises",
+     "chapters": [
+      [
+       22,
+       "Footjabs",
+       "footjabs"
+      ],
+      [
+       89,
+       "Kick backs",
+       "kick_backs"
+      ],
+      [
+       206,
+       "Front back open close",
+       "front_back_open_close"
+      ],
+      [
+       281,
+       "Low gait squat turn",
+       "low_gait_squat_turn"
+      ]
+     ]
+    },
+    {
+     "id": "ZI2vTZWa2Ps",
+     "title": "If You've Never Trained Before — Start With These 4 Exercises",
+     "chapters": [
+      [
+       28,
+       "Squat to side monkey",
+       "monkey_lateral"
+      ],
+      [
+       168,
+       "Cross plank steps",
+       "cross_plank_steps"
+      ],
+      [
+       310,
+       "90/90 hip switches",
+       "hip_90_90"
+      ],
+      [
+       462,
+       "Cross crunches",
+       "bicycle_crunch"
+      ]
+     ]
+    },
+    {
+     "id": "28v68ICEaXo",
+     "title": "If You're on Level ZERO, Do These 4 Exercises",
+     "chapters": [
+      [
+       30,
+       "Tiger crawl",
+       "bear_crawl"
+      ],
+      [
+       126,
+       "Table walks",
+       "crab_walk"
+      ],
+      [
+       246,
+       "Back & head taps to plank",
+       null
+      ],
+      [
+       384,
+       "Kneeling diagonal stretch",
+       "kneeling_diagonal_stretch"
+      ]
+     ]
+    },
+    {
+     "id": "yH6AVN6BcQc",
+     "title": "Can You Do 1 Minute of This Flow Nonstop?",
+     "chapters": [
+      [
+       26,
+       "Elbow side kick",
+       "elbow_side_kick"
+      ],
+      [
+       105,
+       "Easier variation",
+       null
+      ],
+      [
+       187,
+       "Knuckle push-up flow",
+       null
+      ],
+      [
+       341,
+       "Full flow",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "BmYWH5piEbc",
+     "title": "Instead of the Gym, Do These 4 Moves",
+     "chapters": [
+      [
+       0,
+       "Pike push-ups / pull-up progressions / sissy squats / side kicks",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "S7Q0c18i_YQ",
+     "title": "Short on Time? 10 Minutes Only [Follow Along]",
+     "chapters": []
+    },
+    {
+     "id": "O7KQugJUrJ0",
+     "title": "28 Minutes of Primal Movement [Follow Along]",
+     "chapters": []
+    },
+    {
+     "id": "C4Dnkxk6Oxg",
+     "title": "This Routine will SOLVE Wrist Pain",
+     "chapters": []
+    },
+    {
+     "id": "B2Koj87Fr_g",
+     "title": "Your Hips Are Tight Because You're Stretching Them Wrong",
+     "chapters": []
+    }
+   ]
+  },
+  {
+   "name": "BUILTSIMPLE",
+   "handle": "@BUILTSIMPLETRAINING",
+   "rank": 2,
+   "what": "Markus. Twenty years an endurance athlete (national team cycling, then Hyrox Elite 15), now trains at home with a bar and rings next to his family. Argues that 90% of exercises are noise and the body only knows patterns: push, pull, squat, hinge, core.",
+   "use_for": [
+    "strength programming",
+    "rep-building protocols",
+    "full-body splits",
+    "technique on the big five"
+   ],
+   "the_five": [
+    "pullup",
+    "pushup",
+    "dip",
+    "bodyweight_squat",
+    "deadlift",
+    "toes_to_bar"
+   ],
+   "adds_on_top": [
+    "farmers_carry",
+    "russian_twist",
+    "burpee"
+   ],
+   "videos": [
+    {
+     "id": "6jT05B1nSoM",
+     "title": "After 20 Years, I'm Convinced 90% of Exercises Are Irrelevant",
+     "views": "526K",
+     "takeaway": "Five movements cover it: pull-ups, push-ups or dips, squats, deadlifts, toes-to-bar. Add loaded carries, rotation and burpees. Exercise selection only matters for maximal strength, a sport, an injury or a named weak point."
+    },
+    {
+     "id": "AvyPcg3LnZc",
+     "title": "If I Wanted 25 Pull-Ups, This Is All I'd Do",
+     "views": "246K",
+     "takeaway": "Two sessions a week. Day 1 four big sets descending from 90% of max, long rest. Day 2 one set to failure straight into a band-assisted set to failure, then EMOM volume at 15-25% of max until the session total is about 500% of max. Scales at 3 reps and at 20.",
+     "became": "spine/programs/builtsimple_25.json"
+    },
+    {
+     "id": "UylSwblT23E",
+     "title": "Copy This Training Style, It'll Blow Up Your Reps",
+     "takeaway": "Reps are built by five things in one loop, not five workouts: strength and speed, high reps near failure, volume at low intensity, more volume at higher intensity over time, technique. Train one and you stall."
+    },
+    {
+     "id": "D18zE0YHBCM",
+     "title": "After 20 Years of Training, This Is the Only Split I'd Do",
+     "takeaway": "Full body, 2-4x a week. A missed day costs nothing; a split costs you thirteen days on that muscle. Frequency beats volume for pull-ups, dips, squats and presses."
+    },
+    {
+     "id": "jr9WdaaRXlw",
+     "title": "The Only Exercise I'd Keep to Grow My Chest",
+     "views": "358K",
+     "takeaway": "Dips, not push-ups — all the bodyweight hangs on the chest and shoulders. The chest version needs elbows tucked and set, chest travelling forward over the hands, knees pulled up in front. Upright torso with elbows back is a triceps exercise, and the shoulder position that irritates over time.",
+     "wired_to": "dip"
+    },
+    {
+     "id": "U25urDoJXV0",
+     "title": "The Hamstring Exercise I'd Keep Without Weights",
+     "takeaway": "The back of the legs is the real hole in bodyweight training — squats, lunges, step-ups and pistols are all quad-led. Ring or suspension curls, with a towel or sliders if there are no rings. Nordics are too hard to be the answer.",
+     "wired_to": "sliding_ham_curl"
+    },
+    {
+     "id": "lwR5_J1QFRE",
+     "title": "If I Started Calisthenics Again, This Is What I'd Do",
+     "views": "149K",
+     "takeaway": "Five basic movements, rep targets for year one, 3-4 sessions a week, skills come later."
+    },
+    {
+     "id": "4JTj47TNSgA",
+     "title": "The Only 2 Exercises I'd Keep to Grow My Arms",
+     "takeaway": "No arm day. Chin-ups for biceps, straight-bar dips for triceps. A 10-week study found lat pulldowns grew arms about as much as curls."
+    },
+    {
+     "id": "3jNnNfRJgg0",
+     "title": "The Simplest Program I'd Do: One Exercise a Day",
+     "takeaway": "Simple means fewer decisions, not less work. Exercise selection matters more than the count; below a point, cutting further costs progress rather than time."
+    },
+    {
+     "id": "gwXPE8h7iIs",
+     "title": "It's Simple, But This Is How I Train My Whole Body",
+     "takeaway": "A full session filmed end to end: pull-ups, push-ups, dips, squats, pike push-ups."
+    },
+    {
+     "id": "pLynsZIvvHM",
+     "title": "The Only Cardio I'd Do to Get Lean",
+     "takeaway": "With three hours a week, running is the wrong spend. Fat loss is the kitchen; training is there to keep the muscle while the food does the work."
+    }
+   ]
+  },
+  {
+   "name": "FitnessFAQs",
+   "rank": 3
+  },
+  {
+   "name": "Calisthenicmovement",
+   "rank": 4
+  },
+  {
+   "name": "Strength Side",
+   "rank": 5
+  },
+  {
+   "name": "Bodyweight Warrior",
+   "rank": 6
+  },
+  {
+   "name": "Saturno Movement",
+   "rank": 7
+  },
+  {
+   "name": "ATHLEAN-X",
+   "rank": 8
+  },
+  {
+   "name": "Squat University",
+   "rank": 9
+  },
+  {
+   "name": "Kneesovertoesguy",
+   "rank": 10
+  },
+  {
+   "name": "Paul Twyman",
+   "rank": 11
+  },
+  {
+   "name": "Jeff Nippard",
+   "rank": 12
+  },
+  {
+   "name": "Hybrid Calisthenics",
+   "rank": 13
+  }
+ ]
+}

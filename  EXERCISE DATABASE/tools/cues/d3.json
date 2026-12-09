@@ -1,0 +1,289 @@
+{
+ "lateral_raise": {
+  "view": "Front view, landscape, figure facing the viewer, two dumbbells",
+  "frame": "Top of the rep: arms level with the shoulders",
+  "form": "Standing tall, feet hip width, a dumbbell in each hand. Both arms are raised out to the sides until they are level with the shoulders, elbows almost straight with a small soft bend, palms facing the floor, wrists straight and in line with the forearms. The shoulders stay pressed down and the torso stays still and vertical, ribs down, no swinging. Eyes forward.",
+  "muscles": "The side deltoids on both shoulders",
+  "watch": "The arms stop LEVEL with the shoulders, not above. The wrists stay straight and in line with the forearms, not cocked up or drooping. The torso does not swing or lean back."
+ },
+ "scap_pushup": {
+  "view": "Pure side view, landscape, figure face down in a high plank, facing left",
+  "frame": "Top of the rep: shoulder blades pushed apart, upper back rounded",
+  "form": "A high plank with the hands flat under the shoulders, fingers spread and pointing forward, ARMS COMPLETELY STRAIGHT and locked, body in one straight rigid line from heels to head. The elbows do not bend at all; instead the shoulder blades are pushed wide apart so the upper back rounds and the chest rises a couple of inches. Head in line with the spine, eyes down.",
+  "muscles": "The serratus anterior along the ribs, the shoulder blades",
+  "watch": "The ELBOWS STAY LOCKED STRAIGHT: that is the whole exercise. Only the shoulder blades move. The hips stay level, no sag or pike."
+ },
+ "shorties": {
+  "view": "Pure side view, landscape, figure face down, facing left",
+  "frame": "Bottom of the short-range rep: chest a few inches above the floor",
+  "form": "A push-up position held in the bottom third of the range. Hands flat on the floor slightly wider than the shoulders, fingers spread and pointing forward. The elbows are bent to about 100 degrees and tucked at roughly 45 degrees from the ribs, the chest hovering a few inches above the floor. The body is one straight rigid line from heels to head, legs straight, feet together. Head in line with the spine.",
+  "muscles": "Chest, front shoulders, triceps",
+  "watch": "The figure never comes near lockout; this is the bottom portion only. The elbows tuck back at 45 degrees, not flared. The body stays one straight line with no sagging hips."
+ },
+ "shoulder_press_machine": {
+  "view": "Front three-quarter view, landscape, figure seated in a shoulder press machine",
+  "frame": "Top of the rep: handles pressed up, arms almost locked",
+  "form": "Seated upright in a selectorised shoulder press machine, the back flat against the pad, both feet flat on the floor. Both hands grip the machine handles with the thumbs wrapped around, and have pressed them up and slightly in so the arms are almost straight overhead, elbows just short of lockout, wrists stacked over the elbows. The ribs stay down and the lower back stays against the pad. Eyes forward. The weight stack sits behind with the pin set.",
+  "muscles": "Shoulders, triceps, upper chest",
+  "watch": "The back stays flat on the pad and the lower back does not arch away from it. The wrists stay stacked over the elbows, not bent back. One machine, one weight stack, two symmetric handles."
+ },
+ "triceps_pushdown": {
+  "view": "Pure side view, landscape, figure facing right at a high cable pulley",
+  "frame": "Bottom of the rep: arms locked straight, bar at the thighs",
+  "form": "Standing upright facing a cable tower with the pulley set above head height and a straight bar attachment. Both hands grip the bar overhand at shoulder width, thumbs wrapped under. The UPPER ARMS are pinned against the ribs and stay there; only the forearms move. At the bottom the elbows are locked straight and the bar is at the front of the thighs. The torso leans forward only a few degrees, the back flat, the chest open, feet hip width.",
+  "muscles": "The triceps on the back of both upper arms",
+  "watch": "The UPPER ARMS stay pinned to the ribs and do not drift forward or flare out; that is the whole exercise. The torso does not bob up and down. One cable, one stack."
+ },
+ "assisted_dip": {
+  "view": "Front three-quarter view, landscape, figure in an assisted dip machine",
+  "frame": "Bottom of the rep: shoulders at elbow height, knees on the pad",
+  "form": "Using an assisted dip machine: both hands grip the parallel handles with the thumbs wrapped under, wrists straight, and both knees rest on the padded counterweight platform. The elbows are bent so the shoulders drop to elbow height, elbows tucked close to the ribs and pointing back, torso leaning forward about 20 degrees. The shoulders are pulled down away from the ears. The weight stack and the pin are visible behind.",
+  "muscles": "Chest, triceps, front shoulders",
+  "watch": "Both knees rest on the SAME padded platform, which is the assistance. The elbows tuck back close to the body, not out wide. The shoulders stay down."
+ },
+ "kb_floor_press": {
+  "view": "Pure side view, landscape, figure lying face up on a mat, facing right",
+  "frame": "Bottom of the rep: upper arm resting on the floor, elbow at 45 degrees",
+  "form": "Lying face up on a mat with the knees bent and both feet flat on the floor. A kettlebell is held in the RIGHT hand, the bell body resting on the BACK of the forearm behind the wrist, the wrist straight. The right upper arm has lowered until the triceps touches the floor, the elbow tucked at about 45 degrees from the ribs, the forearm vertical. The left arm rests flat on the floor at the side. The lower back keeps a small natural curve.",
+  "muscles": "Chest, triceps, front shoulder",
+  "watch": "The bell rests on the BACK of the forearm with the wrist straight, not flopping over the front. The elbow stops ON the floor, which is the point of a floor press. The forearm stays vertical, not angled."
+ },
+ "pushup_on_dumbbells": {
+  "view": "Pure side view, landscape, figure face down, facing left, two dumbbells",
+  "frame": "Bottom of the rep: chest below the handle line",
+  "form": "A push-up with each hand gripping the HANDLE of a hexagonal dumbbell set on the floor slightly wider than the shoulders, the dumbbells turned so the handles run front to back and the palms face each other. The wrists stay straight and stacked over the handles. The elbows are bent to about 90 degrees and tucked at roughly 45 degrees from the ribs, the chest lowered BELOW the level of the handles. The body is one straight rigid line, legs straight, feet together.",
+  "muscles": "Chest, front shoulders, triceps",
+  "watch": "The chest drops BELOW the handles, which is the reason for using them. The dumbbells are hexagonal so they do not roll, and both are the same size and orientation. The wrists stay straight."
+ },
+ "db_preacher_curl": {
+  "view": "Pure side view, landscape, figure seated at a preacher bench, facing right",
+  "frame": "Top of the rep: dumbbell curled to the shoulder",
+  "form": "Seated at a preacher bench with the back of the RIGHT upper arm resting fully along the angled pad, the armpit against the top of the pad. A dumbbell in the right hand, underhand grip, palm facing up, wrist straight. The elbow has bent to curl the dumbbell up toward the shoulder, the upper arm never leaving the pad. The left hand rests on the bench or the knee. The torso is upright and still, chest open.",
+  "muscles": "The biceps on the working arm",
+  "watch": "The upper arm stays flat on the pad through the whole rep and the elbow does not lift off. The wrist stays straight, not curled in. One dumbbell, one working arm."
+ },
+ "hindu_push_up": {
+  "view": "Pure side view, landscape, figure facing left",
+  "frame": "Mid-movement: scooping through, chest low and hips dropping",
+  "form": "Mid-way through the scoop. The hands are flat on the floor shoulder width apart, fingers spread and pointing forward, the arms bent with the elbows close to the ribs. The chest has dived forward and is now low between the hands and beginning to rise, the hips are dropping toward the floor, the back is starting to arch and the head is lifting so the eyes look up and forward. The legs are straight behind with the toes tucked, the heels lifted.",
+  "muscles": "Chest, shoulders, triceps, with the lower back and hip flexors in the arch",
+  "watch": "Draw ONE moment of the scoop, the low point of the dive, not a sequence. The movement travels forward in a curve; the chest passes low BETWEEN the hands. The head lifts as the hips drop."
+ },
+ "bottoms_up_kb_hold": {
+  "view": "Front view, landscape, figure facing the viewer, one kettlebell held upside down",
+  "frame": "Static hold: bell balanced upside down in the rack position",
+  "form": "Standing tall, feet hip width. A kettlebell is held in the RIGHT hand with the BELL BODY BALANCED UPSIDE DOWN, directly above the hand, the handle gripped hard in a tight crushing fist with the thumb wrapped around, the forearm vertical and the elbow tucked in close to the ribs at about 90 degrees, the bell at chest height. The wrist is perfectly straight and stacked over the elbow. The left arm hangs at the side. The torso is upright and still.",
+  "muscles": "Grip and forearm, shoulder and rotator cuff, deep abdominals",
+  "watch": "The bell is UPSIDE DOWN with the heavy body above the handle, balanced: this is the whole exercise. The wrist is perfectly straight and vertical. The elbow stays tucked close to the ribs."
+ },
+ "chest_to_wall_handstand_hold": {
+  "view": "Pure side view, portrait, figure inverted facing a wall, chest toward the wall",
+  "frame": "Static hold: belly to the wall, toes touching it",
+  "form": "Fully inverted with the CHEST AND BELLY facing the wall and the toes resting lightly against it. Palms flat on the floor shoulder width apart close to the wall, fingers spread and pointing AWAY from the wall. Arms completely straight and locked, shoulders pushed up toward the ears and stacked over the wrists. The body is one straight vertical line from wrists to pointed toes, ribs pulled down. The head is between the arms with the eyes down at the floor.",
+  "muscles": "Shoulders, triceps, upper back, deep abdominals",
+  "watch": "CRITICAL ORIENTATION: the chest, belly button, kneecaps and toes must all face the SAME direction. Never draw the torso facing one way and the legs the other. The head stays between the arms. Here the chest, belly, kneecaps and toes all face the WALL. Fingers point away from the wall. Arms locked straight, no banana arch."
+ },
+ "elevated_pike_lean": {
+  "view": "Pure side view, landscape, figure facing left, feet on a flat bench",
+  "frame": "Static hold: feet elevated, shoulders well in front of the wrists",
+  "form": "Both feet up on a knee-high flat bench, hands flat on the floor shoulder width apart, fingers spread and pointing forward, arms completely straight and locked. The hips are stacked high above the shoulders in a steep pike, and the whole body has leaned FORWARD so the shoulders sit clearly in front of the wrists and most of the weight is over the hands. Legs straight, knees locked. Head between the arms, eyes down at the floor.",
+  "muscles": "Shoulders, upper back, triceps, deep abdominals",
+  "watch": "The shoulders lean clearly IN FRONT of the wrists and the hips are stacked high. Arms stay locked straight. Head between the arms. The feet rest on top of the bench."
+ },
+ "handstand_kick_ups": {
+  "view": "Pure side view, landscape, figure kicking up toward a wall",
+  "frame": "Mid kick-up: right leg swinging up, left leg pushing off the floor",
+  "form": "Hands flat on the floor shoulder width apart a short distance from a wall, fingers spread and pointing AWAY from the wall, arms completely straight and locked, shoulders stacked over the wrists. The RIGHT leg is swinging up overhead toward vertical, straight with the knee locked and the toes pointed. The LEFT leg is still bent with the foot pushing off the floor. The torso is inverted and leaning toward vertical, the head between the arms, the eyes down at the floor.",
+  "muscles": "Shoulders, triceps, deep abdominals",
+  "watch": "CRITICAL ORIENTATION: the chest, belly button, kneecaps and toes must all face the SAME direction. Never draw the torso facing one way and the legs the other. The head stays between the arms. Arms must stay locked straight through the kick: a bent elbow is the classic error. Draw ONE moment of the kick-up, not a sequence."
+ },
+ "straddle_leg_lifts": {
+  "view": "Front three-quarter view, landscape, figure on two parallettes",
+  "frame": "Top of the rep: straight legs lifted wide to horizontal",
+  "form": "Supported on two parallettes with the arms completely straight and locked, shoulders pressed down and the body clear of the floor. Both legs are straight with locked knees and pointed toes and have been lifted out wide in a straddle to horizontal or just above. The torso is upright and tall, the chest open, the head neutral.",
+  "muscles": "Hip flexors, lower abdominals, inner thighs, triceps, shoulders",
+  "watch": "The legs stay dead straight with locked knees through the lift. The straddle is symmetric. Arms locked, shoulders pressed down."
+ },
+ "straight_arm_db_fly": {
+  "view": "Pure side view, landscape, figure lying face up on a flat bench, facing right",
+  "frame": "Bottom of the rep: arms wide and level with the bench",
+  "form": "Lying face up on a flat bench, both feet flat on the floor, the head, shoulders and hips on the pad. A dumbbell in each hand, the arms opened out wide to the sides until they are level with the bench surface, elbows almost straight with only a small soft bend, palms facing the ceiling, wrists straight. The chest is open, the shoulder blades drawn down and together.",
+  "muscles": "The chest, with the front shoulders and the biceps stretching",
+  "watch": "The arms sweep out in a WIDE ARC with the elbows nearly locked; bending them turns it into a press. The arms stop level with the bench, not below it. Both dumbbells at the same height."
+ },
+ "t_rotation_push_up": {
+  "view": "Front three-quarter view, landscape, figure face down rotating to the right",
+  "frame": "Top of the rotation: right arm straight up, body in a T",
+  "form": "Having pushed up from a push-up, the body has rotated to the RIGHT into a side plank: the LEFT hand is flat on the floor with the left arm locked straight under the left shoulder, and the RIGHT arm reaches straight up at the ceiling, stacked directly over the left. The feet are stacked or staggered on their edges, legs straight, hips lifted so the body is one straight line from head to heels and the chest faces the side wall.",
+  "muscles": "Chest and triceps from the push-up, obliques and shoulders in the rotation",
+  "watch": "The supporting arm is locked straight directly UNDER the shoulder. The hips stay lifted, not sagging. The chest rotates fully to face sideways, and the top arm is vertical."
+ },
+ "zanetti_db_press": {
+  "view": "Pure side view, landscape, figure lying face up on a flat bench, facing right",
+  "frame": "Bottom of the rep: elbows tucked tight, dumbbells beside the lower chest",
+  "form": "Lying face up on a flat bench with both feet flat on the floor. A dumbbell in each hand, the handles running front to back so the PALMS FACE EACH OTHER in a neutral grip. The elbows are bent and tucked in TIGHT against the ribs, pointing almost straight down the body, and the dumbbells have lowered to beside the lower chest. The wrists stay straight and stacked over the elbows. Shoulder blades pinned back and down on the bench.",
+  "muscles": "Chest, triceps and the front shoulders",
+  "watch": "The grip is NEUTRAL with the palms facing each other, and the elbows tuck tight to the ribs rather than flaring out. Both dumbbells are the same height. The wrists stay straight."
+ },
+ "archer_complex": {
+  "view": "Pure side view, landscape, figure facing left, two gymnastic rings",
+  "frame": "Mid-rep: pulling to the right ring, left arm straight out to the side",
+  "form": "Under two gymnastic rings, body rigid and straight at about 30 degrees to the floor, heels on the floor, legs straight and locked. The RIGHT hand pulls its ring in beside the right lower rib with the elbow driven back and tucked; the LEFT arm is extended completely straight out to the side, nearly horizontal, holding its ring. Both hands grip with the thumb wrapped around the ring. The chest turns slightly toward the working side. Straps run up vertically.",
+  "muscles": "Lats and mid back on the pulling side, rear shoulder, biceps, chest",
+  "watch": "The far arm is genuinely LOCKED straight and out to the SIDE. The body stays rigid with no hip sag. Both straps hang vertically, rings level."
+ },
+ "frog_planche": {
+  "view": "Pure side view, landscape, figure balanced on two hands",
+  "frame": "Static hold: knees on the arms, hips at shoulder height",
+  "form": "Balanced on two hands only, palms flat on the floor, fingers spread and pointing slightly out to the sides, ARMS ALMOST STRAIGHT with only a small bend. The shoulders lean well forward in front of the wrists. The inside of each knee rests lightly on the back of the same-side upper arm, and the hips are lifted to about shoulder height so the torso is close to horizontal. The feet are off the floor behind, ankles together, toes pointed.",
+  "muscles": "Front shoulders, chest, biceps, forearms, deep abdominals",
+  "watch": "Only the two hands touch the floor. The knees rest on the BACKS of the upper arms. The hips are near shoulder height, higher and flatter than a frog stand. The shoulders lean in front of the wrists."
+ },
+ "pike_lean_on_parallettes": {
+  "view": "Pure side view, landscape, figure facing left on two parallettes",
+  "frame": "Static hold: deep pike, shoulders in front of the hands",
+  "form": "Both hands gripping two parallettes shoulder width apart, thumbs wrapped under and around the bars, arms completely straight and locked. Feet flat on the floor close in, legs straight with the knees locked, hips stacked high in a sharp pike. The body has leaned FORWARD so the shoulders sit clearly in front of the hands and the weight is over the parallettes, the heels lifted. The head is between the arms, the eyes down.",
+  "muscles": "Shoulders, upper back, triceps, deep abdominals",
+  "watch": "The shoulders lean clearly IN FRONT of the hands. Arms stay locked straight. The head stays between the arms. Both parallettes are the same height and parallel."
+ },
+ "half_one_arm_push_up": {
+  "view": "Three-quarter front view, landscape, figure face down",
+  "frame": "Bottom of the rep: right hand under the chest, left hand on a raised block",
+  "form": "Face down with the feet set wide for balance. The RIGHT hand is flat on the floor under the centre of the chest, the right elbow bent to about 90 degrees and tucked close to the right ribs. The LEFT hand rests on a low raised block or step beside the body, taking part of the weight with that arm nearly straight. The body stays one straight rigid line from heels to head and the hips stay as square as possible.",
+  "muscles": "Chest, triceps and front shoulder on the working side, obliques resisting rotation",
+  "watch": "The assisting hand is on a RAISED surface, which is what makes this a half one-arm push-up. The feet are wide. The hips stay nearly square, not rolled to one side."
+ },
+ "open_tuck_planche": {
+  "view": "Pure side view, landscape, figure balanced on two hands",
+  "frame": "Static hold: torso horizontal, knees opened to about 90 degrees",
+  "form": "Balanced on two hands only, palms flat on the floor beside the hips, fingers spread and pointing slightly out, arms COMPLETELY STRAIGHT and locked. The shoulders lean far forward in front of the wrists and the shoulder blades are pushed apart, rounding the upper back. The hips are lifted to shoulder height so the torso is horizontal, and the knees are OPENED so the thighs come in line with the torso and the knees are bent to about 90 degrees, shins hanging, toes pointed.",
+  "muscles": "Front shoulders, chest, biceps, forearms, deep abdominals",
+  "watch": "ARMS LOCKED STRAIGHT. The hips are open so the thighs line up with the torso; this is what separates it from a tuck planche. Only the hands touch the floor."
+ },
+ "planche_lean_raises": {
+  "view": "Pure side view, landscape, figure face down in a high plank, facing left",
+  "frame": "Top of the rep: leaned far forward, heels lifted high",
+  "form": "A high plank with the hands flat on the floor, fingers spread and pointing slightly out to the sides, arms completely straight and locked. The body has leaned far forward so the shoulders are well in front of the wrists, and from there the body has risen as a rigid unit so the heels lift and the toes barely touch, the body still one straight line from heels to head. The shoulder blades are pushed apart, the ribs pulled down.",
+  "muscles": "Front shoulders, chest, biceps, forearms, deep abdominals",
+  "watch": "Arms stay locked straight and the body stays one rigid straight line: the rise comes from the shoulders leaning further forward, not from piking the hips."
+ },
+ "adv_tuck_planche": {
+  "view": "Pure side view, landscape, figure balanced on two hands",
+  "frame": "Static hold: torso horizontal, hips open, knees loosely bent",
+  "form": "Balanced on two hands only, palms flat on the floor beside the hips, fingers spread and pointing slightly out, arms COMPLETELY STRAIGHT and locked. The shoulders lean far forward in front of the wrists, the shoulder blades pushed apart. The hips are at shoulder height and fully OPEN so the thighs are in one line with the torso, the whole body horizontal, with the knees only loosely bent and the shins angled back, toes pointed.",
+  "muscles": "Front shoulders, chest, biceps, forearms, deep abdominals, glutes",
+  "watch": "ARMS LOCKED STRAIGHT. The hips are fully open so the torso and thighs form one horizontal line. Only the hands touch the floor."
+ },
+ "assisted_one_arm_push_up": {
+  "view": "Three-quarter front view, landscape, figure face down with a resistance band",
+  "frame": "Bottom of the rep: right hand on the floor, band supporting the chest",
+  "form": "Face down with the feet set wide. Only the RIGHT hand is on the floor, under the centre of the chest, the elbow bent to about 90 degrees and tucked close to the right ribs. A resistance band is anchored above and loops under the chest, taking part of the weight. The LEFT arm is behind the back with the hand on the lower back. The body stays one straight rigid line and the hips stay nearly square.",
+  "muscles": "Chest, triceps, front shoulder, obliques resisting rotation",
+  "watch": "Only one hand on the floor. The band runs from an anchor ABOVE down under the chest and is clearly stretched taut. The feet are wide, the hips nearly square."
+ },
+ "l_sit_push_back_to_planche": {
+  "view": "Pure side view, landscape, figure on two parallettes",
+  "frame": "Mid-transition: hips rising from the L-sit, shoulders leaning forward",
+  "form": "On two parallettes with both arms completely straight and locked, hands gripping with the thumbs wrapped under. The figure is moving out of an L-sit: the shoulders have leaned forward in front of the hands, the hips have risen toward shoulder height and the legs, still straight with locked knees and pointed toes, are swinging back and down from horizontal toward the planche line. The upper back is rounded, the shoulder blades pushed apart.",
+  "muscles": "Front shoulders, chest, triceps, deep abdominals, hip flexors",
+  "watch": "The arms stay LOCKED STRAIGHT throughout. Draw one moment of the transition. The legs stay straight with locked knees. Both parallettes are the same height."
+ },
+ "semi_straddle_planche": {
+  "view": "High three-quarter view, landscape, figure balanced on two hands",
+  "frame": "Static hold: body horizontal, legs straight in a narrow straddle",
+  "form": "Balanced on two hands only, palms flat on the floor beside the hips, fingers spread and pointing slightly out, arms COMPLETELY STRAIGHT and locked. The shoulders lean far forward in front of the wrists, the shoulder blades protracted. The whole body is horizontal at about shoulder height, and both legs are STRAIGHT with locked knees and pointed toes, spread in a narrow straddle, roughly half the width of a full straddle.",
+  "muscles": "Front shoulders, chest, biceps, forearms, deep abdominals, glutes",
+  "watch": "ARMS DEAD STRAIGHT. The body is horizontal, not piked. The legs are straight with locked knees, in a narrow symmetric straddle. Only the hands touch the floor."
+ },
+ "single_leg_planche": {
+  "view": "Pure side view, landscape, figure balanced on two hands",
+  "frame": "Static hold: body horizontal, right leg straight back, left knee tucked",
+  "form": "Balanced on two hands only, palms flat on the floor beside the hips, fingers spread and pointing slightly out, arms COMPLETELY STRAIGHT and locked, shoulders leaning far forward in front of the wrists. The body is horizontal at shoulder height. The RIGHT leg is fully straight and in one line with the torso, knee locked, toes pointed; the LEFT knee is tucked in toward the chest.",
+  "muscles": "Front shoulders, chest, biceps, forearms, deep abdominals, glutes",
+  "watch": "ARMS LOCKED STRAIGHT. The straight leg continues the horizontal line of the torso with no hip crease. Only the hands touch the floor."
+ },
+ "x90_degree_hspu_negative": {
+  "view": "Pure side view, portrait, figure inverted with the back to a wall",
+  "frame": "Mid-descent: arms bent to 90 degrees, body folding at the hips",
+  "form": "Inverted with the BACK toward a wall. Palms flat on the floor shoulder width apart, fingers spread and pointing AWAY from the wall. The arms have bent to 90 degrees at the elbow, the elbows tucked back, and the hips have folded so the legs stay vertical up the wall while the torso lowers forward: the body makes an L with the shoulders low and the legs still straight up. Legs together, knees locked, toes pointed. Head between the arms.",
+  "muscles": "Shoulders, triceps, upper back, deep abdominals",
+  "watch": "CRITICAL ORIENTATION: the chest, belly button, kneecaps and toes must all face the SAME direction. Never draw the torso facing one way and the legs the other. The head stays between the arms. Here everything faces away from the wall. The legs stay VERTICAL while the torso folds forward: that fold is what makes it a 90-degree press, not a straight-body HSPU."
+ },
+ "handstand_to_planche_negative": {
+  "view": "Pure side view, landscape, figure mid-lower from a handstand",
+  "frame": "Mid-descent: body at about 45 degrees, arms locked straight",
+  "form": "Lowering from a handstand toward a planche. Palms flat on the floor shoulder width apart, fingers spread and pointing forward, ARMS COMPLETELY STRAIGHT and locked throughout. The shoulders have leaned forward past the wrists and the body, held rigid in one straight line from the shoulders to the pointed toes, has lowered to about 45 degrees above horizontal. The legs are together, knees locked, the ribs pulled down.",
+  "muscles": "Front shoulders, chest, biceps, forearms, deep abdominals, glutes",
+  "watch": "The ARMS STAY LOCKED STRAIGHT through the entire descent: this is the whole point. The body stays one rigid straight line, no pike at the hips. Draw one moment."
+ },
+ "straddle_planche": {
+  "view": "High three-quarter view, landscape, figure balanced on two hands",
+  "frame": "Static hold: body horizontal, legs straight and wide",
+  "form": "Balanced on two hands only, palms flat on the floor beside the hips, fingers spread and pointing slightly out to the sides, arms COMPLETELY STRAIGHT and locked, shoulders leaning far forward in front of the wrists with the shoulder blades protracted. The whole body is horizontal at shoulder height, and both legs are straight with locked knees and pointed toes, spread WIDE in a symmetric straddle.",
+  "muscles": "Front shoulders, chest, biceps, forearms, deep abdominals, glutes",
+  "watch": "ARMS DEAD STRAIGHT, zero elbow bend. The body is horizontal: no piked hips. The straddle is wide and symmetric. Only the hands touch the floor."
+ },
+ "full_90_degree_hspu": {
+  "view": "Pure side view, portrait, figure inverted with the back to a wall",
+  "frame": "Bottom position: arms bent to 90 degrees, torso folded forward, legs vertical",
+  "form": "Inverted with the BACK toward a wall. Palms flat on the floor shoulder width apart, fingers spread and pointing AWAY from the wall. The arms are bent to exactly 90 degrees with the elbows tucked back, the upper arms horizontal. The hips have folded so the TORSO is roughly horizontal, leaning forward over the hands, while the LEGS stay straight up vertically against the wall, knees locked, toes pointed. Head between the arms.",
+  "muscles": "Shoulders, triceps, upper back, deep abdominals",
+  "watch": "CRITICAL ORIENTATION: the chest, belly button, kneecaps and toes must all face the SAME direction. Never draw the torso facing one way and the legs the other. The head stays between the arms. Here everything faces away from the wall. The legs stay VERTICAL while the torso is horizontal: that L-shape is the defining feature. Arms bent to a clean 90 degrees."
+ },
+ "full_planche": {
+  "view": "Pure side view, landscape, figure balanced on two hands",
+  "frame": "Static hold: whole body horizontal, legs together",
+  "form": "Balanced on two hands only, palms flat on the floor beside the hips, fingers spread and pointing slightly out to the sides, arms COMPLETELY STRAIGHT and locked at the elbow, shoulders leaning far forward in front of the wrists with the shoulder blades pushed apart. The entire body is horizontal at shoulder height in one straight rigid line from the shoulders to the pointed toes, legs together, knees locked, glutes squeezed, ribs pulled down so the lower back does not arch.",
+  "muscles": "Front shoulders, chest, biceps, forearms, deep abdominals, glutes",
+  "watch": "ARMS DEAD STRAIGHT, zero elbow bend. The body is one straight horizontal line: no piked hips and no sagging legs. Only the two hands touch the floor."
+ },
+ "planche_push_up": {
+  "view": "Pure side view, landscape, figure balanced on two hands",
+  "frame": "Bottom of the rep: chest low, body still horizontal",
+  "form": "Holding a planche, the whole body horizontal at shoulder height in one straight rigid line, legs together with locked knees and pointed toes, nothing but the hands on the floor. The elbows have bent and the chest has lowered toward the floor while the body stays horizontal and the shoulders stay far in front of the wrists. The hands are flat with the fingers spread and pointing slightly out.",
+  "muscles": "Front shoulders, chest, biceps, triceps, forearms, deep abdominals",
+  "watch": "The body stays HORIZONTAL as the arms bend: the hips must not rise or drop. The shoulders stay well in front of the wrists. Only the hands touch the floor."
+ },
+ "ring_pushup": {
+  "view": "Pure side view, landscape, figure face down on two low rings, wearing a weight vest",
+  "frame": "Bottom of the rep: chest below the rings, elbows tucked",
+  "form": "A push-up on two gymnastic rings hanging a hand's width above the floor, one ring in each hand, gripped with the thumbs wrapped under and around, wrists straight and stacked over the rings. A close-fitting weighted plate vest is worn on the torso. The elbows are bent to about 90 degrees and tucked at roughly 45 degrees from the ribs, the chest lowered BELOW the level of the rings. The body is one straight rigid line from heels to head, legs straight, feet together. Straps run up vertically out of frame.",
+  "muscles": "Chest, front shoulders, triceps, with the whole body stabilising",
+  "watch": "The chest drops BELOW the rings, which is the point of using them. Both straps hang vertically and the rings are level with each other. The body stays one straight line."
+ },
+ "banded_tke": {
+  "view": "Pure side view, landscape, figure facing right, a band around the back of the knee",
+  "frame": "Top of the rep: knee locked straight against the band",
+  "form": "Standing with a resistance band looped around the BACK of the right knee and anchored forward at knee height to a rack upright, pulled taut and horizontal so it tries to push the knee forward. The right leg pushes back against it until the knee is completely locked straight, the right foot flat on the floor. The left foot is a small step behind for balance. The torso is upright and tall, hands on the hips, eyes forward.",
+  "muscles": "The quad, especially the teardrop muscle just above the inside of the kneecap",
+  "watch": "The band sits BEHIND the knee and runs forward horizontally to the anchor, taut. The rep finishes with the knee fully LOCKED. The hips do not move; only the knee extends."
+ },
+ "sissy_squat": {
+  "view": "Pure side view, landscape, figure facing right",
+  "frame": "Bottom of the rep: knees far forward, body leaning back in a straight line",
+  "form": "Standing with the feet hip width and up on the balls of the feet, heels lifted high. The knees have travelled far FORWARD past the toes and the body has leaned BACK so that the knees, hips, shoulders and head form one straight diagonal line tipped back from the floor. The hips stay extended, with no bend at the waist. One hand may rest lightly on an upright for balance. Chest open, eyes forward.",
+  "muscles": "The quads, especially the lower quads above the knee",
+  "watch": "The body is one straight line from the knees to the head with NO bend at the hips: a hip crease turns it into a normal squat. The heels are lifted and the knees travel far forward on purpose."
+ },
+ "slant_pulse": {
+  "view": "Pure side view, landscape, figure facing right on a slant board",
+  "frame": "Bottom of the pulse: deep squat on the board, small range",
+  "form": "Standing on a slant board that is high at the back and low at the front, so the heels are raised above the toes, feet flat on the slanted surface and hip width apart. Squatted down deep with the knees travelling far forward past the toes, pulsing through a small range near the bottom. The torso stays almost completely upright with a flat back, the arms reaching forward at shoulder height as a counterweight.",
+  "muscles": "The quads, especially around and above the kneecap",
+  "watch": "The knees travel forward past the toes on purpose. The torso stays upright. The whole foot stays on the slanted surface with the heels high."
+ },
+ "touchdown_squat": {
+  "view": "Pure side view, landscape, figure facing right, standing on a low step",
+  "frame": "Bottom of the rep: right heel tapping the floor beside the step",
+  "form": "Standing on a low step or box on the LEFT leg only. The left knee bends and the hips lower so the RIGHT leg reaches down beside the step with the right heel tapping the floor lightly, that leg straight and the toes pulled up. The left foot stays flat on the step, the left knee tracking forward over the toes. The torso leans forward slightly with a flat back, the arms reaching forward as a counterweight. Hips stay level.",
+  "muscles": "The quad and glute of the standing leg",
+  "watch": "The reaching heel only TAPS the floor; the weight stays on the standing leg. The hips stay level, not dropping on the reaching side. The standing foot stays flat on the step."
+ },
+ "kick_up_practice": {
+  "view": "Pure side view, landscape, figure kicking up toward a wall",
+  "frame": "Mid kick-up: one leg swinging up, the other pushing off",
+  "form": "Hands flat on the floor shoulder width apart, a short distance from a wall, fingers spread and pointing AWAY from the wall, arms completely straight and locked, shoulders stacked over the wrists. The RIGHT leg is swinging up overhead, straight with the knee locked and toes pointed; the LEFT leg is still bent with the foot pushing off the floor. The torso is inverted, the head between the arms with the eyes down at the floor.",
+  "muscles": "Shoulders, triceps, deep abdominals",
+  "watch": "CRITICAL ORIENTATION: the chest, belly button, kneecaps and toes must all face the SAME direction. Never draw the torso facing one way and the legs the other. The head stays between the arms. Arms stay locked straight through the kick. Draw ONE moment, not a sequence."
+ }
+}

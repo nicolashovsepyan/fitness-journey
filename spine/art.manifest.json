@@ -1,6 +1,6 @@
 {
  "version": 1,
- "built": "2026-09-12",
+ "built": "2026-12-09",
  "art": {
   "bodyweight_squat": {
    "name": "Bodyweight Squat",
@@ -14,8 +14,8 @@
   },
   "reverse_nordic": {
    "name": "Assisted Reverse Nordic Curl",
-   "file": null,
-   "status": "missing"
+   "file": "images/exercises/reverse_nordic.png",
+   "status": "drawn"
   },
   "bulgarian_split": {
    "name": "Bulgarian Split Squat",
@@ -109,8 +109,8 @@
   },
   "kot_calf": {
    "name": "KOT Calf Raise",
-   "file": null,
-   "status": "missing"
+   "file": "images/exercises/kot_calf.png",
+   "status": "drawn"
   },
   "tibialis_raise": {
    "name": "Tibialis Raise",
@@ -139,8 +139,8 @@
   },
   "knee_push_up": {
    "name": "Knee Push-Up",
-   "file": null,
-   "status": "missing"
+   "file": "images/exercises/knee_push_up.png",
+   "status": "drawn"
   },
   "pike_hold": {
    "name": "Pike Hold",
@@ -294,8 +294,8 @@
   },
   "navy_seal_push_up_3_pump": {
    "name": "Navy Seal Push-Up (3 pump)",
-   "file": null,
-   "status": "missing"
+   "file": "images/exercises/navy_seal_push_up_3_pump.png",
+   "status": "drawn"
   },
   "planche_lean": {
    "name": "Planche Lean",
@@ -424,8 +424,8 @@
   },
   "ring_dip_knee_raise": {
    "name": "Ring Dip + Knee Raise",
-   "file": null,
-   "status": "missing"
+   "file": "images/exercises/ring_dip_knee_raise.png",
+   "status": "drawn"
   },
   "tuck_planche_hold": {
    "name": "Tuck Planche Hold",
@@ -449,8 +449,8 @@
   },
   "chest_to_wall_deficit_hspu": {
    "name": "Chest-to-Wall Deficit HSPU",
-   "file": null,
-   "status": "missing"
+   "file": "images/exercises/chest_to_wall_deficit_hspu.png",
+   "status": "drawn"
   },
   "l_sit_push_back_to_planche": {
    "name": "L-Sit Push-Back to Planche",
@@ -489,8 +489,8 @@
   },
   "straight_arm_dip_rings": {
    "name": "Straight-Arm Dip (Rings)",
-   "file": null,
-   "status": "missing"
+   "file": "images/exercises/straight_arm_dip_rings.png",
+   "status": "drawn"
   },
   "wall_hspu": {
    "name": "Wall HSPU",
@@ -714,8 +714,8 @@
   },
   "single_arm_ring_row": {
    "name": "Single-Arm Ring Row",
-   "file": null,
-   "status": "missing"
+   "file": "images/exercises/single_arm_ring_row.png",
+   "status": "drawn"
   },
   "towel_pullup": {
    "name": "Towel Pull-Up",
@@ -744,8 +744,8 @@
   },
   "one_arm_hang": {
    "name": "One-Arm Hang",
-   "file": null,
-   "status": "missing"
+   "file": "images/exercises/one_arm_hang.png",
+   "status": "drawn"
   },
   "single_leg_fl_raise": {
    "name": "Single-Leg FL Raise",
@@ -789,8 +789,8 @@
   },
   "ice_cream_maker": {
    "name": "Ice Cream Maker",
-   "file": null,
-   "status": "missing"
+   "file": "images/exercises/ice_cream_maker.png",
+   "status": "drawn"
   },
   "straddle_fl_raise": {
    "name": "Straddle FL Raise",
@@ -849,8 +849,8 @@
   },
   "incline_plank": {
    "name": "Incline Plank",
-   "file": null,
-   "status": "missing"
+   "file": "images/exercises/incline_plank.png",
+   "status": "drawn"
   },
   "lying_knee_tuck": {
    "name": "Lying Knee Tuck",
@@ -919,6 +919,66 @@
   },
   "inchworm": {
    "name": "Inchworm",
+   "file": null,
+   "status": "missing"
+  },
+  "knee_fold_to_down_dog": {
+   "name": "Knee Fold to Down Dog",
+   "file": null,
+   "status": "missing"
+  },
+  "lunge_to_forward_fold": {
+   "name": "Lunge to Forward Fold",
+   "file": null,
+   "status": "missing"
+  },
+  "reverse_wrist_pushup": {
+   "name": "Reverse Wrist Push-Up",
+   "file": null,
+   "status": "missing"
+  },
+  "table_taps": {
+   "name": "Table Taps",
+   "file": null,
+   "status": "missing"
+  },
+  "crawl_walkout": {
+   "name": "Crawl Walkout",
+   "file": null,
+   "status": "missing"
+  },
+  "elbow_side_kick": {
+   "name": "Elbow Side Kick",
+   "file": null,
+   "status": "missing"
+  },
+  "hip_escape": {
+   "name": "Hip Escape Taps",
+   "file": null,
+   "status": "missing"
+  },
+  "side_plank_swing": {
+   "name": "Side Plank Swings",
+   "file": null,
+   "status": "missing"
+  },
+  "cross_plank_steps": {
+   "name": "Cross Plank Steps",
+   "file": null,
+   "status": "missing"
+  },
+  "footjabs": {
+   "name": "Footjabs",
+   "file": null,
+   "status": "missing"
+  },
+  "kick_backs": {
+   "name": "Kick Backs",
+   "file": null,
+   "status": "missing"
+  },
+  "low_gait_squat_turn": {
+   "name": "Low Gait Squat Turn",
    "file": null,
    "status": "missing"
   },
@@ -1009,8 +1069,8 @@
   },
   "high_plank": {
    "name": "High Plank",
-   "file": null,
-   "status": "missing"
+   "file": "images/exercises/high_plank.png",
+   "status": "drawn"
   },
   "hollow_body_crunch": {
    "name": "Hollow Body Crunch",
@@ -1069,8 +1129,8 @@
   },
   "plank_leg_lift": {
    "name": "Plank Leg Lift",
-   "file": null,
-   "status": "missing"
+   "file": "images/exercises/plank_leg_lift.png",
+   "status": "drawn"
   },
   "plank_opposite_arm_leg": {
    "name": "Plank Opposite Arm + Leg",
@@ -1134,8 +1194,8 @@
   },
   "long_lever_plank": {
    "name": "Long-Lever Plank",
-   "file": null,
-   "status": "missing"
+   "file": "images/exercises/long_lever_plank.png",
+   "status": "drawn"
   },
   "plank_updown": {
    "name": "Plank Up-Downs",
@@ -1144,8 +1204,8 @@
   },
   "rkc_plank": {
    "name": "RKC Plank",
-   "file": null,
-   "status": "missing"
+   "file": "images/exercises/rkc_plank.png",
+   "status": "drawn"
   },
   "side_plank_hip_dip": {
    "name": "Side Plank Hip Dip",
@@ -1169,8 +1229,8 @@
   },
   "copenhagen_plank": {
    "name": "Copenhagen Plank",
-   "file": null,
-   "status": "missing"
+   "file": "images/exercises/copenhagen_plank.png",
+   "status": "drawn"
   },
   "hollow_to_v_sit_snap_up": {
    "name": "Hollow-to-V-Sit Snap-Up",
@@ -1194,8 +1254,8 @@
   },
   "squeeze_loaded_hollow_hold": {
    "name": "Squeeze-Loaded Hollow Hold",
-   "file": null,
-   "status": "missing"
+   "file": "images/exercises/squeeze_loaded_hollow_hold.png",
+   "status": "drawn"
   },
   "straddle_l_sit": {
    "name": "Straddle L-Sit",
@@ -1289,8 +1349,8 @@
   },
   "wall_handstand_hold": {
    "name": "Wall Handstand Hold",
-   "file": null,
-   "status": "missing"
+   "file": "images/exercises/wall_handstand_hold.png",
+   "status": "drawn"
   },
   "mountain_climber": {
    "name": "Mountain Climbers",
@@ -1304,8 +1364,8 @@
   },
   "ankle_mobility": {
    "name": "Ankle Mobility",
-   "file": null,
-   "status": "missing"
+   "file": "images/exercises/ankle_mobility.png",
+   "status": "drawn"
   },
   "cat_cow": {
    "name": "Cat–Cow",
@@ -1359,8 +1419,8 @@
   },
   "kb_rdl": {
    "name": "Kettlebell Romanian Deadlift",
-   "file": null,
-   "status": "missing"
+   "file": "images/exercises/kb_rdl.png",
+   "status": "drawn"
   },
   "kb_floor_press": {
    "name": "Kettlebell Floor Press",
@@ -1404,13 +1464,33 @@
   },
   "glute_bridge": {
    "name": "Glute Bridge",
-   "file": null,
-   "status": "missing"
+   "file": "images/exercises/glute_bridge.png",
+   "status": "drawn"
   },
   "box_squat": {
    "name": "Bench Squat",
    "file": null,
    "status": "missing"
+  },
+  "skipping_rope": {
+   "name": "Skipping Rope",
+   "file": "images/exercises/skipping_rope.png",
+   "status": "drawn"
+  },
+  "shadow_boxing": {
+   "name": "Shadow Boxing",
+   "file": "images/exercises/shadow_boxing.png",
+   "status": "drawn"
+  },
+  "shadow_boxing_combos": {
+   "name": "Shadow Boxing — Combinations",
+   "file": "images/exercises/shadow_boxing_combos.png",
+   "status": "drawn"
+  },
+  "inverted_row_supinated": {
+   "name": "Inverted Row (supinated grip)",
+   "file": "images/exercises/inverted_row_supinated.png",
+   "status": "drawn"
   },
   "march_in_place": {
    "name": "Fast March",
@@ -1427,6 +1507,121 @@
    "file": "images/exercises/ring_dip_support_hold.png",
    "status": "drawn"
   },
+  "atg_split_squat": {
+   "name": "ATG Split Squat",
+   "file": null,
+   "status": "missing"
+  },
+  "couch_stretch": {
+   "name": "Couch Stretch",
+   "file": null,
+   "status": "missing"
+  },
+  "shoulder_cars": {
+   "name": "Shoulder CARs",
+   "file": null,
+   "status": "missing"
+  },
+  "wall_slide": {
+   "name": "Wall Slide",
+   "file": null,
+   "status": "missing"
+  },
+  "elephant_walk_ham": {
+   "name": "Elephant Walk (hamstrings)",
+   "file": null,
+   "status": "missing"
+  },
+  "thread_the_needle": {
+   "name": "Thread the Needle",
+   "file": null,
+   "status": "missing"
+  },
+  "frog_rocks": {
+   "name": "Frog Rocks",
+   "file": null,
+   "status": "missing"
+  },
+  "pancake_rocks": {
+   "name": "Pancake Rocks",
+   "file": null,
+   "status": "missing"
+  },
+  "hip_airplane": {
+   "name": "Hip Airplane",
+   "file": null,
+   "status": "missing"
+  },
+  "fold_extend_switch": {
+   "name": "Fold, Extend and Switch",
+   "file": null,
+   "status": "missing"
+  },
+  "crossed_leg_bridge": {
+   "name": "Crossed-Leg Glute Bridge",
+   "file": null,
+   "status": "missing"
+  },
+  "hollow_to_bridge": {
+   "name": "Hollow to Bridge",
+   "file": null,
+   "status": "missing"
+  },
+  "front_back_open_close": {
+   "name": "Front Back Open Close",
+   "file": null,
+   "status": "missing"
+  },
+  "kneeling_diagonal_stretch": {
+   "name": "Kneeling Diagonal Stretch",
+   "file": null,
+   "status": "missing"
+  },
+  "down_dog": {
+   "name": "Downward Dog",
+   "file": null,
+   "status": "missing"
+  },
+  "up_dog": {
+   "name": "Upward Dog",
+   "file": null,
+   "status": "missing"
+  },
+  "cobra": {
+   "name": "Cobra",
+   "file": null,
+   "status": "missing"
+  },
+  "childs_pose": {
+   "name": "Child's Pose",
+   "file": null,
+   "status": "missing"
+  },
+  "pigeon_pose": {
+   "name": "Pigeon",
+   "file": null,
+   "status": "missing"
+  },
+  "figure_4_stretch": {
+   "name": "Figure 4",
+   "file": null,
+   "status": "missing"
+  },
+  "butterfly_rocks": {
+   "name": "Butterfly Rocks",
+   "file": null,
+   "status": "missing"
+  },
+  "happy_baby": {
+   "name": "Happy Baby",
+   "file": null,
+   "status": "missing"
+  },
+  "supine_twist": {
+   "name": "Supine Twist",
+   "file": null,
+   "status": "missing"
+  },
   "wrist_prep": {
    "name": "Wrist Prep Rocks",
    "file": null,
@@ -1434,8 +1629,8 @@
   },
   "arm_circles": {
    "name": "Arm Circles",
-   "file": null,
-   "status": "missing"
+   "file": "images/exercises/arm_circles.png",
+   "status": "drawn"
   },
   "down_dog_up_dog": {
    "name": "Down Dog to Up Dog",
@@ -1469,8 +1664,8 @@
   },
   "lat_pulldown": {
    "name": "Lat Pulldown",
-   "file": null,
-   "status": "missing"
+   "file": "images/exercises/lat_pulldown.png",
+   "status": "drawn"
   },
   "seated_cable_row": {
    "name": "Seated Cable Row",
@@ -1479,8 +1674,8 @@
   },
   "chest_supported_row": {
    "name": "Chest-Supported Row",
-   "file": null,
-   "status": "missing"
+   "file": "images/exercises/chest_supported_row.png",
+   "status": "drawn"
   },
   "face_pull": {
    "name": "Face Pull",
@@ -1509,23 +1704,23 @@
   },
   "barbell_curl": {
    "name": "Barbell Curl",
-   "file": null,
-   "status": "missing"
+   "file": "images/exercises/barbell_curl.png",
+   "status": "drawn"
   },
   "assisted_chinup_top_hold": {
    "name": "Chin-Up Top Hold (assisted machine)",
-   "file": null,
-   "status": "missing"
+   "file": "images/exercises/assisted_chinup_top_hold.png",
+   "status": "drawn"
   },
   "db_pullover": {
    "name": "DB Pullover (on bench)",
-   "file": null,
-   "status": "missing"
+   "file": "images/exercises/db_pullover.png",
+   "status": "drawn"
   },
   "db_shoulder_press": {
    "name": "DB Shoulder Press",
-   "file": null,
-   "status": "missing"
+   "file": "images/exercises/db_shoulder_press.png",
+   "status": "drawn"
   },
   "farmers_carry": {
    "name": "Farmer's Carry (no straps)",
@@ -1534,8 +1729,8 @@
   },
   "chest_press_machine": {
    "name": "Chest Press Machine",
-   "file": null,
-   "status": "missing"
+   "file": "images/exercises/chest_press_machine.png",
+   "status": "drawn"
   },
   "shoulder_press_machine": {
    "name": "Shoulder Press Machine",
@@ -1564,8 +1759,8 @@
   },
   "db_rdl": {
    "name": "Dumbbell Romanian Deadlift",
-   "file": null,
-   "status": "missing"
+   "file": "images/exercises/db_rdl.png",
+   "status": "drawn"
   },
   "back_extension_45": {
    "name": "45-Degree Back Extension",

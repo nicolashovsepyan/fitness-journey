@@ -1,0 +1,317 @@
+{
+ "march_in_place": {
+  "view": "Front view, landscape, figure facing the viewer",
+  "frame": "Mid-march, right knee up at hip height",
+  "form": "Standing tall and marching on the spot at pace. The right knee is driven up so the thigh is parallel to the floor, the shin hanging down and the toes pulled up. The left leg is straight and planted, up on the ball of the foot. The arms swing in opposition: the left arm forward with the elbow bent to 90 degrees and the hand at chest height, the right arm back. Torso upright and tall, chest open, eyes forward.",
+  "muscles": "Hip flexors, quads, calves",
+  "watch": "Opposite arm and leg swing together, never the same side. The thigh reaches parallel, not higher. The torso stays upright, it does not lean back."
+ },
+ "high_knee_march": {
+  "view": "Front view, landscape, figure facing the viewer",
+  "frame": "Mid-march, right knee driven above hip height",
+  "form": "Standing tall, marching with an exaggerated knee lift. The right knee is driven up ABOVE hip height so the thigh is above parallel, shin hanging, toes pulled up. The left leg is straight and tall on the ball of the foot. Arms swing in opposition, elbows at 90 degrees. Torso upright with the ribs down, hips level, chest open, eyes forward.",
+  "muscles": "Hip flexors, quads, calves, deep abdominals",
+  "watch": "The knee goes ABOVE hip height, higher than a normal march. The torso must stay upright, not lean back to let the knee rise. Opposite arm and leg."
+ },
+ "crunch": {
+  "view": "Pure side view, landscape, figure lying face up on the floor, head to the left",
+  "frame": "Top of the rep: shoulder blades just off the floor",
+  "form": "Lying face up with the knees bent to about 90 degrees and both feet flat on the floor. The hands rest lightly behind the head, fingertips just touching the skull, elbows out wide in line with the ears, not pulling on the neck. The upper back curls up so the shoulder blades lift just clear of the floor while the lower back stays pressed down. The chin stays a fist's width from the chest, the gaze up and slightly forward.",
+  "muscles": "The upper rectus abdominis",
+  "watch": "Only the SHOULDER BLADES lift: the lower back stays glued to the floor. The hands rest behind the head, they do not pull the head forward and the chin does not jam into the chest. The elbows stay out wide."
+ },
+ "lying_knee_tuck": {
+  "view": "Pure side view, landscape, figure lying face up on the floor, head to the left",
+  "frame": "Top of the rep: knees drawn in over the hips",
+  "form": "Lying face up with the arms flat on the floor at the sides, palms down. Both knees are bent to 90 degrees and drawn in so the thighs are vertical over the hips and the shins are parallel to the floor, toes pointed. The lower back stays pressed into the floor, the head rests on the floor. The hips may just begin to curl up off the floor.",
+  "muscles": "The lower rectus abdominis, hip flexors",
+  "watch": "The lower back stays FLAT on the floor with no arch. The shins stay parallel to the floor; the knees do not collapse toward the chest. Head stays down."
+ },
+ "flutter_kicks": {
+  "view": "Pure side view, landscape, figure lying face up on the floor, head to the left",
+  "frame": "Mid-flutter: right leg low, left leg higher, both straight",
+  "form": "Lying face up with the hands tucked flat under the backside or flat at the sides, palms down. The head and shoulder blades are lifted slightly off the floor, the lower back pressed flat. Both legs are straight with locked knees and pointed toes, held off the floor: the right heel is a hand's width above the floor and the left is about a foot higher, scissoring past each other in small fast alternating kicks.",
+  "muscles": "The lower rectus abdominis, hip flexors",
+  "watch": "The lower back must stay FLAT; no arching gap. Both legs stay straight with locked knees, and neither heel touches the floor. The kick is small, not a wide split."
+ },
+ "reverse_crunch": {
+  "view": "Pure side view, landscape, figure lying face up on the floor, head to the left",
+  "frame": "Top of the rep: hips curled off the floor, knees over the chest",
+  "form": "Lying face up with the arms flat at the sides, palms pressing into the floor. The knees are bent to 90 degrees and the HIPS have curled up off the floor so the knees travel toward the chest and the tailbone lifts, the lower back rounding. The shoulders and head stay on the floor. Toes pointed.",
+  "muscles": "The lower rectus abdominis",
+  "watch": "The HIPS lift off the floor: this is what separates it from a knee tuck. The shoulders and head stay down. The movement is a curl of the pelvis, not a swing of the legs."
+ },
+ "scissor_kicks": {
+  "view": "Pure side view, landscape, figure lying face up on the floor, head to the left",
+  "frame": "Mid-scissor: legs crossing, right over left, both straight",
+  "form": "Lying face up with the hands flat under the backside or at the sides, head and shoulder blades slightly lifted, lower back pressed flat. Both legs are straight with locked knees and pointed toes, held a hand's width off the floor, and crossing laterally over each other, the right leg passing over the left.",
+  "muscles": "The lower abdominals, hip flexors, inner thighs",
+  "watch": "The legs cross SIDEWAYS over each other, which is what distinguishes this from flutter kicks (which go up and down). Legs stay straight, lower back stays flat, heels stay off the floor."
+ },
+ "sit_up": {
+  "view": "Pure side view, landscape, figure lying face up on the floor, head to the left",
+  "frame": "Top of the rep: torso upright over the hips",
+  "form": "Lying face up with the knees bent to about 60 degrees and both feet flat on the floor. The torso has curled all the way up so the chest is close to the thighs and the back is off the floor, spine rounding segment by segment. The arms reach forward past the knees, or the hands rest lightly behind the head with the elbows wide. Chin a fist from the chest, eyes forward.",
+  "muscles": "The full rectus abdominis, hip flexors",
+  "watch": "The feet stay FLAT on the floor and do not lift. If the hands are behind the head they rest there and do not pull the neck. The spine rolls up in a curve, not as a flat rigid board."
+ },
+ "superman": {
+  "view": "Pure side-high view, landscape, figure lying face down on the floor",
+  "frame": "Top of the rep: arms and legs lifted",
+  "form": "Lying face DOWN with the arms reaching straight out in front past the head, palms down or thumbs up, and the legs straight behind. Both arms and both legs are lifted a hand's width off the floor at the same time, so only the hips, belly and lower ribs touch down. The head follows the spine, eyes on the floor, the neck long and not craned up. Toes pointed, knees locked.",
+  "muscles": "The spinal erectors along the whole back, glutes, rear shoulders",
+  "watch": "The figure is FACE DOWN. The head stays in line with the spine, not cranked back. All four limbs lift together and stay straight. Only the trunk contacts the floor."
+ },
+ "toe_touch_crunch": {
+  "view": "Pure side view, landscape, figure lying face up on the floor, head to the left",
+  "frame": "Top of the rep: fingers reaching for the toes, legs vertical",
+  "form": "Lying face up with both legs straight up at the ceiling, knees locked, toes pointed, hips directly below the ankles. Both arms reach straight up toward the toes and the upper back curls off the floor so the fingers come close to the toes. The lower back stays pressed down, the head in line with the arms, the gaze at the hands.",
+  "muscles": "The upper rectus abdominis",
+  "watch": "The legs stay VERTICAL and locked straight: they do not swing down to meet the hands. The lower back stays on the floor. The reach is short, only the shoulder blades clear the floor."
+ },
+ "alternating_single_leg_l_sit": {
+  "view": "Pure side view, landscape, figure seated on the floor facing right, two low parallettes",
+  "frame": "Mid-rep: right leg straight and horizontal, left knee tucked",
+  "form": "Supported on two low parallettes, arms completely straight and locked, shoulders pressed down away from the ears, the whole body clear of the floor. The right leg is straight out in front and horizontal, knee locked, toes pointed. The left knee is tucked in toward the chest. The torso is upright and tall, chest open, head neutral and forward.",
+  "muscles": "Lower abdominals, hip flexors, triceps, shoulders",
+  "watch": "Arms locked straight with shoulders DOWN, not shrugged. Both feet clear of the floor. The straight leg is horizontal and its knee is locked."
+ },
+ "bear_hold_taps": {
+  "view": "Side view, landscape, figure facing left",
+  "frame": "Mid-tap: right hand lifted and tapping the left shoulder",
+  "form": "In a bear hold: knees hovering one fist off the floor, toes tucked, back flat like a tabletop. The LEFT hand is planted flat on the floor under the left shoulder with the arm locked straight; the RIGHT hand has lifted and is tapping the left shoulder. The hips stay perfectly level and square, no rotation at all. Head neutral, eyes down.",
+  "muscles": "Deep abdominals and obliques resisting rotation, the supporting shoulder",
+  "watch": "The hips must stay LEVEL and square: the whole point is resisting the twist. The knees stay hovering off the floor. The supporting arm is locked straight."
+ },
+ "bicycle_crunch": {
+  "view": "High three-quarter view, landscape, figure lying face up",
+  "frame": "Mid-rep: right elbow toward left knee",
+  "form": "Lying face up with the hands lightly behind the head, elbows wide. The upper back is curled off the floor and rotated so the RIGHT elbow turns toward the LEFT knee, which is drawn in to the chest. The right leg is extended straight out at about 30 degrees above the floor, knee locked, toes pointed. The lower back stays pressed flat.",
+  "muscles": "The obliques and the full rectus abdominis, hip flexors",
+  "watch": "Opposite elbow to opposite knee, never same side. The hands rest behind the head and do not yank the neck. The extended leg is straight and stays off the floor. The lower back stays flat."
+ },
+ "bodyline_drill": {
+  "view": "Pure side view, landscape, figure lying face up on the floor, head to the left",
+  "frame": "Static hold, body pressed flat into one line",
+  "form": "Lying face up with the whole spine, from the tailbone to the back of the head, pressed flat into the floor with no gap at the lower back or the neck. Arms reach straight back past the ears, biceps beside the ears, hands together, the backs of the hands on the floor. Legs straight and pressed together, knees locked, toes pointed. Glutes and abs squeezed so the ribs stay down.",
+  "muscles": "The whole front of the trunk, glutes, lats",
+  "watch": "There must be NO gap under the lower back or the neck: the entire spine is flat. Arms stay beside the ears, not flared forward. Legs pressed together and locked straight."
+ },
+ "hollow_body_crunch": {
+  "view": "Pure side view, landscape, figure lying face up on the floor, head to the left",
+  "frame": "Top of the rep: a short crunch out of a hollow hold",
+  "form": "Holding a hollow position: lower back pressed flat into the floor, legs straight and together and lifted about 30 degrees, toes pointed, head and shoulder blades off the floor. From there the arms reach forward past the hips and the upper back curls up a few more inches into a short crunch. Chin a fist from the chest.",
+  "muscles": "The full rectus abdominis",
+  "watch": "The lower back stays FLAT throughout: no arching gap when the legs are down. The legs stay straight and lifted; they do not drop to the floor to allow the crunch."
+ },
+ "lying_leg_raise": {
+  "view": "Pure side view, landscape, figure lying face up on the floor, head to the left",
+  "frame": "Top of the rep: legs vertical, straight",
+  "form": "Lying face up with the arms flat on the floor at the sides, palms down, or the hands tucked under the backside. Both legs are straight with the knees locked and the toes pointed, raised all the way to vertical so the heels are directly above the hips. The lower back stays pressed into the floor, the head and shoulders rest down.",
+  "muscles": "The lower rectus abdominis, hip flexors",
+  "watch": "The knees stay LOCKED straight through the whole range. The lower back must stay pressed to the floor, no arching gap. Head stays down."
+ },
+ "russian_twist": {
+  "view": "High three-quarter view, landscape, figure seated on the floor",
+  "frame": "Mid-rotation: hands reaching to the right side",
+  "form": "Seated on the floor balanced on the backside, the torso leaned back to about 45 degrees with a long flat back and an open chest. The knees are bent and the heels are lifted a hand's width off the floor, toes pointed. Both hands are clasped together and have rotated to the RIGHT, reaching toward the floor beside the right hip, the chest and shoulders turning with them. The head follows the hands.",
+  "muscles": "The obliques, deep abdominals, hip flexors",
+  "watch": "The back stays long and flat, not collapsed into a C. The heels stay off the floor. The rotation comes from the ribcage turning, not just the arms swinging across."
+ },
+ "tuck_up": {
+  "view": "Pure side view, landscape, figure lying face up on the floor, head to the left",
+  "frame": "Top of the rep: knees and chest meeting over the hips",
+  "form": "Starting from a hollow position, the knees are pulled in to the chest and the torso curls up to meet them at the same moment, so the body folds into a tight ball balanced on the backside. The arms reach forward and wrap around or beside the shins. Feet off the floor, toes pointed, back rounded. Only the backside touches the floor at the top.",
+  "muscles": "The full rectus abdominis, hip flexors",
+  "watch": "Knees and chest travel TOWARD EACH OTHER at the same time; the torso does not stay down while only the knees move. Only the backside touches the floor at the top."
+ },
+ "bear_limb_lift": {
+  "view": "Side view, landscape, figure facing left",
+  "frame": "Static hold: right hand lifted off the floor",
+  "form": "In a bear hold with the knees hovering one fist off the floor and the back flat like a tabletop. The RIGHT hand has lifted off the floor and reaches straight forward at shoulder height, arm locked. The left hand stays planted flat under the left shoulder with the arm straight, and both knees stay hovering. The hips stay perfectly level and square, no tilt or rotation.",
+  "muscles": "Deep abdominals and obliques, the supporting shoulder, quads",
+  "watch": "Exactly THREE points of support: one hand and two hovering knees. The hips must stay square and level. The knees still hover, they do not drop to the floor for balance."
+ },
+ "bear_opposing_limb_lift": {
+  "view": "Side view, landscape, figure facing left",
+  "frame": "Static hold: right hand and left knee both lifted",
+  "form": "In a bear hold with the back flat like a tabletop. The RIGHT hand reaches straight forward at shoulder height and the LEFT leg extends straight back at hip height, toes pointed. Only the left hand and the right foot touch the floor. The hips stay perfectly level and square, the back flat, the head neutral with the eyes down.",
+  "muscles": "Deep abdominals and obliques, glutes, the supporting shoulder",
+  "watch": "Only TWO contact points, and they are OPPOSITE corners: left hand and right foot. The hips stay square and level with no rotation. The extended limbs are straight and at body height, not higher."
+ },
+ "pike_compression": {
+  "view": "Pure side view, landscape, figure seated on the floor facing right",
+  "frame": "Top of the rep: straight legs lifted, hands pressing the floor",
+  "form": "Seated with both legs straight out in front, knees locked, toes pointed. Both hands press into the floor beside the hips. The legs are lifted as high as possible off the floor while staying completely straight and the torso stays upright and tall, folding the hip angle tighter. The back is long and flat, the chest open, the head neutral.",
+  "muscles": "Hip flexors and the lower abdominals, quads",
+  "watch": "The legs stay dead straight with locked knees: the lift comes from closing the hip, not bending the knee. The torso stays upright and does not lean back to cheat the lift."
+ },
+ "plank_opposite_arm_leg": {
+  "view": "Side-high three-quarter view, landscape, figure face down",
+  "frame": "Static hold: right arm and left leg raised",
+  "form": "A high plank on the hands with the body in one straight rigid line from heels to head. The LEFT hand is planted flat under the left shoulder, arm locked straight; the RIGHT arm reaches straight forward at shoulder height. The RIGHT foot is planted on the ball of the foot and the LEFT leg is lifted straight back to hip height, toes pointed. The hips stay perfectly level and square.",
+  "muscles": "Deep abdominals and obliques, glutes, the supporting shoulder",
+  "watch": "OPPOSITE corners lift: right arm with left leg. The hips must stay square and level, no tilt. The body stays one straight line, no sagging and no piking."
+ },
+ "shoulder_tap": {
+  "view": "Side-high three-quarter view, landscape, figure face down",
+  "frame": "Mid-tap: right hand tapping the left shoulder",
+  "form": "A high plank with the body in one straight rigid line from heels to head, feet set slightly wider than the hips for stability. The LEFT hand is flat on the floor under the left shoulder with the arm locked; the RIGHT hand has lifted and is tapping the left shoulder. The hips stay perfectly level and square with no rotation. Head in line with the spine.",
+  "muscles": "Deep abdominals and obliques resisting rotation, the supporting shoulder",
+  "watch": "The hips must NOT rotate or tilt: that is the whole exercise. The supporting arm is locked straight. Feet are slightly wide, not together."
+ },
+ "single_leg_v_up": {
+  "view": "Pure side view, landscape, figure lying face up on the floor, head to the left",
+  "frame": "Top of the rep: right leg vertical, hands reaching to the right foot",
+  "form": "Lying face up. The RIGHT leg is lifted straight up to vertical, knee locked, toes pointed, while the LEFT leg stays straight and pressed down along the floor. The torso curls up and both arms reach toward the right foot, the back lifting off the floor so the body makes a narrow V on the right side. The lower back rounds as the torso rises.",
+  "muscles": "The full rectus abdominis, hip flexors",
+  "watch": "One leg goes up while the other stays DOWN and straight on the floor. Both legs keep their knees locked. The reach goes to the raised foot."
+ },
+ "straddle_v_up": {
+  "view": "Pure side view, landscape, figure lying face up on the floor, head to the left",
+  "frame": "Top of the rep: legs straight in a wide V, hands reaching between them",
+  "form": "Lying face up, the torso curls up and both legs lift at the same time into a wide straddle, knees locked, toes pointed, the legs forming a broad V. Both arms reach forward between the legs. The body balances on the backside, the back long, the chest lifted toward the knees.",
+  "muscles": "The full rectus abdominis, hip flexors, inner thighs",
+  "watch": "Both legs stay STRAIGHT with locked knees and spread wide. The torso and legs rise at the same time. Only the backside touches the floor at the top."
+ },
+ "tuck_v_sit_hold": {
+  "view": "Pure side view, landscape, figure seated on the floor facing right",
+  "frame": "Static hold: high tuck, torso leaned back",
+  "form": "Balanced on the hands with the palms flat on the floor beside the hips, fingers forward, arms locked straight, shoulders pressed down. The torso leans back clearly BEHIND vertical, the chest proud. The knees are tucked tight to the chest and held HIGH, the thighs above hip level, shins folded, toes pointed. Nothing but the hands touches the floor.",
+  "muscles": "Lower abdominals, hip flexors, triceps, shoulders",
+  "watch": "The torso leans BACK behind vertical and the knees are high, which is what distinguishes this from a tuck L-sit. Arms locked, shoulders down. Nothing but the hands on the floor."
+ },
+ "v_up": {
+  "view": "Pure side view, landscape, figure lying face up on the floor, head to the left",
+  "frame": "Top of the rep: the V, hands reaching toward the toes",
+  "form": "Lying face up, the torso and both straight legs lift at the same moment and meet in a sharp V, balanced on the backside. Legs together and straight, knees locked, toes pointed, at roughly 45 degrees. Torso lifted to roughly 45 degrees, back long, chest up. Both arms reach forward past the shins toward the toes.",
+  "muscles": "The full rectus abdominis, hip flexors",
+  "watch": "Legs and torso rise TOGETHER, not one after the other. Legs stay straight with locked knees. Only the backside touches the floor at the top."
+ },
+ "elevated_feet_plank": {
+  "view": "Pure side view, landscape, figure facing left, feet on a flat bench",
+  "frame": "Static hold",
+  "form": "A forearm plank with both feet up on a knee-high flat bench. The forearms are flat on the floor, elbows directly under the shoulders, forearms parallel and pointing forward, hands in light fists or palms down. The body is one straight rigid line from heels to head, angled slightly head-down. Shoulder blades pushed apart, ribs down, glutes squeezed. Head in line with the spine.",
+  "muscles": "Deep abdominals, shoulders, glutes",
+  "watch": "The elbows sit directly UNDER the shoulders. The hips must not pike up or sag. The feet rest on top of the bench, not hooked on the edge."
+ },
+ "plank_updown": {
+  "view": "Pure side view, landscape, figure facing left",
+  "frame": "Mid-transition: right hand planted, left still on the forearm",
+  "form": "Transitioning between a forearm plank and a high plank. The RIGHT arm is straight with the palm flat on the floor under the right shoulder; the LEFT arm is still down on its forearm, elbow under the left shoulder. The body stays in one straight rigid line from heels to head and the hips stay level and square despite the uneven arms. Feet slightly wider than the hips. Head in line with the spine.",
+  "muscles": "Deep abdominals and obliques, shoulders, triceps, chest",
+  "watch": "Draw ONE asymmetric moment, one hand up and one forearm down, not two separate positions. The hips must stay square and level. Feet slightly wide."
+ },
+ "side_plank_leg_raise": {
+  "view": "Side-on view, landscape, chest toward the viewer",
+  "frame": "Top of the rep: top leg raised",
+  "form": "A side plank on the right forearm, the elbow directly under the right shoulder, forearm flat and pointing forward. The right foot is on the floor on its outer edge, the body in one straight line from head to heel with the hip lifted high. The LEFT leg is raised straight up to the side, knee locked, toes pointed, about a foot above the bottom leg. The left hand rests on the left hip. Head in line with the spine.",
+  "muscles": "Obliques on the down side, glute medius on the raised hip, the supporting shoulder",
+  "watch": "The elbow is directly under the shoulder. The hip stays HIGH; it must not sag. The raised leg lifts straight to the SIDE in the plane of the body, not forward."
+ },
+ "ab_wheel_rollout": {
+  "view": "Pure side view, landscape, figure facing left, kneeling with an ab wheel",
+  "frame": "Full extension: body long and low, arms out in front",
+  "form": "Kneeling on a mat with both hands gripping the two handles of an ab wheel, one on each side, arms completely straight and locked. The wheel has rolled far out in front so the body is extended into a long straight diagonal line from the knees to the head, the chest low and close to the floor. The lower back stays flat, the ribs pulled down, the hips extended. The head is in line with the spine, eyes down.",
+  "muscles": "The full rectus abdominis, lats, shoulders, hip flexors",
+  "watch": "The lower back must stay FLAT; no sagging arch at the extended position. The arms stay straight and locked. The hips extend, the body is one line from knees to head, not piked."
+ },
+ "plank_bodysaw": {
+  "view": "Pure side view, landscape, figure facing left, sliders under the toes",
+  "frame": "Back of the saw: body pushed furthest back",
+  "form": "A forearm plank with a small round slider disc under each foot. The elbows are planted directly under the shoulders at the start, but the whole body has slid BACKWARD so the elbows now sit clearly in front of the shoulders and the shoulders are behind the elbow line. The body stays one straight rigid line from heels to head, hips level, ribs down. Head in line with the spine.",
+  "muscles": "Deep abdominals, shoulders, lats",
+  "watch": "The shoulders travel BEHIND the elbows: that offset is the exercise. The body stays one straight line with no hip sag. The discs sit under the toes."
+ },
+ "straddle_l_sit": {
+  "view": "Front three-quarter view, landscape, two low parallettes",
+  "frame": "Static hold: legs straight and wide, horizontal",
+  "form": "Supported on two low parallettes, arms completely straight and locked, shoulders pressed down and away from the ears, the whole body clear of the floor. Both legs are straight with locked knees and pointed toes, lifted to horizontal and spread wide apart in a straddle. The torso is upright and tall, the chest open, the head neutral and forward.",
+  "muscles": "Lower abdominals, hip flexors, inner thighs, triceps, shoulders",
+  "watch": "The legs are horizontal, straight and WIDE. Arms locked, shoulders down not shrugged. Everything clears the floor, including the heels."
+ },
+ "hanging_inverted_hold": {
+  "view": "Pure side view, portrait, figure hanging upside down from a high bar",
+  "frame": "Static hold: body inverted and vertical below the bar",
+  "form": "Hanging from a high bar with both hands in an overhand grip, thumbs wrapped under and around the bar, arms straight. The body has rotated up and through so the hips are now ABOVE the bar height and the legs point straight down at the floor on the far side, the body inverted and vertical, toes pointed. The shoulders are open and the arms stay straight. The head hangs between the arms, eyes toward the floor.",
+  "muscles": "Lats, deep abdominals, shoulders, forearms",
+  "watch": "The body hangs INVERTED with the feet pointing at the floor and the hips at or above bar height. Both hands stay on the bar with thumbs wrapped underneath. Arms stay straight."
+ },
+ "jamaican_plank": {
+  "view": "Side-high three-quarter view, landscape, figure face down",
+  "frame": "Static hold: forearm plank on one forearm and one foot, diagonal",
+  "form": "A forearm plank taken down to two contact points on OPPOSITE corners: the LEFT forearm flat on the floor with the elbow under the left shoulder, and the RIGHT foot on the ball of the foot. The right arm reaches straight forward at shoulder height and the left leg is lifted straight back at hip height, toes pointed. The body is one straight rigid line, hips level and square.",
+  "muscles": "Deep abdominals and obliques, glutes, the supporting shoulder",
+  "watch": "Only two contact points, on OPPOSITE corners. The hips stay square and level with no rotation. The body stays one straight line."
+ },
+ "one_leg_v_sit": {
+  "view": "Pure side view, landscape, figure seated, two low parallettes",
+  "frame": "Static hold: right leg high and straight, left knee tucked",
+  "form": "Supported on two low parallettes with the arms completely straight and locked and the shoulders pressed down, the body clear of the floor. The RIGHT leg is straight and raised ABOVE hip height, knee locked, toes pointed. The LEFT knee is tucked in to the chest. The torso leans slightly behind vertical, the chest proud.",
+  "muscles": "Lower abdominals, hip flexors, quads, triceps, shoulders",
+  "watch": "The straight leg goes ABOVE hip height, which is what makes it a V-sit rather than an L-sit. Arms locked, shoulders down. Nothing touches the floor."
+ },
+ "ring_l_sit": {
+  "view": "Pure side view, landscape, figure supported on two rings",
+  "frame": "Static hold: legs straight and horizontal",
+  "form": "Supported above two gymnastic rings, both arms completely straight and locked and pressed down at the sides, hands gripping the rings with the thumbs wrapped under and around, wrists straight. Shoulders pressed down away from the ears, chest open. Both legs are straight out in front and horizontal, knees locked, toes pointed, making a clean L with the torso. Straps run up vertically out of frame.",
+  "muscles": "Lower abdominals, hip flexors, triceps, shoulders, lats",
+  "watch": "Arms locked straight and pressed in at the hips. Both straps hang VERTICALLY and the rings are level with each other. The legs are horizontal and locked straight."
+ },
+ "single_arm_plank": {
+  "view": "Side-high three-quarter view, landscape, figure face down",
+  "frame": "Static hold: right arm raised",
+  "form": "A high plank with the body in one straight rigid line from heels to head and the feet set wide for stability. The LEFT hand is flat on the floor under the left shoulder, arm locked straight. The RIGHT arm is lifted and reaching straight forward at shoulder height, or tucked in behind the lower back. The hips stay perfectly level and square despite the single support.",
+  "muscles": "Deep abdominals and obliques, the supporting shoulder and chest",
+  "watch": "The hips must stay SQUARE and level: no rolling onto one side. The feet are set wide. The supporting arm is locked straight under the shoulder."
+ },
+ "straddle_v_sit": {
+  "view": "Front three-quarter view, landscape, figure seated on the floor",
+  "frame": "Static hold: legs straight, wide, and above hip height",
+  "form": "Balanced on both hands, palms flat on the floor beside the hips, fingers forward, arms completely straight and locked, shoulders pressed down. Both legs are straight with locked knees and pointed toes, spread wide in a straddle and lifted ABOVE hip height so the feet are higher than the hips. The torso leans slightly behind vertical with the chest proud. Nothing but the hands touches the floor.",
+  "muscles": "Lower abdominals, hip flexors, inner thighs, triceps, shoulders",
+  "watch": "The legs are both WIDE and ABOVE hip height. Arms locked, shoulders down. Nothing but the hands on the floor."
+ },
+ "single_arm_leg_plank": {
+  "view": "Side-high three-quarter view, landscape, figure face down",
+  "frame": "Static hold: right arm and left leg both lifted, high plank",
+  "form": "A high plank with only the LEFT hand and the RIGHT foot on the floor. The left arm is locked straight under the left shoulder; the right arm reaches straight forward at shoulder height. The right foot is on the ball of the foot; the left leg is lifted straight back at hip height with the toes pointed. The body is one straight rigid line and the hips stay level and square.",
+  "muscles": "Deep abdominals and obliques, glutes, the supporting shoulder",
+  "watch": "Two contact points on OPPOSITE corners. The hips stay square and level. The body stays one straight line, no sag and no pike."
+ },
+ "inverted_candle": {
+  "view": "Pure side view, portrait, figure hanging from a high bar, inverted",
+  "frame": "Static hold: body vertical and inverted, toes at the ceiling",
+  "form": "Hanging from a high bar, overhand grip, thumbs wrapped under and around the bar, arms completely straight. The body has rotated up so it is fully INVERTED and vertical with the hips above the bar and the legs pointing straight up at the ceiling, together, knees locked, toes pointed. The shoulders are open, the arms straight, the back flat, the head between the arms looking at the floor.",
+  "muscles": "Lats, the full rectus abdominis, shoulders, forearms",
+  "watch": "The legs point UP at the ceiling and the body is inverted and vertical above the bar line. Arms stay locked straight. The chest, belly and toes all face the same way."
+ },
+ "walk_up_plank": {
+  "view": "Pure side view, landscape, figure facing left, a wall behind",
+  "frame": "Mid-walk: feet partway up a wall, body at 45 degrees",
+  "form": "Hands flat on the floor, fingers spread and pointing toward the wall, arms straight and locked. The feet are partway up a vertical wall behind, toes pressing into it, so the body makes a rigid straight diagonal at roughly 45 degrees, head low and hips high. The shoulders are stacked over the wrists, the core braced so the lower back does not arch. Head between the arms, eyes at the floor.",
+  "muscles": "Shoulders, triceps, deep abdominals, upper back",
+  "watch": "The chest, belly and feet all face the wall the same way. Arms stay locked straight. The body is one rigid line, not arched."
+ },
+ "hip_abduction_machine": {
+  "view": "Front view, landscape, figure seated in a hip abduction machine",
+  "frame": "Top of the rep: knees pushed wide apart",
+  "form": "Seated upright in a selectorised hip abduction machine with the back flat against the pad, both feet on the footrests and both knees bent to 90 degrees with the outside of each thigh against a padded lever. The knees have been driven WIDE apart to the end of the range. Both hands grip the side handles. The torso stays upright and still against the back pad, the hips square. The weight stack sits to one side with the pin set.",
+  "muscles": "The outer hip and glute medius on both sides",
+  "watch": "The pads press on the OUTSIDE of the thighs and the knees push OUT: do not draw the pads inside the knees. The torso stays flat against the back pad, not rocking forward. One machine, one weight stack."
+ },
+ "hip_adduction_machine": {
+  "view": "Front view, landscape, figure seated in a hip adduction machine",
+  "frame": "Top of the rep: knees squeezed together",
+  "form": "Seated upright in a selectorised hip adduction machine with the back flat against the pad, both knees bent to 90 degrees with the INSIDE of each thigh against a padded lever. The knees have been squeezed in toward each other to the end of the range, almost touching. Both hands grip the side handles. The torso is upright and still, the hips square. The weight stack sits to one side with the pin set.",
+  "muscles": "The inner thighs, the adductors on both sides",
+  "watch": "The pads sit on the INSIDE of the thighs and the knees squeeze IN: the mirror image of the abduction machine. Torso still against the back pad."
+ },
+ "kb_press": {
+  "view": "Pure side view, landscape, figure facing right, one kettlebell",
+  "frame": "Top of the rep: bell locked out overhead",
+  "form": "Standing tall, feet hip width and flat. One kettlebell is pressed overhead in the RIGHT hand, the arm completely straight and locked, the biceps beside the ear, the wrist straight and stacked over the elbow and shoulder. The bell body rests on the BACK of the forearm, behind the wrist, not hanging off the front. The left arm hangs relaxed at the side. The ribs are pulled down and the glutes squeezed so the lower back does not arch. Eyes forward.",
+  "muscles": "Shoulders, triceps, upper back, deep abdominals",
+  "watch": "The bell rests on the BACK of the forearm with the wrist straight: a bent-back wrist with the bell flopping forward is the classic error. The arm locks out directly over the shoulder, not in front. The lower back does not arch."
+ }
+}

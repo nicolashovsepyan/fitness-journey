@@ -1,7 +1,7 @@
 {
  "version": 1,
- "built": "2026-09-12",
- "count": 322,
+ "built": "2026-12-09",
+ "count": 361,
  "movements": {
   "bodyweight_squat": {
    "id": "bodyweight_squat",
@@ -46,7 +46,7 @@
     "file": "images/exercises/bodyweight_squat.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "P-yaD24bUE8",
    "benchmark": null,
    "aliases": {
     "deck": [
@@ -99,7 +99,7 @@
     "file": "images/exercises/back_squat.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "rrJIyZGlK8c",
    "benchmark": null,
    "aliases": {
     "deck": [
@@ -147,10 +147,10 @@
    ],
    "secPerRep": 2,
    "art": {
-    "file": null,
-    "status": "missing"
+    "file": "images/exercises/reverse_nordic.png",
+    "status": "drawn"
    },
-   "video": null,
+   "video": "TTciOKpcavw",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -215,7 +215,7 @@
     "file": "images/exercises/bulgarian_split.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "vgn7bSXkgkA",
    "benchmark": {
     "mech": "REPS",
     "unit": "reps_per_side",
@@ -299,7 +299,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "nfX7IFK9UNI",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -346,7 +346,7 @@
     "file": "images/exercises/horse_stance.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "mT8FbCZOyFo",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -398,7 +398,7 @@
     "file": "images/exercises/jump_squat.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "QQWsscOgGkU",
    "benchmark": {
     "mech": "REPS",
     "unit": "reps",
@@ -465,7 +465,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "x96CW7vwWV8",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -512,7 +512,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "WZ7pQGv9v2w",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -560,7 +560,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "uSvawBQZzYs",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -607,7 +607,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "2zj-hkY_CCk",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -656,7 +656,7 @@
     "file": "images/exercises/deadlift.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "AweC3UaM14o",
    "benchmark": null,
    "aliases": {
     "deck": [
@@ -707,7 +707,7 @@
     "file": "images/exercises/db_swing.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "cfYt7Q21w_0",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -757,7 +757,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "7j-2w4-P14I",
    "benchmark": null,
    "aliases": {
     "deck": [
@@ -819,7 +819,7 @@
     "file": "images/exercises/single_leg_rdl.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "gPnUTh0k0kc",
    "benchmark": {
     "mech": "REPS",
     "unit": "reps_per_side",
@@ -897,7 +897,7 @@
     "file": "images/exercises/banded_glute_bridge.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "4oRkPYWV0B8",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -945,7 +945,7 @@
     "file": "images/exercises/banded_sidewalk.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "5VtGyiddPh4",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -994,7 +994,7 @@
     "file": "images/exercises/hip_thrust.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "Zp26q4BY5HE",
    "benchmark": null,
    "aliases": {
     "deck": [
@@ -1045,7 +1045,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "AVAXhy6pl7o",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -1094,7 +1094,7 @@
     "file": "images/exercises/nordic_curl.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "kjv4WQXWl_A",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -1142,7 +1142,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "UaecXxAgsKA",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -1182,10 +1182,10 @@
    "demands": [],
    "secPerRep": 3,
    "art": {
-    "file": null,
-    "status": "missing"
+    "file": "images/exercises/kot_calf.png",
+    "status": "drawn"
    },
-   "video": null,
+   "video": "CW2ErMzNegA",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -1228,7 +1228,7 @@
     "file": "images/exercises/tibialis_raise.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "RXC7tE6IQcc",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -1280,7 +1280,7 @@
     "file": "images/exercises/bench_press.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "gRVjAtPip0Y",
    "benchmark": null,
    "aliases": {
     "deck": [
@@ -1332,7 +1332,7 @@
     "file": "images/exercises/overhead_press.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "cGnhixvC8uA",
    "benchmark": null,
    "aliases": {
     "deck": [
@@ -1384,7 +1384,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "5NPvv40gd3Q",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -1434,7 +1434,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "0JUrOH--Kdk",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -1481,10 +1481,10 @@
    ],
    "secPerRep": 3,
    "art": {
-    "file": null,
-    "status": "missing"
+    "file": "images/exercises/knee_push_up.png",
+    "status": "drawn"
    },
-   "video": null,
+   "video": "jWxvty2KROs",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -1535,7 +1535,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "_pQmEvY_8dM",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -1633,7 +1633,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "0326dy_-CzM",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -1681,7 +1681,7 @@
     "file": "images/exercises/dip_support_hold.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "_vPttkLHZMw",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -1731,7 +1731,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "hy8h6tFqsLQ",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -1782,7 +1782,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "12dHnW_0INM",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -1845,7 +1845,7 @@
     "file": "images/exercises/pushup.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "WDIpL0pjun0",
    "benchmark": {
     "mech": "REPS",
     "unit": "reps",
@@ -1912,7 +1912,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "54q250IUEAc",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -1961,7 +1961,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "w6nYlOlB4sw",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -2008,7 +2008,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "2hmQRh6ZF4o",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -2058,7 +2058,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "b_CC4kAF1HQ",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -2106,7 +2106,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "KhdL483-GjY",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -2154,7 +2154,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "QSb4aA7wK00",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -2261,7 +2261,7 @@
     "file": "images/exercises/full_burpee.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "NCqbpkoiyXE",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -2311,7 +2311,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "HE0ijmUc6Og",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -2362,7 +2362,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "LEe5NHULegc",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -2413,7 +2413,7 @@
     "file": "images/exercises/pike_push_up.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "XckEEwa1BPI",
    "benchmark": {
     "mech": "REPS",
     "unit": "reps",
@@ -2481,7 +2481,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "b6scsMCIRjE",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -2533,7 +2533,7 @@
     "file": "images/exercises/straight_bar_push_up.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "Qa5OenxIg-M",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -2581,7 +2581,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "66fcVrq_mpo",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -2633,7 +2633,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "sfPsRW0eypU",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -2683,7 +2683,7 @@
     "file": "images/exercises/deadstop_pushup.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "vUVBHa2RZrM",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -2783,7 +2783,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "kGhDnFwMY3E",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -2831,7 +2831,7 @@
     "file": "images/exercises/dip.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "2z8JmcrW-As",
    "benchmark": {
     "mech": "REPS",
     "unit": "reps",
@@ -2897,7 +2897,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "ru4Sr5Ad-Cg",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -2948,7 +2948,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "DveOIwW9m4k",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -2999,7 +2999,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "8URA3YSur2M",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -3051,7 +3051,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "NNFOTR2hU8Q",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -3098,10 +3098,10 @@
    ],
    "secPerRep": 3,
    "art": {
-    "file": null,
-    "status": "missing"
+    "file": "images/exercises/navy_seal_push_up_3_pump.png",
+    "status": "drawn"
    },
-   "video": null,
+   "video": "lzTJ33DpUJw",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -3151,7 +3151,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "oyCCOwhaiZI",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -3201,7 +3201,7 @@
     "file": "images/exercises/ring_push_up.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "dSRY2IHqOsI",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -3248,7 +3248,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "vlyAfKAfGrE",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -3295,7 +3295,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "-aLTF2p3tf4",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -3345,7 +3345,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "FO2FTCgn7WY",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -3395,7 +3395,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "miN74vJbE_w",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -3447,7 +3447,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "VpuoE246W1Y",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -3498,7 +3498,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "NlhgE3fDKxo",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -3547,7 +3547,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "2i3o0bFZT_s",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -3598,7 +3598,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "BdtR6GFC-Zk",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -3698,7 +3698,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "hLYXOP-rFk8",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -3756,7 +3756,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "jVzrLDIRqnE",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -3804,7 +3804,7 @@
     "file": "images/exercises/diamond_push_up_on_kettlebell.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "TbK4tqVa9Ew",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -3854,7 +3854,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "sSRVj3yUvLk",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -3909,7 +3909,7 @@
     "file": "images/exercises/navy_seal_burpee.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "fDsLiyj8ZYk",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -4014,7 +4014,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "0bWRPC49-KI",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -4066,7 +4066,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "ajk1Mzwn4sQ",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -4116,7 +4116,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "25t7UBYCMbE",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -4170,7 +4170,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "u6mok_WMm4A",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -4220,7 +4220,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "63077t3I4Zc",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -4368,7 +4368,7 @@
     "file": "images/exercises/ring_dip.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "EznLCDBAPIU",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -4413,10 +4413,10 @@
    ],
    "secPerRep": 3,
    "art": {
-    "file": null,
-    "status": "missing"
+    "file": "images/exercises/ring_dip_knee_raise.png",
+    "status": "drawn"
    },
-   "video": null,
+   "video": "LagcHubGFm0",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -4466,7 +4466,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "YHkHgJOAe9A",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -4516,7 +4516,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "K7w8cj4sqTM",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -4566,7 +4566,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "xu4F5OZ7rRY",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -4614,7 +4614,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "9mKyrPmmPt0",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -4664,8 +4664,8 @@
    ],
    "secPerRep": 6,
    "art": {
-    "file": null,
-    "status": "missing"
+    "file": "images/exercises/chest_to_wall_deficit_hspu.png",
+    "status": "drawn"
    },
    "video": null,
    "benchmark": null,
@@ -4773,7 +4773,7 @@
     "file": "images/exercises/man_maker.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "2FrqzCeAjqM",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -4823,7 +4823,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "K2H_4b040Fs",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -4873,7 +4873,7 @@
     "file": "images/exercises/pseudo_planche_push_up.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "VJd_q5w-VeY",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -4921,7 +4921,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "TdMOTkBU-2U",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -4971,7 +4971,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "N0itlBbCeJs",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -5021,7 +5021,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "-p4fzmeiXn8",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -5066,8 +5066,8 @@
    ],
    "secPerRep": null,
    "art": {
-    "file": null,
-    "status": "missing"
+    "file": "images/exercises/straight_arm_dip_rings.png",
+    "status": "drawn"
    },
    "video": null,
    "benchmark": null,
@@ -5120,7 +5120,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "gdhmNaZ7nAk",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -5172,7 +5172,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "iQGCM864FA0",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -5224,7 +5224,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "lGIFTWsBXdw",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -5276,7 +5276,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "3sPxL5NbJis",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -5328,7 +5328,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "bld69m3iJe0",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -5378,7 +5378,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "hcAYoKP543U",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -5430,7 +5430,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "6Q0dYuCzt4w",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -5582,7 +5582,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "RzzH1BpVV8M",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -5632,7 +5632,7 @@
     "file": "images/exercises/active_hang.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "0_YZc2yuKkE",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -5691,7 +5691,7 @@
     "file": "images/exercises/banded_pullapart.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "stwYTTPXubo",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -5754,7 +5754,7 @@
     "file": "images/exercises/dead_hang.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "0HBhuaD_S7M",
    "benchmark": {
     "mech": "HOLD",
     "unit": "secs",
@@ -5822,7 +5822,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "rloXYB8M3vU",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -5872,7 +5872,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "huGj4aBk9C4",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -5933,7 +5933,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "iKnjSB9VIGo",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -5984,7 +5984,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "kIvFkHdIpqI",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -6047,7 +6047,7 @@
     "file": "images/exercises/band_assisted_pullup.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "B_VkNQS5YLs",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -6100,7 +6100,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "fKe5S1dd0fw",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -6151,7 +6151,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "gbPURTSxQLY",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -6200,7 +6200,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "EN6ubEkzMC0",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -6304,7 +6304,7 @@
     "file": "images/exercises/band_front_lever.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "It7LAuTytJ0",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -6355,7 +6355,7 @@
     "file": "images/exercises/chin_up.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "T78xCiw_R6g",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -6407,7 +6407,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "tSRo8ksP27I",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -6456,7 +6456,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "9ffaage-LjY",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -6581,7 +6581,7 @@
     "file": "images/exercises/bent_over_row.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "bm0_q9bR_HA",
    "benchmark": null,
    "aliases": {
     "deck": [
@@ -6631,7 +6631,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "IdjTie-pKy8",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -6695,7 +6695,7 @@
     "file": "images/exercises/pullup.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "XB_7En-zf_M",
    "benchmark": {
     "mech": "REPS",
     "unit": "reps",
@@ -6764,7 +6764,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "DMo3HJoawrU",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -6816,7 +6816,7 @@
     "file": "images/exercises/skin_the_cat.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "ABSpTs17ObA",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -6866,7 +6866,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "UpP-77-GeLA",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -6917,7 +6917,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "NHsgESsO3kA",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -6968,7 +6968,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "dWB-hEfgMD4",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -7019,7 +7019,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "Rk7cJ3TXELY",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -7071,7 +7071,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "cQWwBx_C_NY",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -7119,7 +7119,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "it9O1DZG5jU",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -7170,7 +7170,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "PWXWIh5c8L4",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -7221,7 +7221,7 @@
     "file": "images/exercises/explosive_chinup.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "pxzuDEoLIPc",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -7272,7 +7272,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "oBPxrohFV9M",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -7324,7 +7324,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "c8Uvui2elXE",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -7376,7 +7376,7 @@
     "file": "images/exercises/high_pullup.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "lm2dgSb271I",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -7472,10 +7472,10 @@
    "demands": [],
    "secPerRep": 3,
    "art": {
-    "file": null,
-    "status": "missing"
+    "file": "images/exercises/single_arm_ring_row.png",
+    "status": "drawn"
    },
-   "video": null,
+   "video": "0gwPVzCa-b4",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -7526,7 +7526,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "VXpzAvKs1-k",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -7578,7 +7578,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "e9FWjC5o8Sc",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -7629,7 +7629,7 @@
     "file": "images/exercises/chest_to_bar.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "Mk47nndUMHw",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -7681,7 +7681,7 @@
     "file": "images/exercises/l_sit_pullup.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "EJdHaECqPCA",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -7732,7 +7732,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "zVlH3clfXKg",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -7779,10 +7779,10 @@
    ],
    "secPerRep": null,
    "art": {
-    "file": null,
-    "status": "missing"
+    "file": "images/exercises/one_arm_hang.png",
+    "status": "drawn"
    },
-   "video": null,
+   "video": "gMwMFSbiQZw",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -7833,7 +7833,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "Kg25r9eCQbQ",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -7884,7 +7884,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "nIHdc89S4Mo",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -7988,7 +7988,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "9aA0-FbxK9E",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -8039,7 +8039,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "Z7GdTkOEe5Y",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -8090,7 +8090,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "9YZqQFtfcKo",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -8141,7 +8141,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "wxAsviiURW0",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -8192,7 +8192,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "GcEHM620IzU",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -8240,10 +8240,10 @@
    ],
    "secPerRep": 3,
    "art": {
-    "file": null,
-    "status": "missing"
+    "file": "images/exercises/ice_cream_maker.png",
+    "status": "drawn"
    },
-   "video": null,
+   "video": "Y-qJnjGRmTU",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -8294,7 +8294,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "pWJ3KnUz_7w",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -8345,7 +8345,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "bgRVpNRMjG4",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -8396,7 +8396,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "TVT5Ro_g1Go",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -8447,7 +8447,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "nOB5hcmXksQ",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -8498,7 +8498,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "-kI16UUefGs",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -8550,7 +8550,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "rzs8DDEIjD8",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -8601,7 +8601,7 @@
     "file": "images/exercises/muscle_up_bar.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "igq-oM7McmE",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -8652,7 +8652,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "eo46M3ZINNs",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -8754,7 +8754,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "vdjWgw98EeI",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -8800,7 +8800,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "Xyd_fa5zoEU",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -8845,10 +8845,10 @@
    ],
    "secPerRep": null,
    "art": {
-    "file": null,
-    "status": "missing"
+    "file": "images/exercises/incline_plank.png",
+    "status": "drawn"
    },
-   "video": null,
+   "video": "mf6x119YTOM",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -8894,7 +8894,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "gGdxJ4foSFk",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -8941,7 +8941,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "kt0oFhFYg88",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -8993,7 +8993,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "vg5hegN6pk0",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -9045,7 +9045,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "ZnYa6e_MCvQ",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -9095,7 +9095,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "sSj85EIefZ0",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -9141,7 +9141,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "fDXG6U0l12Y",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -9188,7 +9188,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "3ybDi9ECZjo",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -9236,7 +9236,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "rQq8pGe2rlI",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -9288,7 +9288,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "Jl5WuVZ7_Ck",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -9338,7 +9338,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "qM3GNLKI9rg",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -9388,7 +9388,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "QwJB9WQfRLc",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -9441,7 +9441,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "tpczTeSkHz0",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -9482,7 +9482,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "vjupoPLdRhU",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -9526,6 +9526,555 @@
    "role": "joint-prep, activation",
    "demands": [],
    "secPerRep": 3,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": "rmCOifHCDKE",
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "knee_fold_to_down_dog": {
+   "id": "knee_fold_to_down_dog",
+   "name": "Knee Fold to Down Dog",
+   "pattern": "mobility",
+   "family": "leo",
+   "equipment": [
+    "bw"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "beg",
+   "diff": 1,
+   "easier": null,
+   "harder": "lunge_to_forward_fold",
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "From all fours, fold one knee across under you and sit back on it, then push the hips up and back into a down dog. One move takes the hip, the hamstring and the shoulder. Slow, nothing forced.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": "bodyweight",
+   "role": "joint-prep, activation",
+   "demands": [],
+   "secPerRep": 3,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "lunge_to_forward_fold": {
+   "id": "lunge_to_forward_fold",
+   "name": "Lunge to Forward Fold",
+   "pattern": "mobility",
+   "family": "leo",
+   "equipment": [
+    "bw"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "beg",
+   "diff": 2,
+   "easier": "knee_fold_to_down_dog",
+   "harder": "crawl_walkout",
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Deep lunge, hands inside the front foot, then straighten the front leg and fold over it. Back and forth. The front of one hip and the back of the other leg, in the same breath.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": "bodyweight",
+   "role": "joint-prep, activation",
+   "demands": [
+    "deep-knee-flexion"
+   ],
+   "secPerRep": 3,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "reverse_wrist_pushup": {
+   "id": "reverse_wrist_pushup",
+   "name": "Reverse Wrist Push-Up",
+   "pattern": "mobility",
+   "family": "leo",
+   "equipment": [
+    "bw"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "beg",
+   "diff": 2,
+   "easier": "wrist_prep",
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Kneeling, backs of the hands on the floor with the fingers pointing back at you, then press up and lower. The side of the wrist nothing else in the program trains. Tiny range at first.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": "bodyweight",
+   "role": "joint-prep",
+   "demands": [
+    "wrist-extension"
+   ],
+   "secPerRep": 3,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "table_taps": {
+   "id": "table_taps",
+   "name": "Table Taps",
+   "pattern": "core",
+   "family": "leo",
+   "equipment": [
+    "bw"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "beg",
+   "diff": 2,
+   "easier": "crab_hold",
+   "harder": "crawl_walkout",
+   "noPR": false,
+   "gymOnly": false,
+   "cue": "From a crab, lift the hips to a table and tap one hand to the opposite shoulder, then switch. Open shoulders and a hip that has to stay up while one arm leaves.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [
+    "anti-extension"
+   ],
+   "muscles": [
+    "abs"
+   ],
+   "musclesAlso": [
+    "obliques",
+    "front-delt"
+   ],
+   "modality": "bodyweight",
+   "role": "working-set",
+   "demands": [],
+   "secPerRep": 3,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "crawl_walkout": {
+   "id": "crawl_walkout",
+   "name": "Crawl Walkout",
+   "pattern": "core",
+   "family": "leo",
+   "equipment": [
+    "bw"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "beg",
+   "diff": 3,
+   "easier": "inchworm",
+   "harder": "sit_through",
+   "noPR": false,
+   "gymOnly": false,
+   "cue": "From the bear, walk the hands out to a long plank and back without the hips dropping or swinging. Leo opens almost everything with it — it wakes the shoulders and the trunk in one go.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [
+    "anti-extension"
+   ],
+   "muscles": [
+    "abs"
+   ],
+   "musclesAlso": [
+    "obliques",
+    "front-delt"
+   ],
+   "modality": "bodyweight",
+   "role": "working-set",
+   "demands": [
+    "wrist-extension",
+    "floor-to-stand"
+   ],
+   "secPerRep": 3,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "elbow_side_kick": {
+   "id": "elbow_side_kick",
+   "name": "Elbow Side Kick",
+   "pattern": "core",
+   "family": "leo",
+   "equipment": [
+    "bw"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "int",
+   "diff": 4,
+   "easier": "sit_through",
+   "harder": "lizard_crawl",
+   "noPR": false,
+   "gymOnly": false,
+   "cue": "Side-seated on one forearm, kick the top leg through and across, chest turning with it. Breakdance-derived rotation — the fun one, and the one that gets you breathing.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [
+    "anti-extension"
+   ],
+   "muscles": [
+    "abs"
+   ],
+   "musclesAlso": [
+    "obliques",
+    "front-delt"
+   ],
+   "modality": "bodyweight",
+   "role": "working-set",
+   "demands": [],
+   "secPerRep": 3,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "hip_escape": {
+   "id": "hip_escape",
+   "name": "Hip Escape Taps",
+   "pattern": "core",
+   "family": "leo",
+   "equipment": [
+    "bw"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "beg",
+   "diff": 2,
+   "easier": null,
+   "harder": "elbow_side_kick",
+   "noPR": false,
+   "gymOnly": false,
+   "cue": "On your back, post one foot and push the hips away to the other side, shoulders following. The grappler shrimp. Obliques working while the lower back stays safe on the floor.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [
+    "anti-lateral-flexion"
+   ],
+   "muscles": [
+    "obliques"
+   ],
+   "musclesAlso": [
+    "abs",
+    "glute"
+   ],
+   "modality": "bodyweight",
+   "role": "joint-prep, activation",
+   "demands": [],
+   "secPerRep": 3,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "side_plank_swing": {
+   "id": "side_plank_swing",
+   "name": "Side Plank Swings",
+   "pattern": "core",
+   "family": "leo",
+   "equipment": [
+    "bw"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "int",
+   "diff": 5,
+   "easier": "side_plank_hip_dip",
+   "harder": "star_side_plank",
+   "noPR": false,
+   "gymOnly": false,
+   "cue": "Side plank, then swing the top leg forward and back without the hip dropping. Leo uses it instead of planks because a plank that never moves stops teaching you anything.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [
+    "anti-lateral-flexion",
+    "hinge"
+   ],
+   "muscles": [
+    "obliques"
+   ],
+   "musclesAlso": [
+    "abs",
+    "glute"
+   ],
+   "modality": "bodyweight",
+   "role": "working-set",
+   "demands": [
+    "wrist-extension",
+    "hip-hinge"
+   ],
+   "secPerRep": 3,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "cross_plank_steps": {
+   "id": "cross_plank_steps",
+   "name": "Cross Plank Steps",
+   "pattern": "core",
+   "family": "leo",
+   "equipment": [
+    "bw"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "beg",
+   "diff": 3,
+   "easier": "shoulder_tap",
+   "harder": "sit_through",
+   "noPR": false,
+   "gymOnly": false,
+   "cue": "High plank, step one foot across under the body and out the far side, then back. Hips stay level. Rotation you can do on day one.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [
+    "anti-extension"
+   ],
+   "muscles": [
+    "abs"
+   ],
+   "musclesAlso": [
+    "obliques",
+    "front-delt"
+   ],
+   "modality": "bodyweight",
+   "role": "working-set",
+   "demands": [
+    "wrist-extension"
+   ],
+   "secPerRep": 3,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "footjabs": {
+   "id": "footjabs",
+   "name": "Footjabs",
+   "pattern": "conditioning",
+   "family": "leo",
+   "equipment": [
+    "bw"
+   ],
+   "measure": "hold",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "beg",
+   "diff": 2,
+   "easier": null,
+   "harder": "kick_backs",
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Light on the balls of the feet, jab one foot forward and back fast, alternating. Leo’s answer to cardio: the heart rate of a run with none of the landing.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [
+    "locomotion"
+   ],
+   "muscles": [
+    "abs",
+    "quad"
+   ],
+   "musclesAlso": [
+    "front-delt",
+    "calf"
+   ],
+   "modality": "bodyweight",
+   "role": "working-set",
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "kick_backs": {
+   "id": "kick_backs",
+   "name": "Kick Backs",
+   "pattern": "conditioning",
+   "family": "leo",
+   "equipment": [
+    "bw"
+   ],
+   "measure": "hold",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "beg",
+   "diff": 3,
+   "easier": "footjabs",
+   "harder": "low_gait_squat_turn",
+   "noPR": false,
+   "gymOnly": false,
+   "cue": "Stay low, drive one heel back behind you and switch. Glutes and lungs together, and quiet feet throughout.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [
+    "locomotion"
+   ],
+   "muscles": [
+    "abs",
+    "quad"
+   ],
+   "musclesAlso": [
+    "front-delt",
+    "calf"
+   ],
+   "modality": "bodyweight",
+   "role": "working-set",
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "low_gait_squat_turn": {
+   "id": "low_gait_squat_turn",
+   "name": "Low Gait Squat Turn",
+   "pattern": "conditioning",
+   "family": "leo",
+   "equipment": [
+    "bw"
+   ],
+   "measure": "hold",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "int",
+   "diff": 4,
+   "easier": "kick_backs",
+   "harder": null,
+   "noPR": false,
+   "gymOnly": false,
+   "cue": "Half squat, stay down, and turn the whole body a quarter turn on each rep. Legs burning and the hips learning to rotate under load. The one that ends people.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [
+    "locomotion"
+   ],
+   "muscles": [
+    "abs",
+    "quad"
+   ],
+   "musclesAlso": [
+    "front-delt",
+    "calf"
+   ],
+   "modality": "bodyweight",
+   "role": "working-set",
+   "demands": [
+    "deep-knee-flexion"
+   ],
+   "secPerRep": null,
    "art": {
     "file": null,
     "status": "missing"
@@ -9578,7 +10127,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "-facjjN3hB0",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -9624,7 +10173,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "6z1Le5sorgQ",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -9670,7 +10219,7 @@
     "file": "images/exercises/bird_dog.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "ZdAHe9_HeEw",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -9729,7 +10278,7 @@
     "file": "images/exercises/dead_bug.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "4XLEnwUr1d8",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -9775,7 +10324,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "ZEjloSZwXqI",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -9824,7 +10373,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "cMNVkXW-2aI",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -9870,7 +10419,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "yH-oSzE5_g0",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -9916,7 +10465,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "0vDI5aU402c",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -9964,7 +10513,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "onaQ0v_J5uU",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -10010,7 +10559,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "cc6UVRS7PW4",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -10056,7 +10605,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "HecTQL5VuXQ",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -10105,7 +10654,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "65AiY6x5BPw",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -10153,7 +10702,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "xrb2LbUM6Vs",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -10199,7 +10748,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "wpRI3xBhJmo",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -10308,7 +10857,7 @@
     "file": "images/exercises/forearm_plank.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "mH5Sfb_KTGg",
    "benchmark": {
     "mech": "HOLD",
     "unit": "secs",
@@ -10388,7 +10937,7 @@
     "file": "images/exercises/hanging_knee_raise.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "RD_A-Z15ER4",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -10433,10 +10982,10 @@
    ],
    "secPerRep": null,
    "art": {
-    "file": null,
-    "status": "missing"
+    "file": "images/exercises/high_plank.png",
+    "status": "drawn"
    },
-   "video": null,
+   "video": "fSaYfvSpAMI",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -10482,7 +11031,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "zdHelE7DHwI",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -10541,7 +11090,7 @@
     "file": "images/exercises/hollow_hold.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "hf00_b2sRdc",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -10587,7 +11136,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "Wp4BlxcFTkE",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -10633,7 +11182,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "IJDOoVyVjhc",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -10694,7 +11243,7 @@
     "file": "images/exercises/side_plank.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "XeN4pEZZJNI",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -10740,7 +11289,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "Kq9vSaa9_8g",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -10788,7 +11337,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "dX3H4G6LsH4",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -10851,7 +11400,7 @@
    "equipment": [
     "bench"
    ],
-   "measure": "hold",
+   "measure": "reps",
    "load": "bw",
    "laterality": "bilateral",
    "level": "adv",
@@ -10862,8 +11411,8 @@
    "gymOnly": false,
    "cue": "Body straight from shoulders to toes, only the shoulders on the bench, hips locked and lower back flat. Lower under control; the set ends the moment the hips break, not the rep after.",
    "coaching": null,
-   "fundamental": false,
-   "fundFamily": null,
+   "fundamental": true,
+   "fundFamily": "core-static",
    "patterns": [
     "anti-extension"
    ],
@@ -10877,12 +11426,12 @@
    "modality": "bodyweight",
    "role": "working-set",
    "demands": [],
-   "secPerRep": null,
+   "secPerRep": 3,
    "art": {
     "file": "images/exercises/full_dragon_flag.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "kICxJien7xM",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -10930,7 +11479,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "3n2npBeWy7E",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -10980,7 +11529,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "RdMg0exX96U",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -11025,10 +11574,10 @@
    ],
    "secPerRep": 3,
    "art": {
-    "file": null,
-    "status": "missing"
+    "file": "images/exercises/plank_leg_lift.png",
+    "status": "drawn"
    },
-   "video": null,
+   "video": "rGpw_cUfIAg",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -11077,7 +11626,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "33TSvZNVUmI",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -11125,7 +11674,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "amA9sc6dmH0",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -11171,7 +11720,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "T7dt59hNPiY",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -11218,7 +11767,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "t9WgtoQJbV0",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -11267,7 +11816,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "fEQg1Tr6LN4",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -11316,7 +11865,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "Jaa9j9YMwTY",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -11362,7 +11911,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "iP2fjvG0g3w",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -11408,7 +11957,7 @@
     "file": "images/exercises/bird_dog_crunch.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "1Jpm9Mw9EkY",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -11454,7 +12003,7 @@
     "file": "images/exercises/dragon_flag.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "Kz6e7J9UHKg",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -11502,7 +12051,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "iXgloiOHFNE",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -11552,7 +12101,7 @@
     "file": "images/exercises/hanging_leg_raise.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "Pr1ieGZ5atk",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -11598,7 +12147,7 @@
     "file": "images/exercises/hollow_rocks.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "7QMpN9uFHeI",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -11645,10 +12194,10 @@
    ],
    "secPerRep": null,
    "art": {
-    "file": null,
-    "status": "missing"
+    "file": "images/exercises/long_lever_plank.png",
+    "status": "drawn"
    },
-   "video": null,
+   "video": "SwGNmrAmXP4",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -11696,7 +12245,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "oEUU60azKKQ",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -11741,10 +12290,10 @@
    ],
    "secPerRep": null,
    "art": {
-    "file": null,
-    "status": "missing"
+    "file": "images/exercises/rkc_plank.png",
+    "status": "drawn"
    },
-   "video": null,
+   "video": "DGJccwYZWFA",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -11792,7 +12341,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "BWQRVB4LyFI",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -11840,7 +12389,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "PAD7sMmIgts",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -11888,7 +12437,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "6Tv4xTRPtUc",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -11934,7 +12483,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "vncVOEtMhpk",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -11979,10 +12528,10 @@
    ],
    "secPerRep": null,
    "art": {
-    "file": null,
-    "status": "missing"
+    "file": "images/exercises/copenhagen_plank.png",
+    "status": "drawn"
    },
-   "video": null,
+   "video": "aDsaGBnvDQo",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -12080,7 +12629,7 @@
     "file": "images/exercises/l_sit.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "11B3alBjq-U",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -12129,7 +12678,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "Cfb5JgiMiwg",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -12177,7 +12726,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "NchH93oKXH8",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -12220,10 +12769,10 @@
    "demands": [],
    "secPerRep": null,
    "art": {
-    "file": null,
-    "status": "missing"
+    "file": "images/exercises/squeeze_loaded_hollow_hold.png",
+    "status": "drawn"
    },
-   "video": null,
+   "video": "Ru21qgAMbA4",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -12272,7 +12821,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "jr3MYElO8JE",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -12366,7 +12915,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "Kz6e7J9UHKg",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -12417,7 +12966,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "16XU4XAEw08",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -12514,7 +13063,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "-fb2KyYp8qI",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -12563,7 +13112,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "lBMJlzqPVhs",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -12611,7 +13160,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "NXCp7jKXQIw",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -12657,7 +13206,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "Ghd-0lLbzYw",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -12705,7 +13254,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "4rHxIwBnXyQ",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -12754,7 +13303,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "5jrK2Prb00k",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -12800,7 +13349,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "HsKVBaeL9OI",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -12848,7 +13397,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "krGW0UMDuzM",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -12897,7 +13446,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "aY6MbBH5lw4",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -12995,7 +13544,7 @@
     "file": "images/exercises/handstand.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "lGIFTWsBXdw",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -13047,7 +13596,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "BQXsRxfYOUQ",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -13097,7 +13646,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "KHBr2mSoYHI",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -13146,10 +13695,10 @@
    ],
    "secPerRep": null,
    "art": {
-    "file": null,
-    "status": "missing"
+    "file": "images/exercises/wall_handstand_hold.png",
+    "status": "drawn"
    },
-   "video": null,
+   "video": "2v1YDTzMcO8",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -13211,7 +13760,7 @@
     "file": "images/exercises/mountain_climber.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "cnyTQDSE884",
    "benchmark": {
     "mech": "HOLD",
     "unit": "secs",
@@ -13286,7 +13835,7 @@
     "file": "images/exercises/burpee.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "NCqbpkoiyXE",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -13322,10 +13871,10 @@
    "demands": [],
    "secPerRep": 3,
    "art": {
-    "file": null,
-    "status": "missing"
+    "file": "images/exercises/ankle_mobility.png",
+    "status": "drawn"
    },
-   "video": null,
+   "video": "ElrpduJn92Y",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -13377,7 +13926,7 @@
     "file": "images/exercises/cat_cow.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "kqnua4rHVVA",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -13429,7 +13978,7 @@
     "file": "images/exercises/deep_squat_rock.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "IQf2_mdkYWg",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -13468,7 +14017,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "8wiZpixdHPU",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -13507,7 +14056,7 @@
     "file": "images/exercises/hip_cars.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "9hmX3xwrUh0",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -13546,7 +14095,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "Nmc_o0y6Q1o",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -13595,7 +14144,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "difYoBtZi2s",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -13636,7 +14185,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "srXhPslnByg",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -13675,7 +14224,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "NaS1XJdcGMk",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -13714,7 +14263,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "xY7AqP7qCpM",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -13776,7 +14325,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "l6gDwf3xC6s",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -13835,10 +14384,10 @@
    ],
    "secPerRep": 4,
    "art": {
-    "file": null,
-    "status": "missing"
+    "file": "images/exercises/kb_rdl.png",
+    "status": "drawn"
    },
-   "video": null,
+   "video": "V6XTfsdX_V8",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -13903,7 +14452,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "zGqkWqza2z8",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -13966,7 +14515,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "X-uFqWtjpGI",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -14028,7 +14577,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "B6WhAbAadiM",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -14082,7 +14631,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "Zy6bgAxPeks",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -14141,7 +14690,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "vmkU2ZcTQI0",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -14201,7 +14750,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "IAa-5uP7tSY",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -14254,7 +14803,7 @@
     "file": "images/exercises/turkish_getup.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "0bWRPC49-KI",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -14308,7 +14857,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "TcXOrjCAyPg",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -14366,10 +14915,10 @@
    ],
    "secPerRep": 3,
    "art": {
-    "file": null,
-    "status": "missing"
+    "file": "images/exercises/glute_bridge.png",
+    "status": "drawn"
    },
-   "video": null,
+   "video": "XLXGydU5DdU",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -14432,6 +14981,203 @@
     "file": null,
     "status": "missing"
    },
+   "video": "vIeB5oDW9P8",
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "skipping_rope": {
+   "id": "skipping_rope",
+   "name": "Skipping Rope",
+   "pattern": "conditioning",
+   "family": "low-impact",
+   "equipment": [
+    "rope"
+   ],
+   "measure": "hold",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "beg",
+   "diff": 2,
+   "easier": null,
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Elbows in, wrists do the turning, not the arms. Stay on the balls of the feet and barely leave the floor — an inch is plenty. The cheapest conditioning there is, and it builds calf and ankle stiffness nothing else does.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [
+    "locomotion"
+   ],
+   "muscles": [
+    "abs",
+    "quad"
+   ],
+   "musclesAlso": [
+    "front-delt",
+    "calf"
+   ],
+   "modality": "bodyweight",
+   "role": "working-set",
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": "images/exercises/skipping_rope.png",
+    "status": "drawn"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "shadow_boxing": {
+   "id": "shadow_boxing",
+   "name": "Shadow Boxing",
+   "pattern": "conditioning",
+   "family": "low-impact",
+   "equipment": [
+    "bw"
+   ],
+   "measure": "hold",
+   "load": "bw",
+   "laterality": "alternating",
+   "level": "beg",
+   "diff": 2,
+   "easier": null,
+   "harder": "shadow_boxing_combos",
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Hands up, chin down, keep moving. Rotate through the hips and turn the back foot on every straight punch — the arm is the last thing that happens, not the first.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [
+    "locomotion"
+   ],
+   "muscles": [
+    "abs",
+    "quad"
+   ],
+   "musclesAlso": [
+    "front-delt",
+    "calf"
+   ],
+   "modality": "bodyweight",
+   "role": "working-set",
+   "demands": [
+    "impact"
+   ],
+   "secPerRep": null,
+   "art": {
+    "file": "images/exercises/shadow_boxing.png",
+    "status": "drawn"
+   },
+   "video": "J4j3AOVWuHE",
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "shadow_boxing_combos": {
+   "id": "shadow_boxing_combos",
+   "name": "Shadow Boxing — Combinations",
+   "pattern": "conditioning",
+   "family": "low-impact",
+   "equipment": [
+    "bw"
+   ],
+   "measure": "hold",
+   "load": "bw",
+   "laterality": "alternating",
+   "level": "int",
+   "diff": 4,
+   "easier": "shadow_boxing",
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Hooks, slips, bob and weave. Change levels with the legs rather than bending at the waist. Harder than it looks once the rounds add up.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [
+    "locomotion"
+   ],
+   "muscles": [
+    "abs",
+    "quad"
+   ],
+   "musclesAlso": [
+    "front-delt",
+    "calf"
+   ],
+   "modality": "bodyweight",
+   "role": "working-set",
+   "demands": [
+    "impact"
+   ],
+   "secPerRep": null,
+   "art": {
+    "file": "images/exercises/shadow_boxing_combos.png",
+    "status": "drawn"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "inverted_row_supinated": {
+   "id": "inverted_row_supinated",
+   "name": "Inverted Row (supinated grip)",
+   "pattern": "pull",
+   "family": null,
+   "equipment": [
+    "pullupbar",
+    "rings",
+    "rack"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "beg",
+   "diff": 3,
+   "easier": "incline_row",
+   "harder": "wide_inverted_row",
+   "noPR": false,
+   "gymOnly": false,
+   "cue": "Palms facing you. Same row, more biceps and a little less upper back than the pronated version — the easiest honest way in for most people.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [
+    "h-pull"
+   ],
+   "muscles": [
+    "mid-back",
+    "lat"
+   ],
+   "musclesAlso": [
+    "biceps",
+    "rear-delt",
+    "grip"
+   ],
+   "modality": "barbell",
+   "role": "working-set",
+   "demands": [
+    "inversion"
+   ],
+   "secPerRep": 3,
+   "art": {
+    "file": "images/exercises/inverted_row_supinated.png",
+    "status": "drawn"
+   },
    "video": null,
    "benchmark": null,
    "aliases": {
@@ -14489,7 +15235,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "FPZmNJXKqHQ",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -14538,7 +15284,7 @@
     "file": "images/exercises/straight_bar_dip.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "imbwXf2bdOo",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -14586,6 +15332,920 @@
     "file": "images/exercises/ring_dip_support_hold.png",
     "status": "drawn"
    },
+   "video": "YHvpHbopl-w",
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "atg_split_squat": {
+   "id": "atg_split_squat",
+   "name": "ATG Split Squat",
+   "pattern": "mobility",
+   "family": "knee-ankle",
+   "equipment": [
+    "bw"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "beg",
+   "diff": 3,
+   "easier": "hip_flexor_stretch",
+   "harder": "cossack_squat",
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Long split stance, back knee down, then sink until the front hamstring sits on the calf and the knee travels out past the toes. Front heel stays down. Drive out of the bottom with the front leg. Sink slower than feels necessary and hold 2 seconds at the bottom. That hold is the whole point.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "couch_stretch": {
+   "id": "couch_stretch",
+   "name": "Couch Stretch",
+   "pattern": "mobility",
+   "family": "knee-ankle",
+   "equipment": [
+    "bw",
+    "mat"
+   ],
+   "measure": "hold",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "beg",
+   "diff": 3,
+   "easier": "hip_flexor_stretch",
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Back shin up a wall or a couch, front foot planted, then squeeze the back glute and tuck the pelvis under before you come upright. The squeeze is what turns it from a stretch you endure into one that changes something. Breathe out at the end of the range.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "shoulder_cars": {
+   "id": "shoulder_cars",
+   "name": "Shoulder CARs",
+   "pattern": "mobility",
+   "family": "shoulder-prep",
+   "equipment": [
+    "bw"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "beg",
+   "diff": 2,
+   "easier": null,
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "One arm draws the biggest, slowest circle it can while the ribs and hips stay completely still. Thumb leads up and back, the palm turns over at the top, knuckles lead the way down. 1 rep should take 20 seconds. The pair to Hip CARs.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "wall_slide": {
+   "id": "wall_slide",
+   "name": "Wall Slide",
+   "pattern": "mobility",
+   "family": "shoulder-prep",
+   "equipment": [
+    "bw"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "beg",
+   "diff": 1,
+   "easier": null,
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Back, head and both forearms on the wall, elbows at shoulder height. Slide the arms up without letting the ribs flare or the wrists leave the wall. However far you keep contact is your real overhead range.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "elephant_walk_ham": {
+   "id": "elephant_walk_ham",
+   "name": "Elephant Walk (hamstrings)",
+   "pattern": "mobility",
+   "family": "flow",
+   "equipment": [
+    "bw"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "beg",
+   "diff": 2,
+   "easier": "inchworm",
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Fold forward with the hands on the floor, then bend one knee and straighten the other, alternating. Weight stays forward over the hands. The hamstrings get long while you are moving, which they tolerate far better than being held still. Not the pike-walk Elephant Walk, that one is handstand prep.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "thread_the_needle": {
+   "id": "thread_the_needle",
+   "name": "Thread the Needle",
+   "pattern": "mobility",
+   "family": "spine",
+   "equipment": [
+    "bw",
+    "mat"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "beg",
+   "diff": 1,
+   "easier": null,
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "On all fours, slide one arm under the body and across until the shoulder and the side of the head rest on the floor, then unwind and reach that arm up to the ceiling. Hips stay stacked over the knees. The gentlest way into thoracic rotation there is.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "frog_rocks": {
+   "id": "frog_rocks",
+   "name": "Frog Rocks",
+   "pattern": "mobility",
+   "family": "hip",
+   "equipment": [
+    "bw",
+    "mat"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "beg",
+   "diff": 2,
+   "easier": null,
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Knees wide, shins out, insides of the feet flat on the floor. Rock the hips back toward the heels and return. Go to the first point of resistance, never past it. Opens the groin, which is the range that quietly limits a deep squat.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "pancake_rocks": {
+   "id": "pancake_rocks",
+   "name": "Pancake Rocks",
+   "pattern": "mobility",
+   "family": "hip",
+   "equipment": [
+    "bw",
+    "mat"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "int",
+   "diff": 3,
+   "easier": "frog_rocks",
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Sit with the legs wide and straight, toes up. Keep a long back, hinge forward from the hips, then push the floor away to come back. The chest leads, not the head. Stop where the back wants to round.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "hip_airplane": {
+   "id": "hip_airplane",
+   "name": "Hip Airplane",
+   "pattern": "mobility",
+   "family": "hip",
+   "equipment": [
+    "bw"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "int",
+   "diff": 4,
+   "easier": "hip_cars",
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Stand on one leg and hinge to a flat back with the other leg out behind you. Now rotate the hips open to the ceiling and back closed, slowly, without the standing knee wandering. Hold a wall at first. Internal and external hip rotation under your own bodyweight.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "fold_extend_switch": {
+   "id": "fold_extend_switch",
+   "name": "Fold, Extend and Switch",
+   "pattern": "mobility",
+   "family": "leo",
+   "equipment": [
+    "bw",
+    "mat"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "beg",
+   "diff": 2,
+   "easier": null,
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Seated, one leg folded in and one extended out. Lean out over the long leg, then switch which leg is folded without using your hands to get there. Leo opens his sitting routine with it because it is hip rotation and hamstring length in the same rep.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "crossed_leg_bridge": {
+   "id": "crossed_leg_bridge",
+   "name": "Crossed-Leg Glute Bridge",
+   "pattern": "mobility",
+   "family": "leo",
+   "equipment": [
+    "bw",
+    "mat"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "beg",
+   "diff": 2,
+   "easier": "glute_bridge",
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "On your back, cross one ankle over the opposite knee, then bridge the hips up. The crossed hip gets stretched while the working glute does the lifting. Lower slowly. That is where the range is.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "hollow_to_bridge": {
+   "id": "hollow_to_bridge",
+   "name": "Hollow to Bridge",
+   "pattern": "mobility",
+   "family": "leo",
+   "equipment": [
+    "bw",
+    "mat"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "beg",
+   "diff": 3,
+   "easier": null,
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "From a hollow on your back, roll over and press up into a bridge, then roll back. Full spinal flexion to full extension in one continuous rep. Slow, and never force the top. It gives back everything a day at a desk takes away.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "front_back_open_close": {
+   "id": "front_back_open_close",
+   "name": "Front Back Open Close",
+   "pattern": "mobility",
+   "family": "leo",
+   "equipment": [
+    "bw"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "beg",
+   "diff": 2,
+   "easier": null,
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Standing. Arms and legs open wide and close across, front and back, in a steady rhythm. Shoulders and hips moving through their full range at the same time with nothing holding you up. Looks easy, is not, and it can still be done softly.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "kneeling_diagonal_stretch": {
+   "id": "kneeling_diagonal_stretch",
+   "name": "Kneeling Diagonal Stretch",
+   "pattern": "mobility",
+   "family": "leo",
+   "equipment": [
+    "bw",
+    "mat"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "beg",
+   "diff": 1,
+   "easier": null,
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "From kneeling, reach one arm long across and down to the opposite side while the hips settle back toward the heels. Follow your hand with your eyes. Leo starts complete beginners here because there is no way to do it too hard.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "down_dog": {
+   "id": "down_dog",
+   "name": "Downward Dog",
+   "pattern": "mobility",
+   "family": "flow",
+   "equipment": [
+    "bw",
+    "mat"
+   ],
+   "measure": "hold",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "beg",
+   "diff": 1,
+   "easier": null,
+   "harder": "down_dog_up_dog",
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Hands flat, arms straight, hips pushed high and back so the body makes a sharp upside-down V. Back long, head between the arms. Then pedal the heels, one down while the other lifts. The pedalling is what makes it mobility instead of a shape you sit in.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "up_dog": {
+   "id": "up_dog",
+   "name": "Upward Dog",
+   "pattern": "mobility",
+   "family": "flow",
+   "equipment": [
+    "bw",
+    "mat"
+   ],
+   "measure": "hold",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "beg",
+   "diff": 2,
+   "easier": "cobra",
+   "harder": "down_dog_up_dog",
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Face down, hands under the shoulders, press the arms straight and lift the chest and the thighs clear of the floor so only the hands and the tops of the feet touch. Shoulders down and back, chest open, neck long. Push the floor away rather than cranking the lower back.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "cobra": {
+   "id": "cobra",
+   "name": "Cobra",
+   "pattern": "mobility",
+   "family": "flow",
+   "equipment": [
+    "bw",
+    "mat"
+   ],
+   "measure": "hold",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "beg",
+   "diff": 1,
+   "easier": null,
+   "harder": "up_dog",
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Same as Upward Dog but the hips and thighs stay down on the mat and the elbows stay bent. The extension spreads along the whole spine instead of folding at one spot. Where everyone should start.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "childs_pose": {
+   "id": "childs_pose",
+   "name": "Child's Pose",
+   "pattern": "mobility",
+   "family": "spine",
+   "equipment": [
+    "bw",
+    "mat"
+   ],
+   "measure": "hold",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "beg",
+   "diff": 1,
+   "easier": null,
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Knees wide, big toes together, hips back to the heels and both arms reaching long in front. Then walk both hands around to one side and hold, and to the other. Walking the hands turns it from a rest into a stretch down the side of the back.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "pigeon_pose": {
+   "id": "pigeon_pose",
+   "name": "Pigeon",
+   "pattern": "mobility",
+   "family": "hip",
+   "equipment": [
+    "bw",
+    "mat"
+   ],
+   "measure": "hold",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "beg",
+   "diff": 3,
+   "easier": "figure_4_stretch",
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Front shin across in front of you, back leg long behind with the hip pointing down at the mat. Stay upright on the hands first, then fold forward only if the hips stay square. The outside of the front hip is the target. Back off the moment the front knee complains.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "figure_4_stretch": {
+   "id": "figure_4_stretch",
+   "name": "Figure 4",
+   "pattern": "mobility",
+   "family": "hip",
+   "equipment": [
+    "bw",
+    "mat"
+   ],
+   "measure": "hold",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "beg",
+   "diff": 1,
+   "easier": null,
+   "harder": "pigeon_pose",
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "On your back, cross one ankle over the opposite knee, then reach through and pull that thigh toward you. Everything Pigeon gives you with none of the load on the knee. The one to use on a bad day.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "butterfly_rocks": {
+   "id": "butterfly_rocks",
+   "name": "Butterfly Rocks",
+   "pattern": "mobility",
+   "family": "hip",
+   "equipment": [
+    "bw",
+    "mat"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "beg",
+   "diff": 1,
+   "easier": null,
+   "harder": "frog_rocks",
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Sit with the soles of the feet together and the knees falling out. Keep a long back and rock the chest forward over the feet and back, rather than bouncing the knees. Groin and inner thigh, and nothing here can go wrong.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "happy_baby": {
+   "id": "happy_baby",
+   "name": "Happy Baby",
+   "pattern": "mobility",
+   "family": "hip",
+   "equipment": [
+    "bw",
+    "mat"
+   ],
+   "measure": "hold",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "beg",
+   "diff": 1,
+   "easier": null,
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "On your back, knees to the armpits, hold the outsides of both feet with the soles facing the ceiling and the shins vertical. Pull down gently and rock a little side to side. Lower back stays flat on the mat.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "supine_twist": {
+   "id": "supine_twist",
+   "name": "Supine Twist",
+   "pattern": "mobility",
+   "family": "spine",
+   "equipment": [
+    "bw",
+    "mat"
+   ],
+   "measure": "hold",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "beg",
+   "diff": 1,
+   "easier": null,
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "On your back, arms out wide in a T, then let both knees fall to one side while both shoulder blades stay pinned to the mat. Turn the head the other way. Keeping the far shoulder down is the whole exercise. Breathe out at the end of the range.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
    "video": null,
    "benchmark": null,
    "aliases": {
@@ -14625,7 +16285,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "jOsPTLOtso8",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -14648,7 +16308,7 @@
    "easier": null,
    "harder": null,
    "noPR": true,
-   "gymOnly": true,
+   "gymOnly": false,
    "cue": "One arm at a time. Ten big slow circles forward, ten backward. Wakes the shoulder up before you load it.",
    "coaching": null,
    "fundamental": false,
@@ -14661,10 +16321,10 @@
    "demands": [],
    "secPerRep": 3,
    "art": {
-    "file": null,
-    "status": "missing"
+    "file": "images/exercises/arm_circles.png",
+    "status": "drawn"
    },
-   "video": null,
+   "video": "3STTSi_jdHk",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -14687,7 +16347,7 @@
    "easier": null,
    "harder": "down_dog_up_dog_bar",
    "noPR": true,
-   "gymOnly": true,
+   "gymOnly": false,
    "cue": "Hips high in an upside-down V, then sweep the chest through and forward until the arms are straight. Hold five seconds at each end.",
    "coaching": null,
    "fundamental": false,
@@ -14703,7 +16363,7 @@
     "file": "images/exercises/down_dog_up_dog.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "zbG9LQst6EA",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -14808,7 +16468,7 @@
    "easier": null,
    "harder": null,
    "noPR": true,
-   "gymOnly": true,
+   "gymOnly": false,
    "cue": "March on the spot, driving each knee up to hip height. Stay tall. No jumping, no impact — knee-friendly swap for mountain climbers.",
    "coaching": null,
    "fundamental": false,
@@ -14832,7 +16492,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "ee6DGNo7_CY",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -14855,7 +16515,7 @@
    "easier": null,
    "harder": null,
    "noPR": true,
-   "gymOnly": true,
+   "gymOnly": false,
    "cue": "Sit on the floor, both knees bent to about 90° — one shin in front of you, the other out to the side. Keep tall and rotate your hips to swap both legs to the other side. Slow and controlled. Opens the hips with zero stress on the knee.",
    "coaching": {
     "why": "Opens the hip so the hinge comes from the hip and not the lower back.",
@@ -14884,7 +16544,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "m51AZSXMvEA",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -14907,7 +16567,7 @@
    "easier": null,
    "harder": null,
    "noPR": true,
-   "gymOnly": true,
+   "gymOnly": false,
    "cue": "Step one foot forward into a gentle lunge, both hands on the floor inside the front foot. Reach the inside arm up to the ceiling and turn your chest to follow it. Bring it back down, step back, switch sides. Opens hips, chest and back in one move.",
    "coaching": null,
    "fundamental": true,
@@ -14923,7 +16583,7 @@
     "file": "images/exercises/worlds_greatest_stretch.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "7XheaZERvBQ",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -14970,10 +16630,10 @@
    ],
    "secPerRep": 4,
    "art": {
-    "file": null,
-    "status": "missing"
+    "file": "images/exercises/lat_pulldown.png",
+    "status": "drawn"
    },
-   "video": null,
+   "video": "AOpi-p0cJkc",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -15021,7 +16681,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "UCXxvVItLoM",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -15066,10 +16726,10 @@
    "demands": [],
    "secPerRep": 3,
    "art": {
-    "file": null,
-    "status": "missing"
+    "file": "images/exercises/chest_supported_row.png",
+    "status": "drawn"
    },
-   "video": null,
+   "video": "H75im9fAUMc",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -15115,7 +16775,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "eTCBSFlCJ_s",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -15162,7 +16822,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "QICCsyKVP-g",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -15211,7 +16871,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "syG-Xxkol3o",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -15259,7 +16919,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "er15V96hG5U",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -15308,7 +16968,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "QdGTI4Lshg4",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -15353,10 +17013,10 @@
    ],
    "secPerRep": 4,
    "art": {
-    "file": null,
-    "status": "missing"
+    "file": "images/exercises/barbell_curl.png",
+    "status": "drawn"
    },
-   "video": null,
+   "video": "dDI8ClxRS04",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -15404,8 +17064,8 @@
    ],
    "secPerRep": null,
    "art": {
-    "file": null,
-    "status": "missing"
+    "file": "images/exercises/assisted_chinup_top_hold.png",
+    "status": "drawn"
    },
    "video": null,
    "benchmark": null,
@@ -15455,10 +17115,10 @@
    ],
    "secPerRep": 4,
    "art": {
-    "file": null,
-    "status": "missing"
+    "file": "images/exercises/db_pullover.png",
+    "status": "drawn"
    },
-   "video": null,
+   "video": "jQjWlIwG4sI",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -15506,10 +17166,10 @@
    ],
    "secPerRep": 3,
    "art": {
-    "file": null,
-    "status": "missing"
+    "file": "images/exercises/db_shoulder_press.png",
+    "status": "drawn"
    },
-   "video": null,
+   "video": "0JfYxMRsUCQ",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -15556,7 +17216,7 @@
     "file": "images/exercises/farmers_carry.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "lLAw6fUccKA",
    "benchmark": null,
    "aliases": {
     "deck": [
@@ -15607,10 +17267,10 @@
    ],
    "secPerRep": 4,
    "art": {
-    "file": null,
-    "status": "missing"
+    "file": "images/exercises/chest_press_machine.png",
+    "status": "drawn"
    },
-   "video": null,
+   "video": "n8TOta_pfr4",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -15662,7 +17322,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "3R14MnZbcpw",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -15712,7 +17372,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "g3o0dC_qCns",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -15757,7 +17417,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "XPPfnSEATJA",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -15803,7 +17463,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "_w-HpW70nSQ",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -15853,7 +17513,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "xYvRPJ4JG8s",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -15899,10 +17559,10 @@
    ],
    "secPerRep": 4,
    "art": {
-    "file": null,
-    "status": "missing"
+    "file": "images/exercises/db_rdl.png",
+    "status": "drawn"
    },
-   "video": null,
+   "video": "5WxMW-Fu5KU",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -15951,7 +17611,7 @@
     "file": "images/exercises/back_extension_45.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "IGg1mdtr7Vw",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -16013,7 +17673,7 @@
     "file": "images/exercises/kb_swing.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "YSxHifyI6s8",
    "benchmark": null,
    "aliases": {
     "deck": [
@@ -16073,7 +17733,7 @@
     "file": "images/exercises/wall_sit.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "eb7vLD6V-iU",
    "benchmark": {
     "mech": "HOLD",
     "unit": "secs",
@@ -16144,7 +17804,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "3igyh6eqGvc",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -16195,7 +17855,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "xdKm8PSX438",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -16246,7 +17906,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "OQC8nso2aPE",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -16297,7 +17957,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "HPR_Opslke0",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -16343,7 +18003,7 @@
     "file": "images/exercises/hollow_heels_down.png",
     "status": "drawn"
    },
-   "video": null,
+   "video": "hf00_b2sRdc",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -16392,7 +18052,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "UMbZg6MuXKY",
    "benchmark": null,
    "aliases": {
     "deck": [],

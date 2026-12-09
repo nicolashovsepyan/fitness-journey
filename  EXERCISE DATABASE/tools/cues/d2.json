@@ -1,0 +1,240 @@
+{
+ "cable_rear_delt_fly": {
+  "view": "Front view, landscape, figure facing the viewer between two cable towers",
+  "frame": "Top of the rep: arms spread wide at shoulder height",
+  "form": "Standing upright between two cable towers with the pulleys set at shoulder height. The cables cross in front of the body: the RIGHT hand holds the LEFT tower's handle and the left hand holds the right tower's handle. Both arms are pulled out wide to the sides at shoulder height, elbows almost straight with a small soft bend, shoulder blades squeezed together. Feet staggered for balance, torso upright, chest open, eyes forward.",
+  "muscles": "The rear shoulders and the mid back between the shoulder blades",
+  "watch": "The cables CROSS in front of the body. Both arms stay at shoulder height and nearly straight: do not draw them bent into a row. Two separate towers, each with its own cable and weight stack."
+ },
+ "face_pull": {
+  "view": "Front view, landscape, figure facing the viewer and a high cable pulley",
+  "frame": "Top of the rep: rope at the forehead, elbows high and wide",
+  "form": "Standing facing a cable pulley set just above head height, holding a rope attachment with one end in each hand, thumbs toward the body, palms facing in. The rope has been pulled back so the hands finish beside the ears and the rope centre is at forehead height, the ELBOWS high and wide, above the wrists and out to the sides. The shoulder blades are squeezed together, the chest is open and the torso leans back slightly. Feet staggered, eyes forward.",
+  "muscles": "The rear shoulders, the mid and upper back, the rotator cuff",
+  "watch": "The elbows finish ABOVE the wrists and out wide; low elbows make it a row. The rope splits into two ends, one per hand. One cable, one stack."
+ },
+ "prone_ytw": {
+  "view": "High three-quarter view, landscape, figure lying face down on an incline bench",
+  "frame": "The Y position: arms overhead in a wide Y, thumbs up",
+  "form": "Lying face down and chest-supported on an incline bench set at about 30 degrees, feet braced on the floor behind. A light dumbbell in each hand. Both arms are lifted out in front and up into a wide Y above the head, elbows almost straight, THUMBS POINTING UP toward the ceiling. The shoulder blades are drawn down and together, the head stays in line with the spine and does not lift.",
+  "muscles": "The lower trapezius, the mid back and the rear shoulders",
+  "watch": "Thumbs point UP. The arms form a wide Y, not a straight overhead line and not a T. The chest stays on the bench and the head stays down in line with the spine. One light dumbbell per hand."
+ },
+ "reverse_fly": {
+  "view": "Side-high three-quarter view, landscape, figure chest-down on an incline bench",
+  "frame": "Top of the rep: arms spread wide at shoulder height",
+  "form": "Lying face down and chest-supported on an incline bench set at about 30 degrees, feet braced on the floor. A dumbbell in each hand hanging below the shoulders at the start; at the top both arms are lifted out wide to the sides until they are level with the shoulders, elbows almost straight with a small soft bend, palms facing the floor, shoulder blades squeezed together. The head stays in line with the spine.",
+  "muscles": "The rear shoulders and the mid back",
+  "watch": "The arms stay nearly straight and sweep out to the SIDE; bending the elbows turns it into a row. The chest stays on the bench; no rocking up. One dumbbell per hand."
+ },
+ "seated_cable_row": {
+  "view": "Pure side view, landscape, figure seated facing left at a cable row station",
+  "frame": "Top of the rep: handle at the belly, elbows back",
+  "form": "Seated on the bench of a low cable row with both feet braced flat on the footplate, knees slightly bent. A V-handle is held in both hands and has been pulled all the way in to the belly button, the ELBOWS driven straight back past the ribs and tucked close. The torso is upright and vertical, the back flat, the chest open and the shoulder blades squeezed together. The cable runs forward and level to the pulley.",
+  "muscles": "The lats and mid back, rear shoulders, biceps",
+  "watch": "The torso stays UPRIGHT and still: no rocking back past vertical and no rounding forward. The elbows drive back close to the ribs, not out wide. One cable, one handle, one stack."
+ },
+ "rear_delt_row": {
+  "view": "Side-high three-quarter view, landscape, figure chest-down on an incline bench",
+  "frame": "Top of the rep: elbows high and wide",
+  "form": "Lying face down and chest-supported on an incline bench set at about 30 degrees, feet braced on the floor. A dumbbell in each hand. Both have been rowed up with the ELBOWS flared high and WIDE, out at about 75 degrees from the torso, so the upper arms finish above the back and the shoulder blades squeeze together. Palms face the floor, wrists straight.",
+  "muscles": "The rear shoulders and the upper back",
+  "watch": "The elbows flare WIDE, which is what makes this a rear-delt row rather than a lat row. The chest stays on the bench. One dumbbell per hand, both finishing at the same height."
+ },
+ "ring_row": {
+  "view": "Pure side view, landscape, figure facing left, two gymnastic rings",
+  "frame": "Top of the rep: rings at the lower ribs, body straight",
+  "form": "Hanging under two gymnastic rings, the body in a straight rigid line from the heels to the head at roughly 30 degrees to the floor, heels on the floor with the toes pulled up and the legs straight. A ring in each hand, gripped with the thumb wrapped under and around it, wrists straight. The elbows are pulled back and tucked at about 45 degrees from the ribs, the rings arriving beside the lower ribs, the chest level with the hands, the shoulder blades squeezed together. Straps run up vertically out of frame.",
+  "muscles": "Lats and mid back, rear shoulders, biceps",
+  "watch": "The two straps hang VERTICALLY from above and the rings are level with each other. The body is one straight line with no hip sag. Grip: thumb wrapped around the ring, wrist straight."
+ },
+ "straight_arm_lat_raise": {
+  "view": "Pure side view, landscape, figure facing right, a band anchored overhead",
+  "frame": "Mid-rep: arms straight, pulling the band down to the thighs",
+  "form": "Standing tall with a resistance band anchored above head height, both hands gripping the band at shoulder width, palms facing down. Both arms are COMPLETELY STRAIGHT and locked at the elbow and are sweeping down in a wide arc from in front of the face toward the front of the thighs. The torso leans forward only a few degrees, the back flat, the chest open, the shoulder blades drawn down. Feet hip width, knees soft.",
+  "muscles": "The lats down the sides of the back, the long head of the triceps",
+  "watch": "The ELBOWS STAY LOCKED STRAIGHT through the whole arc: any bend makes it a pushdown. The band runs up to a single anchor above. The torso stays nearly upright."
+ },
+ "neutral_pullup": {
+  "view": "Front view, portrait, figure facing the viewer, two parallel handles above",
+  "frame": "Top of the rep: chin above the handles",
+  "form": "Hanging from two parallel handles set shoulder width apart and running front to back, so the PALMS FACE EACH OTHER. Each hand grips its handle with the thumb wrapped under and around, wrists straight. Pulled to the top so the chin is above the hands, the elbows bent and driven down close to the ribs in front of the body, the chest up, the shoulder blades pulled down and together. Legs straight and together below, toes pointed, body still.",
+  "muscles": "Lats, brachialis and biceps, mid back",
+  "watch": "The palms FACE EACH OTHER on parallel handles, not a single straight bar. The elbows drive down in FRONT of the body, not out to the sides. The chin clears the hands."
+ },
+ "seal_row": {
+  "view": "Pure side view, landscape, figure lying face down on a high flat bench",
+  "frame": "Top of the rep: dumbbells at the ribs, chest still on the bench",
+  "form": "Lying face down and fully supported on a high flat bench with the whole torso on the pad and the legs extended behind, so the arms hang free below the bench. A dumbbell in each hand. Both have been rowed up so the elbows finish behind the back and the handles arrive beside the lower ribs, elbows tucked at about 45 degrees. The chest stays pressed on the bench, the head in line with the spine.",
+  "muscles": "Lats and mid back, rear shoulders, biceps",
+  "watch": "The chest NEVER leaves the bench; that is the defining feature. The bench is high enough that the dumbbells hang clear of the floor at the bottom. One dumbbell per hand."
+ },
+ "single_arm_row": {
+  "view": "Pure side view, landscape, figure facing left beside a flat bench",
+  "frame": "Top of the rep: right dumbbell at the hip, elbow back",
+  "form": "The LEFT knee and the LEFT hand are on a flat bench, the left arm straight and supporting the torso, the RIGHT foot planted on the floor beside the bench. The back is flat and horizontal, parallel to the floor. The RIGHT hand holds a dumbbell and has rowed it up so the elbow is driven back past the ribs and the handle arrives beside the hip, the elbow tucked close. The shoulders stay square and level, no twisting. Head in line with the spine.",
+  "muscles": "Lats and mid back on the working side, rear shoulder, biceps",
+  "watch": "The back stays FLAT and horizontal and the shoulders stay square: no rotating the torso to help the lift. The elbow travels back past the ribs toward the hip, not out wide. One dumbbell, one working arm."
+ },
+ "adv_tuck_fl_raise": {
+  "view": "Pure side view, landscape, figure facing right under a high bar",
+  "frame": "Top of the raise: back horizontal, knees open to 90 degrees",
+  "form": "Hanging under a high bar with both arms COMPLETELY STRAIGHT and locked, overhand grip shoulder width, four fingers over the top of the bar and down the front, thumbs wrapped underneath from the other side, wrists in line with the forearms, shoulders pushed down and forward. The body has been raised so the torso is horizontal and face up, back parallel to the floor. The hips are open with the thighs roughly in line with the torso and the knees bent to about 90 degrees, shins hanging, toes pointed.",
+  "muscles": "Lats, deep abdominals, triceps long head, forearms",
+  "watch": "ARMS LOCKED STRAIGHT, no elbow bend. The torso is horizontal and faces UP. The hips are open in line with the torso, not piked."
+ },
+ "commando_pullup": {
+  "view": "Front view, portrait, figure facing the viewer, one bar gripped with hands front and back",
+  "frame": "Top of the rep: head beside the bar on the right",
+  "form": "Hanging from a high bar standing side-on to it, so the bar runs front to back relative to the chest. The hands grip the bar one in front of the other, a fist apart, palms facing each other, each thumb wrapped under and around the bar. Pulled to the top so the head rises beside the bar on the RIGHT side and one shoulder comes up to bar height, elbows bent and close to the body. Legs straight and together below, toes pointed.",
+  "muscles": "Lats, biceps, obliques, mid back",
+  "watch": "The hands are one in front of the other along the bar with the palms facing each other, and the head passes BESIDE the bar, not under it. Both thumbs wrap the bar. No swinging."
+ },
+ "explosive_pullup": {
+  "view": "Front view, portrait, figure facing the viewer, high bar",
+  "frame": "Peak of the rep: chest at bar height, hands just leaving the bar",
+  "form": "At the top of an explosive pull-up: the chest has risen to bar height, the elbows are bent and driven down, and the hands are at or just leaving the bar. The shoulder blades are pulled down and together, the chest is up and open. The body stays straight and vertical with the legs together below, knees locked, toes pointed. No kipping arch.",
+  "muscles": "Lats, mid back, biceps, with the whole back working explosively",
+  "watch": "Draw ONE moment at the top. The body stays straight and vertical: no kipping bend, no swinging legs. If the hands are off the bar they are only a few centimetres above it, fingers still curled."
+ },
+ "german_hang": {
+  "view": "Pure side view, landscape, figure hanging inverted and behind two rings",
+  "frame": "Static hold: body hanging below and behind, arms straight behind the back",
+  "form": "Hanging from two gymnastic rings having rotated all the way through backwards, so the body now hangs BELOW the rings facing the floor with the arms straight and extended BEHIND the back, the shoulders fully open in extension. Each hand grips a ring with the thumb wrapped around it. The body is a straight line from the shoulders to the pointed toes, hanging vertically head-down or at a slight angle. The head is neutral.",
+  "muscles": "The front of the shoulders and the chest in a deep stretch, biceps, lats",
+  "watch": "The arms are BEHIND the body, fully extended, shoulders open: this is the defining feature. The figure has rotated through the rings and hangs with the chest facing the floor or the front. Both straps are vertical, both rings level."
+ },
+ "pull_over": {
+  "view": "Pure side view, portrait, figure at a high bar mid-rotation",
+  "frame": "Mid-rotation: hips rising toward the bar, body folding over it",
+  "form": "At a high bar with an overhand grip, four fingers over the top of the bar and down the front, thumbs wrapped underneath from the other side, wrists in line with the forearms. The hips have been pulled up toward the bar and the body is folding over it: the legs are together and straight, knees locked, toes pointed, swinging up and over the bar, while the torso stays close to the bar and the arms bend to let the hips rise. The shoulders stay pulled down, the chest close to the bar.",
+  "muscles": "Lats, deep abdominals, biceps, forearms",
+  "watch": "Draw ONE moment of the rotation, not a sequence. Both hands stay on the bar with the thumbs wrapped underneath. The legs stay straight and together."
+ },
+ "towel_pullup": {
+  "view": "Front view, portrait, figure hanging from two towels over a high bar",
+  "frame": "Top of the rep: chin at towel-hand height",
+  "form": "Two towels are folded over a high bar, hanging down a forearm's length apart and the same length as each other. Each hand grips one towel in a tight fist, the fabric bunched inside the fingers with the thumb wrapped over the top of the fingers. Pulled to the top so the chin reaches the level of the hands, elbows bent and driven down, chest up, shoulder blades pulled down and together. Legs straight and together below, toes pointed.",
+  "muscles": "Forearms and grip, lats, mid back, biceps",
+  "watch": "The hands grip the TOWELS, not the bar. Both towels hang the same length from the bar. No swinging."
+ },
+ "band_muscle_up": {
+  "view": "Pure side view, portrait, figure facing right at a high bar with a resistance band",
+  "frame": "Transition: chest over the bar, elbows coming through",
+  "form": "At a high bar with a thick resistance band looped over the bar and stretched down under the feet or knees. The hands grip the bar in a FALSE grip, with the wrists rolled over the top of the bar so the heels of the hands sit on top and the thumbs wrap underneath. The chest has risen above the bar and the elbows are rotating from pointing down to pointing back as the torso leans forward over the bar. The legs hang together below with the band taut.",
+  "muscles": "Lats, chest, triceps, shoulders, biceps",
+  "watch": "The band runs from over the bar down to the feet or knees and is clearly STRETCHED, not slack. Draw one moment of the transition. The chest is above the bar and the torso leans over it."
+ },
+ "negative_muscle_up_bar": {
+  "view": "Pure side view, portrait, figure facing right at a high bar",
+  "frame": "Mid-descent: chest level with the bar, elbows rotating down",
+  "form": "At a high bar, lowering slowly from a support above the bar. The hands grip the bar with the wrists rolled over the top, thumbs wrapped underneath. The chest is at bar height and the torso is leaning forward over the bar, the elbows bent and rotating from pointing back to pointing down. The legs hang straight and together below, knees locked, toes pointed, completely still with no swing.",
+  "muscles": "Lats, chest, triceps, shoulders, biceps",
+  "watch": "Draw ONE moment of the descent. The movement is slow and controlled: the legs hang still with no kip or swing. Both hands stay on the bar."
+ },
+ "single_leg_fl_raise": {
+  "view": "Pure side view, landscape, figure facing right under a high bar",
+  "frame": "Top of the raise: back horizontal, right leg straight, left knee tucked",
+  "form": "Hanging under a high bar with both arms COMPLETELY STRAIGHT and locked, overhand grip, four fingers over the top of the bar and down the front, thumbs wrapped underneath from the other side, wrists in line with the forearms. The torso is horizontal and face up, back parallel to the floor. The RIGHT leg is straight, in line with the torso, knee locked, toes pointed; the LEFT knee is tucked in toward the chest. Shoulders pushed down and forward.",
+  "muscles": "Lats, deep abdominals, triceps long head, forearms",
+  "watch": "ARMS LOCKED STRAIGHT. The torso is horizontal and faces UP. The straight leg is in one line with the torso, with no bend at that hip."
+ },
+ "single_leg_front_lever": {
+  "view": "Pure side view, landscape, figure facing right under a high bar",
+  "frame": "Static hold: body horizontal, right leg straight, left knee tucked",
+  "form": "Hanging under a high bar with both arms completely straight and locked, overhand grip, four fingers over the top of the bar and down the front, thumbs wrapped underneath from the other side, wrists in line with the forearms, shoulders pushed down and forward. The torso is horizontal and face up, parallel to the floor. The RIGHT leg is fully straight and in one unbroken line with the torso, knee locked, toes pointed; the LEFT knee is tucked in to the chest. The lower back is flat.",
+  "muscles": "Lats, deep abdominals, triceps long head, glutes, forearms",
+  "watch": "ARMS DEAD STRAIGHT. The straight leg continues the line of the torso with no hip crease. The figure faces UP, body horizontal."
+ },
+ "skin_cat_front_support": {
+  "view": "Pure side view, landscape, figure on two gymnastic rings",
+  "frame": "Top of the return: supported above the rings, arms straight",
+  "form": "Supported above two gymnastic rings at the end of a skin-the-cat, both arms completely STRAIGHT and locked and pressed down at the sides, hands gripping the rings with the thumbs wrapped under and around, wrists straight. The shoulders are pressed down away from the ears, the chest is open and tall. The body hangs in one straight vertical line below the hands, legs together, knees locked, toes pointed. Straps run up vertically out of frame.",
+  "muscles": "Shoulders, triceps, chest, upper back, biceps",
+  "watch": "Arms are DEAD STRAIGHT and locked, hands pressed in at the hips. Both straps hang vertically, rings level. The body hangs vertically below the hands."
+ },
+ "weighted_chinup": {
+  "view": "Front view, portrait, figure facing the viewer, high bar, weight vest",
+  "frame": "Top of the rep: chin above the bar",
+  "form": "Hanging from a high bar with an UNDERHAND grip at shoulder width, so the palms face the body: four fingers curl up around the front of the bar and the thumbs wrap over the top from the other side, wrists in line with the forearms. A close-fitting weighted plate vest is worn over the torso. Pulled to the top so the chin is clearly above the bar, elbows bent and driven down in front of the ribs, chest up to the bar, shoulder blades pulled down and together. Legs straight and together below, toes pointed.",
+  "muscles": "Lats, biceps, mid back",
+  "watch": "This is an UNDERHAND grip: palms face the body, thumbs over the top of the bar. The vest is a fitted plate vest on the torso, not a backpack. The chin clears the bar. No swing."
+ },
+ "around_world_pullup": {
+  "view": "Front view, portrait, figure facing the viewer, high bar",
+  "frame": "Mid-arc: head beside the right hand, travelling across",
+  "form": "Hanging from a high bar with a wide overhand grip, four fingers over the top of the bar and down the front, thumbs wrapped underneath from the other side, wrists in line with the forearms. The body has been pulled up and over to the right so the chin is at bar height beside the right hand and the torso is tilted toward that side, the right elbow deeply bent and the left arm nearly straight. The body is tracing a wide arc under the bar. Legs straight and together below, toes pointed, no kick.",
+  "muscles": "Lats, biceps, obliques, mid back",
+  "watch": "Both hands stay on the bar throughout. Draw one moment of the arc. The legs stay together and straight with no swinging or kicking."
+ },
+ "false_grip_pullup": {
+  "view": "Front view, portrait, figure facing the viewer, two gymnastic rings",
+  "frame": "Top of the rep: chin at hand height, wrists rolled over the rings",
+  "form": "Hanging from two gymnastic rings in a FALSE GRIP: each wrist is rolled over the top of its ring so the heel of the hand sits on top of the ring and the fingers wrap down around it, the thumb wrapped alongside. Pulled to the top so the chin reaches the level of the hands, the elbows bent and driven down close to the ribs, the rings turned so the palms face each other, the shoulder blades pulled down and together. Legs straight and together below, toes pointed. Straps run up vertically.",
+  "muscles": "Lats, biceps, forearms, mid back",
+  "watch": "The FALSE GRIP is the point: the heel of each hand sits ON TOP of the ring with the wrist rolled over, not hanging below it. Both straps hang vertically and the rings are level."
+ },
+ "front_lever_row": {
+  "view": "Pure side view, landscape, figure facing right under a high bar",
+  "frame": "Top of the rep: body horizontal, chest pulled to the bar",
+  "form": "Holding a full front lever, body horizontal and face up, parallel to the floor, legs together and straight, knees locked, toes pointed. From there the ELBOWS have bent and pulled the chest up to the bar while the body stays perfectly horizontal and rigid. Overhand grip shoulder width, four fingers over the top of the bar and down the front, thumbs wrapped underneath from the other side, wrists in line with the forearms. The hips do not drop and the body does not tilt.",
+  "muscles": "Lats, mid back, biceps, deep abdominals, glutes",
+  "watch": "The body stays HORIZONTAL while the arms pull: the hips must not sag and the body must not rotate toward vertical. The figure faces UP. Both hands grip with thumbs wrapped underneath."
+ },
+ "straddle_fl_raise": {
+  "view": "High three-quarter view, landscape, figure under a high bar",
+  "frame": "Top of the raise: body horizontal, legs straight and wide",
+  "form": "Hanging under a high bar with both arms COMPLETELY STRAIGHT and locked, overhand grip, four fingers over the top of the bar and down the front, thumbs wrapped underneath from the other side, wrists in line with the forearms, shoulders pushed down and forward. The body has been raised to horizontal and face up, parallel to the floor. Both legs are straight with locked knees and pointed toes and spread wide in a straddle.",
+  "muscles": "Lats, deep abdominals, triceps long head, inner thighs, forearms",
+  "watch": "ARMS LOCKED STRAIGHT, no elbow bend. The body is horizontal and faces UP. The legs are straight and spread wide, symmetric about the centre line."
+ },
+ "straddle_front_lever": {
+  "view": "High three-quarter view, landscape, figure under a high bar",
+  "frame": "Static hold: body horizontal, legs straight and wide",
+  "form": "Hanging under a high bar with both arms completely straight and locked, overhand grip shoulder width, four fingers over the top of the bar and down the front, thumbs wrapped underneath from the other side, wrists in line with the forearms, the shoulders pushed down and forward and the shoulder blades protracted. The body is horizontal and face up, parallel to the floor, the lower back flat. Both legs are straight with locked knees and pointed toes, spread wide in a symmetric straddle.",
+  "muscles": "Lats, deep abdominals, triceps long head, glutes, forearms",
+  "watch": "ARMS DEAD STRAIGHT. The whole body stays horizontal, no pike and no sag. The straddle is symmetric. The figure faces UP."
+ },
+ "typewriter_pullup": {
+  "view": "Front view, portrait, figure facing the viewer, high bar",
+  "frame": "Mid-slide: chin at bar height above the right hand, left arm straight",
+  "form": "Hanging from a high bar with a wide overhand grip, four fingers over the top of the bar and down the front, thumbs wrapped underneath from the other side, wrists in line with the forearms. The chin is held at bar height and the body has slid across to the RIGHT so the head is above the right hand, the right elbow deeply bent and close to the ribs while the LEFT arm is completely straight and locked out along the bar. The chin stays level with the bar through the slide. Legs straight and together below, toes pointed.",
+  "muscles": "Lats on the bent side, biceps, with the straight side working isometrically",
+  "watch": "The chin stays AT BAR HEIGHT during the slide: the body does not drop. The far arm is locked dead straight. Both hands stay on the bar with thumbs wrapped underneath."
+ },
+ "front_lever_pullup": {
+  "view": "Pure side view, landscape, figure facing right under a high bar",
+  "frame": "Top of the rep: body horizontal, chest at the bar",
+  "form": "In a full front lever, body horizontal and face up, parallel to the floor, legs together and straight with locked knees and pointed toes. The arms have pulled the chest all the way up to the bar while the body stays perfectly horizontal and rigid, the elbows bent and driven down beside the ribs. Overhand grip shoulder width, four fingers over the top of the bar and down the front, thumbs wrapped underneath from the other side, wrists in line with the forearms.",
+  "muscles": "Lats, mid back, biceps, deep abdominals, glutes",
+  "watch": "The body stays HORIZONTAL throughout the pull: hips level with the shoulders, no sag, no tilt toward vertical. The figure faces UP."
+ },
+ "full_fl_raise": {
+  "view": "Pure side view, landscape, figure facing right under a high bar",
+  "frame": "Top of the raise: the whole body horizontal, arms locked",
+  "form": "Hanging under a high bar with both arms COMPLETELY STRAIGHT and locked, overhand grip, four fingers over the top of the bar and down the front, thumbs wrapped underneath from the other side, wrists in line with the forearms, shoulders pushed down and forward. The body has been raised with straight arms into a full horizontal line, face up, from the shoulders to the pointed toes, legs together, knees locked, the lower back flat and the ribs pulled down.",
+  "muscles": "Lats, deep abdominals, triceps long head, glutes, forearms",
+  "watch": "ARMS DEAD STRAIGHT, zero elbow bend: a bent elbow makes it a different movement. The body is one straight horizontal line, no pike. The figure faces UP."
+ },
+ "muscle_up_rings": {
+  "view": "Pure side view, landscape, figure facing right on two gymnastic rings",
+  "frame": "Transition: chest above the rings, elbows rotating back",
+  "form": "On two gymnastic rings in a false grip, each wrist rolled over the top of its ring. The chest has risen above ring height and the torso is leaning forward over the rings as the elbows rotate from pointing down to pointing back, the rings pulled in tight against the ribs. The legs hang together below with a slight bend, toes pointed. Straps run up vertically out of frame.",
+  "muscles": "Lats, chest, triceps, shoulders, biceps",
+  "watch": "The rings are pulled in TIGHT to the ribs through the transition, not held out wide. The grip is a false grip with the wrists over the rings. Both straps vertical, rings level. Draw one moment."
+ },
+ "one_arm_negative": {
+  "view": "Front view, portrait, figure facing the viewer, high bar",
+  "frame": "Mid-descent on one arm: right elbow at about 90 degrees",
+  "form": "Hanging from a high bar by the RIGHT hand only, overhand grip, four fingers over the top and the thumb wrapped underneath, the wrist in line with the forearm. The right elbow is bent to about 90 degrees, lowering slowly. The left arm is free: either held in close to the chest or reaching out to the side as a counterweight, not touching the bar. The body hangs straight with a slight natural rotation, legs together, knees locked, toes pointed, no swing.",
+  "muscles": "Lats, biceps, forearm and grip, obliques resisting rotation",
+  "watch": "Only ONE hand is on the bar. The free arm does not touch the bar or the working arm. The body hangs still with no kicking. The working grip wraps the bar with the thumb underneath."
+ },
+ "one_arm_pullup": {
+  "view": "Front view, portrait, figure facing the viewer, high bar",
+  "frame": "Top of the rep: chin above the bar on one arm",
+  "form": "Hanging from a high bar by the RIGHT hand only, overhand grip, four fingers over the top of the bar, thumb wrapped underneath, wrist in line with the forearm. Pulled all the way to the top so the chin is above the bar, the right elbow deeply bent and close to the ribs, the right shoulder blade pulled down and in, the torso tilted slightly toward the working side. The left arm is tucked in at the chest or held out as a counterweight, not touching the bar. Legs together and straight below, toes pointed.",
+  "muscles": "Lats, biceps, forearm and grip, obliques",
+  "watch": "Only ONE hand touches the bar; the free arm touches nothing. The chin clears the bar. The body does not kick or kip. Draw the grip carefully: thumb wrapped underneath."
+ }
+}
