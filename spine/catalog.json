@@ -1,7 +1,7 @@
 {
  "version": 1,
  "built": "2026-12-09",
- "count": 361,
+ "count": 386,
  "movements": {
   "bodyweight_squat": {
    "id": "bodyweight_squat",
@@ -112,7 +112,7 @@
    "id": "reverse_nordic",
    "name": "Assisted Reverse Nordic Curl",
    "pattern": "quad",
-   "family": null,
+   "family": "knee-ankle",
    "equipment": [
     "bw",
     "band"
@@ -120,13 +120,13 @@
    "measure": "reps",
    "load": "bw",
    "laterality": "bilateral",
-   "level": null,
-   "diff": null,
-   "easier": null,
-   "harder": null,
-   "noPR": false,
+   "level": "beg",
+   "diff": 3,
+   "easier": "couch_stretch",
+   "harder": "sissy_squat",
+   "noPR": true,
    "gymOnly": false,
-   "cue": "Knees-over-toes eccentric; assist with band or hands.",
+   "cue": "Kneel tall, knees hip width, toes pointed back. Squeeze the glutes and lean the whole body backwards as one piece, hips staying open, until the quads scream, then pull yourself back up. Hands on the thighs or a band round the chest to assist. Only go as far back as you can come back from under your own power. The quads and the hip flexors get stretched and loaded at the same time, which is why it protects knees better than any stretch does.",
    "coaching": null,
    "fundamental": false,
    "fundFamily": null,
@@ -161,7 +161,7 @@
    "id": "bulgarian_split",
    "name": "Bulgarian Split Squat",
    "pattern": "quad",
-   "family": null,
+   "family": "lunge",
    "equipment": [
     "db",
     "vest",
@@ -170,13 +170,13 @@
    "measure": "reps",
    "load": "weighted",
    "laterality": "unilateral",
-   "level": null,
-   "diff": null,
-   "easier": null,
+   "level": "int",
+   "diff": 4,
+   "easier": "atg_split_squat",
    "harder": null,
    "noPR": false,
    "gymOnly": false,
-   "cue": "Front-foot loaded, knee tracks toes.",
+   "cue": "Back foot up on a bench, front foot far enough forward that the front shin can stay near vertical. Drop straight down until the back knee is just off the floor, then drive up through the front foot. Torso stays tall. The front leg does everything; the back leg is only a kickstand.",
    "coaching": {
     "why": "One leg at a time — the fastest way to find and fix a weak side. It waits until the knee says yes.",
     "cues": [
@@ -247,20 +247,20 @@
    "id": "goblet_squat",
    "name": "Goblet Squat",
    "pattern": "quad",
-   "family": null,
+   "family": "squat",
    "equipment": [
     "db"
    ],
    "measure": "reps",
    "load": "weighted",
    "laterality": "bilateral",
-   "level": null,
-   "diff": null,
-   "easier": null,
+   "level": "beg",
+   "diff": 3,
+   "easier": "bodyweight_squat",
    "harder": "back_squat",
    "noPR": false,
    "gymOnly": false,
-   "cue": "Elbows inside knees, upright torso.",
+   "cue": "Hold one weight at the chest like a goblet, elbows tucked in. Sit straight down between the hips, elbows passing inside the knees at the bottom. The weight at the front is what lets you stay upright, so most people squat deeper with it than without. The best first loaded squat there is.",
    "coaching": {
     "why": "The counterweight at your chest is what makes a squat knee-friendly for a beginner.",
     "cues": [
@@ -310,20 +310,20 @@
    "id": "horse_stance",
    "name": "Horse Stance",
    "pattern": "quad",
-   "family": null,
+   "family": "squat",
    "equipment": [
     "bw"
    ],
    "measure": "hold",
    "load": "bw",
    "laterality": "bilateral",
-   "level": null,
-   "diff": null,
-   "easier": null,
+   "level": "beg",
+   "diff": 3,
+   "easier": "wall_sit",
    "harder": null,
-   "noPR": false,
+   "noPR": true,
    "gymOnly": false,
-   "cue": "Thighs parallel, isometric hold.",
+   "cue": "Feet wide, toes forward, sink until the thighs are parallel to the floor and hold. Tailbone down, chest up, knees pushed out over the feet. Hands out in front or on the hips. Build to 60 seconds. Wide and toes-forward is what makes it an adductor and hip job as well as a quad one.",
    "coaching": null,
    "fundamental": false,
    "fundFamily": null,
@@ -357,20 +357,20 @@
    "id": "jump_squat",
    "name": "Jump Squats",
    "pattern": "quad",
-   "family": null,
+   "family": "squat",
    "equipment": [
     "bw"
    ],
    "measure": "reps",
    "load": "bw",
    "laterality": "bilateral",
-   "level": null,
-   "diff": null,
-   "easier": null,
-   "harder": null,
+   "level": "beg",
+   "diff": 3,
+   "easier": "pogo_hop",
+   "harder": "box_jump",
    "noPR": false,
    "gymOnly": false,
-   "cue": "Explode up, soft landing, reset.",
+   "cue": "Quarter squat, then jump as high as you can and land back in the same quarter squat, absorbing it through the hips and knees. Reset between reps rather than bouncing. Land quiet. Noise means the landing went into the joints instead of the muscles.",
    "coaching": null,
    "fundamental": true,
    "fundFamily": "explosive",
@@ -429,20 +429,20 @@
    "id": "sissy_squat",
    "name": "Sissy Squat",
    "pattern": "quad",
-   "family": null,
+   "family": "knee-ankle",
    "equipment": [
     "bw"
    ],
    "measure": "reps",
    "load": "bw",
    "laterality": "bilateral",
-   "level": null,
-   "diff": null,
-   "easier": null,
+   "level": "int",
+   "diff": 5,
+   "easier": "reverse_nordic",
    "harder": null,
-   "noPR": false,
+   "noPR": true,
    "gymOnly": false,
-   "cue": "Knees forward, lean back — quad-focused. (future anchor)",
+   "cue": "Heels up, hold something light for balance. Push the knees forward and lean the torso back so hips, knees and shoulders stay in one line, going down until the knees are fully bent and the heels are near the bum. Then pull back up. All quad, all the way to the end of knee flexion. Hold a doorframe at first, because the balance is harder than the strength.",
    "coaching": null,
    "fundamental": false,
    "fundFamily": null,
@@ -476,20 +476,20 @@
    "id": "slant_pulse",
    "name": "Slant Squat Pulses",
    "pattern": "quad",
-   "family": null,
+   "family": "knee-ankle",
    "equipment": [
     "slantboard"
    ],
    "measure": "reps",
    "load": "bw",
    "laterality": "bilateral",
-   "level": null,
-   "diff": null,
+   "level": "beg",
+   "diff": 1,
    "easier": null,
-   "harder": null,
+   "harder": "slant_board_squat",
    "noPR": true,
    "gymOnly": false,
-   "cue": "Heels elevated, small quad pulses.",
+   "cue": "Heels up on the slant board (or a pair of books), feet close together, knees travelling forward over the toes. Sink to the bottom and pulse 2 to 3 inches up and down without coming out of the hole. 20 to 30 small reps. The first thing to do for a cranky knee, because the range stays short and the knee just gets blood.",
    "coaching": null,
    "fundamental": false,
    "fundFamily": null,
@@ -523,7 +523,7 @@
    "id": "slant_board_squat",
    "name": "Slant-Board Squat",
    "pattern": "quad",
-   "family": null,
+   "family": "knee-ankle",
    "equipment": [
     "slantboard",
     "vest"
@@ -531,13 +531,13 @@
    "measure": "reps",
    "load": "weighted",
    "laterality": "bilateral",
-   "level": null,
-   "diff": null,
-   "easier": null,
-   "harder": null,
+   "level": "int",
+   "diff": 4,
+   "easier": "slant_pulse",
+   "harder": "sissy_squat",
    "noPR": false,
    "gymOnly": false,
-   "cue": "Tempo 311, full depth, heels raised.",
+   "cue": "Heels elevated on the slant, feet close, full depth until the hamstrings sit on the calves. 3 seconds down, 1 second at the bottom, 1 second up. Knees travel well past the toes on purpose: that is the point, and it is what builds a knee that can take it. Add a vest once 15 clean reps are easy.",
    "coaching": null,
    "fundamental": false,
    "fundFamily": null,
@@ -571,20 +571,20 @@
    "id": "touchdown_squat",
    "name": "Touchdown Squat",
    "pattern": "quad",
-   "family": null,
+   "family": "knee-ankle",
    "equipment": [
     "bw"
    ],
    "measure": "reps",
    "load": "bw",
    "laterality": "unilateral",
-   "level": null,
-   "diff": null,
-   "easier": null,
-   "harder": null,
+   "level": "beg",
+   "diff": 3,
+   "easier": "slant_pulse",
+   "harder": "atg_split_squat",
    "noPR": true,
    "gymOnly": false,
-   "cue": "Knees-over-toes, controlled reach.",
+   "cue": "Stand on one leg on a step, the other leg hanging off the side. Bend the standing knee and reach the free heel down to tap the floor, then stand back up. Let the standing knee travel forward over the toes. Horschig starts people on a 2 to 4 inch step and builds to 8 to 12 inches. 10 reps a side, and the glute should be burning by the end. The single best test of whether one leg can hold you up.",
    "coaching": null,
    "fundamental": false,
    "fundFamily": null,
@@ -618,20 +618,20 @@
    "id": "deadlift",
    "name": "Deadlift",
    "pattern": "hinge",
-   "family": null,
+   "family": "hinge",
    "equipment": [
     "bb"
    ],
    "measure": "reps",
    "load": "weighted",
    "laterality": "bilateral",
-   "level": null,
-   "diff": null,
-   "easier": null,
+   "level": "int",
+   "diff": 5,
+   "easier": "romanian_deadlift",
    "harder": null,
    "noPR": false,
    "gymOnly": false,
-   "cue": "Brace, push floor away, neutral spine.",
+   "cue": "Bar over the middle of the foot, shins almost touching it. Hinge down and grip, pull the slack out of the bar, then push the floor away. Back flat and the bar dragging up the legs. Hips and shoulders rise together. If the hips shoot up first it has turned into a bad squat.",
    "coaching": null,
    "fundamental": false,
    "fundFamily": null,
@@ -669,20 +669,20 @@
    "id": "db_swing",
    "name": "Dumbbell Swing",
    "pattern": "hinge",
-   "family": null,
+   "family": "hinge",
    "equipment": [
     "db"
    ],
    "measure": "reps",
    "load": "weighted",
    "laterality": "bilateral",
-   "level": null,
-   "diff": null,
-   "easier": null,
+   "level": "beg",
+   "diff": 3,
+   "easier": "kb_swing",
    "harder": "devil_s_press",
    "noPR": false,
    "gymOnly": false,
-   "cue": "Hip snap, not a squat. (KB→DB)",
+   "cue": "Same as a kettlebell swing with a dumbbell held by one end. Hike it back between the legs, then snap the hips forward and let the arms float it up to chest height. It is a hinge and a hip snap, never a squat and never a front raise. Use this when there is no kettlebell in the room.",
    "coaching": null,
    "fundamental": false,
    "fundFamily": null,
@@ -718,7 +718,7 @@
    "id": "romanian_deadlift",
    "name": "Romanian Deadlift",
    "pattern": "hinge",
-   "family": null,
+   "family": "hinge",
    "equipment": [
     "bb",
     "rack"
@@ -726,13 +726,13 @@
    "measure": "reps",
    "load": "weighted",
    "laterality": "bilateral",
-   "level": null,
-   "diff": null,
-   "easier": null,
-   "harder": null,
+   "level": "int",
+   "diff": 4,
+   "easier": "kb_rdl",
+   "harder": "deadlift",
    "noPR": false,
    "gymOnly": false,
-   "cue": "Hinge, soft knees, hamstring stretch.",
+   "cue": "Start standing with the bar at the hips. Push the hips back and slide the bar down the thighs, knees soft and fixed, until you feel the hamstrings run out of length, usually just below the knee. Back flat. Stand up by driving the hips forward. Depth is decided by the hamstrings, not by the floor.",
    "coaching": null,
    "fundamental": true,
    "fundFamily": "hinge",
@@ -770,20 +770,20 @@
    "id": "single_leg_rdl",
    "name": "Single-Leg RDL",
    "pattern": "hinge",
-   "family": null,
+   "family": "hinge",
    "equipment": [
     "db"
    ],
    "measure": "reps",
    "load": "weighted",
    "laterality": "unilateral",
-   "level": null,
-   "diff": null,
-   "easier": null,
+   "level": "int",
+   "diff": 4,
+   "easier": "bw_good_morning",
    "harder": null,
    "noPR": false,
    "gymOnly": false,
-   "cue": "Hinge on one leg, square hips, hamstring stretch.",
+   "cue": "Weight in one hand, stand on the opposite leg. Hinge forward and let the free leg travel straight back behind you, hips SQUARE to the floor the whole way. The hip wanting to open to the side is the whole difficulty. Touch a wall with the free foot for balance at first.",
    "coaching": {
     "why": "Hamstrings, balance, and a hip that finally works one side at a time.",
     "cues": [
@@ -850,20 +850,21 @@
    "id": "banded_glute_bridge",
    "name": "Banded Glute Bridge",
    "pattern": "glute",
-   "family": null,
+   "family": "bridge",
    "equipment": [
-    "band"
+    "band",
+    "mat"
    ],
    "measure": "reps",
    "load": "bw",
    "laterality": "bilateral",
-   "level": null,
-   "diff": null,
-   "easier": null,
-   "harder": null,
+   "level": "beg",
+   "diff": 2,
+   "easier": "glute_bridge",
+   "harder": "single_leg_bridge",
    "noPR": true,
    "gymOnly": false,
-   "cue": "Drive knees out, squeeze top.",
+   "cue": "Band above the knees, heels close to the bum. Push the knees OUT against the band the whole set, then drive the hips up and squeeze for a full second. Pushing out turns the side glutes on, which a plain bridge never does. Ribs down so the lift comes from the hips and not the lower back.",
    "coaching": {
     "why": "The glute bridge with the bit that actually makes the outer glute work.",
     "cues": [
@@ -908,20 +909,20 @@
    "id": "banded_sidewalk",
    "name": "Banded Lateral Walks",
    "pattern": "glute",
-   "family": null,
+   "family": "hip",
    "equipment": [
     "band"
    ],
-   "measure": "hold",
+   "measure": "reps",
    "load": "bw",
    "laterality": "bilateral",
-   "level": null,
-   "diff": null,
-   "easier": null,
+   "level": "beg",
+   "diff": 2,
+   "easier": "side_lying_abduction",
    "harder": null,
    "noPR": true,
    "gymOnly": false,
-   "cue": "Band at knees, stay low, continuous side-steps.",
+   "cue": "Band above the knees, sink into a quarter squat and stay there. Step sideways, leading with the heel, and do not let the trailing foot click against the other one. 10 steps out, 10 steps back. Staying low the whole way is what makes it work; standing up between steps is the usual way it gets wasted.",
    "coaching": null,
    "fundamental": false,
    "fundFamily": null,
@@ -956,7 +957,7 @@
    "id": "hip_thrust",
    "name": "Hip Thrust",
    "pattern": "glute",
-   "family": null,
+   "family": "bridge",
    "equipment": [
     "bb",
     "bench"
@@ -964,13 +965,13 @@
    "measure": "reps",
    "load": "weighted",
    "laterality": "bilateral",
-   "level": null,
-   "diff": null,
-   "easier": null,
+   "level": "int",
+   "diff": 4,
+   "easier": "single_leg_bridge",
    "harder": null,
    "noPR": false,
    "gymOnly": false,
-   "cue": "Chin tucked, full lockout, glute squeeze.",
+   "cue": "Upper back on the bench, bar across the hips on a pad, feet planted so the shins are vertical at the top. Chin tucked and looking at your knees. Drive the hips up to full lockout and squeeze hard, then lower under control. The heaviest glute movement there is, and the only one where the glute is loaded at the top rather than the bottom.",
    "coaching": null,
    "fundamental": true,
    "fundFamily": "glute",
@@ -1007,20 +1008,21 @@
    "id": "single_leg_bridge",
    "name": "Single-Leg Bridge",
    "pattern": "glute",
-   "family": null,
+   "family": "bridge",
    "equipment": [
-    "bw"
+    "bw",
+    "mat"
    ],
    "measure": "reps",
    "load": "bw",
    "laterality": "unilateral",
-   "level": null,
-   "diff": null,
-   "easier": null,
-   "harder": null,
+   "level": "beg",
+   "diff": 3,
+   "easier": "banded_glute_bridge",
+   "harder": "hip_thrust",
    "noPR": true,
    "gymOnly": false,
-   "cue": "Hips level, full extension.",
+   "cue": "One heel planted close to the bum, the other knee pulled to the chest. Drive up until the hips are level and the body makes a straight line from the standing knee to the shoulders. The hips dropping on the free side is the fault to watch, and it tells you that side is the weak one.",
    "coaching": null,
    "fundamental": false,
    "fundFamily": null,
@@ -1056,7 +1058,7 @@
    "id": "nordic_curl",
    "name": "Nordic Curl",
    "pattern": "hamstring",
-   "family": null,
+   "family": "hamstring",
    "equipment": [
     "bw",
     "band"
@@ -1064,13 +1066,13 @@
    "measure": "reps",
    "load": "bw",
    "laterality": "bilateral",
-   "level": null,
-   "diff": null,
-   "easier": null,
+   "level": "adv",
+   "diff": 7,
+   "easier": "sliding_ham_curl",
    "harder": null,
    "noPR": false,
    "gymOnly": false,
-   "cue": "Control the eccentric; progress ROM → load.",
+   "cue": "Kneel with the heels pinned under something solid, body straight from knee to head. Lower the whole body forward as slowly as you can and catch yourself with the hands, then push back just enough to pull up with the hamstrings. Progress the RANGE first, then take the band or the hands away. One of the hardest things in the app, and the best hamstring insurance there is.",
    "coaching": null,
    "fundamental": true,
    "fundFamily": "hinge",
@@ -1105,20 +1107,20 @@
    "id": "sliding_ham_curl",
    "name": "Sliding Hamstring Curl",
    "pattern": "hamstring",
-   "family": null,
+   "family": "hamstring",
    "equipment": [
     "sliders"
    ],
    "measure": "reps",
    "load": "bw",
    "laterality": "bilateral",
-   "level": null,
-   "diff": null,
-   "easier": null,
-   "harder": null,
+   "level": "int",
+   "diff": 4,
+   "easier": "glute_bridge",
+   "harder": "nordic_curl",
    "noPR": false,
    "gymOnly": false,
-   "cue": "Hips up, slow eccentric.",
+   "cue": "On your back, heels on sliders (or a towel on a smooth floor), hips lifted. Slide the heels slowly away until the legs are nearly straight, keeping the hips UP the whole time, then pull them back in. The hips sagging is the set ending, whatever the rep count says.",
    "coaching": null,
    "fundamental": false,
    "fundFamily": null,
@@ -1153,20 +1155,20 @@
    "id": "kot_calf",
    "name": "KOT Calf Raise",
    "pattern": "calf",
-   "family": null,
+   "family": "calf",
    "equipment": [
     "bw"
    ],
    "measure": "reps",
    "load": "bw",
    "laterality": "bilateral",
-   "level": null,
-   "diff": null,
+   "level": "beg",
+   "diff": 2,
    "easier": null,
    "harder": null,
    "noPR": true,
    "gymOnly": false,
-   "cue": "Knees-over-toes calf, deep stretch.",
+   "cue": "Toes on a step or a slant, knees locked straight. Drop the heels as far below the toes as they will go, pause in the stretch, then press all the way up onto the toes and pause there too. Full range at both ends, and the knees never bend. Straight knees are what make the calf do it instead of the soleus.",
    "coaching": null,
    "fundamental": false,
    "fundFamily": null,
@@ -1196,20 +1198,20 @@
    "id": "tibialis_raise",
    "name": "Tibialis Raise",
    "pattern": "shin",
-   "family": null,
+   "family": "shin",
    "equipment": [
     "bw"
    ],
    "measure": "reps",
    "load": "bw",
    "laterality": "bilateral",
-   "level": null,
-   "diff": null,
+   "level": "beg",
+   "diff": 1,
    "easier": null,
    "harder": null,
    "noPR": true,
    "gymOnly": false,
-   "cue": "Toes up against wall, full ROM.",
+   "cue": "Lean your back against a wall, heels about a foot out, legs straight. Pull the toes up toward the shins as high as they will go, then lower slowly. The muscle on the front of the shin is the brake for every step you take downhill, and almost nobody trains it. Walk the feet further from the wall to make it harder.",
    "coaching": null,
    "fundamental": false,
    "fundFamily": null,
@@ -2002,7 +2004,9 @@
    ],
    "modality": "dumbbell",
    "role": "working-set",
-   "demands": [],
+   "demands": [
+    "wrist-extension"
+   ],
    "secPerRep": 3,
    "art": {
     "file": null,
@@ -2553,7 +2557,7 @@
    "laterality": "bilateral",
    "level": "int",
    "diff": 5,
-   "easier": "crushgriphold",
+   "easier": null,
    "harder": null,
    "noPR": false,
    "gymOnly": false,
@@ -2575,7 +2579,9 @@
    ],
    "modality": "dumbbell",
    "role": "working-set",
-   "demands": [],
+   "demands": [
+    "grip"
+   ],
    "secPerRep": null,
    "art": {
     "file": null,
@@ -3591,7 +3597,8 @@
    "modality": "dumbbell",
    "role": "working-set",
    "demands": [
-    "overhead-rom"
+    "overhead-rom",
+    "wrist-extension"
    ],
    "secPerRep": 3,
    "art": {
@@ -6093,7 +6100,8 @@
    "demands": [
     "grip",
     "hang",
-    "impact"
+    "impact",
+    "deep-knee-flexion"
    ],
    "secPerRep": 4,
    "art": {
@@ -7214,7 +7222,8 @@
    "role": "working-set, skill-strength",
    "demands": [
     "grip",
-    "hang"
+    "hang",
+    "impact"
    ],
    "secPerRep": 4,
    "art": {
@@ -7265,7 +7274,8 @@
    "role": "working-set, skill-strength",
    "demands": [
     "grip",
-    "hang"
+    "hang",
+    "impact"
    ],
    "secPerRep": 4,
    "art": {
@@ -9563,7 +9573,9 @@
    "musclesAlso": [],
    "modality": "bodyweight",
    "role": "joint-prep, activation",
-   "demands": [],
+   "demands": [
+    "inversion"
+   ],
    "secPerRep": 3,
    "art": {
     "file": null,
@@ -9929,7 +9941,8 @@
    "modality": "bodyweight",
    "role": "working-set",
    "demands": [
-    "wrist-extension"
+    "wrist-extension",
+    "deep-knee-flexion"
    ],
    "secPerRep": 3,
    "art": {
@@ -10958,7 +10971,7 @@
    "level": "beg",
    "diff": 3,
    "easier": "forearm_plank",
-   "harder": "plankshouldertap",
+   "harder": "shoulder_tap",
    "noPR": false,
    "gymOnly": false,
    "cue": "Arms straight, wrists under shoulders. Body rigid head to heel. Active shoulders — push the floor away.",
@@ -11597,7 +11610,7 @@
    "laterality": "bilateral",
    "level": "int",
    "diff": 4,
-   "easier": "plankshouldertap",
+   "easier": "shoulder_tap",
    "harder": "long_lever_plank",
    "noPR": false,
    "gymOnly": false,
@@ -12862,7 +12875,8 @@
    "modality": "bodyweight",
    "role": "working-set",
    "demands": [
-    "grip"
+    "grip",
+    "hang"
    ],
    "secPerRep": 3,
    "art": {
@@ -13343,7 +13357,10 @@
    ],
    "modality": "bodyweight",
    "role": "working-set",
-   "demands": [],
+   "demands": [
+    "grip",
+    "hang"
+   ],
    "secPerRep": 3,
    "art": {
     "file": null,
@@ -13719,7 +13736,7 @@
    "level": "beg",
    "diff": 3,
    "easier": "high_plank",
-   "harder": "bearcrawl",
+   "harder": "bear_crawl",
    "noPR": false,
    "gymOnly": false,
    "cue": "From a high plank, drive the knees to the chest one at a time, fast. Hips stay low, shoulders stacked over hands, core braced. Multi-purpose: plank-hold core + shoulder/push stability + conditioning — used across core, push, and conditioning work.",
@@ -13854,7 +13871,7 @@
    "load": "bw",
    "laterality": "unilateral",
    "level": null,
-   "diff": null,
+   "diff": 1,
    "easier": null,
    "harder": null,
    "noPR": true,
@@ -13893,7 +13910,7 @@
    "load": "bw",
    "laterality": "bilateral",
    "level": null,
-   "diff": null,
+   "diff": 1,
    "easier": null,
    "harder": null,
    "noPR": true,
@@ -13945,7 +13962,7 @@
    "load": "bw",
    "laterality": "bilateral",
    "level": null,
-   "diff": null,
+   "diff": 2,
    "easier": null,
    "harder": "cossack_squat",
    "noPR": true,
@@ -13997,7 +14014,7 @@
    "load": "bw",
    "laterality": "bilateral",
    "level": null,
-   "diff": null,
+   "diff": 1,
    "easier": null,
    "harder": null,
    "noPR": true,
@@ -14036,7 +14053,7 @@
    "load": "bw",
    "laterality": "unilateral",
    "level": null,
-   "diff": null,
+   "diff": 2,
    "easier": null,
    "harder": null,
    "noPR": true,
@@ -14075,7 +14092,7 @@
    "load": "bw",
    "laterality": "unilateral",
    "level": null,
-   "diff": null,
+   "diff": 1,
    "easier": null,
    "harder": null,
    "noPR": true,
@@ -14114,7 +14131,7 @@
    "load": "bw",
    "laterality": "unilateral",
    "level": null,
-   "diff": null,
+   "diff": 1,
    "easier": null,
    "harder": null,
    "noPR": true,
@@ -14163,7 +14180,7 @@
    "load": "bw",
    "laterality": "bilateral",
    "level": null,
-   "diff": null,
+   "diff": 1,
    "easier": null,
    "harder": null,
    "noPR": true,
@@ -14204,7 +14221,7 @@
    "load": "bw",
    "laterality": "bilateral",
    "level": null,
-   "diff": null,
+   "diff": 1,
    "easier": null,
    "harder": null,
    "noPR": true,
@@ -14243,7 +14260,7 @@
    "load": "bw",
    "laterality": "unilateral",
    "level": null,
-   "diff": null,
+   "diff": 1,
    "easier": null,
    "harder": null,
    "noPR": true,
@@ -14797,7 +14814,9 @@
    "musclesAlso": [],
    "modality": null,
    "role": null,
-   "demands": [],
+   "demands": [
+    "floor-to-stand"
+   ],
    "secPerRep": null,
    "art": {
     "file": "images/exercises/turkish_getup.png",
@@ -15365,7 +15384,9 @@
    "musclesAlso": [],
    "modality": null,
    "role": null,
-   "demands": [],
+   "demands": [
+    "deep-knee-flexion"
+   ],
    "secPerRep": null,
    "art": {
     "file": null,
@@ -15405,7 +15426,9 @@
    "musclesAlso": [],
    "modality": null,
    "role": null,
-   "demands": [],
+   "demands": [
+    "deep-knee-flexion"
+   ],
    "secPerRep": null,
    "art": {
     "file": null,
@@ -15668,7 +15691,7 @@
    "laterality": "unilateral",
    "level": "int",
    "diff": 4,
-   "easier": "hip_cars",
+   "easier": "hip_airplane_assisted",
    "harder": null,
    "noPR": true,
    "gymOnly": false,
@@ -15761,7 +15784,9 @@
    "musclesAlso": [],
    "modality": null,
    "role": null,
-   "demands": [],
+   "demands": [
+    "hip-hinge"
+   ],
    "secPerRep": null,
    "art": {
     "file": null,
@@ -15801,7 +15826,9 @@
    "musclesAlso": [],
    "modality": null,
    "role": null,
-   "demands": [],
+   "demands": [
+    "hip-hinge"
+   ],
    "secPerRep": null,
    "art": {
     "file": null,
@@ -15920,7 +15947,9 @@
    "musclesAlso": [],
    "modality": null,
    "role": null,
-   "demands": [],
+   "demands": [
+    "inversion"
+   ],
    "secPerRep": null,
    "art": {
     "file": null,
@@ -16253,6 +16282,1074 @@
     "dashboard": null
    }
   },
+  "hip_airplane_assisted": {
+   "id": "hip_airplane_assisted",
+   "name": "Assisted Hip Airplane",
+   "pattern": "mobility",
+   "family": "hip",
+   "equipment": [
+    "bw"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "beg",
+   "diff": 2,
+   "easier": "quad_hip_circles",
+   "harder": "hip_airplane",
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "The Hip Airplane with both hands on a wall, a chair or a rail, so balance stops being the limit. Stand on one leg, hinge to a flat back with the other leg out behind, then rotate the hips open to the ceiling and back closed. Horschig prescribes 5 reps holding 5 seconds at the end of each, and this assisted version first if your hip rotation is tight. Do it before the knee work, not after.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "side_plank_clamshell": {
+   "id": "side_plank_clamshell",
+   "name": "Side Plank Clamshell",
+   "pattern": "glute",
+   "family": "hip",
+   "equipment": [
+    "bw",
+    "mat"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "int",
+   "diff": 3,
+   "easier": "clamshell",
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Side plank on the forearm with both knees bent and stacked, hips lifted off the mat. From there open the top knee like a clamshell while the heels stay together, and hold the open position. 10 reps a side, 5 seconds at the top. This is the side glute working while it also has to hold the whole hip up, which is why Horschig keeps it in every knee program. Not a mobility drill: it is a plank, and it is strength.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [
+    "wrist-extension",
+    "hip-hinge"
+   ],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "tibial_rotation": {
+   "id": "tibial_rotation",
+   "name": "Tibial Rotation Drill",
+   "pattern": "mobility",
+   "family": "knee-ankle",
+   "equipment": [
+    "band",
+    "mat"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "beg",
+   "diff": 1,
+   "easier": null,
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Sit with one knee bent, loop a band or a rolled towel around the shin just below the knee and hold both ends. Keep the thigh still and rotate the lower leg and foot OUT, then back in, letting the band guide it. 10 reps holding 5 seconds in the open position. The shin rotating on the thigh is a real joint motion almost nobody trains, and when it is stuck the knee pays for it. Not the same thing as a Tibialis Raise.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [
+    "deep-knee-flexion"
+   ],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "seated_good_morning": {
+   "id": "seated_good_morning",
+   "name": "Seated Good Morning",
+   "pattern": "hinge",
+   "family": "hinge",
+   "equipment": [
+    "bw",
+    "db"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "beg",
+   "diff": 2,
+   "easier": "bw_good_morning",
+   "harder": "jefferson_curl",
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Sit on the floor with the legs straight out in front, hands behind the head. Hinge the chest forward over the legs with the back FLAT, as far as it will go, then come back up. Sitting down takes the hips out of it, so the hamstrings have nowhere to hide. Patrick builds to 20 reps holding 37.5 percent of bodyweight in each hand, which is a long way off for most people. Start with no weight at all.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [
+    "hip-hinge"
+   ],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "explosive_push_up": {
+   "id": "explosive_push_up",
+   "name": "Explosive Push-Up",
+   "pattern": "push",
+   "family": "push-up",
+   "equipment": [
+    "bw"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "int",
+   "diff": 5,
+   "easier": "pushup",
+   "harder": "clap_push_up",
+   "noPR": false,
+   "gymOnly": false,
+   "cue": "A push-up where you press hard enough out of the bottom that both hands leave the floor, then land on soft elbows and go straight into the next rep. Body stays rigid in one line; the hips must not snap first. Sets of 3 to 5 while you are fresh. Chasing a rep count here just turns it back into a normal push-up.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [
+    "wrist-extension",
+    "impact"
+   ],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "clap_push_up": {
+   "id": "clap_push_up",
+   "name": "Clap Push-Up",
+   "pattern": "push",
+   "family": "push-up",
+   "equipment": [
+    "bw"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "int",
+   "diff": 6,
+   "easier": "explosive_push_up",
+   "harder": null,
+   "noPR": false,
+   "gymOnly": false,
+   "cue": "Explosive Push-Up with enough air to clap the hands together before they get back under the shoulders. Land with the elbows bending to absorb it, never on locked arms. Earn this one by getting both hands clearly off the floor on every rep of an Explosive Push-Up first. The clap is a consequence of the height, not the goal.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [
+    "wrist-extension",
+    "impact"
+   ],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "pogo_hop": {
+   "id": "pogo_hop",
+   "name": "Pogo Hops",
+   "pattern": "quad",
+   "family": "plyo",
+   "equipment": [
+    "bw"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "beg",
+   "diff": 1,
+   "easier": null,
+   "harder": "jump_squat",
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Small fast hops on the spot, knees almost straight, bouncing off the balls of the feet like a skipping rope without the rope. Ankles do all of it. Stay tall and spend as little time on the floor as you can. The first rung of every jumping ladder, and the one that teaches the ankle to be a spring.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [
+    "deep-knee-flexion",
+    "impact"
+   ],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "box_jump": {
+   "id": "box_jump",
+   "name": "Box Jump",
+   "pattern": "quad",
+   "family": "plyo",
+   "equipment": [
+    "bench"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "beg",
+   "diff": 3,
+   "easier": "jump_squat",
+   "harder": "broad_jump",
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Face a box, a bench or a solid step. Dip, swing the arms and jump up onto it, landing softly in a quarter squat with the whole foot on the surface. Then STEP down, one foot at a time. Jumping down is how people hurt themselves and it trains nothing. Start at a height you can land on without tucking the knees up to clear it.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [
+    "jump"
+   ],
+   "muscles": [
+    "quad",
+    "glute"
+   ],
+   "musclesAlso": [],
+   "modality": "other",
+   "role": "working-set",
+   "demands": [
+    "impact",
+    "deep-knee-flexion"
+   ],
+   "secPerRep": 3,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "broad_jump": {
+   "id": "broad_jump",
+   "name": "Broad Jump",
+   "pattern": "quad",
+   "family": "plyo",
+   "equipment": [
+    "bw"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "beg",
+   "diff": 3,
+   "easier": "box_jump",
+   "harder": "tuck_jump",
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Jump forward as far as you can off two feet and stick the landing in a quarter squat without a stumble or an extra hop. Arms swing back then drive forward. Reset fully between reps. Distance is only a real number if the landing was clean, so the stick is the rep, not the flight.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [
+    "deep-knee-flexion",
+    "impact"
+   ],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "tuck_jump": {
+   "id": "tuck_jump",
+   "name": "Tuck Jump",
+   "pattern": "quad",
+   "family": "plyo",
+   "equipment": [
+    "bw"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "int",
+   "diff": 4,
+   "easier": "broad_jump",
+   "harder": "depth_jump",
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Jump straight up and pull both knees to the chest, then land soft on the same spot. Hands reach for the knees rather than the knees reaching for the hands. Sets of 3 to 5. Stop the set as soon as the knees stop coming up high, because from there you are only landing hard.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [
+    "deep-knee-flexion",
+    "impact"
+   ],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "lateral_bound": {
+   "id": "lateral_bound",
+   "name": "Lateral Bound (Skater Jump)",
+   "pattern": "quad",
+   "family": "plyo",
+   "equipment": [
+    "bw"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "beg",
+   "diff": 3,
+   "easier": "pogo_hop",
+   "harder": "reverse_lunge_jump",
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Push off one leg sideways, land on the other and HOLD it for a second before going back. The free leg swings behind like a speed skater. Knee tracks over the foot on the landing and does not cave inwards. The only sideways power in the app, and sideways is the direction ankles and knees actually get hurt in.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [
+    "jump",
+    "lunge"
+   ],
+   "muscles": [
+    "glute",
+    "quad"
+   ],
+   "musclesAlso": [
+    "adductor",
+    "calf",
+    "abs"
+   ],
+   "modality": "bodyweight",
+   "role": "working-set",
+   "demands": [
+    "deep-knee-flexion",
+    "impact"
+   ],
+   "secPerRep": 3,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "reverse_lunge_jump": {
+   "id": "reverse_lunge_jump",
+   "name": "Jumping Split Lunge",
+   "pattern": "quad",
+   "family": "plyo",
+   "equipment": [
+    "bw"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "int",
+   "diff": 4,
+   "easier": "lateral_bound",
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Start in a split stance, drop into a lunge, then jump up and swap the feet in the air, landing in a lunge on the other side. Torso stays tall and the back knee stops just off the floor. Land through the whole front foot. Sets of 6 to 10 total jumps.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [
+    "lunge",
+    "jump"
+   ],
+   "muscles": [
+    "quad",
+    "glute"
+   ],
+   "musclesAlso": [
+    "hamstring",
+    "calf",
+    "abs"
+   ],
+   "modality": "bodyweight",
+   "role": "working-set",
+   "demands": [
+    "deep-knee-flexion",
+    "impact"
+   ],
+   "secPerRep": 3,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "depth_jump": {
+   "id": "depth_jump",
+   "name": "Depth Jump",
+   "pattern": "quad",
+   "family": "plyo",
+   "equipment": [
+    "bench"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "adv",
+   "diff": 6,
+   "easier": "tuck_jump",
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Step OFF a low box, land on both feet and immediately jump as high as you can, spending as little time on the floor as possible. Start from a knee-height box at most. This is the most demanding thing on the legs in the whole app, so keep it to 3 to 5 reps, fully rested, and only once you can land a Broad Jump and a Box Jump silently. Skip it entirely if a knee or an ankle is sore.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [
+    "deep-knee-flexion",
+    "impact"
+   ],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "hip_90_90_liftoff": {
+   "id": "hip_90_90_liftoff",
+   "name": "90/90 Hip Lift-Off",
+   "pattern": "mobility",
+   "family": "hip",
+   "equipment": [
+    "bw",
+    "mat"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "int",
+   "diff": 3,
+   "easier": "hip_90_90",
+   "harder": "shin_box_getup",
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Sit in the 90/90 shin box, front shin across you and back shin out to the side, both knees bent 90 degrees. Sit tall on both hands. Now lift the BACK knee off the floor and hold it in the air for 2 seconds, then set it down. Nothing else moves. Then lift the FRONT knee the same way. The back knee is external rotation, the front is internal, and almost nobody can do either on the first day. This is the single best hip drill in the app: 90/90 Hip Switches opens the range, this one puts muscle in it.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "shin_box_getup": {
+   "id": "shin_box_getup",
+   "name": "Shin Box Get-Up",
+   "pattern": "mobility",
+   "family": "hip",
+   "equipment": [
+    "bw",
+    "mat"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "int",
+   "diff": 4,
+   "easier": "hip_90_90_liftoff",
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "From the 90/90 shin box, drive the hips forward and come up onto the front knee until you are tall in a half-kneeling lunge, then sit straight back down into the box on the other side. Hands stay off the floor once you can manage it. Getting off the floor without using your hands is the hip test that matters at 70, and this is the drill that keeps it.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [
+    "floor-to-stand"
+   ],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "quad_hip_circles": {
+   "id": "quad_hip_circles",
+   "name": "Quadruped Hip Circles",
+   "pattern": "mobility",
+   "family": "hip",
+   "equipment": [
+    "bw",
+    "mat"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "beg",
+   "diff": 2,
+   "easier": "hip_cars",
+   "harder": "hip_airplane",
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "On all fours, lift one knee and draw the biggest slow circle you can with it, forward, out to the side, back and around. The back does not twist and the other three limbs do not move, which is what makes it hard. Same idea as Hip CARs standing, but on all fours you cannot cheat with the lower back. 5 circles each way.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "fire_hydrant": {
+   "id": "fire_hydrant",
+   "name": "Fire Hydrant",
+   "pattern": "glute",
+   "family": "hip",
+   "equipment": [
+    "bw",
+    "mat"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "beg",
+   "diff": 2,
+   "easier": null,
+   "harder": "quad_hip_circles",
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "On all fours, knee bent, lift one knee straight out to the side as high as it goes without the body tipping over. Pause at the top for a second. Keep both hips square to the floor. The side glute does the lifting, and the second your ribs rotate you are using your back instead. Add a band above the knees once 15 reps feels easy.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [
+    "hip-hinge"
+   ],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "lizard_pose": {
+   "id": "lizard_pose",
+   "name": "Lizard Pose",
+   "pattern": "mobility",
+   "family": "hip",
+   "equipment": [
+    "bw",
+    "mat"
+   ],
+   "measure": "hold",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "beg",
+   "diff": 3,
+   "easier": "worlds_greatest_stretch",
+   "harder": "pancake_rocks",
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Deep lunge with BOTH hands inside the front foot, back knee down to start. Let the front knee drift out to the side and sink the hips. Then rock forward and back a few inches at a time, and reach the inside hand up to the ceiling to rotate the chest open. Front hip and groin, back hip flexor, all at once. Drop to the forearms only once the hips sit low.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "standing_hip_flexor_raise": {
+   "id": "standing_hip_flexor_raise",
+   "name": "Standing Hip Flexor Raise",
+   "pattern": "mobility",
+   "family": "hip",
+   "equipment": [
+    "bw"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "beg",
+   "diff": 2,
+   "easier": null,
+   "harder": "hip_airplane",
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Stand tall, hold a wall with one hand. Lift one knee as high as it will go WITHOUT leaning back or tucking the tailbone, and hold it there for 3 seconds. The height that your own hip flexor can hold is a lot lower than the height your hands can pull it to, and the gap between those two is where hips get hurt. Loop a band under the standing foot and over the lifted knee once it is easy.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "bw_good_morning": {
+   "id": "bw_good_morning",
+   "name": "Bodyweight Good Morning",
+   "pattern": "hinge",
+   "family": "hinge",
+   "equipment": [
+    "bw"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "beg",
+   "diff": 1,
+   "easier": null,
+   "harder": "kb_rdl",
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Hands behind the head, feet hip width, knees soft but not bending further. Push the hips straight back and let the chest come down to about parallel with the floor, back flat the whole way. Feel it in the hamstrings, not the lower back. Stand up by squeezing the glutes. The cheapest way to learn the hinge, and the hinge is the pattern most people never learn.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [
+    "hip-hinge"
+   ],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "hinge_wall_drill": {
+   "id": "hinge_wall_drill",
+   "name": "Wall Hip Hinge",
+   "pattern": "hinge",
+   "family": "hinge",
+   "equipment": [
+    "bw"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "beg",
+   "diff": 1,
+   "easier": null,
+   "harder": "bw_good_morning",
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Stand about a foot in front of a wall, facing away. Push the hips straight back until your bum touches the wall, then stand up. Step a little further out each round so the hips have to travel further. This is the teaching drill, not a workout: it stops the hinge turning into a squat, because a squat never reaches the wall. Do it before any deadlift or swing session.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [
+    "hip-hinge"
+   ],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "jefferson_curl": {
+   "id": "jefferson_curl",
+   "name": "Jefferson Curl",
+   "pattern": "hinge",
+   "family": "hinge",
+   "equipment": [
+    "bw",
+    "db"
+   ],
+   "measure": "reps",
+   "load": "weighted",
+   "laterality": "bilateral",
+   "level": "int",
+   "diff": 4,
+   "easier": "elephant_walk_ham",
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Stand on a box or a step holding a light weight in both hands. Tuck the chin and roll down one vertebra at a time, letting the spine round completely, until the weight hangs below your feet. Then stack back up from the bottom. START WITH NO WEIGHT, then 5 pounds, and add 5 pounds a month at most. This is the one movement in the app where going heavy early is genuinely a bad idea, and it is also the only one that trains the hamstrings and the back of the spine at full length.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [
+    "hinge"
+   ],
+   "muscles": [
+    "hamstring",
+    "lower-back"
+   ],
+   "musclesAlso": [
+    "glute"
+   ],
+   "modality": "dumbbell",
+   "role": "working-set",
+   "demands": [
+    "hip-hinge",
+    "grip"
+   ],
+   "secPerRep": 8,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "clamshell": {
+   "id": "clamshell",
+   "name": "Banded Clamshell",
+   "pattern": "glute",
+   "family": "hip",
+   "equipment": [
+    "band",
+    "mat"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "beg",
+   "diff": 1,
+   "easier": null,
+   "harder": "fire_hydrant",
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Lie on your side, knees bent and stacked, heels together, band above the knees. Open the top knee like a clamshell while the heels stay touching and the top hip stays stacked over the bottom one. Do not let the whole body roll back, which is how everyone cheats it. Small range, slow, and you will feel it on the side of the hip within 10 reps.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [
+    "hip-hinge"
+   ],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "side_lying_abduction": {
+   "id": "side_lying_abduction",
+   "name": "Side-Lying Hip Abduction",
+   "pattern": "glute",
+   "family": "hip",
+   "equipment": [
+    "mat"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "unilateral",
+   "level": "beg",
+   "diff": 1,
+   "easier": null,
+   "harder": "banded_sidewalk",
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "On your side, bottom leg bent for balance, top leg straight. Turn the top toes slightly DOWN toward the floor and lift the leg straight up to about 45 degrees. Toes down keeps the work in the side glute; toes up hands it to the hip flexor. Lower slower than you lift.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [
+    "hip-hinge"
+   ],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "frog_pump": {
+   "id": "frog_pump",
+   "name": "Frog Pump",
+   "pattern": "glute",
+   "family": "bridge",
+   "equipment": [
+    "mat"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "beg",
+   "diff": 1,
+   "easier": "glute_bridge",
+   "harder": "single_leg_bridge",
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "On your back, soles of the feet together, knees falling wide out to the sides, heels close to the bum. Drive the hips up and squeeze. Turning the feet out takes the hamstrings almost entirely out of it, so the glutes have to do the lift. High reps, 20 to 30, as a finisher or a warm-up.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [
+    "hip-hinge"
+   ],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": null,
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
   "wrist_prep": {
    "id": "wrist_prep",
    "name": "Wrist Prep Rocks",
@@ -16265,7 +17362,7 @@
    "load": "bw",
    "laterality": "bilateral",
    "level": null,
-   "diff": null,
+   "diff": 1,
    "easier": null,
    "harder": null,
    "noPR": true,
@@ -16357,7 +17454,9 @@
    "musclesAlso": [],
    "modality": "bodyweight",
    "role": "joint-prep, activation",
-   "demands": [],
+   "demands": [
+    "inversion"
+   ],
    "secPerRep": 3,
    "art": {
     "file": "images/exercises/down_dog_up_dog.png",
@@ -16397,7 +17496,8 @@
    "modality": "barbell",
    "role": "joint-prep, activation",
    "demands": [
-    "grip"
+    "grip",
+    "inversion"
    ],
    "secPerRep": 3,
    "art": {
@@ -17210,7 +18310,9 @@
    ],
    "modality": "dumbbell",
    "role": "working-set",
-   "demands": [],
+   "demands": [
+    "grip"
+   ],
    "secPerRep": null,
    "art": {
     "file": "images/exercises/farmers_carry.png",

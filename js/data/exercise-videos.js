@@ -19,7 +19,7 @@ export const VIDEOS = {
 "wall_sit": "eb7vLD6V-iU",
 "kb_swing": "YSxHifyI6s8",
 "goblet_squat": "nfX7IFK9UNI",
-"deadlift": "AweC3UaM14o",
+"deadlift":               "ZaTM37cfiDs",      /* Jeff Nippard, step by step  (was Renaissance Periodization) */
 "back_squat": "rrJIyZGlK8c",
 "bench_press": "gRVjAtPip0Y",
 "overhead_press": "cGnhixvC8uA",
@@ -30,18 +30,18 @@ export const VIDEOS = {
    approved channel. Until then the UI searches those channels by name. */
 "turkish_get_up": "0bWRPC49-KI",
 "reverse_nordic": "TTciOKpcavw",
-"bulgarian_split": "vgn7bSXkgkA",
-"horse_stance": "mT8FbCZOyFo",
+"bulgarian_split":        "-4LVK1crLSw",      /* Squat University, the ULTIMATE tutorial  (was a nutrition channel) */
+"horse_stance":           "dP_ru20Pdz4",      /* Strength Side  (was Howcast, Shaolin Kung Fu) */
 "sissy_squat": "x96CW7vwWV8",
 "slant_pulse": "WZ7pQGv9v2w",
 "slant_board_squat": "uSvawBQZzYs",
 "touchdown_squat": "2zj-hkY_CCk",
 "db_swing": "cfYt7Q21w_0",
-"romanian_deadlift": "7j-2w4-P14I",
-"single_leg_rdl": "gPnUTh0k0kc",
+"romanian_deadlift":      "5bJEigM5iVg",      /* Squat University, FIX Your RDL Form  (was Nuffield Health) */
+"single_leg_rdl":         "Zfr6wizR8rs",      /* Squat University, dedicated SL RDL tutorial  (was Girls Gone Strong) */
 "banded_glute_bridge": "4oRkPYWV0B8",
-"banded_sidewalk": "5VtGyiddPh4",
-"hip_thrust": "Zp26q4BY5HE",
+"banded_sidewalk":        "HVp9ku40t2w@101",  /* same video @ 1:41 Lateral Band Walk  (was a chiro clinic) */
+"hip_thrust":             "HVp9ku40t2w@358",  /* Squat University, 8 BEST Glute Exercises @ 5:58  (was Girls Gone Strong) */
 "nordic_curl": "kjv4WQXWl_A",
 "single_leg_bridge": "AVAXhy6pl7o",
 "sliding_ham_curl": "U25urDoJXV0", /* BUILTSIMPLE — ring/slider hamstring curl, the one cue */
@@ -334,7 +334,28 @@ export const VIDEOS = {
 "cross_plank_steps":     "ZI2vTZWa2Ps@168",
 "footjabs":              "pAQr503CPMU@22",
 "kick_backs":            "pAQr503CPMU@89",
-"low_gait_squat_turn":   "pAQr503CPMU@281"
+"low_gait_squat_turn":   "pAQr503CPMU@281",
+
+/* ---- HIPS, GLUTES AND THE HINGE · 8 Dec 2026 ----------------------------
+   Every clip below was checked through YouTube's oEmbed endpoint and every
+   one is from Nicolas's own roster. Several are chapter links into a longer
+   video (the ID@seconds form), because for these movements a chapter inside
+   a coach's own ranking or routine video is the only honest demo available
+   on an approved channel, and the chapter line in that video's description
+   is what proves what sits at the timestamp.
+
+   Checking the rest of the lower body the same way turned up that 22 of its
+   23 clips were off-list: Howcast teaching the Horse Stance as Shaolin Kung
+   Fu, a nutrition channel on the Bulgarian Split Squat, physio clinics on
+   most of the rest. Seven are replaced above. The remainder still need
+   re-sourcing — see tools/audit-videos.mjs. */
+"hip_90_90_liftoff":      "wNZLQlF9MFo@221", /* Strength Side @ 3:41 "Shinbox Hip Lift" */
+"shin_box_getup":         "wNZLQlF9MFo@175", /* same video @ 2:55 "90/90 Transfer" */
+"fire_hydrant":           "3ryh7PNhz3E@431", /* Jeff Nippard @ 7:11 "Fire Hydrants" */
+"frog_pump":              "3ryh7PNhz3E@301", /* same video @ 5:01 "Frog Pumps" */
+"side_lying_abduction":   "HVp9ku40t2w@273", /* Squat University @ 4:33 "Side Lying Leg Raise" */
+"clamshell":              "rOrjp5u0WlA",     /* Squat University — Why Your Clamshells Are WRONG */
+"jefferson_curl":         "y_APeWo643w"      /* Tom Merrick — Jefferson Curl | Do It Right! */
 };
 /* A value may be "VIDEOID" or "VIDEOID@seconds". The second form points at a
    chapter inside a longer video — how most of Nicolas's own coaches publish:

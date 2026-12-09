@@ -198,6 +198,43 @@ const LIBRARY = ART && existsSync(ART)
   ? new Set(readdirSync(ART).filter(f => f.endsWith('.png')))
   : new Set();
 
+
+/* DEMANDS FOR A MOVEMENT THE WORKBOOK HAS NEVER HEARD OF.
+
+   `demands` is how the console routes around an injury, so a movement with
+   an empty list looks safe for everybody. The list came only from the
+   workbook, joined by id, and 132 of the app's movements are not in the
+   workbook — including every one added since the last port. Someone who
+   reported a sore wrist was still being handed an Explosive Push-Up,
+   because that record had no demands at all and so matched no rule.
+
+   These are the same rules as `demands()` in " EXERCISE DATABASE/tools/
+   derive.mjs", rewritten against the app's own fields instead of the
+   workbook's columns. The workbook still wins wherever it has an answer:
+   this only fills in where it has none. Keep the two in step.           */
+const demandsFromApp = (id, e) => {
+  const n = String(e.name || id).toLowerCase();
+  const f = new Set([e.family, ...(e.families || [])].filter(Boolean));
+  const p = e.pattern || '';
+  const inFam = (...names) => names.some(x => f.has(x));
+  const d = new Set();
+  if (/overhead|handstand|hspu|press|halo/.test(n) || inFam('handstand', 'press')) d.add('overhead-rom');
+  if (/push-up|pushup|plank|planche|handstand|bear|pike|dip|burpee|crawl/.test(n)
+      || inFam('push-up', 'plank', 'side-plank', 'planche', 'planche-accessory', 'handstand', 'dip', 'bear', 'crawl')) d.add('wrist-extension');
+  if (/squat|lunge|sit|pistol|step|jump|bound|hop/.test(n) || inFam('squat', 'lunge', 'quads', 'pistol', 'knee-ankle', 'plyo')
+      || ['quad'].includes(p)) d.add('deep-knee-flexion');
+  if (/deadlift|rdl|hinge|swing|good morning|bridge|thrust|hyper/.test(n) || inFam('hinge', 'bridge', 'hamstring')
+      || ['hinge', 'glute', 'hamstring'].includes(p)) d.add('hip-hinge');
+  if (/hang|pull-up|pullup|chin|lever|muscle-up|toes to bar|bar|skin the cat/.test(n)
+      || inFam('pull-up', 'vertical-pull', 'front-lever', 'front-lever-raise', 'muscle-up', 'skin-cat', 'grip', 'grip-iso', 'hanging')) d.add('grip');
+  if (/hang|pull-up|pullup|chin|lever|muscle-up|toes to bar|skin the cat/.test(n)
+      || inFam('pull-up', 'front-lever', 'front-lever-raise', 'muscle-up', 'skin-cat', 'hanging')) d.add('hang');
+  if (/handstand|hspu|inverted|skin the cat|candle|down dog|downward dog/.test(n) || inFam('handstand', 'skin-cat')) d.add('inversion');
+  if (/jump|plyo|clap|burpee|hop|bound|box jump|explosive|skater/.test(n) || inFam('plyo')) d.add('impact');
+  if (/burpee|get-up|getup|get up|man-maker|devil|crawl|turkish|shin box/.test(n)) d.add('floor-to-stand');
+  return [...d];
+};
+
 /* ------------------------------------------------------------
    3 · BUILD THE CATALOG
    ------------------------------------------------------------ */
@@ -256,7 +293,12 @@ for (const [id, m] of Object.entries(EXERCISES)) {
     musclesAlso: WB[id] ? listOf(WB[id], 'muscles_secondary') : [],
     modality: (WB[id] && WB[id].modality) || null,
     role: (WB[id] && WB[id].role) || null,
-    demands: WB[id] ? listOf(WB[id], 'demands') : [],
+    /* UNION, not "workbook wins". The workbook's own list has holes too:
+       its Box Jump demands impact but not deep-knee-flexion, so a person
+       who cannot load a deep knee was cleared to jump onto a box. For
+       injury routing the safe direction is MORE demands, never fewer, so
+       the two lists are merged rather than one overriding the other. */
+    demands: [...new Set([...(WB[id] ? listOf(WB[id], 'demands') : []), ...demandsFromApp(id, m)])],
     /* HOW LONG ONE REP TAKES. The console used to ask a coach to type how
        many minutes a block would run, which meant the number stopped being
        true the moment a set was added. With this the time can be derived

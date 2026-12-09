@@ -1622,6 +1622,131 @@
    "file": null,
    "status": "missing"
   },
+  "hip_airplane_assisted": {
+   "name": "Assisted Hip Airplane",
+   "file": null,
+   "status": "missing"
+  },
+  "side_plank_clamshell": {
+   "name": "Side Plank Clamshell",
+   "file": null,
+   "status": "missing"
+  },
+  "tibial_rotation": {
+   "name": "Tibial Rotation Drill",
+   "file": null,
+   "status": "missing"
+  },
+  "seated_good_morning": {
+   "name": "Seated Good Morning",
+   "file": null,
+   "status": "missing"
+  },
+  "explosive_push_up": {
+   "name": "Explosive Push-Up",
+   "file": null,
+   "status": "missing"
+  },
+  "clap_push_up": {
+   "name": "Clap Push-Up",
+   "file": null,
+   "status": "missing"
+  },
+  "pogo_hop": {
+   "name": "Pogo Hops",
+   "file": null,
+   "status": "missing"
+  },
+  "box_jump": {
+   "name": "Box Jump",
+   "file": null,
+   "status": "missing"
+  },
+  "broad_jump": {
+   "name": "Broad Jump",
+   "file": null,
+   "status": "missing"
+  },
+  "tuck_jump": {
+   "name": "Tuck Jump",
+   "file": null,
+   "status": "missing"
+  },
+  "lateral_bound": {
+   "name": "Lateral Bound (Skater Jump)",
+   "file": null,
+   "status": "missing"
+  },
+  "reverse_lunge_jump": {
+   "name": "Jumping Split Lunge",
+   "file": null,
+   "status": "missing"
+  },
+  "depth_jump": {
+   "name": "Depth Jump",
+   "file": null,
+   "status": "missing"
+  },
+  "hip_90_90_liftoff": {
+   "name": "90/90 Hip Lift-Off",
+   "file": null,
+   "status": "missing"
+  },
+  "shin_box_getup": {
+   "name": "Shin Box Get-Up",
+   "file": null,
+   "status": "missing"
+  },
+  "quad_hip_circles": {
+   "name": "Quadruped Hip Circles",
+   "file": null,
+   "status": "missing"
+  },
+  "fire_hydrant": {
+   "name": "Fire Hydrant",
+   "file": null,
+   "status": "missing"
+  },
+  "lizard_pose": {
+   "name": "Lizard Pose",
+   "file": null,
+   "status": "missing"
+  },
+  "standing_hip_flexor_raise": {
+   "name": "Standing Hip Flexor Raise",
+   "file": null,
+   "status": "missing"
+  },
+  "bw_good_morning": {
+   "name": "Bodyweight Good Morning",
+   "file": null,
+   "status": "missing"
+  },
+  "hinge_wall_drill": {
+   "name": "Wall Hip Hinge",
+   "file": null,
+   "status": "missing"
+  },
+  "jefferson_curl": {
+   "name": "Jefferson Curl",
+   "file": null,
+   "status": "missing"
+  },
+  "clamshell": {
+   "name": "Banded Clamshell",
+   "file": null,
+   "status": "missing"
+  },
+  "side_lying_abduction": {
+   "name": "Side-Lying Hip Abduction",
+   "file": null,
+   "status": "missing"
+  },
+  "frog_pump": {
+   "name": "Frog Pump",
+   "file": null,
+   "status": "missing"
+  },
   "wrist_prep": {
    "name": "Wrist Prep Rocks",
    "file": null,

@@ -19,7 +19,9 @@ const BANNER = { Push:'images/day-strength.png', Pull:'images/ex-frontlever.png'
 const CANON = { lsit:'l-sit', vsit:'v-sit', hang:'hanging' };
 const canon = t => CANON[t] || t;
 const TLABEL = { quads:'Quads', pistol:'Pistol / Single-Leg', hamstrings:'Hamstrings', glutes:'Glutes',
-  'knee-ankle':'Knee & Ankle (ATG)', adductor:'Adductors / Mobility',
+  'knee-ankle':'Knee & Ankle (ATG)', adductor:'Adductors / Mobility', plyo:'Jumps / Plyometrics',
+  hinge:'Hinge', bridge:'Glute Bridge', hip:'Hips & Glutes', squat:'Squat', lunge:'Lunge',
+  hamstring:'Hamstrings', calf:'Calves', shin:'Shins',
   'push-up':'Push-Up', dip:'Dip', pike:'Pike Push-Up', handstand:'Handstand', planche:'Planche',
   'planche-accessory':'Planche Accessory', 'ring-support':'Ring Support', 'grip-iso':'Grip / Isometric',
   'vertical-push':'Vertical Push', 'pull-up':'Pull-Up', 'vertical-pull':'Vertical Pull',
@@ -29,7 +31,7 @@ const TLABEL = { quads:'Quads', pistol:'Pistol / Single-Leg', hamstrings:'Hamstr
   dragonflag:'Dragon Flag', 'l-sit':'L-Sit', bear:'Bear', 'v-sit':'V-Sit', 'anti-extension':'Anti-Extension' };
 const ORDER = ('push-up dip pike handstand planche-accessory planche ring-support grip-iso vertical-push pull-up '
   + 'horizontal-pull vertical-pull scap grip front-lever-raise front-lever skin-cat muscle-up '
-  + 'quads pistol hamstrings glutes knee-ankle adductor '
+  + 'squat lunge quads pistol hinge hamstring hamstrings bridge glutes hip knee-ankle adductor calf shin plyo '
   + 'plank side-plank anti-extension hollow bear hanging l-sit vup v-sit dragonflag').split(' ');
 const torder = t => { const i = ORDER.indexOf(canon(t)); return i < 0 ? 99 : i; };
 const tlabel = t => { t = canon(t); if (TLABEL[t]) return TLABEL[t]; if (t === '—') return 'Other';
