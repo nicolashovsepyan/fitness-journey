@@ -1,6 +1,8 @@
 {
-  "version": "2026-12-08.10",
+  "version": "2026-12-08.11",
   "notes": [
+    "Today tells you which of the two things is true. \"Coach Nico is still on this one\" only when a program really is on your phone and he is holding today back. When nothing has arrived at all it says so, and the button goes and asks for it instead of promising a nudge.",
+    "When the phone goes to ask and comes back with nothing, it now says why: not signed in, nothing assigned to you, a program with no days in it. Every one of those used to be the same silence.",
     "The program your coach sent shows up, whichever way it reached the phone. A program that is on your device is a program you can open, and only a day the coach has deliberately held back stays shut.",
     "A program sent from the console arrives ready to run. Before, every day of it landed hidden and the app said \"Coach Nico is still on this one\" about a coach who had just pressed Send.",
     "If a program is already sitting on your phone in that state, this release alone un-hides it. Nothing has to be sent again.",

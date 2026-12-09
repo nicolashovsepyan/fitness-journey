@@ -4671,16 +4671,32 @@ function paneToday(){
   if(s && !released(todayId)){
     /* Being told a human is mid-way through your program is a better
        experience than being shown a program nobody checked. */
+    /* TWO DIFFERENT SITUATIONS WORE THE SAME SENTENCE.
+
+       "Coach Nico is still on this one" was shown whenever today was not
+       released, and not-released covers two states that have nothing to
+       do with each other: a program IS on this phone and the coach is
+       holding today back, or nothing has arrived here at all and what
+       you are looking at is the shipped first draft. The second one is
+       not about the coach, and saying it is sent him looking for a
+       mistake he had not made - for weeks. Each state now says what is
+       actually true, and the empty one offers the thing worth doing. */
+    const mine = releaseRecord().has;
     h += `<div class="hero pending trav" data-act="pending">
       ${travelSvg('accent')}
       <div class="veil"></div>
       <div class="in">
-        <div class="tag"><i></i>In review</div>
-        <h3>Coach Nico is still on this one</h3>
-        <div class="why">Today's session is written and being checked before it reaches you. It
-          unlocks the moment he is happy with it.</div>
+        <div class="tag"><i></i>${mine ? 'In review' : 'Nothing here yet'}</div>
+        <h3>${mine ? 'Coach Nico is still on this one'
+                   : 'No program has reached this phone'}</h3>
+        <div class="why">${mine
+          ? `Today's session is written and being checked before it reaches you. It
+             unlocks the moment he is happy with it.`
+          : `What you can see below is the sample week every new phone starts on, not
+             yours. If your coach has sent one, tap below and this phone will go and ask
+             for it.`}</div>
         <div class="chips"><span class="chip">${svg(I.clock)}20 min when it lands</span></div>
-        <button class="go ghost">Tell me when it's ready</button>
+        <button class="go ghost">${mine ? "Tell me when it's ready" : 'Check for it now'}</button>
       </div>
     </div>`;
   } else if(s){
@@ -6232,11 +6248,13 @@ function sheetWeek(){
         <div class="th" style="display:flex;align-items:center;justify-content:center;color:var(--ink3);font-size:11px">${d}</div>
         <div class="tx"><b>Rest</b><small>Walk if you can</small></div></div>`;
       const s=SESSIONS[id];
-      if(!released(id)) return `<div class="mv pending" style="cursor:default">
+      if(!released(id)){ const mine = releaseRecord().has;
+        return `<div class="mv pending" style="cursor:default">
         <div class="th">${art(heroKey(s))}</div>
-        <div class="tx"><b>${s.name}</b><small>${d} · being checked by Coach Nico</small></div>
-        <div class="rx">In review</div>
-      </div>`;
+        <div class="tx"><b>${s.name}</b><small>${d} · ${mine
+          ? 'being checked by Coach Nico' : 'sample - not your program'}</small></div>
+        <div class="rx">${mine ? 'In review' : 'Not yours'}</div>
+      </div>`; }
       return `<div class="mv" data-day="${id}">
         <div class="th">${art(heroKey(s))}</div>
         <div class="tx"><b>${s.name}</b><small>${d} · ${s.tag}</small></div>
@@ -6680,7 +6698,19 @@ function act(a,el){
     return;
   }
   if(cmd==='quick'){ location.href = 'index.html?quick'; return; }
-  if(cmd==='pending') return toast("You'll get a nudge the moment it unlocks");
+  if(cmd==='pending'){
+    /* With a program on the phone this is a promise, and it was the only
+       thing the button ever did. With no program it is the wrong answer
+       entirely: the phone has never asked. So it asks, now, and says what
+       came back - which is also the first honest error message this path
+       has ever produced. */
+    if(releaseRecord().has) return toast("You'll get a nudge the moment it unlocks");
+    if(typeof window.fjTakeCloudProgram !== 'function')
+      return toast('This phone cannot reach the coach right now');
+    toast('Asking for it\u2026');
+    window.fjTakeCloudProgram({ loud:true });
+    return;
+  }
   if(cmd==='openweek') return sheetWeek();
   if(cmd==='moveto'){
     const from = +arg;
@@ -7217,16 +7247,43 @@ loadTheme().then(()=>go(S.tab||'today'));   /* then again from the spine, if rea
      record the page rebuilds it from, then one reload so every screen
      reads it. Nothing newer, nothing happens; no identity, nothing happens. */
   import { fetchMyProgram, ackProgram } from './js/core/backend.js';
-  async function takeCloudProgram() {
+  /* EVERY WAY THIS CAN DECLINE TO DO ANYTHING, AND IT HAD NOTHING TO SAY
+     ABOUT ANY OF THEM.
+
+     Six early returns, every one of them silent, on the single path by
+     which a coach's work reaches a phone. Not signed in, nothing in the
+     database for you, a row with no program inside it, a row this phone
+     has already taken - from the sofa all six are the same thing: you
+     open the app and your program is not there, with no way to tell
+     which. The owner lived with that for weeks and reasonably concluded
+     the feature had never worked.
+
+     `loud` is the button on the Today card asking on purpose. Called
+     that way each refusal says which one it was, in words. Called by
+     the app on open it stays silent, because a check that runs every
+     time the app comes to the front must not talk. */
+  async function takeCloudProgram(opts) {
+    const loud = !!(opts && opts.loud);
+    const say = m => { if (loud && typeof window.toast === 'function') window.toast(m); };
     try {
       const user = localStorage.getItem('fj.user');
-      if (!user) return;
+      if (!user) return say('This phone is not signed in to anybody yet');
       const r = await fetchMyProgram();
-      if (!r.ok || !r.program) return;
+      if (!r.ok) return say('Could not reach the database: ' + (r.reason || 'unknown'));
+      if (!r.program) return say('Nothing is assigned to you in the database yet');
       const p = r.program, raw = p.profile && p.profile.raw;
-      if (!raw || !raw.days || !Object.keys(raw.days).length) return;
+      if (!raw || !raw.days || !Object.keys(raw.days).length)
+        return say('A program is assigned to you but it has no days in it');
       const stamp = 'fj.cloud.programAt.' + user;
-      if (localStorage.getItem(stamp) === String(p.updatedAt)) return;
+      if (localStorage.getItem(stamp) === String(p.updatedAt)) {
+        /* ALREADY TAKEN IS NOT ALREADY SHOWING. The stamp says this phone
+           wrote this version down once; it says nothing about whether it
+           is on screen, and if the write half ever failed the stamp
+           locked the program out for good. Asked on purpose, forget the
+           stamp and take it again. */
+        if (!loud) return;
+        localStorage.removeItem(stamp);
+      }
       const released = (p.profile && p.profile.released) || null;
       const now = new Date().toISOString();
       const rows = JSON.parse(localStorage.getItem('fj.programs') || '[]').filter(x => x.assignedTo !== user);
@@ -7281,7 +7338,10 @@ loadTheme().then(()=>go(S.tab||'today'));   /* then again from the spine, if rea
         }));
       } catch (e) {}
       location.reload();
-    } catch (e) { console.warn('[cloud] could not read the released program', e); }
+    } catch (e) {
+      console.warn('[cloud] could not read the released program', e);
+      say('It broke on the way in: ' + (e && e.message ? e.message : e));
+    }
   }
 
   /* THE BAR THAT SAYS IT LANDED. Its own styles, like the update bar, so
@@ -7314,6 +7374,10 @@ loadTheme().then(()=>go(S.tab||'today'));   /* then again from the spine, if rea
     setTimeout(() => { if (bar.isConnected) bar.style.opacity = '.92'; }, 10000);
   }
   announceProgram();
+
+  /* The Today card's button calls this, which is the only way a person
+     can make the phone go and ask rather than wait for it to decide to. */
+  window.fjTakeCloudProgram = takeCloudProgram;
 
   takeCloudProgram();
   document.addEventListener('visibilitychange', () => {
