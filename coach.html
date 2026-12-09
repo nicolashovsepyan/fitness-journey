@@ -3284,9 +3284,33 @@ let PDAY = null;        /* which day is open                        */
 
 async function loadProgram(){
   try{
-    const r = await fetch('spine/catalog.json', {cache:'no-cache'});
+    /* THE MOVEMENT LIST HAS TO BE TODAY'S, AND IT WAS NOT.
+
+       Thirty-nine movements went into the database and the console could
+       not find one of them. They were on the site; the console was
+       reading them out of the offline cache. `spine/catalog.json` is in
+       the service worker's precache list, the worker answers from the
+       cache first and `ignoreSearch` strips any query, and although this
+       page registers no worker of its own it is on the same origin as
+       the ones that do - so once the app has been opened on this
+       browser, the worker is in charge here too. The movement list was
+       therefore frozen at whatever shipped with the last build the
+       browser installed, and `cache:'no-cache'` never saw the network to
+       argue with.
+
+       `?live=` is the worker's own escape hatch (see its fetch handler,
+       and js/update-banner.js, which has needed it all along): a request
+       carrying it is passed straight through, never cached, never
+       answered from the cache. The console is a desk tool on a laptop
+       with a connection, so it always asks the site. The plain URL is
+       still there as the fallback, and offline that is exactly the
+       cached copy - a slightly old movement list beats no console. */
+    let r = null;
+    try{ r = await fetch('spine/catalog.json?live=' + Date.now(), { cache:'no-store' }); }
+    catch(e){ r = null; }
+    if(!r || !r.ok) r = await fetch('spine/catalog.json');
     if(r.ok) CAT = (await r.json()).movements || {};
-  }catch(e){ /* offline: the pickers fall back to free text */ }
+  }catch(e){ /* offline and nothing cached: the pickers fall back to free text */ }
 
   /* A NEW CLIENT STARTS EMPTY.
      This used to fall back to spine/program.default.json, which is not a
