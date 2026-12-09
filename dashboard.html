@@ -2208,6 +2208,42 @@ button.wd:active .b{transform:scale(.94)}
   padding:11px 18px;font-size:13px;color:var(--ink);box-shadow:var(--shadow);
   opacity:0;pointer-events:none;transition:opacity .28s,transform .28s;white-space:nowrap;max-width:88%}
 #toast.on{opacity:1;transform:translateX(-50%)}
+
+/* ---- start any session ------------------------------------------------
+   The pick bar is deliberately the loudest non-hero thing on Today: the
+   app is for starting a workout, so the way to any workout is one object,
+   full width, where a thumb already is. */
+.pickbar{display:flex;align-items:center;gap:11px;width:100%;margin:11px 0 0;
+  padding:13px 14px;border-radius:15px;text-align:left;cursor:pointer;
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.022));
+  border:1px solid rgba(255,255,255,.1);color:var(--ink)}
+.pickbar:active{transform:scale(.99)}
+.pickbar .pb-i{width:19px;height:19px;flex:0 0 19px;color:var(--accent);opacity:.95}
+.pickbar .pb-tx{flex:1;min-width:0;display:block}
+.pickbar .pb-tx b{display:block;font-size:15px;font-weight:650;letter-spacing:-.01em}
+.pickbar .pb-tx small{display:block;margin-top:2px;font-size:11.5px;color:var(--dim)}
+.pickbar .pb-c{width:15px;height:15px;flex:0 0 15px;color:var(--dim)}
+
+.pklist{margin-top:13px;display:flex;flex-direction:column;gap:7px}
+.pk{display:flex;align-items:center;gap:11px;width:100%;padding:9px 11px;
+  border-radius:13px;text-align:left;cursor:pointer;color:var(--ink);
+  background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07)}
+.pk:active{transform:scale(.99)}
+.pk.now{border-color:color-mix(in srgb,var(--accent) 48%,transparent);
+  background:color-mix(in srgb,var(--accent) 9%,rgba(255,255,255,.035))}
+.pk.done{opacity:.62}
+.pk-th{width:42px;height:42px;flex:0 0 42px;border-radius:10px;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.05)}
+.pk-th img,.pk-th svg{width:100%;height:100%;object-fit:cover}
+.pk-tx{flex:1;min-width:0}
+.pk-tx b{display:block;font-size:14.5px;font-weight:620;letter-spacing:-.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-tx small{display:block;margin-top:1px;font-size:11px;color:var(--dim)}
+.pk-rx{flex:0 0 auto;font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+
+/* a day the coach is still writing: said, not enforced */
+.wo-wip{display:block;margin-top:2px;font-size:10px;font-style:normal;
+  letter-spacing:.04em;text-transform:uppercase;color:var(--dim);opacity:.8}
 </style>
 </head>
 <body>
@@ -2775,13 +2811,24 @@ function coachProgram(){
   try{
     const p = programRaw();
     if(!p || !p.days || !Object.keys(p.days).length) return null;
+    /* A NAME IS A NAME, NOT A FRAGMENT OF PAGE.
+
+       The console lets a day be called anything, and the variant letter it
+       appends arrives wrapped: "Epaules & Tirage <b>A</b>". Everything on
+       this side escapes before printing, correctly, so the tags came out
+       as visible characters in the middle of the session title - on the
+       card, in the list, in the picker and in the sheet. Strip the markup
+       once, here, where the program is read, instead of in the nine places
+       that print a name. */
+    const plain = v => String(v == null ? '' : v)
+      .replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
     const out = {};
     for(const [id,d] of Object.entries(p.days)){
-      out[id] = {name:d.name, tag:d.tag, why:d.why,
+      out[id] = {name:plain(d.name), tag:plain(d.tag), why:plain(d.why),
         blocks:(d.blocks||[]).map(b=>({role:b.role, mins:+b.mins||0,
           /* a real program names its blocks — "Knee Armor Circuit", not "Prime".
              Carry the name and the coach's note or the session reads generic. */
-          name:b.name||'', note:b.note||'',
+          name:plain(b.name), note:plain(b.note),
           items:(b.items||[]).map(it=>[it.ex, it.pres, it.note].filter(x=>x!==''&&x!=null))}))};
     }
     return out;
@@ -4602,14 +4649,14 @@ function paneWorkouts(){
     const on = WEEK_ORDER.filter(i=>WEEKPLAN[i]===id).map(i=>DAYNM[i]).join(', ');
     const rel = released(id);
     const done = !!S.done[DAYNM[WEEK_ORDER.find(i=>WEEKPLAN[i]===id)]];
-    return `<button class="wo-row ${done?'done':''} ${rel?'':'locked'}"
-        ${rel?`data-act="openday" data-day="${id}"`:''}>
+    return `<button class="wo-row ${done?'done':''}"
+        data-act="openday" data-day="${id}">
       <span class="wo-th">${art(heroKey(ss))}</span>
       <span class="wo-tx"><b>${esc(ss.name)}</b>
         <small>${on || 'unscheduled'} &middot; ${ss.tag}</small></span>
-      <span class="wo-rx">${rel
-        ? (done ? svg(I.check,'wo-ck') : ss.blocks.reduce((t,b)=>t+b.mins,0)+'m')
-        : 'soon'}</span>
+      <span class="wo-rx">${done ? svg(I.check,'wo-ck')
+        : ss.blocks.reduce((t,b)=>t+b.mins,0)+'m'}${
+        rel ? '' : `<i class="wo-wip">in review</i>`}</span>
     </button>`;
   }).join('')}</div>`;
 
@@ -4735,37 +4782,34 @@ function paneToday(){
   /* the week and the goal now sit BELOW today's session — see WEEK + GOAL */
 
   /* --- the hero --- */
-  h += `<div class="sect" id="sec-session"><b>Today</b>${s&&released(todayId)?`<a data-act="swap">Not feeling it?</a>`:''}</div>`;
-  if(s && !released(todayId)){
-    /* Being told a human is mid-way through your program is a better
-       experience than being shown a program nobody checked. */
-    /* TWO DIFFERENT SITUATIONS WORE THE SAME SENTENCE.
+  /* "Not feeling it?" appeared only when today was released and led to a
+     toast saying the feature was coming. It is the shortcut to every other
+     session now, and it is always there, because wanting a different
+     session is not an edge case. */
+  h += `<div class="sect" id="sec-session"><b>Today</b>${
+    Object.keys(SESSIONS).length > 1 ? `<a data-act="picksession">Pick another</a>` : ''}</div>`;
+  if(s && !releaseRecord().has){
+    /* ONE STATE, ONE SENTENCE.
 
-       "Coach Nico is still on this one" was shown whenever today was not
-       released, and not-released covers two states that have nothing to
-       do with each other: a program IS on this phone and the coach is
-       holding today back, or nothing has arrived here at all and what
-       you are looking at is the shipped first draft. The second one is
-       not about the coach, and saying it is sent him looking for a
-       mistake he had not made - for weeks. Each state now says what is
-       actually true, and the empty one offers the thing worth doing. */
-    const mine = releaseRecord().has;
+       This card used to cover two unrelated situations with one line -
+       "Coach Nico is still on this one" - and the second of them, an
+       empty phone, is not about the coach at all. Saying it was sent
+       Nicolas looking for a mistake he had not made, for weeks. It is
+       now only ever the empty phone, because a day the coach is still
+       writing no longer hides anything: it is in your program, so it
+       opens, with a quiet "in review" beside it. */
     h += `<div class="hero pending trav" data-act="pending">
       ${travelSvg('accent')}
       <div class="veil"></div>
       <div class="in">
-        <div class="tag"><i></i>${mine ? 'In review' : 'Nothing here yet'}</div>
-        <h3>${mine ? 'Coach Nico is still on this one'
-                   : 'No program has reached this phone'}</h3>
-        <div class="why">${mine
-          ? `Today's session is written and being checked before it reaches you. It
-             unlocks the moment he is happy with it.`
-          : `What you can see below is the sample week every new phone starts on, not
-             yours. Tap below and this phone will go and ask for yours; if it has no
-             account to ask with, it will say so, and then the release link from the
-             console is the way in.`}</div>
+        <div class="tag"><i></i>Nothing here yet</div>
+        <h3>No program has reached this phone</h3>
+        <div class="why">What you can see below is the sample week every new phone
+          starts on, not yours. Tap below and this phone will go and ask for yours;
+          if it has no account to ask with, it will say so, and then the release link
+          from the console is the way in.</div>
         <div class="chips"><span class="chip">${svg(I.clock)}20 min when it lands</span></div>
-        <button class="go ghost">${mine ? "Tell me when it's ready" : 'Check for it now'}</button>
+        <button class="go ghost">Check for it now</button>
       </div>
     </div>`;
   } else if(s){
@@ -4820,11 +4864,25 @@ ${todayDone()?`<span class="chip pay-c earned">&check; done</span>`:''}
       </button>`).join('')}
 
       <div class="restalt">
-        <button class="go ghost sm" data-act="tab:workouts">All workouts</button>
+        <button class="go ghost sm" data-act="picksession">Pick a session</button>
         ${rDone ? `<button class="undo" data-act="undorecov">Logged by mistake? Undo it</button>` : ''}
       </div>
     </div>`;
   }
+
+  /* THE ONE BUTTON THIS APP IS FOR.
+
+     Whatever is above it - today's session, a rest day, an empty phone -
+     this sits under it and goes straight to the whole program. Full
+     width, first thing under the fold, no tab to find and no week strip
+     to interpret. Hidden only when there is nothing to pick between. */
+  if(Object.keys(SESSIONS).length > 1)
+    h += `<button class="pickbar" data-act="picksession">
+      ${svg(I.layers,'pb-i')}
+      <span class="pb-tx"><b>Start any session</b>
+        <small>${Object.keys(SESSIONS).length} in your program &middot; train whichever you want</small></span>
+      ${svg(I.arrow,'pb-c')}
+    </button>`;
 
   /* --- readiness ------------------------------------------------------
      Unanswered it is a card, high up, because on a rest day it is the whole
@@ -6163,6 +6221,40 @@ function scaleSession(s){
     ? 'A set off everything and no finisher, because you said rough. It still counts as a full session.'
     : 'An extra set on the push and the row, because you said good. Nothing else changes.'};
 }
+/* PICK ANY SESSION, NOW.
+
+   The single most important thing this app does is start a workout, and
+   until now the only one you could start in one tap was whichever one the
+   calendar said was today. Everything else was behind a day on the week
+   strip, or a tab, or a sheet about moving days around. A person who wants
+   to train legs on a Tuesday is not asking to re-plan their week, they are
+   asking to train legs. So: every session in the program, in one list,
+   reachable from the front screen, each one a tap from its own Start. */
+function sheetPickSession(){
+  const ids = Object.keys(SESSIONS);
+  const todayId = WEEKPLAN[DOW];
+  const row = id => {
+    const ss = SESSIONS[id];
+    const on = WEEK_ORDER.filter(i=>WEEKPLAN[i]===id).map(i=>DAYNM[i]).join(', ');
+    const done = !!S.done[DAYNM[WEEK_ORDER.find(i=>WEEKPLAN[i]===id)]];
+    return `<button class="pk ${id===todayId?'now':''} ${done?'done':''}"
+        data-act="openday" data-day="${id}">
+      <span class="pk-th">${art(heroKey(ss))}</span>
+      <span class="pk-tx"><b>${esc(ss.name)}</b>
+        <small>${id===todayId ? 'today' : (on || 'unscheduled')} &middot; ${esc(ss.tag)}</small></span>
+      <span class="pk-rx">${done ? svg(I.check,'wo-ck')
+        : ss.blocks.reduce((t,b)=>t+b.mins,0)+'m'}</span>
+    </button>`;
+  };
+  openSheet(`
+    <div class="eyebrow">Your program</div>
+    <h4 style="margin-top:8px">Pick a session</h4>
+    <div class="shsub">Any of them, any day. Tap one to see it and start.</div>
+    <div class="pklist">${ids.map(row).join('')}</div>
+    <button class="go ghost" style="margin-top:9px" data-act="close">Not now</button>
+  `);
+}
+
 function sheetDay(id){
   const s=SESSIONS[id];
   const {blocks, note} = scaleSession(s);
@@ -6280,7 +6372,7 @@ function sheetDayMove(i){
 
   if(ses){
     rows.push(`<button class="go" data-act="openday" data-day="${id}">
-      ${released(id) ? 'Open ' + esc(ses.name) : 'Not released yet'}</button>`);
+      Open ${esc(ses.name)}</button>`);
     if(canMoveHere) rows.push(`<button class="go ghost" data-act="moveto:${i}">
       Move it to today</button>`);
   }
@@ -6297,7 +6389,7 @@ function sheetDayMove(i){
     <div class="shsub">${ses
       ? esc(ses.tag) + ' \u00b7 ' + ses.blocks.reduce((t,b)=>t+b.mins,0) + ' min'
       : (pos < posNow ? 'A day off, already past.' : 'A day off.')}</div>
-    ${ses && released(id) ? `<div class="blk">${ses.blocks.map(b=>`<div class="mv" style="cursor:default">
+    ${ses ? `<div class="blk">${ses.blocks.map(b=>`<div class="mv" style="cursor:default">
       <div class="tx"><b>${esc(b.name || b.role)}</b><small>${
         b.items.map(it=>(EX[it[0]]||{n:it[0]}).n).slice(0,3).join(', ')}</small></div>
       <div class="rx">${b.mins}m</div></div>`).join('')}</div>` : ''}
@@ -6753,7 +6845,16 @@ function act(a,el){
   if(cmd==='tab') return go(arg);
   if(cmd==='close') return closeSheet();
   if(cmd==='parq'){ S.dismissed.parq=1; save(); go('today'); return toast('Noted - I will ask again before week 5'); }
-  if(cmd==='openday') return released(el.dataset.day)?sheetDay(el.dataset.day):toast('Still in review');
+  /* NO LOCK BETWEEN A PERSON AND THEIR OWN SESSION.
+
+     A release map is a coach's note about what he has finished writing.
+     It was being enforced as a wall: tap the session and get "Still in
+     review". That is the wrong side of the app to put a wall on. If a
+     day is in your program it is on your phone, it has its blocks and
+     its movements, and you are allowed to train it whenever you want -
+     which is the whole point of having it on a phone. The map still
+     labels a day the coach is mid-way through. It no longer stops you. */
+  if(cmd==='openday') return sheetDay(el.dataset.day);
   /* THE END OF THE SPINE: onboarding, dashboard, program, workout day.
      "Start the session" has been on the day sheet all along with nothing
      listening for it — the runner lives in the app shell, not in this page,
@@ -6793,7 +6894,7 @@ function act(a,el){
     rebuildWeek(); closeSheet(); go('today',true);
     return toast(back===null ? 'Nothing to put back' : `Back on ${DAYNM[back]}`);
   }
-  if(cmd==='swap') return toast('Swap coming - three alternatives for today');
+  if(cmd==='swap' || cmd==='picksession') return sheetPickSession();
   if(cmd==='editprofile') return sheetAnswers(arg||'info');
   if(cmd==='setans'){
     /* Written to the PROFILE, not to a copy — the answers are one record and
