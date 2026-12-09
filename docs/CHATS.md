@@ -206,3 +206,43 @@ the first push and never ran for the second, so the tip commit sat
 undeployed with no failure anywhere. If the site is serving an old page
 while `git log origin/main` says otherwise, check
 `gh run list` for a run on the tip commit before assuming cache.
+
+## The database grew by 39 movements and the site never heard about it (8 Dec 2026)
+
+Nicolas searched the coach console for Shoulder CARs and got nothing. The
+movement is in `spine/catalog.json` and the search finds it there — the
+problem was that three commits, `d0e3a95`, `b440f23` and `1623d76`, were
+sitting on the machine unpushed. The console fetches `spine/catalog.json`
+from the site on every open, so what it searches is whatever the site is
+serving: 322 movements, not 361.
+
+**A commit is not a release here.** Nothing in the console reads a local
+file. If a movement, a cue, a video or a piece of art is not on
+`origin/main` and through a Pages build, it does not exist as far as any
+page is concerned — including the one you are testing in.
+
+### And before that push goes out: 34 pictures are not in git
+
+`spine/catalog.json` marks 34 movements `art.status: "drawn"` and points
+at a PNG that was never `git add`ed. Every one of them is on disk and
+every one is around a megabyte — the library's other illustrations are 15
+to 180 KB — so they look like they have not been through whatever resizes
+them. Pushing the catalog without them puts a broken picture on 34
+movements; committing them as they are puts 31 MB of unoptimized PNG in
+the repository. **Whoever owns the artwork: run them through the resize
+and commit them**, then the catalog and the files agree again.
+
+The list, regenerated:
+
+```
+python3 -c "
+import json,subprocess
+c=json.load(open('spine/catalog.json'))['movements']
+t=set(subprocess.run(['git','ls-tree','-r','--name-only','HEAD'],capture_output=True,text=True).stdout.splitlines())
+print('\n'.join(m['art']['file'] for m in c.values()
+  if (m.get('art') or {}).get('status')=='drawn' and m['art'].get('file') and m['art']['file'] not in t))"
+```
+
+Shoulder CARs itself has neither art nor video yet (`art.status:
+"missing"`, `video: null`), so it will come through as a plain coloured
+dot with no play button until the artwork chat gets to it.
