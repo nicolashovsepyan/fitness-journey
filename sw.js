@@ -15,7 +15,7 @@
    Training data lives in localStorage, not here, so an update never
    touches a logged session.
    ============================================================ */
-const VERSION = '2b876d2e85';
+const VERSION = '22e4c5018e';
 const CACHE = 'fj-' + VERSION;
 const ASSETS = [
   "./audio/voice-f/c-as-many-rounds-as-possible.mp3",
@@ -540,6 +540,7 @@ const ASSETS = [
   "./spine/programs/levers_and_lifts.json",
   "./spine/programs/main.json",
   "./spine/theme.json",
+  "./spine/videos.json",
   "./styles.css",
   "./timer/index.html",
   "./voice-lab.html",
