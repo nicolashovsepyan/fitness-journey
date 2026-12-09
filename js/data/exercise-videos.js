@@ -7,7 +7,7 @@ export const VIDEOS = {
 "bodyweight_squat": "P-yaD24bUE8",
 "burpee": "NCqbpkoiyXE",
 "forearm_plank": "mH5Sfb_KTGg",
-"dip": "2z8JmcrW-As",
+"dip": "jr9WdaaRXlw",            /* BUILTSIMPLE — chest dip: elbows tucked, chest forward */
 "chin_up": "T78xCiw_R6g",
 "mountain_climber": "cnyTQDSE884",
 "jump_squat": "QQWsscOgGkU",
@@ -25,7 +25,9 @@ export const VIDEOS = {
 "overhead_press": "cGnhixvC8uA",
 "bent_over_row": "bm0_q9bR_HA",
 "farmers_carry": "lLAw6fUccKA",
-"toes_to_bar": "nD0K8GvZP9E",
+/* toes_to_bar: was CrossFit "Toes-to-bar Progression" (nD0K8GvZP9E) — a kipping
+   demo on a movement we teach strict. Pulled 18 Oct; needs a clip from an
+   approved channel. Until then the UI searches those channels by name. */
 "turkish_get_up": "0bWRPC49-KI",
 "reverse_nordic": "TTciOKpcavw",
 "bulgarian_split": "vgn7bSXkgkA",
@@ -42,7 +44,7 @@ export const VIDEOS = {
 "hip_thrust": "Zp26q4BY5HE",
 "nordic_curl": "kjv4WQXWl_A",
 "single_leg_bridge": "AVAXhy6pl7o",
-"sliding_ham_curl": "UaecXxAgsKA",
+"sliding_ham_curl": "U25urDoJXV0", /* BUILTSIMPLE — ring/slider hamstring curl, the one cue */
 "kot_calf": "CW2ErMzNegA",
 "tibialis_raise": "RXC7tE6IQcc",
 "wall_push_up": "5NPvv40gd3Q",
@@ -166,8 +168,8 @@ export const VIDEOS = {
 "crunch": "Xyd_fa5zoEU",
 "lying_knee_tuck": "gGdxJ4foSFk",
 "incline_plank": "mf6x119YTOM",
-"loaded_beast": "kt0oFhFYg88",
-"bear_crawl": "vg5hegN6pk0",
+"loaded_beast": "0x4JmD4bQDM@209", /* LeoMoves — push-up into loaded beast */
+"bear_crawl": "i5Y170IVxdc@117",  /* LeoMoves — crawl set-up and the common mistake */
 "bear_crawl_back": "ZnYa6e_MCvQ",
 "sit_through": "sSj85EIefZ0",
 "crab_hold": "fDXG6U0l12Y",
@@ -176,7 +178,14 @@ export const VIDEOS = {
 "lizard_crawl": "Jl5WuVZ7_Ck",
 "duck_walk": "qM3GNLKI9rg",
 "monkey_lateral": "QwJB9WQfRLc",
-"scorpion_reach": "vjupoPLdRhU",
+"scorpion_reach": "n01LcNYcOyw@513", /* LeoMoves — scorpion on floor */
+/* LeoMoves, second pass (8 Dec). Chapters inside his 4-movement uploads,
+   timestamps taken from EXERCISE DATABASE/tools/creators.json. */
+"fold_extend_switch": "n01LcNYcOyw@32",
+"crossed_leg_bridge": "n01LcNYcOyw@193",
+"hollow_to_bridge": "n01LcNYcOyw@368",
+"front_back_open_close": "pAQr503CPMU@206",
+"kneeling_diagonal_stretch": "28v68ICEaXo@384",
 "cossack_squat": "tpczTeSkHz0",
 "inchworm": "rmCOifHCDKE",
 "bear_hold": "-facjjN3hB0",
@@ -272,7 +281,7 @@ export const VIDEOS = {
 "arm_circles": "3STTSi_jdHk",
 "down_dog_up_dog": "zbG9LQst6EA",
 "high_knee_march": "ee6DGNo7_CY",
-"hip_90_90": "m51AZSXMvEA",
+"hip_90_90": "ZI2vTZWa2Ps@310",   /* LeoMoves — 90/90 hip switches */
 "lat_pulldown": "AOpi-p0cJkc",
 "worlds_greatest_stretch": "7XheaZERvBQ",
 "seated_cable_row": "UCXxvVItLoM",
@@ -309,7 +318,56 @@ export const VIDEOS = {
 "jump_rope": "vEJ7XbbAMAg",
 "double_under": "s8YjkbvShAQ",
 "jumping_jack": "7Pxr4xOrhNk",
-"high_knees": "GjTALVhkSuw"
+"high_knees": "GjTALVhkSuw",
+
+/* ---------- LeoMoves, 22 Nov ----------
+   Leo teaches four movements per upload, so these point at the chapter, not
+   the top of the video. VIDEOID@seconds. */
+"knee_fold_to_down_dog": "033pbnejSdI@30",
+"lunge_to_forward_fold": "033pbnejSdI@117",
+"reverse_wrist_pushup":  "033pbnejSdI@244",
+"table_taps":            "033pbnejSdI@350",
+"crawl_walkout":         "0x4JmD4bQDM@36",
+"elbow_side_kick":       "yH6AVN6BcQc@26",
+"hip_escape":            "6fWBuCP89y4@165",
+"side_plank_swing":      "6fWBuCP89y4@317",
+"cross_plank_steps":     "ZI2vTZWa2Ps@168",
+"footjabs":              "pAQr503CPMU@22",
+"kick_backs":            "pAQr503CPMU@89",
+"low_gait_squat_turn":   "pAQr503CPMU@281"
 };
-export const videoEmbed = id => VIDEOS[id] ? `https://www.youtube-nocookie.com/embed/${VIDEOS[id]}?autoplay=1&playsinline=1&rel=0&modestbranding=1` : null;
-export const videoSearch = name => `https://www.youtube.com/results?search_query=${encodeURIComponent(`${name} form tutorial`)}`;
+/* A value may be "VIDEOID" or "VIDEOID@seconds". The second form points at a
+   chapter inside a longer video — how most of Nicolas's own coaches publish:
+   four movements taught in one upload, not four separate clips. */
+export const videoParts = id => {
+  const v = VIDEOS[id];
+  if (!v) return null;
+  const [vid, start] = String(v).split('@');
+  return { vid, start: start ? Number(start) : 0 };
+};
+export const videoEmbed = id => {
+  const p = videoParts(id);
+  if (!p) return null;
+  return `https://www.youtube-nocookie.com/embed/${p.vid}?autoplay=1&playsinline=1&rel=0&modestbranding=1`
+       + (p.start ? `&start=${p.start}` : '');
+};
+export const videoWatch = id => {
+  const p = videoParts(id);
+  if (!p) return null;
+  return `https://www.youtube.com/watch?v=${p.vid}` + (p.start ? `&t=${p.start}s` : '');
+};
+/* Nicolas's rule, 18 Oct: a demo clip is an ILLUSTRATION of the movement, so it
+   comes from his own channels first — a technically fine video in the wrong
+   style teaches the wrong thing. When we have no vetted clip, the fallback
+   search is scoped to those channels instead of the whole of YouTube. */
+export const APPROVED_CHANNELS = ['LeoMoves', 'BUILTSIMPLE', 'FitnessFAQs',
+  'Calisthenicmovement', 'Strength Side', 'Bodyweight Warrior', 'Saturno Movement',
+  'ATHLEAN-X', 'Squat University', 'Kneesovertoesguy', 'Paul Twyman', 'Jeff Nippard',
+  'Hybrid Calisthenics'];
+/* LeoMoves and BUILTSIMPLE added 22 Nov on Nicolas's say-so. LeoMoves leads the
+   list: primal movement, crawling, flows, mobility — his style for warm-ups and
+   finishers. BUILTSIMPLE (Markus) is the opposite end: five movements, full
+   body, done for years. Between them they cover both halves of the app. */
+
+export const videoSearch = (name, channels = APPROVED_CHANNELS.slice(0, 5)) =>
+  `https://www.youtube.com/results?search_query=${encodeURIComponent(`${name} tutorial ${channels.join(' OR ')}`)}`;

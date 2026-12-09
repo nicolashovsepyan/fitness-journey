@@ -6,6 +6,7 @@
    that Swap mirrors. Self-contained (scoped `lib-` styles).
    ============================================================ */
 import { EXERCISES } from '../data/exercises.js';
+import { videoWatch, videoSearch } from '../data/exercise-videos.js';
 
 const LVLC = { beg: '#63b34d', int: '#ffb84d', adv: '#ff6b6b' };
 const PATGRP = { quad:'Legs', hinge:'Legs', glute:'Legs', hamstring:'Legs', calf:'Legs', shin:'Legs',
@@ -34,8 +35,18 @@ const torder = t => { const i = ORDER.indexOf(canon(t)); return i < 0 ? 99 : i; 
 const tlabel = t => { t = canon(t); if (TLABEL[t]) return TLABEL[t]; if (t === '—') return 'Other';
   return t.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()); };
 const methodsOf = e => (e.methods && e.methods.length ? e.methods : ['reps']);
-const vidUrl = e => e.demoUrl ? e.demoUrl.replace('/embed/', '/watch?v=')
-  : 'https://www.youtube.com/results?search_query=' + encodeURIComponent(e.name + ' calisthenics');
+/* The vetted clip first — the same one Work Mode and the timer play. Only when
+   there is none do we fall back to a search, and that search is scoped to
+   Nicolas's own channels. Before 18 Oct this button always searched, so the
+   Library showed a different (often wrong-style) video from the rest of the app. */
+const vidUrl = e => {
+  /* videoWatch keeps the chapter start time; stripping the query, as this did
+     before 22 Nov, dropped it and opened a 10-minute video at second zero. */
+  const watch = videoWatch(e.id);
+  if (watch) return watch;
+  if (e.demoUrl) return e.demoUrl.replace('/embed/', '/watch?v=');
+  return videoSearch(e.name);
+};
 
 const STYLE = `
 .lib{--lm:#9a9aa6}
@@ -91,10 +102,21 @@ const STYLE = `
 .lib-picker .lib .lbar{top:0}`;
 
 function buildList() {
-  return Object.entries(EXERCISES).map(([id, e]) => {
-    const fams = (e.families || (e.family ? [e.family] : ['—'])).map(canon);
-    return Object.assign({ id, grp: PATGRP[e.pattern] || e.pattern, fams: Array.from(new Set(fams)) }, e);
-  });
+  const rows = [];
+  for (const [id, e] of Object.entries(EXERCISES)) {
+    const fams = Array.from(new Set((e.families || (e.family ? [e.family] : ['—'])).map(canon)));
+    const grp = PATGRP[e.pattern] || e.pattern;
+    rows.push(Object.assign({ id, grp, fams }, e));
+    /* A movement can be strength AND mobility. `mobility: true` means you
+       stretch into the position and then use muscle to move while you are in
+       it — an ATG Split Squat, a German Hang, a Loaded Beast. Those belong
+       under Mobility as well as under the muscle they train, so the row is
+       listed twice on purpose. A single `pattern` could never say both, and
+       that is exactly why they were missing from Mobility before 8 Dec. */
+    if (e.mobility && grp !== 'Mobility')
+      rows.push(Object.assign({ id, grp: 'Mobility', fams }, e));
+  }
+  return rows;
 }
 
 /* map an exercise id to the picker's opening section + track, so Swap/Add open

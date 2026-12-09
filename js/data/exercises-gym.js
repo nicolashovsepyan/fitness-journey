@@ -18,37 +18,37 @@
 export const GYM_EXERCISES = {
 
   /* ---------- WARM-UP / MOBILITY ---------- */
-  arm_circles: {
+  arm_circles: { gymOnly: false, mobility: true,
     name: 'Arm Circles', pattern: 'mobility', equipment: ['bw'], measure: 'reps', workType: 'reps',
     load: 'bw', laterality: 'bilateral', level: 'beg', diff: 1, noPR: true, demoUrl: null,
     cues: 'One arm at a time. Ten big slow circles forward, ten backward. Wakes the shoulder up before you load it.',
   },
-  down_dog_up_dog: {
+  down_dog_up_dog: { gymOnly: false, mobility: true,
     name: 'Down Dog to Up Dog', pattern: 'mobility', family: 'flow', equipment: ['bw'], measure: 'reps', workType: 'reps',
     load: 'bw', laterality: 'bilateral', level: 'beg', diff: 1, noPR: true, harder: 'down_dog_up_dog_bar', demoUrl: null,
     cues: 'Hips high in an upside-down V, then sweep the chest through and forward until the arms are straight. Hold five seconds at each end.',
   },
-  down_dog_up_dog_bar: {
+  down_dog_up_dog_bar: { mobility: true,
     name: 'Down Dog to Up Dog (hands on bar)', pattern: 'mobility', family: 'flow', equipment: ['rack'], measure: 'reps', workType: 'reps',
     load: 'bw', laterality: 'bilateral', level: 'beg', diff: 1, noPR: true, easier: 'down_dog_up_dog', demoUrl: null,
     cues: 'Same movement with your hands on a hip-height bar instead of the floor. Much easier on the wrists and shoulders.',
   },
-  deep_squat_thoracic: {
+  deep_squat_thoracic: { mobility: true,
     name: 'Deep Squat Hold + Chest Opening', pattern: 'mobility', equipment: ['rack'], measure: 'hold', workType: 'hold',
     load: 'bw', laterality: 'bilateral', level: 'beg', diff: 1, noPR: true, demoUrl: null,
     cues: 'Hold a rack upright or straps and sink into a squat as deep as feels fine — never into pain. Reach the free arm up and behind you and let your chest turn to follow your hand. Swap arms.',
   },
-  high_knee_march: {
+  high_knee_march: { gymOnly: false,
     name: 'Standing High-Knee March', pattern: 'conditioning', equipment: ['bw'], measure: 'reps', workType: 'reps',
     load: 'bw', laterality: 'bilateral', level: 'beg', diff: 1, noPR: true, demoUrl: null,
     cues: 'March on the spot, driving each knee up to hip height. Stay tall. No jumping, no impact — knee-friendly swap for mountain climbers.',
   },
-  hip_90_90: {
+  hip_90_90: { gymOnly: false, mobility: true,
     name: '90/90 Hip Switches', pattern: 'mobility', family: 'hip', equipment: ['bw'], measure: 'reps', workType: 'reps',
     load: 'bw', laterality: 'bilateral', level: 'beg', diff: 1, noPR: true, demoUrl: null,
     cues: 'Sit on the floor, both knees bent to about 90° — one shin in front of you, the other out to the side. Keep tall and rotate your hips to swap both legs to the other side. Slow and controlled. Opens the hips with zero stress on the knee.',
   },
-  worlds_greatest_stretch: {
+  worlds_greatest_stretch: { gymOnly: false, mobility: true,
     name: "World's Greatest Stretch", pattern: 'mobility', family: 'hip', equipment: ['bw'], measure: 'reps', workType: 'reps',
     load: 'bw', laterality: 'unilateral', level: 'beg', diff: 1, noPR: true, demoUrl: null,
     cues: 'Step one foot forward into a gentle lunge, both hands on the floor inside the front foot. Reach the inside arm up to the ceiling and turn your chest to follow it. Bring it back down, step back, switch sides. Opens hips, chest and back in one move.',

@@ -38,7 +38,14 @@ export const SESSION_LIBRARY = {
    then picks a specific move — and NEVER one that shares the working block's pattern
    (so the primary muscle still fully rests). Antagonist = the opposite pattern's pool.   */
 export const FILLERS = {
-  mobility: ['cat_cow', 'thoracic_rotation', 'deep_squat_rock', 'leg_swings', 'hip_cars', 'wrist_prep'],
+  /* Soft on purpose: a filler runs on someone else's rest timer, so nothing
+     here may cost them their next working set. Picked from the `mobility: true`
+     set, leaving out the ones that build real tension (Loaded Beast, German
+     Hang) and the ones that need a rack. */
+  mobility: ['cat_cow', 'thoracic_rotation', 'deep_squat_rock', 'leg_swings', 'hip_cars', 'wrist_prep',
+             'hip_90_90', 'worlds_greatest_stretch', 'thread_the_needle', 'shoulder_cars',
+             'wall_slide', 'frog_rocks', 'couch_stretch', 'kneeling_diagonal_stretch',
+             'down_dog_up_dog', 'arm_circles', 'ankle_mobility'],
   push:     ['pushup', 'shoulder_tap'],                         // antagonist for PULL anchors
   pull:     ['banded_pullapart', 'scap_pullup', 'ring_row'],    // antagonist for PUSH anchors
   lower:    ['banded_sidewalk', 'single_leg_bridge', 'bird_dog'],// antagonist for UPPER anchors
