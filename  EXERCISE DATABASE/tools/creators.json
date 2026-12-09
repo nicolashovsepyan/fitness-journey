@@ -402,15 +402,213 @@
   },
   {
    "name": "Calisthenicmovement",
-   "rank": 4
+   "rank": 4,
+   "videos": [
+    {
+     "id": "eWyZWZtvsxk",
+     "title": "Never Skip Leg Day! (Bodyweight Workout Routine)",
+     "added": "2026-12-08",
+     "chapters": [
+      [
+       90,
+       "Pistol squats and glute bridges",
+       null
+      ],
+      [
+       184,
+       "Bulgarian split squats",
+       null
+      ],
+      [
+       250,
+       "Jumping squat finisher",
+       "jump_squat"
+      ]
+     ]
+    },
+    {
+     "id": "c6N2nz27Bis",
+     "title": "30 Power Exercises - Plyometrics/Explosive Strength",
+     "added": "2026-12-08",
+     "chapters": [
+      [
+       169,
+       "Lateral jumping lunges",
+       null
+      ],
+      [
+       192,
+       "Forward jumps",
+       null
+      ]
+     ]
+    }
+   ]
   },
   {
    "name": "Strength Side",
-   "rank": 5
+   "rank": 5,
+   "videos": [
+    {
+     "id": "wNZLQlF9MFo",
+     "title": "The Most Potent Stretch for Hip Mobility (simple plan)",
+     "added": "2026-12-08",
+     "chapters": [
+      [
+       21,
+       "Shinbox",
+       null
+      ],
+      [
+       60,
+       "Hip swivels",
+       null
+      ],
+      [
+       94,
+       "90/90",
+       null
+      ],
+      [
+       116,
+       "90/90 pigeon",
+       null
+      ],
+      [
+       175,
+       "90/90 transfer",
+       "shin_box_getup"
+      ],
+      [
+       221,
+       "Shinbox hip lift",
+       "hip_90_90_liftoff"
+      ],
+      [
+       285,
+       "90/90 hip abduction problem",
+       null
+      ],
+      [
+       316,
+       "90/90 back leg contractions",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "nm_tn7sK9uY",
+     "title": "3 HIP FLEXOR Exercises to Improve HIP RANGE OF MOTION",
+     "added": "2026-12-08",
+     "chapters": [
+      [
+       105,
+       "Supine leg extensions",
+       null
+      ],
+      [
+       178,
+       "Plank hip flexion",
+       null
+      ],
+      [
+       282,
+       "Standing leg raises",
+       "standing_hip_flexor_raise"
+      ]
+     ]
+    },
+    {
+     "id": "LKfSIyhNoYo",
+     "title": "The Only Bulletproof Knee Exercises you need.",
+     "added": "2026-12-08",
+     "chapters": [
+      [
+       44,
+       "Top squats",
+       null
+      ],
+      [
+       65,
+       "Poliquin step up",
+       null
+      ],
+      [
+       83,
+       "Knee squats",
+       null
+      ],
+      [
+       158,
+       "Lunge hovers",
+       null
+      ],
+      [
+       191,
+       "Knee bends",
+       null
+      ],
+      [
+       239,
+       "Slant board squat",
+       "slant_board_squat"
+      ],
+      [
+       258,
+       "Way of the rope",
+       null
+      ],
+      [
+       326,
+       "Half kneeling",
+       null
+      ],
+      [
+       390,
+       "Toe squat",
+       null
+      ],
+      [
+       438,
+       "Couch stretch",
+       "couch_stretch"
+      ]
+     ]
+    },
+    {
+     "id": "dP_ru20Pdz4",
+     "title": "Is this Better than the Deep Squat? (Horse Stance)",
+     "added": "2026-12-08",
+     "chapters": [
+      [
+       0,
+       "Horse stance",
+       "horse_stance"
+      ]
+     ]
+    }
+   ]
   },
   {
    "name": "Bodyweight Warrior",
-   "rank": 6
+   "rank": 6,
+   "handle": "@BodyweightWarrior",
+   "also_known_as": "Tom Merrick",
+   "format_note": "His \"Do It Right!\" series is one movement per upload, which makes it the best source on the roster for a single stretch or mobility demo.",
+   "videos": [
+    {
+     "id": "y_APeWo643w",
+     "title": "Jefferson Curl | Do It Right!",
+     "added": "2026-12-08",
+     "chapters": [
+      [
+       0,
+       "Jefferson curl",
+       "jefferson_curl"
+      ]
+     ]
+    }
+   ]
   },
   {
    "name": "Saturno Movement",
@@ -422,11 +620,230 @@
   },
   {
    "name": "Squat University",
-   "rank": 9
+   "rank": 9,
+   "videos": [
+    {
+     "id": "HVp9ku40t2w",
+     "title": "The 8 BEST Glute Exercises For Healthy & Strong Hips!",
+     "added": "2026-12-08",
+     "chapters": [
+      [
+       101,
+       "Lateral Band Walk",
+       "banded_sidewalk"
+      ],
+      [
+       213,
+       "Hip Hike",
+       null
+      ],
+      [
+       273,
+       "Side Lying Leg Raise",
+       "side_lying_abduction"
+      ],
+      [
+       313,
+       "Side Plank Leg Lift",
+       null
+      ],
+      [
+       358,
+       "Hip Thrust",
+       "hip_thrust"
+      ],
+      [
+       421,
+       "Single Leg Squat",
+       null
+      ],
+      [
+       503,
+       "Split Squat",
+       null
+      ],
+      [
+       538,
+       "Single Leg RDL",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "12NGWxpDlr8",
+     "title": "Fix Weak Hips FAST! Top 4 Exercises for Strength & Stability",
+     "added": "2026-12-08",
+     "chapters": [
+      [
+       28,
+       "Side plank clamshell",
+       "side_plank_clamshell"
+      ],
+      [
+       150,
+       "Single leg kick out to the side",
+       null
+      ],
+      [
+       300,
+       "Unassisted hip airplane",
+       "hip_airplane"
+      ],
+      [
+       438,
+       "Reactive neuromuscular training",
+       null
+      ],
+      [
+       517,
+       "Slow tempo squat",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "9lfhjmrC8Zo",
+     "title": "Why You Should Do Box Jumps (POWERLIFTERS & STRONGMAN)",
+     "added": "2026-12-08",
+     "chapters": [
+      [
+       86,
+       "Non-counter movement jump",
+       null
+      ],
+      [
+       141,
+       "Counter movement jump",
+       "box_jump"
+      ],
+      [
+       215,
+       "Depth drop training",
+       "depth_jump"
+      ],
+      [
+       320,
+       "Programming and tips",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "rpoNKFtpr-4",
+     "title": "Unlock Deeper Squats: Boost Ankle Flexibility & Tibial Rotation",
+     "added": "2026-12-08",
+     "chapters": [
+      [
+       95,
+       "Joint mobilization",
+       null
+      ],
+      [
+       300,
+       "Tibial rotation",
+       null
+      ],
+      [
+       395,
+       "Tibial rotation drill",
+       "tibial_rotation"
+      ]
+     ]
+    },
+    {
+     "id": "rOrjp5u0WlA",
+     "title": "Why Your Clamshells Are WRONG! (And How to Fix It)",
+     "added": "2026-12-08",
+     "chapters": [
+      [
+       0,
+       "Banded clamshell",
+       "clamshell"
+      ]
+     ]
+    },
+    {
+     "id": "Zfr6wizR8rs",
+     "title": "The BEST Single-Leg RDL Tutorial (Romanian Deadlift)",
+     "added": "2026-12-08",
+     "chapters": [
+      [
+       0,
+       "Single-leg RDL",
+       "single_leg_rdl"
+      ]
+     ]
+    },
+    {
+     "id": "5bJEigM5iVg",
+     "title": "FIX Your RDL Form! (Ultimate Romanian Deadlift Tutorial)",
+     "added": "2026-12-08",
+     "chapters": [
+      [
+       0,
+       "Romanian deadlift",
+       "romanian_deadlift"
+      ],
+      [
+       39,
+       "Band hip hinge tutorial",
+       null
+      ],
+      [
+       123,
+       "Plate hip hinge drill",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "-4LVK1crLSw",
+     "title": "The ULTIMATE Bulgarian Split Squat Tutorial",
+     "added": "2026-12-08",
+     "chapters": [
+      [
+       0,
+       "Bulgarian split squat",
+       "bulgarian_split"
+      ]
+     ]
+    },
+    {
+     "id": "tl6xvm4-Qk0",
+     "title": "How To Properly Perform The Glute Bridge",
+     "added": "2026-12-08",
+     "chapters": [
+      [
+       0,
+       "Glute bridge",
+       "glute_bridge"
+      ],
+      [
+       288,
+       "Resistance band version",
+       "banded_glute_bridge"
+      ]
+     ]
+    }
+   ]
   },
   {
    "name": "Kneesovertoesguy",
-   "rank": 10
+   "rank": 10,
+   "videos": [
+    {
+     "id": "6NCN6kOagfY",
+     "title": "How to Do a Nordic Hamstring Curl",
+     "added": "2026-12-08",
+     "chapters": [
+      [
+       0,
+       "Nordic curl",
+       "nordic_curl"
+      ]
+     ]
+    }
+   ]
   },
   {
    "name": "Paul Twyman",
@@ -434,11 +851,137 @@
   },
   {
    "name": "Jeff Nippard",
-   "rank": 12
+   "rank": 12,
+   "videos": [
+    {
+     "id": "3ryh7PNhz3E",
+     "title": "The Best & Worst Glute Exercises (According To Science)",
+     "added": "2026-12-08",
+     "chapters": [
+      [
+       283,
+       "Glute bridge",
+       null
+      ],
+      [
+       301,
+       "Frog pumps",
+       "frog_pump"
+      ],
+      [
+       431,
+       "Fire hydrants",
+       "fire_hydrant"
+      ],
+      [
+       651,
+       "Deadlift",
+       null
+      ],
+      [
+       701,
+       "Romanian deadlift",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "ZaTM37cfiDs",
+     "title": "How To Deadlift With Perfect Technique (Step By Step)",
+     "added": "2026-12-08",
+     "chapters": [
+      [
+       0,
+       "Deadlift",
+       "deadlift"
+      ]
+     ]
+    }
+   ]
   },
   {
    "name": "Hybrid Calisthenics",
    "rank": 13
+  },
+  {
+   "name": "THENX",
+   "handle": "@THENX",
+   "rank": 14,
+   "what": "Chris Heria. Street-workout calisthenics, filmed outdoors on bars. Strong on explosive and one-arm push-up and pull-up progressions, which the rest of the roster is thin on.",
+   "use_for": [
+    "explosive push",
+    "push-up progressions",
+    "bar work",
+    "follow-along workouts"
+   ],
+   "note": "Was already on the APPROVED list in tools/audit-videos.mjs but had never been written into this file. Added 8 Dec 2026 so the two lists agree.",
+   "videos": [
+    {
+     "id": "_eKHSsHky5U",
+     "title": "PUSH UPS from LVL 1-10",
+     "added": "2026-12-08",
+     "chapters": [
+      [
+       69,
+       "Push ups",
+       null
+      ],
+      [
+       118,
+       "Weighted push ups",
+       null
+      ],
+      [
+       158,
+       "Explosive chest tap push ups",
+       "explosive_push_up"
+      ],
+      [
+       194,
+       "Superman push ups",
+       null
+      ],
+      [
+       365,
+       "One arm push ups",
+       null
+      ],
+      [
+       409,
+       "Explosive one arm push ups",
+       null
+      ]
+     ]
+    },
+    {
+     "id": "wB9ukMeQfjU",
+     "title": "15 Min Complete Home Leg Workout",
+     "added": "2026-12-08",
+     "chapters": [
+      [
+       210,
+       "Bulgarian split squats",
+       null
+      ],
+      [
+       554,
+       "Switching lunges",
+       "reverse_lunge_jump"
+      ],
+      [
+       814,
+       "Side to side jump squats",
+       null
+      ],
+      [
+       942,
+       "Single leg Romanian deadlifts",
+       null
+      ]
+     ]
+    }
+   ]
   }
- ]
+ ],
+ "_added_8dec": "Hip, glute, hinge and explosive sourcing, 8 Dec 2026. Every id below was checked through YouTube's oEmbed endpoint and every chapter second came from the video's own chapter list, not a guess. A chapter whose third entry is null is a real segment we have no movement for yet. Deliberately NOT sourced, because no approved channel has an honest clip: Pogo Hops, Lateral Bound, Broad Jump, Tuck Jump, Clap Push-Up (only a TRIPLE clap exists), Quadruped Hip Circles, Lizard Pose, Bodyweight and Seated Good Morning (every clip is barbell), Wall Hip Hinge (every clip uses a band or a plate), Dumbbell Swing (every clip is a kettlebell). Worth knowing: this roster is a calisthenics and rehab list, so plyometric content barely exists on it. Pogo hops, lateral bounds and depth jumps may need a new channel or our own footage."
 }

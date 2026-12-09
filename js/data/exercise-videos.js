@@ -10,8 +10,8 @@ export const VIDEOS = {
 "dip": "jr9WdaaRXlw",            /* BUILTSIMPLE — chest dip: elbows tucked, chest forward */
 "chin_up": "T78xCiw_R6g",
 "mountain_climber": "cnyTQDSE884",
-"jump_squat": "QQWsscOgGkU",
-"glute_bridge": "XLXGydU5DdU",
+"jump_squat":             "eWyZWZtvsxk@250",  /* Calisthenicmovement @ 4:10 "Jumping squat finisher"  (was Nuffield Health) */
+"glute_bridge":           "tl6xvm4-Qk0",      /* Squat University — How To Properly Perform The Glute Bridge  (was Bupa Health) */
 "sit_up": "onaQ0v_J5uU",
 "ring_row": "EN6ubEkzMC0",
 "hollow_hold": "hf00_b2sRdc",
@@ -34,15 +34,15 @@ export const VIDEOS = {
 "horse_stance":           "dP_ru20Pdz4",      /* Strength Side  (was Howcast, Shaolin Kung Fu) */
 "sissy_squat": "x96CW7vwWV8",
 "slant_pulse": "WZ7pQGv9v2w",
-"slant_board_squat": "uSvawBQZzYs",
+"slant_board_squat":      "LKfSIyhNoYo@239",  /* Strength Side @ 3:59 "Slant Board Squat x5-10"  (was off-list) */
 "touchdown_squat": "2zj-hkY_CCk",
 "db_swing": "cfYt7Q21w_0",
 "romanian_deadlift":      "5bJEigM5iVg",      /* Squat University, FIX Your RDL Form  (was Nuffield Health) */
 "single_leg_rdl":         "Zfr6wizR8rs",      /* Squat University, dedicated SL RDL tutorial  (was Girls Gone Strong) */
-"banded_glute_bridge": "4oRkPYWV0B8",
+"banded_glute_bridge":    "tl6xvm4-Qk0@288",  /* Squat University glute-bridge tutorial, band section  (was Horton Barbell) */
 "banded_sidewalk":        "HVp9ku40t2w@101",  /* same video @ 1:41 Lateral Band Walk  (was a chiro clinic) */
 "hip_thrust":             "HVp9ku40t2w@358",  /* Squat University, 8 BEST Glute Exercises @ 5:58  (was Girls Gone Strong) */
-"nordic_curl": "kjv4WQXWl_A",
+"nordic_curl":            "6NCN6kOagfY",      /* The Kneesovertoesguy, dedicated tutorial  (was Onnit Academy) */
 "single_leg_bridge": "AVAXhy6pl7o",
 "sliding_ham_curl": "U25urDoJXV0", /* BUILTSIMPLE — ring/slider hamstring curl, the one cue */
 "kot_calf": "CW2ErMzNegA",
@@ -355,7 +355,31 @@ export const VIDEOS = {
 "frog_pump":              "3ryh7PNhz3E@301", /* same video @ 5:01 "Frog Pumps" */
 "side_lying_abduction":   "HVp9ku40t2w@273", /* Squat University @ 4:33 "Side Lying Leg Raise" */
 "clamshell":              "rOrjp5u0WlA",     /* Squat University — Why Your Clamshells Are WRONG */
-"jefferson_curl":         "y_APeWo643w"      /* Tom Merrick — Jefferson Curl | Do It Right! */
+"jefferson_curl":         "y_APeWo643w",     /* Tom Merrick — Jefferson Curl | Do It Right! */
+/* ---- EXPLOSIVE, AND THE GAPS · 8 Dec 2026, round 2 ----------------------
+   Same method: oEmbed-verified, approved channels only, chapter links where
+   the movement lives inside a longer video.
+
+   Worth knowing before the next hunt: Nicolas's roster is a calisthenics and
+   rehab list, and plyometric content barely exists on it. Pogo Hops, Lateral
+   Bound, Broad Jump, Tuck Jump, Clap Push-Up, Quadruped Hip Circles, Lizard
+   Pose, the bodyweight and seated Good Mornings and the Wall Hip Hinge have
+   NO honest clip on any approved channel, so they are deliberately left with
+   none and the app falls back to a channel-scoped search. Near-misses were
+   refused on purpose: the only clap push-up found is a TRIPLE clap, the only
+   tuck jump is a 180-degree variant, the only hip-hinge drill uses a band
+   rather than a wall, and every dumbbell swing is a kettlebell swing. A right
+   movement in the wrong style teaches the wrong thing. */
+"explosive_push_up":         "_eKHSsHky5U@158", /* THENX @ 2:38 "Explosive Chest Tap Push Ups" */
+"box_jump":                  "9lfhjmrC8Zo@141", /* Squat University @ 2:21 "Counter movement jump" */
+"depth_jump":                "9lfhjmrC8Zo@215", /* same video @ 3:35 "Depth drop training" */
+"reverse_lunge_jump":        "wB9ukMeQfjU@554", /* THENX @ 9:14 "Switching lunges" */
+"standing_hip_flexor_raise": "nm_tn7sK9uY@282", /* Strength Side @ 4:42 "Standing leg raises" */
+"tibial_rotation":           "rpoNKFtpr-4@395", /* Squat University @ 6:35 "Drill", after "Tibial Rotation" */
+"side_plank_clamshell":      "12NGWxpDlr8@28",  /* Squat University @ 0:28 "SIDE PLANK CLAMSHELL" */
+"hip_airplane":              "12NGWxpDlr8@300", /* same video @ 5:00 "UNASSISTED HIP AIRPLANE" */
+"couch_stretch":             "LKfSIyhNoYo@438"  /* Strength Side @ 7:18 "Couch Stretch x30-60 sec" */
+
 };
 /* A value may be "VIDEOID" or "VIDEOID@seconds". The second form points at a
    chapter inside a longer video — how most of Nicolas's own coaches publish:
