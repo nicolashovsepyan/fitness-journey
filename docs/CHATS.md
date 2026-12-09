@@ -246,3 +246,72 @@ print('\n'.join(m['art']['file'] for m in c.values()
 Shoulder CARs itself has neither art nor video yet (`art.status:
 "missing"`, `video: null`), so it will come through as a plain coloured
 dot with no play button until the artwork chat gets to it.
+
+## Why a released program never reached the app (8-9 Dec 2026)
+
+Nicolas: "this has never worked from the console to the user app so far."
+He was right, and it was not one bug. Five, on one path, every one of
+them silent. Written down because anybody touching the release path will
+meet them again.
+
+**1. The gate's default was deny.** `S.released` is the console's map of
+which days are visible, it ships beside the program, and `released()` in
+dashboard.html decided a day was hidden unless the map named it. Four
+different ways of arriving without a day's name in the map therefore hid
+a whole week, and the week strip underneath kept drawing the sessions,
+because nothing about drawing them consults the map. The one that
+actually got him: **`bench` and `arc` are switches in that list and
+neither is a day.** Flip "The arc" and every reader concluded the coach
+had been staging day by day. A day is now hidden only by an explicit
+`false`, which is what the console writes when a day switch goes off.
+Absence hides nothing.
+
+**2. Two ids for one person.** `fj.user` decides who reads;
+`fj.v1.current` / `LOADED.uid` decide who gets written to. When they
+drift, `syncRunnerRecords()` repairs it - but it refused to run while
+whoever held `fj.user` had a Program row, and that id can be a ghost
+with no intake behind it. The ghost's row won every lookup, so each new
+link wrote the real program where no reader looks. **The stale record was
+the thing blocking the repair of the stale record.** Nothing self-healed.
+An incumbent now has to have an intake to be protected.
+
+**3. Order.** That repair ran at the END of `syncRunnerRecords`, whose
+first line is `programRaw()`. And `SESSIONS` is resolved a hundred lines
+above it. So the first open after a repair drew the old week over
+correctly repaired storage. Identity resolves first now, and SESSIONS is
+re-read after.
+
+**4. `{days:{}}` is truthy.** The console emits `program: PROG || {days:{}}`
+and renders the link whether or not a program is open. The link importer
+was the only one of four without a length check, and the only one that
+also deletes the existing Program row.
+
+**5. Everything above failed silently.** `takeCloudProgram` had six early
+returns and not one of them said anything. All six look identical from
+the sofa: your program is not there. The Today card now distinguishes "a
+program is here and the coach is holding today back" from "nothing has
+ever arrived on this phone", and its button asks the database and
+reports what came back.
+
+### Rules for this path
+
+- **Never gate on absence.** Hiding must be an explicit, positive act
+  somebody took. Anything else is a silent failure generator, and this
+  one produced the same screen from four independent causes.
+- **One record answers both questions.** If a reader finds the program in
+  record A, it must read the release map from record A. Two copies with
+  their own update rules will disagree, and they did.
+- **A bare `catch(e){}` on this path costs weeks.** Five importers, four
+  validation rules, no payload version check anywhere (`PAYLOAD_V` is
+  read by nobody), and no `QuotaExceededError` handling in either file -
+  so a full origin on a phone of progress photos is indistinguishable
+  from a coach who never pressed send.
+
+Still open, from the audit (`a5bf785` findings 7-14): `publishProgram`
+refuses any client whose id is not a UUID, which is every client typed
+into the console rather than onboarded on their own phone - so the
+database route does not exist for most of them and the long link is the
+only one that works. Also: the program's own `trainDays` is ignored in
+favour of the survey answer; `js/release.js` is a second, wrong,
+caller-less definition of the link format; and the release toast claims a
+write that is still 1500ms of debounce away.
