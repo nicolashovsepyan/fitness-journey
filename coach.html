@@ -5905,8 +5905,20 @@ function nbRibbon(b){
      has to produce one number and the longer one is the safe one to plan
      against. The chip is the only place the disagreement is visible, so
      the chip is where it gets said. */
-  add('rounds', rounds ? rounds + ' ' + word + (rounds === '1' ? '' : 's') : null,
+  /* A ROUND THAT NEVER COMES ROUND AGAIN IS NOT A ROUND. Two warm-ups in
+     a client program read "Circuit - 1 round", and the two halves of that
+     argue with each other: the shape word promises something you go back
+     to the top of, and the count says you never do. The rows were not
+     wrong - the template writes rounds: 1 deliberately, and a loosen-up
+     really is one pass - so there was nothing to fix in the data. The
+     chip was asserting a repeat that does not happen. A joined run that
+     goes through once now says "once through", which is both shorter and
+     true. A lone movement keeps "1 set": one set of one thing is an
+     ordinary thing to write and reads correctly already. */
+  const once = pair && rounds === '1';
+  add('rounds', rounds ? (once ? 'once through' : rounds + ' ' + word + (rounds === '1' ? '' : 's')) : null,
       /^\d+-/.test(rounds || '') ? 'These rows disagree. The minutes beside this are the longest of them' :
+      once ? 'Straight down the ' + (big === 2 ? 'pair' : 'group') + ' one time, not repeated' :
       'How many times through' + (pair ? ' the ' + (big === 2 ? 'pair' : 'group') : ''));
   const rest = nbSpread(gs.map(grp => nbRestOf(its[grp.idx[grp.idx.length - 1]], b)));
   add('rest', its.length ? (rest ? rest + 's rest' : 'rest not set') : null,

@@ -151,6 +151,21 @@ ok(chip(blk([row('3 × 8', {sg:1}), row('3 × 8', {sg:1})]), 'rounds') === '3 ro
    'and as rounds once they are joined, because that is what it is');
 ok(chip(blk([row('1 × 8')]), 'rounds') === '1 set',
    'one stated set is singular');
+/* A CIRCUIT THAT RUNS ONCE IS NOT "1 ROUND". Both of the warm-ups in the
+   client program under review printed "Circuit · 1 round", which is two
+   words fighting each other: a round is one pass of something that comes
+   round again, and this never does. The rows were right - the template
+   writes rounds: 1 on purpose and the warm-up really is one pass - so the
+   data was never the bug. The chip was. It now says what it does. */
+ok(chip(blk([row('1 × 20', {sg:1}), row('1 × 5', {sg:1}), row('1 × 8', {sg:1})]), 'rounds')
+     === 'once through',
+   'a joined run that goes round once says so in words, not as "1 round"');
+ok(chip(blk([row('1 × 20', {sg:1}), row('1 × 5', {sg:1})]), 'rounds') === 'once through',
+   'and a pair that goes once reads the same way');
+ok(chip(blk([row('2 × 20', {sg:1}), row('2 × 5', {sg:1})]), 'rounds') === '2 rounds',
+   'two is still two: only the count of one changes wording');
+ok(chip(blk([row('1 × 20', {sg:1}), row('2 × 5', {sg:1})]), 'rounds') === '1-2 rounds',
+   'and rows that disagree still print the range, which is the louder problem');
 ok(chip(blk([row('3 × 8', {sg:1}), row('3 × 8', {sg:1}), row('4 × 6')]), 'rounds') === '3-4 rounds',
    'two groups running different counts print the range, not the first and not the biggest');
 ok(chip(blk([row('8', {sg:1}), row('3 × 8', {sg:1})]), 'rounds') === '3 rounds',
