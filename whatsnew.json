@@ -1,6 +1,8 @@
 {
-  "version": "2026-12-09.6",
+  "version": "2026-12-09.7",
   "notes": [
+    "A movement with a note but no sets and reps no longer shows the note where the prescription belongs. Everything your coach typed now lands in the slot he typed it in.",
+    "A block keeps the name your coach gave it, and his note on it, on every screen. Some of them were being renamed to Prime or Work and the note thrown away.",
     "Sessions that would not open now open. The app carried 129 of the 350 movements your program can use, and tapping a day that held any of the other 221 did nothing at all.",
     "A program already on your phone is found whichever name it was saved under. It could be sitting in storage while the app told you nothing had arrived.",
     "Finishing the survey now claims the phone, so it can ask the database for your program straight away instead of waiting for something else to set your name.",

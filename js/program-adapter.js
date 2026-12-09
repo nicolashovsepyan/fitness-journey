@@ -241,13 +241,24 @@ export function adaptDay(dayId, day, catalog = {}) {
       id: `${dayId}b${i}`,
       role: ROLE[b.role] || 'Work',
       type: ROLE[b.role] || 'Work',
-      name: b.role || 'Block',
+      /* THE COACH NAMED THIS BLOCK, SO THE BLOCK IS CALLED THAT.
+
+         This said `b.role`, which is the console's word for what KIND of
+         block it is - Prime, Work, Finish - not what the coach called it.
+         So "Knee Armor Circuit" ran as "Work", on the one path a day takes
+         when resolveSession could not read it, which is exactly the day
+         most in need of the coach's own words. The note below was worse:
+         hardcoded to empty, so every instruction a coach wrote against a
+         block vanished without trace on this path. Both were invisible
+         because the fallback only runs when something else already went
+         wrong, and nobody compares two renderings of the same day. */
+      name: b.name || b.role || 'Block',
       /* 'straight' walks item by item, set by set — the only honest reading
          of a list of movements with sets against each one. Circuits and
          intervals are a different instruction and the console has no way to
          say it yet, so none is assumed. */
       format: 'straight',
-      note: '',
+      note: b.note || '',
       minutes: +b.mins || 0,
       items,
     };

@@ -2875,7 +2875,18 @@ function coachProgram(){
           /* a real program names its blocks — "Knee Armor Circuit", not "Prime".
              Carry the name and the coach's note or the session reads generic. */
           name:plain(b.name), note:plain(b.note),
-          items:(b.items||[]).map(it=>[it.ex, it.pres, it.note].filter(x=>x!==''&&x!=null))}))};
+          /* POSITION IS MEANING IN A TUPLE, SO NOTHING MAY BE FILTERED OUT.
+
+             This read `[it.ex, it.pres, it.note].filter(x => x !== '' && x != null)`,
+             and a filter on a positional tuple does not remove a value, it
+             moves every value after it. A movement with no prescription but
+             a coach's note came out as [ex, note], and the reader unpacks
+             [k, rx, note] - so the note was printed where the sets and reps
+             belong, and the cue line fell back to the movement's pattern. A
+             coach writing "as heavy as it stays clean" against an open set
+             saw it rendered as the prescription. Hold the shape; an empty
+             slot is an empty slot. */
+          items:(b.items||[]).map(it=>[it.ex, plain(it.pres), plain(it.note)])}))};
     }
     return out;
   }catch(e){ return null; }
@@ -6644,12 +6655,12 @@ function sheetDay(id){
     ${note?`<div class="micro" style="margin-top:12px;color:var(--accent)">${note}</div>`:''}
     ${blocks.map(b=>`<div class="blk">
       <div class="blkh"><b>${b.role}</b><small>${b.mins} min</small></div>
-      ${b.name?`<div class="blkt">${b.name}</div>`:''}
-      ${b.note?`<div class="blkn">${b.note}</div>`:''}
+      ${b.name?`<div class="blkt">${esc(b.name)}</div>`:''}
+      ${b.note?`<div class="blkn">${esc(b.note)}</div>`:''}
       ${b.items.map(([k,rx,note])=>`<div class="mv" data-ex="${k}">
         <div class="th">${art(k)}</div>
         <div class="tx"><b>${esc(exOf(k).n)}</b><small>${esc(note||exOf(k).pat)}</small></div>
-        <div class="rx">${rx}</div>
+        <div class="rx">${esc(rx)}</div>
       </div>`).join('')}
     </div>`).join('')}
     <div class="sheetcta">
