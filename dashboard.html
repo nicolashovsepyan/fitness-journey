@@ -4761,8 +4761,9 @@ function paneToday(){
           ? `Today's session is written and being checked before it reaches you. It
              unlocks the moment he is happy with it.`
           : `What you can see below is the sample week every new phone starts on, not
-             yours. If your coach has sent one, tap below and this phone will go and ask
-             for it.`}</div>
+             yours. Tap below and this phone will go and ask for yours; if it has no
+             account to ask with, it will say so, and then the release link from the
+             console is the way in.`}</div>
         <div class="chips"><span class="chip">${svg(I.clock)}20 min when it lands</span></div>
         <button class="go ghost">${mine ? "Tell me when it's ready" : 'Check for it now'}</button>
       </div>
@@ -7337,6 +7338,15 @@ loadTheme().then(()=>go(S.tab||'today'));   /* then again from the spine, if rea
       const user = localStorage.getItem('fj.user');
       if (!user) return say('This phone is not signed in to anybody yet');
       const r = await fetchMyProgram();
+      /* "not signed in" is not a database problem and must not be dressed
+         as one. The database is fine; this phone has no account in it, so
+         there is nothing for a coach to send TO. A phone gets one by doing
+         the survey on itself - and until it has, the only route that
+         reaches it is the release link, which needs no database at all.
+         Say that, because it is the whole answer. */
+      if (!r.ok && /not signed in/i.test(r.reason || ''))
+        return say('This phone has no account in the database, so nothing can be sent to it. '
+                 + 'Open the release link from the console on this phone instead.');
       if (!r.ok) return say('Could not reach the database: ' + (r.reason || 'unknown'));
       if (!r.program) return say('Nothing is assigned to you in the database yet');
       const p = r.program, raw = p.profile && p.profile.raw;
