@@ -215,7 +215,7 @@
     "file": "images/exercises/bulgarian_split.png",
     "status": "drawn"
    },
-   "video": "vgn7bSXkgkA",
+   "video": "-4LVK1crLSw",
    "benchmark": {
     "mech": "REPS",
     "unit": "reps_per_side",
@@ -346,7 +346,7 @@
     "file": "images/exercises/horse_stance.png",
     "status": "drawn"
    },
-   "video": "mT8FbCZOyFo",
+   "video": "dP_ru20Pdz4",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -656,7 +656,7 @@
     "file": "images/exercises/deadlift.png",
     "status": "drawn"
    },
-   "video": "AweC3UaM14o",
+   "video": "ZaTM37cfiDs",
    "benchmark": null,
    "aliases": {
     "deck": [
@@ -757,7 +757,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": "7j-2w4-P14I",
+   "video": "5bJEigM5iVg",
    "benchmark": null,
    "aliases": {
     "deck": [
@@ -819,7 +819,7 @@
     "file": "images/exercises/single_leg_rdl.png",
     "status": "drawn"
    },
-   "video": "gPnUTh0k0kc",
+   "video": "Zfr6wizR8rs",
    "benchmark": {
     "mech": "REPS",
     "unit": "reps_per_side",
@@ -946,7 +946,7 @@
     "file": "images/exercises/banded_sidewalk.png",
     "status": "drawn"
    },
-   "video": "5VtGyiddPh4",
+   "video": "HVp9ku40t2w@101",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -995,7 +995,7 @@
     "file": "images/exercises/hip_thrust.png",
     "status": "drawn"
    },
-   "video": "Zp26q4BY5HE",
+   "video": "HVp9ku40t2w@358",
    "benchmark": null,
    "aliases": {
     "deck": [
@@ -1144,7 +1144,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": "UaecXxAgsKA",
+   "video": "U25urDoJXV0",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -2837,7 +2837,7 @@
     "file": "images/exercises/dip.png",
     "status": "drawn"
    },
-   "video": "2z8JmcrW-As",
+   "video": "jr9WdaaRXlw",
    "benchmark": {
     "mech": "REPS",
     "unit": "reps",
@@ -8951,7 +8951,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": "kt0oFhFYg88",
+   "video": "0x4JmD4bQDM@209",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -9003,7 +9003,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": "vg5hegN6pk0",
+   "video": "i5Y170IVxdc@117",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -9492,7 +9492,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": "vjupoPLdRhU",
+   "video": "n01LcNYcOyw@513",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -9581,7 +9581,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "033pbnejSdI@30",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -9622,7 +9622,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "033pbnejSdI@117",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -9663,7 +9663,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "033pbnejSdI@244",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -9709,7 +9709,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "033pbnejSdI@350",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -9758,7 +9758,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "0x4JmD4bQDM@36",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -9804,7 +9804,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "yH6AVN6BcQc@26",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -9850,7 +9850,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "6fWBuCP89y4@165",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -9900,7 +9900,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "6fWBuCP89y4@317",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -9949,7 +9949,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "ZI2vTZWa2Ps@168",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -9996,7 +9996,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "pAQr503CPMU@22",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -10043,7 +10043,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "pAQr503CPMU@89",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -10092,7 +10092,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "pAQr503CPMU@281",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -15750,7 +15750,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "n01LcNYcOyw@32",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -15792,7 +15792,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "n01LcNYcOyw@193",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -15834,7 +15834,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "n01LcNYcOyw@368",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -15873,7 +15873,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "pAQr503CPMU@206",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -15913,7 +15913,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "28v68ICEaXo@384",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -16884,7 +16884,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "wNZLQlF9MFo@221",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -16926,7 +16926,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "wNZLQlF9MFo@175",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -17008,7 +17008,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "3ryh7PNhz3E@431",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -17219,7 +17219,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "y_APeWo643w",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -17261,7 +17261,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "rOrjp5u0WlA",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -17302,7 +17302,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "HVp9ku40t2w@273",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -17343,7 +17343,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": null,
+   "video": "3ryh7PNhz3E@301",
    "benchmark": null,
    "aliases": {
     "deck": [],
@@ -17644,7 +17644,7 @@
     "file": null,
     "status": "missing"
    },
-   "video": "m51AZSXMvEA",
+   "video": "ZI2vTZWa2Ps@310",
    "benchmark": null,
    "aliases": {
     "deck": [],

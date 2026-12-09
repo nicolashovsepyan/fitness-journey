@@ -104,6 +104,7 @@ const SOURCE_ART = {
    2 · READ THE SOURCES
    ------------------------------------------------------------ */
 const { EXERCISES } = await import('../js/data/exercises.js');
+const { VIDEOS: APP_VIDEOS } = await import('../js/data/exercise-videos.js');
 
 /* the coaching copy written into dashboard.html: why it matters, the
    cues, the mistake everyone makes. Too good to leave stranded in one
@@ -180,10 +181,25 @@ function readWorkbook() {
   }
 }
 const WB = readWorkbook();
+/* ONE LIST OF DEMO CLIPS, NOT TWO.
+
+   The spine read spine/videos.json and the app reads
+   js/data/exercise-videos.js, and nothing kept them in step. By 8 Dec the
+   spine file was 24 clips short and 13 clips WRONG, so the coach console was
+   still serving superseded ones — Howcast teaching the Horse Stance as
+   Shaolin Kung Fu, the pre-22-November Bear Crawl and Loaded Beast — while
+   the app itself played the right clip for the same movement.
+
+   js/data/exercise-videos.js is the source of truth: it is what the app
+   plays and what tools/audit-videos.mjs checks against Nicolas's approved
+   channels. spine/videos.json is kept underneath it only for anything the
+   app file has not got round to. */
 const VIDEOS = (() => {
   const f = p('spine/videos.json');
-  try { return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : {}; }
-  catch (e) { console.warn('  ! spine/videos.json unreadable:', e.message); return {}; }
+  let extra = {};
+  try { extra = existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : {}; }
+  catch (e) { console.warn('  ! spine/videos.json unreadable:', e.message); }
+  return { ...extra, ...APP_VIDEOS };
 })();
 const listOf = (r, k) => Array.isArray(r[k]) ? r[k]
   : String(r[k] || '').split(/[,;|]/).map(x => x.trim()).filter(Boolean);
