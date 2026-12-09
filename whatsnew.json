@@ -1,6 +1,8 @@
 {
-  "version": "2026-12-08.11",
+  "version": "2026-12-08.12",
   "notes": [
+    "A day of your program is hidden only when your coach has actually turned it off. Nothing else hides it. Turning on Benchmarks or The arc in the console used to shut every day of the week, which is the real reason a sent program never showed up.",
+    "A link copied with no program open can no longer wipe the program already on your phone, and a link that carries no release settings no longer inherits the last program\u2019s.",
     "Today tells you which of the two things is true. \"Coach Nico is still on this one\" only when a program really is on your phone and he is holding today back. When nothing has arrived at all it says so, and the button goes and asks for it instead of promising a nudge.",
     "When the phone goes to ask and comes back with nothing, it now says why: not signed in, nothing assigned to you, a program with no days in it. Every one of those used to be the same silence.",
     "The program your coach sent shows up, whichever way it reached the phone. A program that is on your device is a program you can open, and only a day the coach has deliberately held back stays shut.",

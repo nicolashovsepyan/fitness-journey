@@ -9800,10 +9800,27 @@ function drawRelease2(){
        all and the toast says it did. A coach who IS staging - who has
        turned some on deliberately - is left alone, because then the
        switches are an answer rather than a default. */
-    const relAll = !Object.keys(S.released || {}).some(k => k !== 'shape' && S.released[k]);
+    /* ONLY A DAY ANSWERS A QUESTION ABOUT DAYS. This asked whether any
+       key other than 'shape' was set, and the release list holds two
+       switches that are not days - 'bench' and 'arc', the benchmarks and
+       the phases. Turn on the arc and this concluded the coach had been
+       staging day by day, released nothing, and sent a program whose every
+       day was shut. Count days, and only the days this program actually
+       has. */
+    const mine = Object.keys((PROG && PROG.days) || {});
+    const relAll = !mine.some(k => S.released && S.released[k]);
     if(relAll && days){
-      S.released = Object.assign({shape:true},
-        ...Object.keys(PROG.days).map(k => ({[k]:true})));
+      S.released = Object.assign({}, S.released, {shape:true},
+        ...mine.map(k => ({[k]:true})));
+    }
+    /* AND A SWITCH FOR A DAY THAT IS GONE TRAVELS WITH THE PROGRAM. Open a
+       four-day program, then a five-day one, and the map still names the
+       old four - which the phone reads as a decision about days the coach
+       has never seen. Nothing leaves here naming a day this program does
+       not have. */
+    if(S.released){
+      const keep = new Set(mine.concat(['shape','bench','arc']));
+      for(const k of Object.keys(S.released)) if(!keep.has(k)) delete S.released[k];
       save(1);
     }
     push.disabled = true; push.textContent = 'Sending…';
