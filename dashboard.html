@@ -2774,32 +2774,57 @@ function coachProgram(){
     return out;
   }catch(e){ return null; }
 }
+/* WHERE THE RELEASE MAP LIVES, WHICH IS WHEREVER THE PROGRAM LIVES.
+
+   A program reaches this phone by one of two routes and `programRaw()`
+   walks both: the Program record a link or the database wrote, keyed by
+   `fj.user`, and failing that the console's own record under
+   `fj.v1.<current>.coach`, which is how same-device work arrives. The
+   release map rides inside whichever of those carried the program.
+
+   `released()` only ever read the first one. So a program that came the
+   second way was found by `programRaw()` - the week drew, the sessions
+   were there - and then every day of it was gated by a map read from
+   somewhere else, which defaulted to `{shape:true}`: no days, so no day
+   visible, so a full week of "Coach Nico is still on this one" over a
+   program sitting right there in storage. One record has to answer both
+   questions or they can disagree, and they did.
+
+   Returns the record that won, and the map it carried. */
+function releaseRecord(){
+  try{
+    const uid = localStorage.getItem('fj.user');
+    const prg = JSON.parse(localStorage.getItem('fj.programs')||'[]')
+      .find(p => p.assignedTo === uid);
+    const raw = prg && prg.profile && prg.profile.raw;
+    if(raw && raw.days && Object.keys(raw.days).length)
+      return { has:true, map:(prg.profile && prg.profile.released) || null };
+  }catch(e){}
+  try{
+    const c = JSON.parse(localStorage.getItem(COACH_KEY)||'{}');
+    if(c.program && c.program.days && Object.keys(c.program.days).length)
+      return { has:true, map:c.released || null };
+  }catch(e){}
+  return { has:false, map:null };
+}
 function released(id){
   try{
-    /* A program that arrived by link was released by the act of sending it —
-       the coach does not get to press the switches again on someone else's
-       phone. Its own release map rides along inside the record. */
-    const prg = JSON.parse(localStorage.getItem('fj.programs')||'[]')
-      .find(p => p.assignedTo === localStorage.getItem('fj.user'));
-    const carried = prg && prg.profile && prg.profile.released;
+    const rec = releaseRecord(), map = rec.map;
     /* A MAP WITH NO DAYS IN IT IS NOT A DECISION TO SHOW NOTHING.
 
-       The console sends its release map with the program, and before a
-       single switch has been flipped that map is `{shape:true}` - an
-       object, so truthy, so this returned false for every day and the
-       whole week read "Coach Nico is still on this one". A program was
-       sent, arrived, and was then hidden by its own empty envelope, with
-       the app blaming a coach who had already done the work.
-
-       A carried map decides which days are visible only when it names at
-       least one. Name none and it is saying nothing, so the program
-       itself answers, the same way a program that carried no map at all
-       always has. */
-    const staged = carried && Object.keys(carried).some(k => k !== 'shape' && carried[k]);
-    if(staged) return !!carried[id];
-    if(prg) return true;
-    const r=JSON.parse(localStorage.getItem(COACH_KEY)||'{}').released||{shape:true};
-    return !!r[id];
+       Before a single release switch is flipped the console's map is
+       `{shape:true}` - an object, so truthy, so this used to answer false
+       for every day. A map decides which days are visible only when it
+       names at least one. Name none and it is saying nothing, and the
+       program answers instead: a program that is here is a program to
+       run. A coach genuinely staging days keeps their staging, because
+       then the map names days and is an answer rather than a default. */
+    const staged = map && Object.keys(map).some(x => x !== 'shape' && map[x]);
+    if(staged) return !!map[id];
+    /* No program at all is the only state that hides a day, and that is
+       the honest "nothing has been written for you yet". */
+    if(rec.has) return true;
+    return id === 'shape';
   }catch(e){ return id==='shape'; }
 }
 

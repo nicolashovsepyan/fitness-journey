@@ -1,6 +1,7 @@
 {
-  "version": "2026-12-08.9",
+  "version": "2026-12-08.10",
   "notes": [
+    "The program your coach sent shows up, whichever way it reached the phone. A program that is on your device is a program you can open, and only a day the coach has deliberately held back stays shut.",
     "A program sent from the console arrives ready to run. Before, every day of it landed hidden and the app said \"Coach Nico is still on this one\" about a coach who had just pressed Send.",
     "If a program is already sitting on your phone in that state, this release alone un-hides it. Nothing has to be sent again.",
     "The update bar stays small: just Refresh up top, with a \"What changed\" tap-down of one-line notes that scrolls on its own. A long changelog note used to grow the bar past the screen and push Refresh out of reach.",
