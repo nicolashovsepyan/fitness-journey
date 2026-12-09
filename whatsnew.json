@@ -1,6 +1,8 @@
 {
-  "version": "2026-12-08.8",
+  "version": "2026-12-08.9",
   "notes": [
+    "A program sent from the console arrives ready to run. Before, every day of it landed hidden and the app said \"Coach Nico is still on this one\" about a coach who had just pressed Send.",
+    "If a program is already sitting on your phone in that state, this release alone un-hides it. Nothing has to be sent again.",
     "The update bar stays small: just Refresh up top, with a \"What changed\" tap-down of one-line notes that scrolls on its own. A long changelog note used to grow the bar past the screen and push Refresh out of reach.",
     "Coach console: the movement list is read off the site now, not out of the offline cache, so a movement added today is searchable today. Shoulder CARs and the 38 others are in.",
     "Coach console: a block you go through once no longer calls it a round. Two warm-ups read \"Circuit · 1 round\", and those two halves argue: the shape word promises something you come back to the top of, the count says you never do. The rows were right, the template writes one pass on purpose, so there was nothing to fix in the training. The banner now reads \"Circuit · once through\". Five blocks in the shipped library say it this way. A single movement still reads \"1 set\", which was always fine.",

@@ -9786,6 +9786,26 @@ function drawRelease2(){
       if(!p.ok){ drawRelease2(); return toast((nbCap(p.reason) || 'The database is unreachable')
         + ' - copy the link instead'); }
     }
+    /* SENDING A PROGRAM NOBODY IS ALLOWED TO OPEN.
+
+       This sent whatever the release switches happened to say, and
+       before any of them is flipped they say nothing: every day of the
+       program arrives on the phone hidden, and the app explains it with
+       "Coach Nico is still on this one" - about a coach who has just
+       pressed Send. The program was there the whole time, behind its own
+       switches, and nothing on either screen said so.
+
+       Pressing Send is the decision. If not one day has been released,
+       releasing none of them is not what it meant, so this releases them
+       all and the toast says it did. A coach who IS staging - who has
+       turned some on deliberately - is left alone, because then the
+       switches are an answer rather than a default. */
+    const relAll = !Object.keys(S.released || {}).some(k => k !== 'shape' && S.released[k]);
+    if(relAll && days){
+      S.released = Object.assign({shape:true},
+        ...Object.keys(PROG.days).map(k => ({[k]:true})));
+      save(1);
+    }
     push.disabled = true; push.textContent = 'Sending…';
     const r = await window.fjPublishProgram({ clientId: CLIENT_ID, program: PROG,
       released: S.released || null, clientName: A.name || null });
@@ -9793,7 +9813,9 @@ function drawRelease2(){
     if(r && r.ok){
       S.sentAt = new Date().toISOString(); S.sentId = r.id || null; save(1);
       if(typeof tellThem === 'function') tellThem('program');
-      toast(`Sent. ${esc(A.name||'They')} will see it the next time the app opens.`);
+      toast(relAll
+        ? `Sent, all ${days} day${days===1?'':'s'} released. ${esc(A.name||'They')} will see it the next time the app opens.`
+        : `Sent. ${esc(A.name||'They')} will see it the next time the app opens.`);
       drawRelease2();
     } else {
       toast('It did not reach the app: ' + ((r && r.reason) || 'unknown error'));

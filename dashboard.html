@@ -2782,7 +2782,21 @@ function released(id){
     const prg = JSON.parse(localStorage.getItem('fj.programs')||'[]')
       .find(p => p.assignedTo === localStorage.getItem('fj.user'));
     const carried = prg && prg.profile && prg.profile.released;
-    if(carried) return !!carried[id];
+    /* A MAP WITH NO DAYS IN IT IS NOT A DECISION TO SHOW NOTHING.
+
+       The console sends its release map with the program, and before a
+       single switch has been flipped that map is `{shape:true}` - an
+       object, so truthy, so this returned false for every day and the
+       whole week read "Coach Nico is still on this one". A program was
+       sent, arrived, and was then hidden by its own empty envelope, with
+       the app blaming a coach who had already done the work.
+
+       A carried map decides which days are visible only when it names at
+       least one. Name none and it is saying nothing, so the program
+       itself answers, the same way a program that carried no map at all
+       always has. */
+    const staged = carried && Object.keys(carried).some(k => k !== 'shape' && carried[k]);
+    if(staged) return !!carried[id];
     if(prg) return true;
     const r=JSON.parse(localStorage.getItem(COACH_KEY)||'{}').released||{shape:true};
     return !!r[id];
