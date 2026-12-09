@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Program delivery - end to end</title>
+<!-- ============================================================
+     DOES A PROGRAM WRITTEN IN THE CONSOLE BECOME A RUNNABLE DAY?
+
+     Nothing here reimplements the app. Every scenario loads the REAL
+     dashboard.html (and for two of them coach.html and index.html) in an
+     iframe on this origin, with a real link in the fragment or real
+     localStorage behind it, waits for the render to settle, and then
+     asserts on the DOM the person is looking at:
+
+       · the Today hero is a button with data-act="openday" and is NOT
+         .hero.pending ("In review / Coach Nico is still on this one")
+       · no .wo-row.locked in the program list, no .mv.pending in the
+         week sheet
+       · opening the day lists the movements the console wrote
+       · index.html?run=<day> starts that session, not the claim screen
+
+     TWO ROUTES
+       LINK   dashboard.html#<base64url payload> - the payload
+              coach.html drawRelease2() builds. One scenario reads the
+              link out of the real console panel rather than building it.
+       CLOUD  the localStorage state dashboard.html takeCloudProgram()
+              writes once fetchMyProgram() hands it a row. SEEDED, key
+              for key as that function writes it: this harness never
+              publishes to the live Supabase project, because that would
+              put real rows in a real database. So the CLOUD rows below
+              test the app's half of that route, not the network half.
+
+     RUN IT
+       launch config "fj" (tools/serve.mjs, port 8802), then
+       http://localhost:8802/tests/program-delivery.html
+       ?only=<text>  run just the scenarios whose name contains it
+       ?manual       seed nothing, run nothing, leave window.__FJ loaded
+     Results land on window.__FJ_RESULTS / window.__FJ_SUMMARY.
+     ============================================================ -->
+<style>
+  :root{color-scheme:dark}
+  body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+       background:#0F1417;color:#EAF2F8}
+  header{padding:14px 16px;border-bottom:1px solid #243039}
+  h1{font-size:16px;margin:0 0 4px}
+  #sum{font-size:13px;color:#9FB3C8}
+  table{border-collapse:collapse;width:100%;font-size:12.5px}
+  th,td{text-align:left;padding:6px 10px;border-bottom:1px solid #1C262E;vertical-align:top}
+  th{color:#9FB3C8;font-weight:600;position:sticky;top:0;background:#0F1417}
+  td.v{font-weight:700;white-space:nowrap}
+  .PASS{color:#3ECBA8}.FAIL{color:#FF6B6B}.NOTE{color:#E8C468}
+  #stage{position:fixed;right:10px;bottom:10px;width:390px;height:620px;border:1px solid #243039;
+         border-radius:12px;background:#000;transform:scale(.52);transform-origin:bottom right}
+  main{padding:0 0 40px;max-width:1000px}
+  .why{color:#9FB3C8;font-size:11.5px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header><h1>Program delivery - console to a runnable day</h1><div id="sum">running...</div></header>
+<main><table id="out"><thead><tr><th>#</th><th>Route</th><th>Scenario</th><th>Check</th><th>Result</th><th>Why</th></tr></thead><tbody></tbody></table></main>
+<iframe id="stage" title="the app under test"></iframe>
+
+<script>
+/* ------------------------------------------------------------------ *
+ * 0 · fixtures
+ * ------------------------------------------------------------------ */
+const DASH = '../dashboard.html';
+const frame = document.getElementById('stage');
+const tbody = document.querySelector('#out tbody');
+const results = [];
+window.__FJ_RESULTS = results;
+
+const DAY_IDS = ['d1', 'd2', 'd3', 'd4'];
+
+/* TODAY IS READ AT THE MOMENT OF THE SCENARIO, NEVER CACHED.
+   The first version of this file computed the week once at load and the
+   suite ran across midnight: every scenario after 00:00 was given a week
+   that no longer contained today, Today became a rest day, and four real
+   passes were reported as "no hero". A test that is only right before
+   midnight is not a test. */
+function week() {
+  const dow = new Date().getDay();                       /* Sun = 0, as the app counts */
+  const train = [dow, (dow + 2) % 7, (dow + 4) % 7, (dow + 6) % 7].sort((a, b) => a - b);
+  /* layWeek(): 4 sessions over 4 days means programOffset() is 0, so the
+     sorted training days take d1..d4 in order. */
+  const i = train.indexOf(dow);
+  return { dow: dow, train: train, today: DAY_IDS[i], other: DAY_IDS[(i + 1) % 4] };
+}
+
+function answers() {
+  return {
+    name: 'Nicolas', sex: 'm', age: 38, heightCm: 178, weightKg: 82, unit: 'lb',
+    horizon: ['nopain'], focus: ['strong'], activity: 'light', tracker: 'none',
+    shape: { now: 2 }, weightTend: 'steady', where: ['homekit'],
+    kit: { have: ['kb', 'bench', 'mat'], other: [] },
+    levels: { gym: 'New', body: 'New' },
+    when: 'flex', days: 4, length: '40', trainDays: week().train, dayBase: 'sun',
+    driver: ['strong'], blockers: ['time'], parq: [], pain: [],
+    intensity: 'steady', email: ''
+  };
+}
+
+/* A program in the exact shape coach.html keeps in PROG: days keyed
+   d1..dn, blocks with role/mins/name/note, items as {ex,pres,note}. */
+function mkProgram(tag) {
+  const day = (nm, tg, why, exs) => ({
+    name: nm, tag: tg, why: why,
+    blocks: [
+      { role: 'Prime', mins: 5, name: 'Knee Armor Circuit', note: 'slow, no load',
+        items: [{ ex: 'cat_cow', pres: '8 slow', note: '' },
+                { ex: 'glute_bridge', pres: '12 reps', note: 'squeeze at the top' }] },
+      { role: 'Work', mins: 28, name: nm + ' - main', note: '',
+        items: exs.map(e => ({ ex: e[0], pres: e[1], note: e[2] || '' })) },
+      { role: 'Finish', mins: 5, name: '', note: '',
+        items: [{ ex: 'forearm_plank', pres: '3 x 30s', note: '' }] }
+    ]
+  });
+  return {
+    from: 'harness', version: 1, name: 'Console Program ' + tag, duration: '12 weeks',
+    days: {
+      d1: day('Ground Floor ' + tag, 'Full body', 'Session one.',
+              [['kb_deadlift', '4 x 6', 'the whole program starts here'], ['pushup', '3 x 10', '']]),
+      d2: day('Hinge and Carry ' + tag, 'Posterior', 'The back of the body.',
+              [['kb_deadlift', '5 x 5', ''], ['single_arm_row', '3 x 10', 'each side']]),
+      /* accents, an ampersand and a bracket on purpose: a coach types these */
+      d3: day('Épaules & Tirage <b>' + tag + '</b>', 'Upper',
+              'Épaules, sans rien au-dessus de la tête.',
+              [['kb_floor_press', '4 x 8', 'chaque côté'], ['single_arm_row', '4 x 8', '']]),
+      d4: day('Reset ' + tag, 'Mobility', 'The session that makes the others possible.',
+              [['cat_cow', '3 x 10', ''], ['dead_bug', '3 x 8', 'each side']])
+    }
+  };
+}
+const P1 = mkProgram('A');
+const P2 = mkProgram('B');
+
+/* the maps the console can produce */
+const relAll   = () => Object.assign({ shape: true }, ...DAY_IDS.map(k => ({ [k]: true })));
+const relOff   = id => Object.assign(relAll(), { [id]: false });   /* a switch turned OFF */
+const relNamed = id => ({ shape: true, [id]: true });              /* only one day named */
+
+function b64url(o) {
+  return btoa(unescape(encodeURIComponent(JSON.stringify(o))))
+    .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+/* the payload coach.html drawRelease2() builds */
+function linkPayload(uid, program, released) {
+  const p = { v: 6, at: new Date(Date.now() - 86400000).toISOString(), uid: uid, userId: uid,
+    name: 'Nicolas', a: answers(), program: program || { days: {} } };
+  if (released !== undefined) p.released = released;
+  return p;
+}
+
+/* ------------------------------------------------------------------ *
+ * 1 · the device, before the page opens
+ * ------------------------------------------------------------------ */
+function wipe() {
+  Object.keys(localStorage).filter(k => /^fj[._]/.test(k) || k === 'fj_current')
+    .forEach(k => localStorage.removeItem(k));
+}
+const put = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+const now = () => new Date().toISOString();
+
+function seedClaim(uid, name) {                        /* the phone belongs to somebody */
+  localStorage.setItem('fj.user', uid);
+  put('fj.users', [{ id: uid, role: 'client', status: 'active', displayName: name || uid,
+    email: null, ui: 'pro', programId: null, trainerId: null, accent: null,
+    createdAt: now(), updatedAt: now() }]);
+}
+function seedIntake(uid) {                             /* they did the survey here */
+  put('fj.intakes', [{ id: 'itk_' + uid, userId: uid, version: 6, answers: answers(),
+    derived: {}, submittedAt: new Date(Date.now() - 2 * 86400000).toISOString(),
+    createdAt: now(), updatedAt: now() }]);
+}
+function programRow(uid, program, released) {
+  return { id: 'prg_' + uid, ownerId: 'coach', assignedTo: uid,
+    name: program.name || 'Your program', status: 'assigned',
+    days: Object.entries(program.days).map(([id, d], k) =>
+      ({ id: id, weekday: k, sessionId: id, label: (d && d.name) || null })),
+    profile: { source: 'console', raw: program, released: released === undefined ? null : released },
+    createdAt: now(), updatedAt: now() };
+}
+/* EXACTLY what dashboard.html takeCloudProgram() writes once
+   fetchMyProgram() hands it a row - same keys, same stamp. */
+function seedCloud(uid, program, released, stamp) {
+  put('fj.programs', [programRow(uid, program, released)]);
+  put('fj.v1.' + uid + '.coach',
+    { program: program, released: released === undefined ? null : released });
+  put('fj.users', [{ id: uid, role: 'client', status: 'active', displayName: 'Nicolas',
+    email: null, ui: 'pro', programId: 'prg_' + uid, trainerId: null, accent: null,
+    createdAt: now(), updatedAt: now() }]);
+  localStorage.setItem('fj.user', uid);
+  localStorage.setItem('fj.cloud.programAt.' + uid, String(stamp || 'seed-1'));
+}
+
+/* ------------------------------------------------------------------ *
+ * 2 · driving the real pages
+ * ------------------------------------------------------------------ */
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const loaded = () => new Promise(r => frame.addEventListener('load', r, { once: true }));
+
+async function settle() {
+  let last = '', same = 0;
+  for (let i = 0; i < 45; i++) {
+    await sleep(100);
+    const d = frame.contentDocument;
+    const v = d && d.getElementById('view');
+    const s = v ? v.innerHTML.length + '|' + (d.querySelector('.hero') ? 1 : 0) : '';
+    if (s && s === last) { if (++same >= 3) break; } else same = 0;
+    last = s;
+  }
+  return frame.contentDocument;
+}
+async function open_(hash) {
+  frame.src = 'about:blank';
+  await loaded();
+  frame.src = DASH + (hash ? '#' + hash : '');
+  await loaded();
+  /* the page renders at boot and AGAIN when loadTheme() resolves */
+  return settle();
+}
+async function click(sel) {
+  const el = frame.contentDocument.querySelector(sel);
+  if (!el) return false;
+  el.click();
+  await sleep(250);
+  return true;
+}
+function hero() {
+  const doc = frame.contentDocument;
+  const h = doc.querySelector('#view .hero');
+  return {
+    found: !!h,
+    pending: !!(h && h.classList.contains('pending')),
+    act: h ? h.getAttribute('data-act') : null,
+    day: h ? h.getAttribute('data-day') : null,
+    title: h ? ((h.querySelector('h3') || {}).textContent || '').trim() : null,
+    titleHTML: h ? ((h.querySelector('h3') || {}).innerHTML || '') : '',
+    demo: !!doc.querySelector('#view .demobar')
+  };
+}
+const dayName = (dayId, tag) => P1.days[dayId].name.replace(/<[^>]*>/g, '').replace(/A$/, tag);
+
+/* ------------------------------------------------------------------ *
+ * 3 · the assertions
+ * ------------------------------------------------------------------ */
+/* A RUNNABLE DAY, as the brief defines it. */
+async function expectRunnable(w, tag) {
+  const out = [];
+  const h = hero();
+  out.push({ check: 'Today hero is a real session', pass: h.found && !h.pending && h.act === 'openday',
+    why: !h.found ? 'no .hero rendered'
+      : h.pending ? 'IN REVIEW card: .hero.pending data-act="' + h.act + '" - "' + h.title + '"'
+      : h.act !== 'openday' ? 'data-act="' + h.act + '"'
+      : 'data-act="openday" data-day="' + h.day + '"' });
+  out.push({ check: 'hero is the day the console wrote for today', pass: h.day === w.today,
+    why: 'data-day="' + h.day + '", expected "' + w.today + '" (DOW ' + w.dow + ', week ' + w.train.join('/') + ')' });
+  out.push({ check: 'hero carries the console title', pass: !!h.title && h.title.replace(/<[^>]*>/g, '').indexOf(dayName(w.today, tag).slice(0, 8)) === 0,
+    why: JSON.stringify(h.title) + ' / expected to start with ' + JSON.stringify(dayName(w.today, tag).slice(0, 8)) });
+  out.push({ check: 'not the sample profile', pass: !h.demo,
+    why: h.demo ? '"This is the sample, not you" is on screen' : 'real profile' });
+
+  const doc = frame.contentDocument;
+  await click('.tb[data-tab="workouts"]');
+  const lead = doc.querySelector('#view .wo-lead');
+  out.push({ check: 'Workouts "Start now" is openable', pass: !!lead && !lead.classList.contains('pending'),
+    why: lead ? lead.className + ' / ' + (lead.getAttribute('data-act') || 'no data-act') : 'no .wo-lead' });
+  const rows = doc.querySelectorAll('#view .wo-row').length;
+  const locked = doc.querySelectorAll('#view .wo-row.locked').length;
+  out.push({ check: 'no locked day in the program list', pass: locked === 0, why: locked + ' locked of ' + rows + ' rows' });
+
+  await click('#view [data-act="openweek"]');
+  const sb = doc.getElementById('sheetBody');
+  const pend = sb.querySelectorAll('.mv.pending').length;
+  out.push({ check: 'week sheet has no .mv.pending rows', pass: pend === 0,
+    why: pend + ' pending of ' + sb.querySelectorAll('.mv').length + ' rows' });
+  await click('#sheetBody [data-act="close"]');
+
+  await click('.tb[data-tab="today"]');
+  const opened = await click('#view .hero[data-act="openday"]');
+  const names = opened ? [...doc.querySelectorAll('#sheetBody .mv .tx b')].map(b => b.textContent.trim()) : [];
+  out.push({ check: 'opening the day lists the console movements',
+    pass: names.length >= 4 && names.some(n => /Cat|Bridge|Deadlift|Row|Press|Plank|Bug/i.test(n)),
+    why: opened ? (names.join(', ') || 'sheet empty') : 'hero was not openable' });
+  const rx = opened ? [...doc.querySelectorAll('#sheetBody .mv .rx')].map(b => b.textContent.trim()) : [];
+  out.push({ check: 'the prescriptions came through', pass: rx.some(x => /\dx|\d x|slow|reps|s$/.test(x)),
+    why: rx.join(' | ') });
+  await click('#sheetBody [data-act="close"]');
+  return out;
+}
+function expectHeld(w, reason) {
+  const h = hero();
+  return [{ check: 'Today is held in review', pass: h.found && h.pending,
+    why: reason + ' -> ' + (h.found ? (h.pending ? '.hero.pending "' + h.title + '"'
+      : 'OPEN session "' + h.title + '"') : 'no hero') }];
+}
+
+/* WHATEVER THE RULE IS, THE APP HAS TO GIVE ONE ANSWER.
+   Five surfaces decide separately whether a day is available. This does
+   not care which way they go; it fails when they disagree, because that
+   is a bug under every reading of the release map. */
+async function surfaces(dayId) {
+  const doc = frame.contentDocument;
+  await click('.tb[data-tab="today"]');
+  const h = hero();
+  const onToday = h.found && !h.pending && h.day === dayId;
+  const eyebrow = doc.querySelector('#view .eyebrow, #view .hd-eye');
+  const punch = (doc.getElementById('view').textContent.match(/Almost ready/) || [])[0] || null;
+  await click('.tb[data-tab="workouts"]');
+  const lead = doc.querySelector('#view .wo-lead');
+  const onLead = !!lead && !lead.classList.contains('pending');
+  const rowEl = doc.querySelector('#view .wo-row[data-day="' + dayId + '"]');
+  const onRow = !!rowEl && !rowEl.classList.contains('locked') && !!rowEl.getAttribute('data-act');
+  const rowWip = !!(rowEl && rowEl.querySelector('.wo-wip'));
+  await click('#view [data-act="openweek"]');
+  const sb = doc.getElementById('sheetBody');
+  const wkRow = [...sb.querySelectorAll('.mv')].find(m => /being checked|In review/.test(m.textContent));
+  const onWeek = !wkRow;
+  await click('#sheetBody [data-act="close"]');
+  await click('.tb[data-tab="today"]');
+  const tapped = await click('#view .hero[data-act="openday"][data-day="' + dayId + '"]');
+  const sheetOpened = tapped && doc.getElementById('sheet').classList.contains('on')
+    && !!doc.querySelector('#sheetBody .mv');
+  if (sheetOpened) await click('#sheetBody [data-act="close"]');
+  return { onToday: onToday, onLead: onLead, onRow: onRow, rowWip: rowWip,
+    onWeek: onWeek, opens: sheetOpened, punch: punch };
+}
+function consistent(s) {
+  const yes = [s.onToday, s.onLead, s.onRow, s.onWeek, s.opens];
+  return yes.every(Boolean) || yes.every(x => !x);
+}
+const surfaceWhy = s => 'Today hero ' + (s.onToday ? 'OPEN' : 'held')
+  + ' | Workouts "Start now" ' + (s.onLead ? 'OPEN' : 'held')
+  + ' | program-list row ' + (s.onRow ? 'OPEN' : 'locked') + (s.rowWip ? ' (+"in review" chip)' : '')
+  + ' | week sheet ' + (s.onWeek ? 'OPEN' : 'In review')
+  + ' | tapping it ' + (s.opens ? 'STARTS the session' : 'does nothing')
+  + (s.punch ? ' | header says "Almost ready"' : '');
+/* a held day is marked either by .locked (no data-act) or by the
+   "in review" chip the list grew when the rows stopped locking */
+async function expectHeldRows(n) {
+  await click('.tb[data-tab="workouts"]');
+  const doc = frame.contentDocument;
+  const locked = doc.querySelectorAll('#view .wo-row.locked').length;
+  const wip = doc.querySelectorAll('#view .wo-row .wo-wip').length;
+  return { check: n + ' day(s) marked held in the program list', pass: locked + wip === n,
+    why: locked + ' locked + ' + wip + ' "in review" chips' };
+}
+
+/* ------------------------------------------------------------------ *
+ * 4 · the scenarios
+ * ------------------------------------------------------------------ */
+const CASES = [
+
+/* ---- control: the suite can tell the difference ---- */
+{ route: '-', name: 'control: no program on the device',
+  run: async () => { wipe(); seedClaim('u-ctrl'); seedIntake('u-ctrl'); await open_(null);
+    const h = hero();
+    return [{ check: 'a device with no program does NOT show a session',
+      pass: !h.found || h.pending || h.act !== 'openday',
+      why: h.found ? (h.pending ? '.hero.pending "' + h.title + '"' : 'hero act=' + h.act + ' "' + h.title + '"') : 'no hero' }]; } },
+
+/* ---- LINK route ---- */
+{ route: 'LINK', name: 'released = {shape:true} (no switches flipped)',
+  run: async () => { const w = week(); wipe();
+    await open_(b64url(linkPayload('nicolas', P1, { shape: true })));
+    return expectRunnable(w, 'A'); } },
+
+{ route: 'LINK', name: 'released = {} (empty map)',
+  run: async () => { const w = week(); wipe();
+    await open_(b64url(linkPayload('nicolas', P1, {})));
+    return expectRunnable(w, 'A'); } },
+
+{ route: 'LINK', name: 'released = null',
+  run: async () => { const w = week(); wipe();
+    await open_(b64url(linkPayload('nicolas', P1, null)));
+    return expectRunnable(w, 'A'); } },
+
+{ route: 'LINK', name: 'released absent from the payload',
+  run: async () => { const w = week(); wipe();
+    await open_(b64url(linkPayload('nicolas', P1, undefined)));
+    return expectRunnable(w, 'A'); } },
+
+{ route: 'LINK', name: 'released = every day true (what Send writes)',
+  run: async () => { const w = week(); wipe();
+    await open_(b64url(linkPayload('nicolas', P1, relAll())));
+    return expectRunnable(w, 'A'); } },
+
+{ route: 'LINK', name: 'staging: one day switched OFF (explicit false)',
+  run: async () => { const w = week(); wipe();
+    await open_(b64url(linkPayload('nicolas', P1, relOff(w.other))));
+    const out = (await expectRunnable(w, 'A'))
+      .filter(o => !/no locked day|no \.mv\.pending/.test(o.check));
+    out.push(await expectHeldRows(1));
+    await click('#view [data-act="openweek"]');
+    const pend = frame.contentDocument.getElementById('sheetBody').querySelectorAll('.mv.pending').length;
+    /* The spec changed on 9 Dec: a release map is a coach's note, not a lock.
+       Nothing in the week strip is unopenable while a program is on the phone,
+       so the row this used to want is a row that must no longer exist. */
+    out.push({ check: 'no row in the week sheet is unopenable while a program is here',
+      pass: pend === 0, why: pend + ' .mv.pending' });
+    await click('#sheetBody [data-act="close"]');
+    return out; } },
+
+{ route: 'LINK', name: 'staging: TODAY switched OFF (explicit false)',
+  run: async () => { const w = week(); wipe();
+    await open_(b64url(linkPayload('nicolas', P1, relOff(w.today))));
+    const rel = frame.contentWindow.eval('released("' + w.today + '")');
+    const s = await surfaces(w.today);
+    return [
+      { check: 'released() says the day is held', pass: rel === false,
+        why: 'released("' + w.today + '") = ' + rel + ' for map ' + JSON.stringify(relOff(w.today)) },
+      { check: 'every surface gives the SAME answer about that day', pass: consistent(s), why: surfaceWhy(s) },
+      /* Deliberate, 9 Dec: a day in your program opens whatever the map says.
+         The map labels what the coach is still writing; it does not withhold
+         somebody's own training from them. */
+      { check: 'a day in the program can always be started', pass: !!s.opens,
+        why: s.opens ? 'opens and runs' : 'something is still refusing to open it' }
+    ]; } },
+
+{ route: 'LINK', name: 'legacy staging: map names one day, the rest absent',
+  run: async () => { const w = week(); wipe();
+    await open_(b64url(linkPayload('nicolas', P1, relNamed(w.other))));
+    /* THE BRIEF AND THE CODE DISAGREE HERE, deliberately. The brief says
+       deliberate staging must hide the days it does not name. dashboard.html
+       released() (the comment at ~2823) decided the opposite: only an
+       explicit false hides a day, because four different accidents produced
+       an absent key. Both readings are asserted so the disagreement is
+       visible rather than discovered on a phone. */
+    const h = hero();
+    return [
+      { check: 'SPEC(code): an absent day is NOT hidden', pass: h.found && !h.pending,
+        why: h.pending ? '.hero.pending' : 'open session "' + h.title + '"' },
+      { check: 'SPEC(brief): a day the map does not name stays held', note: true, pass: h.found && h.pending,
+        why: 'released("' + w.today + '") = ' + frame.contentWindow.released(w.today)
+          + ' with map ' + JSON.stringify(relNamed(w.other))
+          + ' - dashboard.html released(): only map[id]===false hides' }
+    ]; } },
+
+{ route: 'LINK', name: 'fj.user "nico" with no intake, link uid "nicolas"',
+  run: async () => { const w = week(); wipe(); seedClaim('nico', 'Nico');
+    await open_(b64url(linkPayload('nicolas', P1, { shape: true })));
+    return expectRunnable(w, 'A'); } },
+
+{ route: 'LINK', name: 'fj.user "nico" WITH its own intake, link uid "nicolas"',
+  run: async () => { const w = week(); wipe(); seedClaim('nico', 'Nico'); seedIntake('nico');
+    await open_(b64url(linkPayload('nicolas', P1, { shape: true })));
+    return expectRunnable(w, 'A'); } },
+
+{ route: 'LINK', name: 'incumbent "nico" holds a program row, no intake of its own',
+  run: async () => { const w = week(); wipe(); seedClaim('nico', 'Nico');
+    /* an older program sitting under "nico", as a previous link left it */
+    put('fj.programs', [programRow('nico', P2, relAll())]);
+    await open_(b64url(linkPayload('nicolas', P1, relAll())));
+    const h = hero();
+    const rows = JSON.parse(localStorage.getItem('fj.programs') || '[]');
+    const mine = rows.find(p => p.assignedTo === localStorage.getItem('fj.user'));
+    return [
+      { check: 'the program just sent is the one on screen',
+        pass: /(Floor|Carry|Tirage|Reset)/.test(h.title || '') && !/ B$/.test(h.title || ''),
+        why: 'hero says "' + h.title + '"; the link carried ' + P1.name },
+      { check: 'the incumbent’s old program is not shown instead',
+        pass: !/ B$/.test(h.title || ''), why: /B$/.test(h.title || '') ? 'showing the OLD program' : 'ok' },
+      { check: 'fj.user points at the program the link wrote',
+        pass: !!mine && mine.name === P1.name,
+        why: 'fj.user = ' + localStorage.getItem('fj.user') + ' | rows: '
+          + rows.map(p => p.assignedTo + ':' + p.name).join(' , ') }
+    ]; } },
+
+{ route: 'LINK', name: 'second send replaces the first',
+  run: async () => { const w = week(); wipe();
+    await open_(b64url(linkPayload('nicolas', P1, relAll())));
+    await open_(b64url(linkPayload('nicolas', P2, relAll())));
+    const out = await expectRunnable(w, 'B');
+    const txt = frame.contentDocument.getElementById('view').textContent;
+    out.push({ check: 'nothing from the first program is left on screen',
+      pass: !/Floor A|Carry A|Reset A|Tirage A/.test(txt),
+      why: /Floor A|Carry A|Reset A/.test(txt) ? 'the first program is still there' : 'only the second' });
+    const rows = JSON.parse(localStorage.getItem('fj.programs') || '[]');
+    out.push({ check: 'one Program row, not two', pass: rows.length === 1,
+      why: rows.map(p => p.assignedTo + ':' + p.name).join(' , ') });
+    return out; } },
+
+{ route: 'LINK', name: 'survives a reload with no hash',
+  run: async () => { const w = week(); wipe();
+    await open_(b64url(linkPayload('nicolas', P1, relAll())));
+    await open_(null);
+    return expectRunnable(w, 'A'); } },
+
+{ route: 'LINK', name: 'link tapped while the app is already open (hashchange)',
+  run: async () => { const w = week(); wipe();
+    await open_(b64url(linkPayload('nicolas', P1, relAll())));
+    frame.contentWindow.location.hash = b64url(linkPayload('nicolas', P2, relAll()));
+    await loaded();                                     /* the page reloads itself */
+    await settle();
+    const h = hero();
+    return [{ check: 'the second program takes over with no manual reload',
+      pass: / B$/.test(h.title || '') || /Tirage/.test(h.title || ''),
+      why: 'hero says "' + h.title + '"' }]; } },
+
+{ route: 'LINK', name: 'a mangled link (a newline in the payload)',
+  run: async () => { wipe(); seedClaim('nico', 'Nico'); seedIntake('nico');
+    const p = b64url(linkPayload('nicolas', P1, relAll()));
+    await open_(p.slice(0, 200) + '%0A' + p.slice(200));
+    const doc = frame.contentDocument;
+    const txt = doc.getElementById('view').textContent.replace(/\s+/g, ' ');
+    /* HANDOFF_BROKEN is a top-level `let`, so it is in the page's lexical
+       scope and never on window - read it the way the page would. */
+    let hb = null;
+    try { hb = frame.contentWindow.eval('typeof HANDOFF_BROKEN !== "undefined" ? HANDOFF_BROKEN : null'); } catch (e) {}
+    let rp = false;
+    try { rp = frame.contentWindow.eval('typeof HANDOFF_REPAIRED !== "undefined" && HANDOFF_REPAIRED'); } catch (e) {}
+    const loaded = frame.contentWindow.eval('Object.keys(SESSIONS).length') > 0
+      && !!frame.contentDocument.querySelector('.hero[data-act="openday"]');
+    return [
+      /* 9 Dec: wrapping is what Mail and Messages DO to a link this long, and
+         none of that damage carries information. The repair runs, the program
+         lands, and the broken message is kept for a payload that is genuinely
+         corrupt - where it is now shown on every device, not just the demo. */
+      { check: 'a link damaged in transit is repaired and the program lands',
+        pass: loaded, why: loaded ? (rp ? 'repaired and loaded' : 'loaded') : 'no program' },
+      { check: 'and if it cannot be repaired the person is told',
+        pass: loaded || /arrived broken|did not survive|could not be read/i.test(txt),
+        why: loaded ? 'n/a, it was repaired'
+          : (/arrived broken/i.test(txt) ? 'says so' : 'silent. Screen reads: "' + txt.slice(0, 120) + '"') }
+    ]; } },
+
+/* ---- CLOUD route (the state takeCloudProgram writes) ---- */
+{ route: 'CLOUD', name: 'released = {shape:true} (no switches flipped)',
+  run: async () => { const w = week(); wipe(); seedIntake('nicolas');
+    seedCloud('nicolas', P1, { shape: true }); await open_(null);
+    return expectRunnable(w, 'A'); } },
+
+{ route: 'CLOUD', name: 'released = {}',
+  run: async () => { const w = week(); wipe(); seedIntake('nicolas');
+    seedCloud('nicolas', P1, {}); await open_(null);
+    return expectRunnable(w, 'A'); } },
+
+{ route: 'CLOUD', name: 'released = null',
+  run: async () => { const w = week(); wipe(); seedIntake('nicolas');
+    seedCloud('nicolas', P1, null); await open_(null);
+    return expectRunnable(w, 'A'); } },
+
+{ route: 'CLOUD', name: 'released = every day true',
+  run: async () => { const w = week(); wipe(); seedIntake('nicolas');
+    seedCloud('nicolas', P1, relAll()); await open_(null);
+    return expectRunnable(w, 'A'); } },
+
+{ route: 'CLOUD', name: 'staging: one day switched OFF',
+  run: async () => { const w = week(); wipe(); seedIntake('nicolas');
+    seedCloud('nicolas', P1, relOff(w.other)); await open_(null);
+    const out = (await expectRunnable(w, 'A'))
+      .filter(o => !/no locked day|no \.mv\.pending/.test(o.check));
+    out.push(await expectHeldRows(1));
+    return out; } },
+
+{ route: 'CLOUD', name: 'staging: TODAY switched OFF (explicit false)',
+  run: async () => { const w = week(); wipe(); seedIntake('nicolas');
+    seedCloud('nicolas', P1, relOff(w.today)); await open_(null);
+    const s = await surfaces(w.today);
+    return [
+      { check: 'every surface gives the SAME answer about that day', pass: consistent(s), why: surfaceWhy(s) },
+      /* Deliberate, 9 Dec: a day in your program opens whatever the map says.
+         The map labels what the coach is still writing; it does not withhold
+         somebody's own training from them. */
+      { check: 'a day in the program can always be started', pass: !!s.opens,
+        why: s.opens ? 'opens and runs' : 'something is still refusing to open it' }
+    ]; } },
+
+{ route: 'CLOUD', name: 'the row is under an id that is not fj.user',
+  run: async () => { const w = week(); wipe(); seedIntake('nico'); seedClaim('nico', 'Nico');
+    put('fj.programs', [programRow('nicolas', P1, { shape: true })]);
+    put('fj.v1.nicolas.coach', { program: P1, released: { shape: true } });
+    localStorage.setItem('fj.user', 'nico');
+    await open_(null);
+    const h = hero();
+    return [{ check: 'a program on the device is found whichever id holds it',
+      pass: h.found && !h.pending,
+      why: 'fj.user = nico, the row is assignedTo "nicolas" -> '
+        + (h.found ? (h.pending ? '"' + h.title + '"' : 'open "' + h.title + '"') : 'no hero') }]; } },
+
+{ route: 'CLOUD', name: 'second publish replaces the first',
+  run: async () => { const w = week(); wipe(); seedIntake('nicolas');
+    seedCloud('nicolas', P1, relAll(), 's1'); await open_(null);
+    seedCloud('nicolas', P2, relAll(), 's2'); await open_(null);
+    const out = await expectRunnable(w, 'B');
+    const txt = frame.contentDocument.getElementById('view').textContent;
+    out.push({ check: 'the first program is gone', pass: !/Floor A|Carry A|Reset A/.test(txt),
+      why: /Floor A|Carry A|Reset A/.test(txt) ? 'still on screen' : 'only the second' });
+    return out; } },
+
+/* ---- RUNNABLE: Start the session actually starts it ---- */
+{ route: 'LINK', name: 'Start the session: index.html?run= opens the runner',
+  run: async () => { const w = week(); wipe();
+    await open_(b64url(linkPayload('nicolas', P1, relAll())));
+    const uid = localStorage.getItem('fj.user');
+    frame.src = '../index.html?run=' + w.today;
+    await loaded(); await sleep(3000);
+    const doc = frame.contentDocument;
+    const txt = (doc.body ? doc.body.textContent : '').replace(/\s+/g, ' ');
+    return [
+      { check: 'the runner does not ask whose phone this is', pass: !doc.querySelector('.claim'),
+        why: doc.querySelector('.claim') ? 'claim screen, with fj.user = ' + uid : 'no claim screen' },
+      { check: 'it is running the blocks the console wrote',
+        pass: /Knee Armor Circuit/.test(txt) && new RegExp(dayName(w.today, 'A').slice(0, 8).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).test(txt),
+        why: txt.slice(0, 160) }
+    ]; } },
+
+{ route: 'CLOUD', name: 'Start the session: index.html?run= opens the runner',
+  run: async () => { const w = week(); wipe(); seedIntake('nicolas');
+    seedCloud('nicolas', P1, relAll()); await open_(null);
+    frame.src = '../index.html?run=' + w.today;
+    await loaded(); await sleep(3000);
+    const doc = frame.contentDocument;
+    const txt = (doc.body ? doc.body.textContent : '').replace(/\s+/g, ' ');
+    return [
+      { check: 'the runner does not ask whose phone this is', pass: !doc.querySelector('.claim'),
+        why: doc.querySelector('.claim') ? 'claim screen' : 'no claim screen' },
+      { check: 'it is running the blocks the console wrote',
+        pass: /Knee Armor Circuit/.test(txt), why: txt.slice(0, 160) }
+    ]; } },
+
+/* ---- the records the runner needs ---- */
+{ route: 'LINK', name: 'the records the runner reads are written',
+  run: async () => { wipe(); await open_(b64url(linkPayload('nicolas', P1, relAll())));
+    const uid = localStorage.getItem('fj.user');
+    const row = JSON.parse(localStorage.getItem('fj.programs') || '[]').find(r => r.assignedTo === uid);
+    const u = JSON.parse(localStorage.getItem('fj.users') || '[]').find(x => x.id === uid);
+    return [
+      { check: 'fj.user is claimed', pass: !!uid, why: 'fj.user = ' + uid },
+      { check: 'a Program row assigned to that id', pass: !!row,
+        why: row ? row.id + ' -> ' + row.days.map(d => d.id).join(',') : 'no row for ' + uid },
+      { check: 'the row carries all four days', pass: !!(row && row.profile && row.profile.raw
+          && Object.keys(row.profile.raw.days).length === 4),
+        why: row && row.profile && row.profile.raw ? Object.keys(row.profile.raw.days).join(',') : 'no profile.raw' },
+      { check: 'a User row pointing at it', pass: !!(u && row && u.programId === row.id),
+        why: u ? 'programId = ' + u.programId : 'no user row' }
+    ]; } },
+
+/* ---- the real console, not a payload this file built ---- */
+{ route: 'LINK', name: 'the link coach.html itself generates',
+  run: async () => { const w = week(); wipe();
+    seedIntake('cnicolas');
+    put('fj.users', [{ id: 'cnicolas', role: 'client', status: 'pending', displayName: 'Nicolas',
+      email: null, ui: 'pro', programId: null, trainerId: null, accent: null,
+      createdAt: now(), updatedAt: now() }]);
+    localStorage.setItem('fj.coach.seeded', '1');
+    localStorage.setItem('fj.coach.client', 'cnicolas');
+    /* a program that has been sent once, so every day is released - which
+       is what coach.html writes when a program is built, and what Send
+       writes if it was not */
+    put('fj.v1.cnicolas.coach', { decisions: {}, notes: {}, released: relAll(),
+      open: {}, inbox: [], program: P1, layers: {} });
+
+    frame.src = '../coach.html';
+    await loaded(); await sleep(3500);
+    const cw = frame.contentWindow, cdoc = frame.contentDocument;
+    /* NOTHING LEAVES THIS MACHINE. The console publishes and notifies on a
+       release; both are stubbed so the test cannot touch the live project. */
+    cw.fjPublishProgram = async () => ({ ok: false, reason: 'stubbed by the harness' });
+    cw.fjNotify = async () => ({ ok: false, reason: 'stubbed by the harness' });
+    cw.fjCloudPing = async () => ({ ok: false, reason: 'stubbed by the harness' });
+
+    const ta = cdoc.getElementById('relLink');
+    const out = [{ check: 'the console produces a link',
+      pass: !!(ta && ta.value && ta.value.indexOf('dashboard.html#') > 0),
+      why: ta ? ta.value.slice(0, 60) + '... (' + ta.value.length + ' chars)' : 'no #relLink' }];
+    if (!ta || !ta.value) return out;
+    const dec = h => { try { return JSON.parse(decodeURIComponent(escape(atob(
+      h.replace(/-/g, '+').replace(/_/g, '/'))))); } catch (e) { return null; } };
+    const first = ta.value.split('#')[1];
+    const d1 = dec(first);
+    out.push({ check: 'the link carries the program and the answers',
+      pass: !!(d1 && d1.a && d1.a.name && d1.program && Object.keys(d1.program.days).length === 4),
+      why: d1 ? 'days ' + Object.keys(d1.program.days).join(',') + ' | a.name = ' + d1.a.name
+        + ' | released ' + JSON.stringify(d1.released) : 'could not decode' });
+
+    /* HIDE A DAY, THEN LOOK AT THE LINK AGAIN. The switch writes d3:false
+       and publishes it to the cloud, so the CLOUD route is right. The
+       question is whether the link sitting in the Send box - the one a
+       coach copies - still carries the day he just hid. */
+    const sw = cdoc.querySelector('[data-rel="d3"]');
+    let fresh = null, state = null;
+    if (sw) {
+      sw.click(); await sleep(700);
+      fresh = dec(cdoc.getElementById('relLink').value.split('#')[1]);
+      state = (JSON.parse(localStorage.getItem('fj.v1.cnicolas.coach') || '{}').released) || null;
+    }
+    out.push({ check: 'the switch itself repaints',
+      pass: !!(sw && cdoc.querySelector('[data-rel="d3"]').getAttribute('aria-pressed') === 'false'),
+      why: sw ? 'aria-pressed = ' + cdoc.querySelector('[data-rel="d3"]').getAttribute('aria-pressed') : 'no d3 switch' });
+    out.push({ check: 'hiding a day updates the link in the Send box',
+      pass: !!(fresh && fresh.released && fresh.released.d3 === false),
+      why: 'console state ' + JSON.stringify(state) + ' | the link still carries '
+        + JSON.stringify(fresh && fresh.released)
+        + ' - coach.html drawRelease() does not call drawRelease2()' });
+    const panel = (cdoc.querySelector('#releasePanel .pad') || { textContent: '' }).textContent.replace(/\s+/g, ' ');
+    out.push({ check: 'the Send panel count follows the switches',
+      pass: /3 of them released/.test(panel),
+      why: (panel.match(/Sending[^.]*released/) || ['no summary line'])[0] });
+
+    /* now open the FIRST link as the client would, on a clean device */
+    wipe();
+    await open_(first);
+    const h = hero();
+    out.push({ check: 'that link makes Today a real session', pass: h.found && !h.pending && h.act === 'openday',
+      why: h.found ? (h.pending ? '.hero.pending "' + h.title + '"' : 'openday ' + h.day + ' "' + h.title + '"') : 'no hero' });
+    const doc = frame.contentDocument;
+    await click('.tb[data-tab="workouts"]');
+    const locked = doc.querySelectorAll('#view .wo-row.locked').length;
+    out.push({ check: 'no day is locked by the console default', pass: locked === 0,
+      why: locked + ' locked of ' + doc.querySelectorAll('#view .wo-row').length });
+    return out; } },
+
+/* ---- what a coach actually types ---- */
+{ route: 'LINK', name: 'accents and markup in a day name',
+  run: async () => { wipe(); await open_(b64url(linkPayload('nicolas', P1, relAll())));
+    await click('.tb[data-tab="workouts"]');
+    const doc = frame.contentDocument;
+    const r = [...doc.querySelectorAll('#view .wo-row')].find(x => /Tirage/.test(x.textContent));
+    const out = [{ check: 'the accented name survives the trip', pass: !!r && /Épaules/.test(r.textContent),
+      why: r ? JSON.stringify(r.textContent.replace(/\s+/g, ' ').slice(0, 60)) : 'the day is not in the list' }];
+    await click('#view [data-act="openweek"]');
+    const sheet = doc.getElementById('sheetBody');
+    const bolded = [...sheet.querySelectorAll('.mv .tx b')].some(b => b.querySelector('b'));
+    out.push({ check: 'markup in a name is escaped, not rendered', pass: !bolded,
+      why: bolded ? 'the <b> the coach typed became real markup in the week sheet (sheetWeek uses ${s.name}, not esc())'
+        : 'escaped' });
+    await click('#sheetBody [data-act="close"]');
+    await click('.tb[data-tab="today"]');
+    const h = hero();
+    out.push({ check: 'markup in the Today hero is escaped too',
+      pass: !/<b>|<\/b>/.test(h.titleHTML) || /&lt;/.test(h.titleHTML),
+      why: 'hero <h3> innerHTML = ' + JSON.stringify(h.titleHTML) });
+    return out; } },
+
+{ route: 'LINK', name: 'a very long day name and a 5-day program',
+  run: async () => { const w = week(); wipe();
+    const P5 = JSON.parse(JSON.stringify(P1));
+    P5.days.d5 = JSON.parse(JSON.stringify(P1.days.d1));
+    P5.days.d5.name = 'Un nom très, très long pour une séance '
+      + 'qui ne tient pas sur une seule ligne, même sur un téléphone';
+    /* the map still names only the first four, which is what a console
+       holding an older map would send */
+    await open_(b64url(linkPayload('nicolas', P5, relAll())));
+    const doc = frame.contentDocument;
+    await click('.tb[data-tab="workouts"]');
+    const rows = [...doc.querySelectorAll('#view .wo-row')];
+    const five = rows.filter(r => /Floor|Carry|Tirage|Reset|très long/.test(r.textContent)).length;
+    return [
+      { check: 'all five days are listed', pass: five === 5, why: five + ' of 5 program rows found' },
+      { check: 'the day the map does not name is not locked',
+        pass: doc.querySelectorAll('#view .wo-row.locked').length === 0,
+        why: doc.querySelectorAll('#view .wo-row.locked').length + ' locked' },
+      { check: 'the long name does not overflow its row',
+        pass: rows.every(r => r.scrollWidth <= r.clientWidth + 2),
+        why: rows.map(r => r.scrollWidth + '/' + r.clientWidth).join(' ') }
+    ]; } },
+
+/* ---- phone-sized and desktop ---- */
+{ route: 'LINK', name: 'phone viewport (390x620) and a wide one',
+  run: async () => { wipe(); await open_(b64url(linkPayload('nicolas', P1, relAll())));
+    const doc = frame.contentDocument;
+    const h = doc.querySelector('#view .hero');
+    /* the hero's own scrollWidth is larger than its box by design - the
+       decorative artwork is wider and the box clips it - so this asks
+       whether any CONTENT overflows, and whether the page scrolls sideways */
+    const spill = h ? [...h.querySelectorAll('.in *')].filter(e => e.clientWidth > 0
+      && e.scrollWidth > e.clientWidth + 2) : [];
+    const out = [{ check: 'at 390px nothing in the hero overflows and the page does not scroll sideways',
+      pass: !!h && spill.length === 0 && doc.documentElement.scrollWidth <= 392,
+      why: h ? spill.length + ' overflowing children, page width ' + doc.documentElement.scrollWidth : 'no hero' }];
+    const tabs = [...doc.querySelectorAll('.tb')];
+    out.push({ check: 'the tab targets are at least 44px tall',
+      pass: tabs.length > 0 && tabs.every(t => t.getBoundingClientRect().height >= 44),
+      why: tabs.map(t => Math.round(t.getBoundingClientRect().height)).join(', ') });
+    frame.style.width = '1200px'; frame.style.height = '820px';
+    await sleep(600);
+    const h2 = frame.contentDocument.querySelector('#view .hero');
+    out.push({ check: 'at 1200px wide it still renders the session',
+      pass: !!h2 && h2.getAttribute('data-act') === 'openday',
+      why: h2 ? 'hero data-act=' + h2.getAttribute('data-act') : 'no hero' });
+    frame.style.width = '390px'; frame.style.height = '620px';
+    return out; } },
+
+/* ---- the preconditions of the CLOUD route, read off the source ----
+   The seeded CLOUD scenarios above prove the app's half. They cannot
+   prove the network half without publishing to the live project, so
+   these pin the two gates that decide whether that half ever fires. */
+{ route: 'CLOUD', name: 'preconditions of the cloud route (source check)',
+  run: async () => {
+    const get = async p => (await fetch(p, { cache: 'no-cache' })).text();
+    const [onb, dash, be] = await Promise.all(
+      [get('../onboarding.html'), get('../dashboard.html'), get('../js/core/backend.js')]);
+    return [
+      { check: 'takeCloudProgram is gated on fj.user',
+        pass: /getItem\('fj\.user'\);[\s\S]{0,120}if \(!user\) return/.test(dash),
+        why: 'dashboard.html takeCloudProgram(): the first thing it reads' },
+      { check: 'the survey claims the device, so the cloud route can fire after onboarding',
+        pass: /setItem\('fj\.user'/.test(onb),
+        why: /setItem\('fj\.user'/.test(onb) ? 'onboarding.html writes fj.user'
+          : 'onboarding.html NEVER writes fj.user (it writes fj.v1.current, fj.intakes, fj.users). '
+            + 'Until dashboard.html syncRunnerRecords() or the claim screen sets it, '
+            + 'takeCloudProgram() returns on its first line and nothing is ever fetched.' },
+      { check: 'the id the phone fetches with is the id the console published to',
+        pass: !/getProgram\(c\.userId\)/.test(be),
+        why: /getProgram\(c\.userId\)/.test(be)
+          ? 'fetchMyProgram() asks for the program of cloud().userId - the Supabase session id - '
+            + 'while takeCloudProgram() stores it under localStorage fj.user. A phone with no '
+            + 'Supabase session (a fresh install, or a native wrapper with its own storage) '
+            + 'gets {ok:false, "not signed in"} and the cloud route silently never delivers.'
+          : 'fetchMyProgram no longer keys on the session id' },
+      { check: 'a survey filled in on localhost is published', note: true,
+        pass: !/const isLocal = /.test(onb),
+        why: /const isLocal = /.test(onb)
+          ? 'onboarding.html skips publishIntake on localhost by design, so the cloud route '
+            + 'cannot be exercised end to end on the dev server at all'
+          : 'no localhost guard' }
+    ]; } },
+
+/* ---- the console's own errors must not be silent ---- */
+{ route: 'LINK', name: 'no console errors during a normal delivery',
+  run: async () => { wipe();
+    const errs = [];
+    const onErr = e => errs.push(String(e.message || e.reason || e));
+    addEventListener('error', onErr); addEventListener('unhandledrejection', onErr);
+    const cw = () => frame.contentWindow;
+    await open_(b64url(linkPayload('nicolas', P1, relAll())));
+    try { cw().addEventListener('error', onErr); } catch (e) {}
+    await click('.tb[data-tab="workouts"]');
+    await click('.tb[data-tab="log"]');
+    await click('.tb[data-tab="me"]');
+    await click('.tb[data-tab="today"]');
+    removeEventListener('error', onErr); removeEventListener('unhandledrejection', onErr);
+    return [{ check: 'no uncaught error while walking the tabs', pass: errs.length === 0,
+      why: errs.join(' | ') || 'none' }]; } }
+];
+
+/* ------------------------------------------------------------------ *
+ * 5 · run them
+ * ------------------------------------------------------------------ */
+window.__FJ = { P1: P1, P2: P2, week: week, answers: answers, DAY_IDS: DAY_IDS,
+  relAll: relAll, relOff: relOff, relNamed: relNamed, b64url: b64url, linkPayload: linkPayload,
+  wipe: wipe, put: put, seedClaim: seedClaim, seedIntake: seedIntake, seedCloud: seedCloud,
+  programRow: programRow, open_: open_, settle: settle, hero: hero, click: click,
+  frame: frame, sleep: sleep, CASES: CASES };
+
+let n = 0, fails = 0, total = 0;
+/* PASS, FAIL, or NOTE. A NOTE is a check whose failure is a DECISION
+   somebody made on purpose, not a defect: it is reported in full and
+   left out of the count, so the count only ever means "defects". */
+function row(c, r) {
+  const v = r.pass ? 'PASS' : (r.note ? 'NOTE' : 'FAIL');
+  if (!r.note) { total++; if (!r.pass) fails++; }
+  const tr = document.createElement('tr');
+  tr.innerHTML = '<td>' + (++n) + '</td><td>' + c.route + '</td><td></td><td></td>'
+    + '<td class="v ' + v + '">' + v + '</td><td class="why"></td>';
+  tr.children[2].textContent = c.name;
+  tr.children[3].textContent = r.check;
+  tr.children[5].textContent = r.why == null ? '' : String(r.why);
+  tbody.appendChild(tr);
+  results.push({ route: c.route, scenario: c.name, check: r.check, result: v, why: String(r.why) });
+}
+
+(async () => {
+  /* a stale service worker must not serve yesterday's dashboard */
+  try { (await navigator.serviceWorker.getRegistrations()).forEach(r => r.unregister()); } catch (e) {}
+  const q = new URLSearchParams(location.search);
+  const w0 = week();
+  document.getElementById('sum').textContent =
+    'DOW ' + w0.dow + ', training days ' + w0.train.join('/') + ', today is session ' + w0.today;
+  if (q.has('manual')) { window.__FJ_DONE = true;
+    document.getElementById('sum').textContent = 'manual mode: window.__FJ is loaded, nothing ran'; return; }
+  const only = q.get('only');
+  for (const c of (only ? CASES.filter(c => c.name.indexOf(only) >= 0) : CASES)) {
+    let rs;
+    try { rs = await c.run(); }
+    catch (e) { rs = [{ check: 'the scenario ran', pass: false, why: 'threw: ' + ((e && e.message) || e) }]; }
+    rs.forEach(r => row(c, r));
+  }
+  wipe();
+  const s = document.getElementById('sum');
+  s.textContent = (total - fails) + ' / ' + total + ' checks pass'
+    + (fails ? '  -  ' + fails + ' FAIL' : '  -  all green')
+    + '   [DOW ' + w0.dow + ', today = ' + w0.today + ']';
+  s.className = fails ? 'FAIL' : 'PASS';
+  window.__FJ_SUMMARY = { total: total, fails: fails };
+  window.__FJ_DONE = true;
+})();
+</script>
+</body>
+</html>

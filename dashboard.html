@@ -2789,13 +2789,8 @@ const COACH_KEY = k('coach');
    link carries across that gap (js/release.js), so it is checked first and
    the console's local copy is the fallback for same-device work. */
 function releasedProgram(){
-  try{
-    const uid = localStorage.getItem('fj.user'); if(!uid) return null;
-    const prg = JSON.parse(localStorage.getItem('fj.programs')||'[]')
-      .find(p => p.assignedTo === uid);
-    const raw = prg && prg.profile && prg.profile.raw;
-    return (raw && raw.days && Object.keys(raw.days).length) ? raw : null;
-  }catch(e){ return null; }
+  try{ const prg = programRow(); return prg ? prg.profile.raw : null; }
+  catch(e){ return null; }
 }
 
 /* WHAT THE PERSON IS ACTUALLY ON, for the places that name it.
@@ -2895,14 +2890,39 @@ function coachProgram(){
    questions or they can disagree, and they did.
 
    Returns the record that won, and the map it carried. */
+/* WHICH ROW IS THIS PERSON'S, WHEN THE PHONE HAS MORE THAN ONE NAME FOR THEM.
+
+   fj.user is who the device says it belongs to and fj.v1.current is who
+   the last link was written for, and they drift apart constantly: a phone
+   claimed as one person, then handed a link for another. Every reader
+   here matched on fj.user alone and gave up, so a program sitting in
+   storage under the other name produced "No program has reached this
+   phone" - the app holding the thing it says it has not got.
+
+   Ask in order of how strongly each id is a claim about this device, and
+   stop at the first row that actually holds a program. The last step is
+   the honest one: if the phone has exactly one program row, it is this
+   person's, because there is nobody else here to own it. */
+function programRow(){
+  let rows = [];
+  try{ rows = JSON.parse(localStorage.getItem('fj.programs') || '[]'); }catch(e){ return null; }
+  const full = p => { const r = p && p.profile && p.profile.raw;
+                      return r && r.days && Object.keys(r.days).length ? p : null; };
+  const ids = [localStorage.getItem('fj.user'), localStorage.getItem('fj.v1.current'),
+               (typeof LOADED !== 'undefined' && LOADED && LOADED.uid) || null];
+  for(const id of ids){
+    if(!id) continue;
+    const hit = full(rows.find(p => p.assignedTo === id));
+    if(hit) return hit;
+  }
+  const withProgram = rows.filter(full);
+  return withProgram.length === 1 ? withProgram[0] : null;
+}
+
 function releaseRecord(){
   try{
-    const uid = localStorage.getItem('fj.user');
-    const prg = JSON.parse(localStorage.getItem('fj.programs')||'[]')
-      .find(p => p.assignedTo === uid);
-    const raw = prg && prg.profile && prg.profile.raw;
-    if(raw && raw.days && Object.keys(raw.days).length)
-      return { has:true, map:(prg.profile && prg.profile.released) || null };
+    const prg = programRow();
+    if(prg) return { has:true, map:(prg.profile && prg.profile.released) || null };
   }catch(e){}
   try{
     const c = JSON.parse(localStorage.getItem(COACH_KEY)||'{}');

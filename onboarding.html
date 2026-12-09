@@ -6628,6 +6628,17 @@ function saveLocal(){
     people.push({uid, at:p.at, name:p.a.name||''});
     localStorage.setItem('fj.v1.people',JSON.stringify(people));
     localStorage.setItem('fj.v1.current', uid);
+    /* AND CLAIM THE DEVICE, WHICH IS THE OTHER HALF OF SAYING WHO YOU ARE.
+
+       The survey wrote fj.v1.current and stopped. fj.user is the key the
+       runner and the dashboard read to decide whose phone this is, and
+       takeCloudProgram returns on its first line when it is missing - so
+       a phone that had just finished the survey never once asked the
+       database for a program. It waited for the dashboard to repair the
+       id behind its back, or for somebody to tap a name on the claim
+       screen. Somebody who has answered twenty questions about their own
+       knees has identified themselves; there is nothing left to wait for. */
+    localStorage.setItem('fj.user', uid);
 
     /* the example client stops being seeded once a real one exists */
     localStorage.setItem('fj.coach.seeded','1');

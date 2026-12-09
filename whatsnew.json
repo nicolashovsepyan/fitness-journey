@@ -1,6 +1,8 @@
 {
-  "version": "2026-12-09.4",
+  "version": "2026-12-09.5",
   "notes": [
+    "A program already on your phone is found whichever name it was saved under. It could be sitting in storage while the app told you nothing had arrived.",
+    "Finishing the survey now claims the phone, so it can ask the database for your program straight away instead of waiting for something else to set your name.",
     "A program link that got wrapped by Mail, Messages or Notes now opens anyway. The line breaks are stripped out and the program lands. This is the most likely reason a link you sent never worked.",
     "If a link really is damaged beyond repair the app says that, instead of saying no program ever reached you and sending you to try the thing that just failed.",
     "In the console, hiding a day now updates the link in the Send box too. It used to keep the old one, so copying it released the day you had just hidden.",
