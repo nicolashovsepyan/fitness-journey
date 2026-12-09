@@ -76,7 +76,30 @@ if (existsSync(progDir)) {
           if (!PROGRAM_IDS.includes(it.ex)) PROGRAM_IDS.push(it.ex);
   }
 }
-const USED = [...DRAFT, ...PROGRAM_IDS.filter(id => !DRAFT.includes(id))];
+/* ONE LIBRARY, NOT A GUESS AT WHICH PART OF IT GETS USED.
+
+   This list used to be the built-in draft plus whatever the sample programs
+   in spine/programs/ happened to name - 129 of the catalogue's movements.
+   That was a reasonable economy right up until a coach could write a program
+   in the console, because the console picks from the WHOLE catalogue and the
+   program it sends never passes through this build step. The result, found
+   on 9 Dec 2026 on Nicolas's own released program: 244 movements the app had
+   no record of. A day holding one of them printed a raw id where a name
+   should be, and `art()` read `.img` off undefined and threw, so the day
+   sheet never opened at all. Four of his five sessions were dead to the
+   touch and the fifth, whose movements were all old enough to be on the
+   list, worked perfectly - which is exactly the shape of bug that reads as
+   "the app is broken" rather than "a lookup is missing".
+
+   So: everything. The draft leads, because the Learn tab reads in that order
+   and a beginner should meet the kettlebell basics first, and the rest of
+   the catalogue follows. It costs about 90 KB in a file the service worker
+   precaches once, and it ends the entire class of failure rather than
+   another instance of it. */
+const CATALOG_IDS = Object.keys(spine);
+const USED = [...DRAFT,
+  ...PROGRAM_IDS.filter(id => !DRAFT.includes(id)),
+  ...CATALOG_IDS.filter(id => !DRAFT.includes(id) && !PROGRAM_IDS.includes(id))];
 
 const KIT = {
   cat_cow:['mat'], hip_90_90:['mat'], deep_squat_rock:[], glute_bridge:['mat'],

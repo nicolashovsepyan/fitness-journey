@@ -1,6 +1,7 @@
 {
-  "version": "2026-12-09.5",
+  "version": "2026-12-09.6",
   "notes": [
+    "Sessions that would not open now open. The app carried 129 of the 350 movements your program can use, and tapping a day that held any of the other 221 did nothing at all.",
     "A program already on your phone is found whichever name it was saved under. It could be sitting in storage while the app told you nothing had arrived.",
     "Finishing the survey now claims the phone, so it can ask the database for your program straight away instead of waiting for something else to set your name.",
     "A program link that got wrapped by Mail, Messages or Notes now opens anyway. The line breaks are stripped out and the program lands. This is the most likely reason a link you sent never worked.",
