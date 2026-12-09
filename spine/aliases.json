@@ -411,6 +411,16 @@
   "hip_abduction_machine": "hip_abduction_machine",
   "hip_adduction_machine": "hip_adduction_machine",
   "hollow_heels_down": "hollow_heels_down",
-  "incline_side_plank": "incline_side_plank"
+  "incline_side_plank": "incline_side_plank",
+  "jab_cross": "jab_cross",
+  "boxing_hooks": "boxing_hooks",
+  "boxing_uppercuts": "boxing_uppercuts",
+  "slip_and_roll": "slip_and_roll",
+  "speed_punches": "speed_punches",
+  "boxer_shuffle": "boxer_shuffle",
+  "jump_rope": "jump_rope",
+  "double_under": "double_under",
+  "jumping_jack": "jumping_jack",
+  "high_knees": "high_knees"
  }
 }

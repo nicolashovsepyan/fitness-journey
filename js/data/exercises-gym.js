@@ -43,7 +43,7 @@ export const GYM_EXERCISES = {
     load: 'bw', laterality: 'bilateral', level: 'beg', diff: 1, noPR: true, demoUrl: null,
     cues: 'March on the spot, driving each knee up to hip height. Stay tall. No jumping, no impact — knee-friendly swap for mountain climbers.',
   },
-  hip_90_90: { gymOnly: false, mobility: true,
+  hip_90_90: { harder: 'hip_90_90_liftoff', gymOnly: false, mobility: true,
     name: '90/90 Hip Switches', pattern: 'mobility', family: 'hip', equipment: ['bw'], measure: 'reps', workType: 'reps',
     load: 'bw', laterality: 'bilateral', level: 'beg', diff: 1, noPR: true, demoUrl: null,
     cues: 'Sit on the floor, both knees bent to about 90° — one shin in front of you, the other out to the side. Keep tall and rotate your hips to swap both legs to the other side. Slow and controlled. Opens the hips with zero stress on the knee.',

@@ -70,13 +70,65 @@
 <div class="wrap" id="out"></div>
 <script type="module">
 import { EXERCISES } from './js/data/exercises.js';
+/* Side-effect import: the cardio and boxing drills add themselves to
+   EXERCISES, the same way the runner does it. Without this the Library
+   listed 386 of the 396 movements the app will actually prescribe. */
+import './js/data/exercises-cardio.js';
 import { exerciseImage } from './js/data/exercise-images.js';
 const LVLC={beg:'#63b34d',int:'#ffb84d',adv:'#ff6b6b'};
-const PATGRP={quad:'Legs',hinge:'Legs',glute:'Legs',hamstring:'Legs',calf:'Legs',shin:'Legs',push:'Push',pull:'Pull',core:'Core',skill:'Skill',conditioning:'Conditioning',full:'Full body',mobility:'Mobility'};
+/* `press` and `carry` were missing here, so Overhead Press, Kettlebell Press
+   and Suitcase Carry belonged to no group and never rendered at all: the
+   header said 386 while the sections summed to 383. */
+const PATGRP={quad:'Legs',hinge:'Legs',glute:'Legs',hamstring:'Legs',calf:'Legs',shin:'Legs',push:'Push',press:'Push',pull:'Pull',core:'Core',carry:'Core',skill:'Skill',conditioning:'Conditioning',full:'Full body',mobility:'Mobility'};
 const PATORDER=['Push','Pull','Legs','Core','Skill','Conditioning','Full body','Mobility'];
 const CURATED={Push:1,Pull:1,Core:1};
-const list=Object.entries(EXERCISES).map(([id,e])=>({id,...e,grp:PATGRP[e.pattern]||e.pattern,fams:e.families||(e.family?[e.family]:['—'])}));
-document.getElementById('count').textContent=list.length+' exercises · Push/Pull/Core curated · Legs provisional';
+
+/* READABLE TRACK NAMES, AND A DELIBERATE ORDER.
+   This page is the live Library (js/screens/library.js is dead code, imported
+   only by js/screens/program.js which nothing imports). Track headings were
+   printing the raw data key — `plyo`, `knee-ankle`, `bridge` — and sorting
+   alphabetically, so Calves came before Squat. Both maps are kept in step
+   with the copies in js/screens/library.js. */
+const CANON={lsit:'l-sit',vsit:'v-sit',hang:'hanging'};
+const canon=t=>CANON[t]||t;
+const TLABEL={quads:'Quads',pistol:'Pistol / Single-Leg',hamstrings:'Hamstrings',hamstring:'Hamstrings',
+  glutes:'Glutes',hip:'Hips & Glutes',bridge:'Glute Bridge',hinge:'Hinge',squat:'Squat',lunge:'Lunge',
+  calf:'Calves',shin:'Shins',plyo:'Jumps / Plyometrics','knee-ankle':'Knee & Ankle (ATG)',
+  adductor:'Adductors / Mobility','push-up':'Push-Up',dip:'Dip',pike:'Pike Push-Up',press:'Press',
+  handstand:'Handstand',planche:'Planche','planche-accessory':'Planche Accessory',
+  'ring-support':'Ring Support','grip-iso':'Grip / Isometric','vertical-push':'Vertical Push',
+  'pull-up':'Pull-Up','vertical-pull':'Vertical Pull','horizontal-pull':'Horizontal Pull',
+  'muscle-up':'Muscle-Up','front-lever':'Front Lever','front-lever-raise':'Front Lever Raise',
+  grip:'Grip','skin-cat':'Skin-the-Cat',scap:'Scapular',plank:'Plank','side-plank':'Side Plank',
+  hollow:'Hollow Body',hanging:'Hanging',vup:'V-Up',dragonflag:'Dragon Flag','l-sit':'L-Sit',
+  bear:'Bear','v-sit':'V-Sit','anti-extension':'Anti-Extension',carry:'Carry',animal:'Animal',
+  flow:'Flow',leo:'Ground Flow',spine:'Spine','shoulder-prep':'Shoulder Prep','squat-prep':'Squat Prep',
+  'low-impact':'Low Impact'};
+const tlabel=t=>{t=canon(t);if(TLABEL[t])return TLABEL[t];if(t==='—')return'Other';
+  return t.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());};
+const ORDER=('push-up dip pike press handstand planche-accessory planche ring-support grip-iso vertical-push '
+  +'pull-up horizontal-pull vertical-pull scap grip front-lever-raise front-lever skin-cat muscle-up '
+  +'squat lunge quads pistol hinge hamstring hamstrings bridge glutes hip knee-ankle adductor calf shin plyo '
+  +'plank side-plank anti-extension hollow bear hanging l-sit vup v-sit dragonflag carry').split(' ');
+const torder=t=>{const i=ORDER.indexOf(canon(t));return i<0?99:i;};
+
+/* A MOVEMENT CAN BE STRENGTH AND MOBILITY AT ONCE.
+   `mobility: true` means you stretch into the position and then use muscle to
+   move while you are in it: an ATG Split Squat, a Fire Hydrant, a Jefferson
+   Curl. Those belong under Mobility as well as under the muscle they train,
+   so the row is listed twice on purpose. Before this, Mobility on this page
+   showed 57 of the 73 movements that are actually mobility work. */
+const rowsOf=()=>{const out=[];
+  for(const [id,e] of Object.entries(EXERCISES)){
+    const fams=[...new Set((e.families||(e.family?[e.family]:['—'])).map(canon))];
+    const grp=PATGRP[e.pattern]||e.pattern;
+    out.push({id,...e,grp,fams});
+    if(e.mobility&&grp!=='Mobility') out.push({id,...e,grp:'Mobility',fams});
+  }
+  return out;};
+const list=rowsOf();
+const uniq=new Set(list.map(x=>x.id)).size;
+document.getElementById('count').textContent=uniq+' exercises · Push/Pull/Core curated · Legs provisional';
 let fPat='All', fLvl='All', fQ='';
 const pats=['All',...PATORDER.filter(p=>list.some(x=>x.grp===p))];
 const lvls=['All','beg','int','adv'];
@@ -92,12 +144,13 @@ function render(){
   const grps=PATORDER.filter(p=>f.some(x=>x.grp===p));
   document.getElementById('out').innerHTML=grps.length?grps.map(g=>{
     const items=f.filter(x=>x.grp===g);
-    const tracks=[...new Set(items.flatMap(x=>x.fams))].sort();
-    return `<div class="patgrp"><div class="pathead"><span>${g}${CURATED[g]?' ✦':''}</span><span class="n">${items.length}</span></div>`+
+    const n=new Set(items.map(x=>x.id)).size;
+    const tracks=[...new Set(items.flatMap(x=>x.fams))].sort((a,b)=>torder(a)-torder(b)||String(a).localeCompare(String(b)));
+    return `<div class="patgrp"><div class="pathead"><span>${g}${CURATED[g]?' ✦':''}</span><span class="n">${n}</span></div>`+
       tracks.map(tr=>{
         const ti=items.filter(x=>x.fams.includes(tr)).sort((a,b)=>(a.diff||5)-(b.diff||5));
         if(!ti.length)return'';
-        return `<div class="track"><div class="trackhead">${tr}</div>`+ti.map(exCard).join('')+`</div>`;
+        return `<div class="track"><div class="trackhead">${tlabel(tr)}</div>`+ti.map(exCard).join('')+`</div>`;
       }).join('')+`</div>`;
   }).join(''):`<div class="empty">No matches.</div>`;
 }

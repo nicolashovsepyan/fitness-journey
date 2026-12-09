@@ -1,13 +1,16 @@
 {
  "version": 1,
  "built": "2026-12-09",
- "count": 386,
+ "count": 396,
  "movements": {
   "bodyweight_squat": {
    "id": "bodyweight_squat",
    "name": "Bodyweight Squat",
    "pattern": "quad",
    "family": "squat",
+   "families": [
+    "squat"
+   ],
    "equipment": [
     "bw"
    ],
@@ -60,6 +63,9 @@
    "name": "Back Squat",
    "pattern": "quad",
    "family": "squat",
+   "families": [
+    "squat"
+   ],
    "equipment": [
     "bb",
     "rack"
@@ -113,6 +119,9 @@
    "name": "Assisted Reverse Nordic Curl",
    "pattern": "quad",
    "family": "knee-ankle",
+   "families": [
+    "knee-ankle"
+   ],
    "equipment": [
     "bw",
     "band"
@@ -162,6 +171,9 @@
    "name": "Bulgarian Split Squat",
    "pattern": "quad",
    "family": "lunge",
+   "families": [
+    "lunge"
+   ],
    "equipment": [
     "db",
     "vest",
@@ -248,6 +260,9 @@
    "name": "Goblet Squat",
    "pattern": "quad",
    "family": "squat",
+   "families": [
+    "squat"
+   ],
    "equipment": [
     "db"
    ],
@@ -311,6 +326,9 @@
    "name": "Horse Stance",
    "pattern": "quad",
    "family": "squat",
+   "families": [
+    "squat"
+   ],
    "equipment": [
     "bw"
    ],
@@ -358,6 +376,10 @@
    "name": "Jump Squats",
    "pattern": "quad",
    "family": "squat",
+   "families": [
+    "squat",
+    "plyo"
+   ],
    "equipment": [
     "bw"
    ],
@@ -430,6 +452,9 @@
    "name": "Sissy Squat",
    "pattern": "quad",
    "family": "knee-ankle",
+   "families": [
+    "knee-ankle"
+   ],
    "equipment": [
     "bw"
    ],
@@ -477,6 +502,9 @@
    "name": "Slant Squat Pulses",
    "pattern": "quad",
    "family": "knee-ankle",
+   "families": [
+    "knee-ankle"
+   ],
    "equipment": [
     "slantboard"
    ],
@@ -524,6 +552,9 @@
    "name": "Slant-Board Squat",
    "pattern": "quad",
    "family": "knee-ankle",
+   "families": [
+    "knee-ankle"
+   ],
    "equipment": [
     "slantboard",
     "vest"
@@ -572,6 +603,9 @@
    "name": "Touchdown Squat",
    "pattern": "quad",
    "family": "knee-ankle",
+   "families": [
+    "knee-ankle"
+   ],
    "equipment": [
     "bw"
    ],
@@ -619,6 +653,9 @@
    "name": "Deadlift",
    "pattern": "hinge",
    "family": "hinge",
+   "families": [
+    "hinge"
+   ],
    "equipment": [
     "bb"
    ],
@@ -670,6 +707,9 @@
    "name": "Dumbbell Swing",
    "pattern": "hinge",
    "family": "hinge",
+   "families": [
+    "hinge"
+   ],
    "equipment": [
     "db"
    ],
@@ -719,6 +759,9 @@
    "name": "Romanian Deadlift",
    "pattern": "hinge",
    "family": "hinge",
+   "families": [
+    "hinge"
+   ],
    "equipment": [
     "bb",
     "rack"
@@ -771,6 +814,9 @@
    "name": "Single-Leg RDL",
    "pattern": "hinge",
    "family": "hinge",
+   "families": [
+    "hinge"
+   ],
    "equipment": [
     "db"
    ],
@@ -851,6 +897,9 @@
    "name": "Banded Glute Bridge",
    "pattern": "glute",
    "family": "bridge",
+   "families": [
+    "bridge"
+   ],
    "equipment": [
     "band",
     "mat"
@@ -910,6 +959,9 @@
    "name": "Banded Lateral Walks",
    "pattern": "glute",
    "family": "hip",
+   "families": [
+    "hip"
+   ],
    "equipment": [
     "band"
    ],
@@ -958,6 +1010,9 @@
    "name": "Hip Thrust",
    "pattern": "glute",
    "family": "bridge",
+   "families": [
+    "bridge"
+   ],
    "equipment": [
     "bb",
     "bench"
@@ -1009,6 +1064,9 @@
    "name": "Single-Leg Bridge",
    "pattern": "glute",
    "family": "bridge",
+   "families": [
+    "bridge"
+   ],
    "equipment": [
     "bw",
     "mat"
@@ -1059,6 +1117,9 @@
    "name": "Nordic Curl",
    "pattern": "hamstring",
    "family": "hamstring",
+   "families": [
+    "hamstring"
+   ],
    "equipment": [
     "bw",
     "band"
@@ -1108,6 +1169,9 @@
    "name": "Sliding Hamstring Curl",
    "pattern": "hamstring",
    "family": "hamstring",
+   "families": [
+    "hamstring"
+   ],
    "equipment": [
     "sliders"
    ],
@@ -1156,6 +1220,9 @@
    "name": "KOT Calf Raise",
    "pattern": "calf",
    "family": "calf",
+   "families": [
+    "calf"
+   ],
    "equipment": [
     "bw"
    ],
@@ -1199,6 +1266,9 @@
    "name": "Tibialis Raise",
    "pattern": "shin",
    "family": "shin",
+   "families": [
+    "shin"
+   ],
    "equipment": [
     "bw"
    ],
@@ -1242,6 +1312,9 @@
    "name": "Bench Press",
    "pattern": "push",
    "family": "press",
+   "families": [
+    "press"
+   ],
    "equipment": [
     "bb",
     "bench",
@@ -1296,6 +1369,9 @@
    "name": "Overhead Press",
    "pattern": "press",
    "family": "press",
+   "families": [
+    "press"
+   ],
    "equipment": [
     "bb"
    ],
@@ -1348,6 +1424,9 @@
    "name": "Wall Push-Up",
    "pattern": "push",
    "family": "push-up",
+   "families": [
+    "push-up"
+   ],
    "equipment": [
     "bw"
    ],
@@ -1398,6 +1477,9 @@
    "name": "Incline Push-Up",
    "pattern": "push",
    "family": "push-up",
+   "families": [
+    "push-up"
+   ],
    "equipment": [
     "bench"
    ],
@@ -1448,6 +1530,9 @@
    "name": "Knee Push-Up",
    "pattern": "push",
    "family": "push-up",
+   "families": [
+    "push-up"
+   ],
    "equipment": [
     "bw"
    ],
@@ -1498,6 +1583,9 @@
    "name": "Pike Hold",
    "pattern": "push",
    "family": "pike",
+   "families": [
+    "pike"
+   ],
    "equipment": [
     "bw"
    ],
@@ -1549,6 +1637,9 @@
    "name": "Shorties",
    "pattern": "push",
    "family": "push-up",
+   "families": [
+    "push-up"
+   ],
    "equipment": [
     "bw"
    ],
@@ -1599,6 +1690,9 @@
    "name": "Bench Dip",
    "pattern": "push",
    "family": "dip",
+   "families": [
+    "dip"
+   ],
    "equipment": [
     "bench"
    ],
@@ -1647,6 +1741,9 @@
    "name": "Dip Support Hold",
    "pattern": "push",
    "family": "dip",
+   "families": [
+    "dip"
+   ],
    "equipment": [
     "dipbars"
    ],
@@ -1695,6 +1792,9 @@
    "name": "Frog Stand",
    "pattern": "push",
    "family": "planche",
+   "families": [
+    "planche"
+   ],
    "equipment": [
     "bw"
    ],
@@ -1745,6 +1845,7 @@
    "name": "Pike Pulses",
    "pattern": "push",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -1796,6 +1897,9 @@
    "name": "Push-ups",
    "pattern": "push",
    "family": "push-up",
+   "families": [
+    "push-up"
+   ],
    "equipment": [
     "bw"
    ],
@@ -1879,6 +1983,7 @@
    "name": "Seated Knee Tuck Raises",
    "pattern": "push",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -1926,6 +2031,9 @@
    "name": "Banded Dip",
    "pattern": "push",
    "family": "dip",
+   "families": [
+    "dip"
+   ],
    "equipment": [
     "dipbars",
     "band"
@@ -1975,6 +2083,9 @@
    "name": "DB Preacher Curl",
    "pattern": "push",
    "family": "planche-accessory",
+   "families": [
+    "planche-accessory"
+   ],
    "equipment": [
     "db",
     "bench"
@@ -2024,6 +2135,9 @@
    "name": "Decline Push-Up",
    "pattern": "push",
    "family": "push-up",
+   "families": [
+    "push-up"
+   ],
    "equipment": [
     "bench"
    ],
@@ -2074,6 +2188,9 @@
    "name": "Dip Bottom Hold",
    "pattern": "push",
    "family": "dip",
+   "families": [
+    "dip"
+   ],
    "equipment": [
     "dipbars"
    ],
@@ -2122,6 +2239,9 @@
    "name": "Dip Negative",
    "pattern": "push",
    "family": "dip",
+   "families": [
+    "dip"
+   ],
    "equipment": [
     "dipbars"
    ],
@@ -2170,6 +2290,9 @@
    "name": "Feet on Wall 90 Degree",
    "pattern": "push",
    "family": "handstand",
+   "families": [
+    "handstand"
+   ],
    "equipment": [
     "bw"
    ],
@@ -2222,6 +2345,7 @@
    "name": "Full Burpee",
    "pattern": "push",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -2277,6 +2401,9 @@
    "name": "Hindu Push-Up",
    "pattern": "push",
    "family": "push-up",
+   "families": [
+    "push-up"
+   ],
    "equipment": [
     "bw"
    ],
@@ -2327,6 +2454,9 @@
    "name": "Pike Lean",
    "pattern": "push",
    "family": "pike",
+   "families": [
+    "pike"
+   ],
    "equipment": [
     "bw"
    ],
@@ -2378,6 +2508,9 @@
    "name": "Pike Push-Up",
    "pattern": "push",
    "family": "push-up",
+   "families": [
+    "push-up"
+   ],
    "equipment": [
     "bw"
    ],
@@ -2449,6 +2582,9 @@
    "name": "Ring Support Hold",
    "pattern": "push",
    "family": "ring-support",
+   "families": [
+    "ring-support"
+   ],
    "equipment": [
     "rings"
    ],
@@ -2497,6 +2633,9 @@
    "name": "Straight Bar Push-Up",
    "pattern": "push",
    "family": "push-up",
+   "families": [
+    "push-up"
+   ],
    "equipment": [
     "bb",
     "parallettes"
@@ -2549,6 +2688,9 @@
    "name": "Bottoms-Up KB Hold",
    "pattern": "push",
    "family": "grip-iso",
+   "families": [
+    "grip-iso"
+   ],
    "equipment": [
     "db"
    ],
@@ -2599,6 +2741,9 @@
    "name": "Chest-to-Wall Handstand Hold",
    "pattern": "push",
    "family": "handstand",
+   "families": [
+    "handstand"
+   ],
    "equipment": [
     "bw"
    ],
@@ -2651,6 +2796,9 @@
    "name": "Dead-Stop Push-up",
    "pattern": "push",
    "family": "push-up",
+   "families": [
+    "push-up"
+   ],
    "equipment": [
     "bw"
    ],
@@ -2700,7 +2848,10 @@
    "id": "deep_pike_pushup",
    "name": "Deep Parallette Pike Push-Up",
    "pattern": "push",
-   "family": null,
+   "family": "pike",
+   "families": [
+    "pike"
+   ],
    "equipment": [
     "parallettes",
     "vest"
@@ -2708,8 +2859,8 @@
    "measure": "reps",
    "load": "bw",
    "laterality": "bilateral",
-   "level": null,
-   "diff": null,
+   "level": "adv",
+   "diff": 7,
    "easier": null,
    "harder": null,
    "noPR": false,
@@ -2753,6 +2904,9 @@
    "name": "Diamond Push-Up",
    "pattern": "push",
    "family": "push-up",
+   "families": [
+    "push-up"
+   ],
    "equipment": [
     "bw"
    ],
@@ -2801,6 +2955,9 @@
    "name": "Dip",
    "pattern": "push",
    "family": "dip",
+   "families": [
+    "dip"
+   ],
    "equipment": [
     "parallettes"
    ],
@@ -2867,6 +3024,7 @@
    "name": "Elephant Walk",
    "pattern": "push",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -2915,6 +3073,9 @@
    "name": "Elevated Pike Lean",
    "pattern": "push",
    "family": "pike",
+   "families": [
+    "pike"
+   ],
    "equipment": [
     "bench"
    ],
@@ -2966,6 +3127,9 @@
    "name": "Elevated Pike Push-Up",
    "pattern": "push",
    "family": "push-up",
+   "families": [
+    "push-up"
+   ],
    "equipment": [
     "bench"
    ],
@@ -3017,6 +3181,9 @@
    "name": "Handstand Kick-Ups",
    "pattern": "push",
    "family": "handstand",
+   "families": [
+    "handstand"
+   ],
    "equipment": [
     "bw"
    ],
@@ -3069,6 +3236,9 @@
    "name": "Navy Seal Push-Up (3 pump)",
    "pattern": "push",
    "family": "push-up",
+   "families": [
+    "push-up"
+   ],
    "equipment": [
     "bw"
    ],
@@ -3119,6 +3289,9 @@
    "name": "Planche Lean",
    "pattern": "push",
    "family": "planche",
+   "families": [
+    "planche"
+   ],
    "equipment": [
     "bw"
    ],
@@ -3169,6 +3342,9 @@
    "name": "Ring Push-Up",
    "pattern": "push",
    "family": "push-up",
+   "families": [
+    "push-up"
+   ],
    "equipment": [
     "rings"
    ],
@@ -3219,6 +3395,7 @@
    "name": "Seated Straight Leg Raises",
    "pattern": "push",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -3266,6 +3443,7 @@
    "name": "Straddle Leg Lifts",
    "pattern": "push",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -3313,6 +3491,9 @@
    "name": "Straight-Arm DB Fly",
    "pattern": "push",
    "family": "planche-accessory",
+   "families": [
+    "planche-accessory"
+   ],
    "equipment": [
     "db"
    ],
@@ -3363,6 +3544,9 @@
    "name": "T-Rotation Push-Up",
    "pattern": "push",
    "family": "push-up",
+   "families": [
+    "push-up"
+   ],
    "equipment": [
     "bw"
    ],
@@ -3413,6 +3597,9 @@
    "name": "Wall Walk",
    "pattern": "push",
    "family": "handstand",
+   "families": [
+    "handstand"
+   ],
    "equipment": [
     "bw"
    ],
@@ -3464,7 +3651,10 @@
    "id": "ring_pushup",
    "name": "Weighted Deep Ring Push-Up",
    "pattern": "push",
-   "family": null,
+   "family": "push-up",
+   "families": [
+    "push-up"
+   ],
    "equipment": [
     "rings",
     "vest"
@@ -3472,8 +3662,8 @@
    "measure": "reps",
    "load": "weighted",
    "laterality": "bilateral",
-   "level": null,
-   "diff": null,
+   "level": "adv",
+   "diff": 7,
    "easier": null,
    "harder": null,
    "noPR": false,
@@ -3515,7 +3705,10 @@
    "id": "weighted_dip",
    "name": "Weighted Dip",
    "pattern": "push",
-   "family": null,
+   "family": "dip",
+   "families": [
+    "dip"
+   ],
    "equipment": [
     "parallettes",
     "vest"
@@ -3523,8 +3716,8 @@
    "measure": "reps",
    "load": "weighted",
    "laterality": "bilateral",
-   "level": null,
-   "diff": null,
+   "level": "int",
+   "diff": 6,
    "easier": null,
    "harder": null,
    "noPR": false,
@@ -3565,6 +3758,9 @@
    "name": "Zanetti DB Press",
    "pattern": "push",
    "family": "planche-accessory",
+   "families": [
+    "planche-accessory"
+   ],
    "equipment": [
     "db",
     "bench"
@@ -3617,6 +3813,7 @@
    "name": "Archer Complex",
    "pattern": "push",
    "family": null,
+   "families": [],
    "equipment": [
     "rings"
    ],
@@ -3665,6 +3862,9 @@
    "name": "Back-to-Wall Handstand Hold",
    "pattern": "push",
    "family": "handstand",
+   "families": [
+    "handstand"
+   ],
    "equipment": [
     "bw"
    ],
@@ -3717,6 +3917,9 @@
    "name": "Burpee Pull-Up",
    "pattern": "push",
    "family": "pull-up",
+   "families": [
+    "pull-up"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -3775,6 +3978,9 @@
    "name": "Diamond Push-Up on Kettlebell",
    "pattern": "push",
    "family": "push-up",
+   "families": [
+    "push-up"
+   ],
    "equipment": [
     "kb"
    ],
@@ -3823,6 +4029,9 @@
    "name": "Frog Planche",
    "pattern": "push",
    "family": "planche",
+   "families": [
+    "planche"
+   ],
    "equipment": [
     "bw"
    ],
@@ -3873,6 +4082,7 @@
    "name": "Navy Seal Burpee",
    "pattern": "push",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -3928,6 +4138,9 @@
    "name": "Pike Lean on Parallettes",
    "pattern": "push",
    "family": "pike",
+   "families": [
+    "pike"
+   ],
    "equipment": [
     "parallettes"
    ],
@@ -3976,9 +4189,10 @@
   },
   "turkish_get_up": {
    "id": "turkish_get_up",
-   "name": "Turkish Get-Up",
+   "name": "Turkish Get-Up (dumbbell)",
    "pattern": "push",
    "family": null,
+   "families": [],
    "equipment": [
     "db"
    ],
@@ -4033,6 +4247,9 @@
    "name": "Wall Handstand",
    "pattern": "push",
    "family": "handstand",
+   "families": [
+    "handstand"
+   ],
    "equipment": [
     "bw"
    ],
@@ -4085,6 +4302,9 @@
    "name": "Archer Push-Up",
    "pattern": "push",
    "family": "push-up",
+   "families": [
+    "push-up"
+   ],
    "equipment": [
     "bw"
    ],
@@ -4135,6 +4355,7 @@
    "name": "Devil's Press",
    "pattern": "push",
    "family": null,
+   "families": [],
    "equipment": [
     "db"
    ],
@@ -4189,6 +4410,9 @@
    "name": "Half One-Arm Push-Up",
    "pattern": "push",
    "family": "push-up",
+   "families": [
+    "push-up"
+   ],
    "equipment": [
     "bw"
    ],
@@ -4239,6 +4463,9 @@
    "name": "Open Tuck Planche",
    "pattern": "push",
    "family": "planche",
+   "families": [
+    "planche"
+   ],
    "equipment": [
     "bw"
    ],
@@ -4289,6 +4516,9 @@
    "name": "Planche Lean Raises",
    "pattern": "push",
    "family": "planche",
+   "families": [
+    "planche"
+   ],
    "equipment": [
     "bw"
    ],
@@ -4339,6 +4569,9 @@
    "name": "Ring Dip",
    "pattern": "push",
    "family": "dip",
+   "families": [
+    "dip"
+   ],
    "equipment": [
     "rings"
    ],
@@ -4387,6 +4620,9 @@
    "name": "Ring Dip + Knee Raise",
    "pattern": "push",
    "family": "dip",
+   "families": [
+    "dip"
+   ],
    "equipment": [
     "rings"
    ],
@@ -4435,6 +4671,9 @@
    "name": "Tuck Planche Hold",
    "pattern": "push",
    "family": "planche",
+   "families": [
+    "planche"
+   ],
    "equipment": [
     "bw"
    ],
@@ -4485,6 +4724,9 @@
    "name": "Adv. Tuck Planche",
    "pattern": "push",
    "family": "planche",
+   "families": [
+    "planche"
+   ],
    "equipment": [
     "bw"
    ],
@@ -4535,6 +4777,9 @@
    "name": "Assisted One-Arm Push-Up",
    "pattern": "push",
    "family": "push-up",
+   "families": [
+    "push-up"
+   ],
    "equipment": [
     "band"
    ],
@@ -4585,6 +4830,9 @@
    "name": "Bulgarian Dip",
    "pattern": "push",
    "family": "dip",
+   "families": [
+    "dip"
+   ],
    "equipment": [
     "rings"
    ],
@@ -4633,6 +4881,9 @@
    "name": "Chest-to-Wall Deficit HSPU",
    "pattern": "push",
    "family": "handstand",
+   "families": [
+    "handstand"
+   ],
    "equipment": [
     "bw",
     "parallettes"
@@ -4686,6 +4937,9 @@
    "name": "L-Sit Push-Back to Planche",
    "pattern": "push",
    "family": "planche",
+   "families": [
+    "planche"
+   ],
    "equipment": [
     "parallettes"
    ],
@@ -4737,6 +4991,7 @@
    "name": "Man-Maker",
    "pattern": "push",
    "family": null,
+   "families": [],
    "equipment": [
     "db"
    ],
@@ -4792,6 +5047,9 @@
    "name": "One-Arm Push-Up",
    "pattern": "push",
    "family": "push-up",
+   "families": [
+    "push-up"
+   ],
    "equipment": [
     "bw"
    ],
@@ -4842,6 +5100,9 @@
    "name": "Pseudo Planche Push-Up",
    "pattern": "push",
    "family": "planche",
+   "families": [
+    "planche"
+   ],
    "equipment": [
     "bw"
    ],
@@ -4892,6 +5153,9 @@
    "name": "Russian Dip",
    "pattern": "push",
    "family": "dip",
+   "families": [
+    "dip"
+   ],
    "equipment": [
     "dipbars"
    ],
@@ -4940,6 +5204,9 @@
    "name": "Semi-Straddle Planche",
    "pattern": "push",
    "family": "planche",
+   "families": [
+    "planche"
+   ],
    "equipment": [
     "bw"
    ],
@@ -4990,6 +5257,9 @@
    "name": "Single-Leg Planche",
    "pattern": "push",
    "family": "planche",
+   "families": [
+    "planche"
+   ],
    "equipment": [
     "bw"
    ],
@@ -5040,6 +5310,9 @@
    "name": "Straight-Arm Dip (Rings)",
    "pattern": "push",
    "family": "planche",
+   "families": [
+    "planche"
+   ],
    "equipment": [
     "rings"
    ],
@@ -5088,6 +5361,9 @@
    "name": "Wall HSPU",
    "pattern": "push",
    "family": "vertical-push",
+   "families": [
+    "vertical-push"
+   ],
    "equipment": [
     "bw"
    ],
@@ -5139,6 +5415,9 @@
    "name": "90-Degree HSPU Negative",
    "pattern": "push",
    "family": "planche",
+   "families": [
+    "planche"
+   ],
    "equipment": [
     "bw"
    ],
@@ -5191,6 +5470,9 @@
    "name": "Freestanding HS",
    "pattern": "push",
    "family": "handstand",
+   "families": [
+    "handstand"
+   ],
    "equipment": [
     "bw"
    ],
@@ -5243,6 +5525,9 @@
    "name": "Handstand Push-Up",
    "pattern": "push",
    "family": "handstand",
+   "families": [
+    "handstand"
+   ],
    "equipment": [
     "bw"
    ],
@@ -5295,6 +5580,9 @@
    "name": "Handstand to Planche Negative",
    "pattern": "push",
    "family": "planche",
+   "families": [
+    "planche"
+   ],
    "equipment": [
     "bw"
    ],
@@ -5347,6 +5635,9 @@
    "name": "Straddle Planche",
    "pattern": "push",
    "family": "planche",
+   "families": [
+    "planche"
+   ],
    "equipment": [
     "bw"
    ],
@@ -5397,6 +5688,9 @@
    "name": "Full 90-Degree HSPU",
    "pattern": "push",
    "family": "planche",
+   "families": [
+    "planche"
+   ],
    "equipment": [
     "bw"
    ],
@@ -5449,6 +5743,9 @@
    "name": "Full Planche",
    "pattern": "push",
    "family": "planche",
+   "families": [
+    "planche"
+   ],
    "equipment": [
     "bw"
    ],
@@ -5499,6 +5796,9 @@
    "name": "Planche Push-Up",
    "pattern": "push",
    "family": "planche",
+   "families": [
+    "planche"
+   ],
    "equipment": [
     "bw"
    ],
@@ -5549,6 +5849,9 @@
    "name": "Press to Handstand",
    "pattern": "push",
    "family": "handstand",
+   "families": [
+    "handstand"
+   ],
    "equipment": [
     "bw"
    ],
@@ -5601,6 +5904,9 @@
    "name": "Active Hang",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "grip"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -5651,6 +5957,9 @@
    "name": "Banded Pull-Aparts",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "scap"
+   ],
    "equipment": [
     "band"
    ],
@@ -5710,6 +6019,10 @@
    "name": "Dead Hang",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "grip",
+    "vertical-pull"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -5793,6 +6106,9 @@
    "name": "Incline Row",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "horizontal-pull"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -5841,6 +6157,9 @@
    "name": "Scapular Push-Up",
    "pattern": "push",
    "family": null,
+   "families": [
+    "horizontal-push"
+   ],
    "equipment": [
     "bw"
    ],
@@ -5891,6 +6210,9 @@
    "name": "Scapular Pull-ups",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "vertical-pull"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -5952,6 +6274,9 @@
    "name": "Australian Pull-Up",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "horizontal-pull"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -6003,6 +6328,9 @@
    "name": "Band-Assisted Pull-Up",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "vertical-pull"
+   ],
    "equipment": [
     "pullupbar",
     "band"
@@ -6066,6 +6394,9 @@
    "name": "Jumping Pull-Up",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "vertical-pull"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -6120,6 +6451,9 @@
    "name": "Negative Pull-Up",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "vertical-pull"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -6171,6 +6505,9 @@
    "name": "Ring Row",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "horizontal-pull"
+   ],
    "equipment": [
     "rings",
     "vest"
@@ -6220,6 +6557,10 @@
    "name": "Straight-Arm Lat Raise",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "front-lever-raise",
+    "scap"
+   ],
    "equipment": [
     "pullupbar",
     "band"
@@ -6272,6 +6613,9 @@
    "name": "Band-Assisted Front Lever",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "front-lever"
+   ],
    "equipment": [
     "pullupbar",
     "band"
@@ -6324,6 +6668,9 @@
    "name": "Chin-up",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "vertical-pull"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -6375,6 +6722,9 @@
    "name": "Neutral-Grip Pull-Up",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "vertical-pull"
+   ],
    "equipment": [
     "pullupbar",
     "rings"
@@ -6427,6 +6777,9 @@
    "name": "Seal Row",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "horizontal-pull"
+   ],
    "equipment": [
     "db",
     "bench"
@@ -6476,6 +6829,9 @@
    "name": "Wide Inverted Row",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "horizontal-pull"
+   ],
    "equipment": [
     "pullupbar",
     "rings"
@@ -6542,6 +6898,9 @@
    "name": "Bent-Over Row",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "horizontal-pull"
+   ],
    "equipment": [
     "db",
     "bb"
@@ -6603,6 +6962,9 @@
    "name": "Feet-Elevated Ring Row",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "horizontal-pull"
+   ],
    "equipment": [
     "rings"
    ],
@@ -6651,6 +7013,9 @@
    "name": "Pull-Up",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "vertical-pull"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -6735,6 +7100,9 @@
    "name": "Single-Arm Row",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "horizontal-pull"
+   ],
    "equipment": [
     "db",
     "rings"
@@ -6784,6 +7152,9 @@
    "name": "Skin the Cat",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "skin-cat"
+   ],
    "equipment": [
     "rings"
    ],
@@ -6836,6 +7207,9 @@
    "name": "Towel Hang",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "grip"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -6886,6 +7260,9 @@
    "name": "Tuck Front Lever Raise",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "front-lever-raise"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -6937,6 +7314,9 @@
    "name": "Wide-Grip Pull-Up",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "vertical-pull"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -6988,6 +7368,9 @@
    "name": "Adv-Tuck FL Raise",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "front-lever-raise"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -7039,6 +7422,9 @@
    "name": "Advanced-Tuck Front Lever",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "front-lever"
+   ],
    "equipment": [
     "pullupbar",
     "rings"
@@ -7091,6 +7477,9 @@
    "name": "Archer Row",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "horizontal-pull"
+   ],
    "equipment": [
     "rings"
    ],
@@ -7139,6 +7528,9 @@
    "name": "Commando Pull-Up",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "vertical-pull"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -7190,6 +7582,10 @@
    "name": "Explosive Chin-up",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "vertical-pull",
+    "muscle-up"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -7242,6 +7638,10 @@
    "name": "Explosive Pull-Up",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "vertical-pull",
+    "muscle-up"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -7294,6 +7694,9 @@
    "name": "German Hang",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "skin-cat"
+   ],
    "equipment": [
     "rings",
     "pullupbar"
@@ -7346,6 +7749,9 @@
    "name": "High Pull-Up",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "muscle-up"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -7398,6 +7804,10 @@
    "name": "Pull-Over",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "vertical-pull",
+    "muscle-up"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -7449,6 +7859,9 @@
    "name": "Single-Arm Ring Row",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "horizontal-pull"
+   ],
    "equipment": [
     "rings"
    ],
@@ -7497,6 +7910,10 @@
    "name": "Towel Pull-Up",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "grip",
+    "vertical-pull"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -7548,6 +7965,9 @@
    "name": "Band-Assisted Muscle-Up",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "muscle-up"
+   ],
    "equipment": [
     "pullupbar",
     "band"
@@ -7600,6 +8020,10 @@
    "name": "Chest-to-Bar Pull-Up",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "vertical-pull",
+    "muscle-up"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -7651,6 +8075,9 @@
    "name": "L-Sit Pull-up",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "vertical-pull"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -7703,6 +8130,9 @@
    "name": "Negative Muscle-Up (Bar)",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "muscle-up"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -7754,6 +8184,9 @@
    "name": "One-Arm Hang",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "grip"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -7804,6 +8237,9 @@
    "name": "Single-Leg FL Raise",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "front-lever-raise"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -7855,6 +8291,9 @@
    "name": "Single-Leg Front Lever",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "front-lever"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -7906,6 +8345,9 @@
    "name": "Skin the Cat to Front Support",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "skin-cat"
+   ],
    "equipment": [
     "rings"
    ],
@@ -7958,6 +8400,9 @@
    "name": "Weighted Chin-Up",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "vertical-pull"
+   ],
    "equipment": [
     "pullupbar",
     "vest"
@@ -8010,6 +8455,9 @@
    "name": "Archer Pull-Up",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "vertical-pull"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -8061,6 +8509,9 @@
    "name": "Around-the-World Pull-Up",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "vertical-pull"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -8112,6 +8563,9 @@
    "name": "False-Grip Pull-Up",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "muscle-up"
+   ],
    "equipment": [
     "rings"
    ],
@@ -8163,6 +8617,10 @@
    "name": "Front Lever Row",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "horizontal-pull",
+    "front-lever"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -8214,6 +8672,10 @@
    "name": "Ice Cream Maker",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "front-lever",
+    "muscle-up"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -8265,6 +8727,9 @@
    "name": "Straddle FL Raise",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "front-lever-raise"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -8316,6 +8781,9 @@
    "name": "Straddle Front Lever",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "front-lever"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -8367,6 +8835,9 @@
    "name": "Typewriter Pull-Up",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "vertical-pull"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -8418,6 +8889,9 @@
    "name": "Front Lever Pull-Up",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "front-lever"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -8469,6 +8943,9 @@
    "name": "Full FL Raise",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "front-lever-raise"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -8520,6 +8997,9 @@
    "name": "Full Front Lever",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "front-lever"
+   ],
    "equipment": [
     "pullupbar",
     "rings"
@@ -8572,6 +9052,9 @@
    "name": "Muscle-Up (Bar)",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "muscle-up"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -8623,6 +9106,9 @@
    "name": "Muscle-Up (Rings)",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "muscle-up"
+   ],
    "equipment": [
     "rings"
    ],
@@ -8674,6 +9160,9 @@
    "name": "One-Arm Negative Pull-Up",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "vertical-pull"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -8725,6 +9214,9 @@
    "name": "One-Arm Pull-Up",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "vertical-pull"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -8776,6 +9268,7 @@
    "name": "Crunch",
    "pattern": "core",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -8822,6 +9315,9 @@
    "name": "Incline Plank",
    "pattern": "core",
    "family": "plank",
+   "families": [
+    "plank"
+   ],
    "equipment": [
     "bench"
    ],
@@ -8870,6 +9366,7 @@
    "name": "Lying Knee Tuck",
    "pattern": "core",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -8916,6 +9413,9 @@
    "name": "Loaded Beast",
    "pattern": "core",
    "family": "animal",
+   "families": [
+    "animal"
+   ],
    "equipment": [
     "bw"
    ],
@@ -8963,6 +9463,9 @@
    "name": "Bear Crawl",
    "pattern": "core",
    "family": "animal",
+   "families": [
+    "animal"
+   ],
    "equipment": [
     "bw"
    ],
@@ -9015,6 +9518,9 @@
    "name": "Backward Bear Crawl",
    "pattern": "core",
    "family": "animal",
+   "families": [
+    "animal"
+   ],
    "equipment": [
     "bw"
    ],
@@ -9067,6 +9573,9 @@
    "name": "Sit-Through",
    "pattern": "core",
    "family": "animal",
+   "families": [
+    "animal"
+   ],
    "equipment": [
     "bw"
    ],
@@ -9117,6 +9626,9 @@
    "name": "Crab Hold",
    "pattern": "core",
    "family": "animal",
+   "families": [
+    "animal"
+   ],
    "equipment": [
     "bw"
    ],
@@ -9163,6 +9675,9 @@
    "name": "Crab Reach",
    "pattern": "core",
    "family": "animal",
+   "families": [
+    "animal"
+   ],
    "equipment": [
     "bw"
    ],
@@ -9210,6 +9725,9 @@
    "name": "Crab Walk",
    "pattern": "core",
    "family": "animal",
+   "families": [
+    "animal"
+   ],
    "equipment": [
     "bw"
    ],
@@ -9258,6 +9776,9 @@
    "name": "Lizard Crawl",
    "pattern": "core",
    "family": "animal",
+   "families": [
+    "animal"
+   ],
    "equipment": [
     "bw"
    ],
@@ -9310,6 +9831,9 @@
    "name": "Duck Walk",
    "pattern": "mobility",
    "family": "animal",
+   "families": [
+    "animal"
+   ],
    "equipment": [
     "bw"
    ],
@@ -9360,6 +9884,9 @@
    "name": "Lateral Monkey",
    "pattern": "mobility",
    "family": "animal",
+   "families": [
+    "animal"
+   ],
    "equipment": [
     "bw"
    ],
@@ -9410,6 +9937,9 @@
    "name": "Cossack Squat",
    "pattern": "mobility",
    "family": "animal",
+   "families": [
+    "animal"
+   ],
    "equipment": [
     "bw",
     "kb",
@@ -9463,6 +9993,9 @@
    "name": "Scorpion Reach",
    "pattern": "mobility",
    "family": "animal",
+   "families": [
+    "animal"
+   ],
    "equipment": [
     "bw"
    ],
@@ -9504,6 +10037,9 @@
    "name": "Inchworm",
    "pattern": "mobility",
    "family": "animal",
+   "families": [
+    "animal"
+   ],
    "equipment": [
     "bw"
    ],
@@ -9552,6 +10088,9 @@
    "name": "Knee Fold to Down Dog",
    "pattern": "mobility",
    "family": "leo",
+   "families": [
+    "leo"
+   ],
    "equipment": [
     "bw"
    ],
@@ -9593,6 +10132,9 @@
    "name": "Lunge to Forward Fold",
    "pattern": "mobility",
    "family": "leo",
+   "families": [
+    "leo"
+   ],
    "equipment": [
     "bw"
    ],
@@ -9634,6 +10176,9 @@
    "name": "Reverse Wrist Push-Up",
    "pattern": "mobility",
    "family": "leo",
+   "families": [
+    "leo"
+   ],
    "equipment": [
     "bw"
    ],
@@ -9675,6 +10220,9 @@
    "name": "Table Taps",
    "pattern": "core",
    "family": "leo",
+   "families": [
+    "leo"
+   ],
    "equipment": [
     "bw"
    ],
@@ -9721,6 +10269,9 @@
    "name": "Crawl Walkout",
    "pattern": "core",
    "family": "leo",
+   "families": [
+    "leo"
+   ],
    "equipment": [
     "bw"
    ],
@@ -9770,6 +10321,9 @@
    "name": "Elbow Side Kick",
    "pattern": "core",
    "family": "leo",
+   "families": [
+    "leo"
+   ],
    "equipment": [
     "bw"
    ],
@@ -9816,6 +10370,9 @@
    "name": "Hip Escape Taps",
    "pattern": "core",
    "family": "leo",
+   "families": [
+    "leo"
+   ],
    "equipment": [
     "bw"
    ],
@@ -9862,6 +10419,9 @@
    "name": "Side Plank Swings",
    "pattern": "core",
    "family": "leo",
+   "families": [
+    "leo"
+   ],
    "equipment": [
     "bw"
    ],
@@ -9912,6 +10472,9 @@
    "name": "Cross Plank Steps",
    "pattern": "core",
    "family": "leo",
+   "families": [
+    "leo"
+   ],
    "equipment": [
     "bw"
    ],
@@ -9961,6 +10524,9 @@
    "name": "Footjabs",
    "pattern": "conditioning",
    "family": "leo",
+   "families": [
+    "leo"
+   ],
    "equipment": [
     "bw"
    ],
@@ -10008,6 +10574,9 @@
    "name": "Kick Backs",
    "pattern": "conditioning",
    "family": "leo",
+   "families": [
+    "leo"
+   ],
    "equipment": [
     "bw"
    ],
@@ -10055,6 +10624,9 @@
    "name": "Low Gait Squat Turn",
    "pattern": "conditioning",
    "family": "leo",
+   "families": [
+    "leo"
+   ],
    "equipment": [
     "bw"
    ],
@@ -10104,6 +10676,9 @@
    "name": "Bear Hold",
    "pattern": "core",
    "family": "animal",
+   "families": [
+    "animal"
+   ],
    "equipment": [
     "bw"
    ],
@@ -10152,6 +10727,9 @@
    "name": "Bent-Knee Hollow Hold",
    "pattern": "core",
    "family": "hollow",
+   "families": [
+    "hollow"
+   ],
    "equipment": [
     "bw"
    ],
@@ -10198,6 +10776,7 @@
    "name": "Bird Dog",
    "pattern": "core",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -10244,6 +10823,7 @@
    "name": "Dead Bug",
    "pattern": "core",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -10303,6 +10883,7 @@
    "name": "Flutter Kicks",
    "pattern": "core",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -10349,6 +10930,7 @@
    "name": "Foot-Supported L-Sit",
    "pattern": "core",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -10398,6 +10980,7 @@
    "name": "Reverse Crunch",
    "pattern": "core",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -10444,6 +11027,7 @@
    "name": "Scissor Kicks",
    "pattern": "core",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -10490,6 +11074,7 @@
    "name": "Sit-Up",
    "pattern": "core",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -10538,6 +11123,7 @@
    "name": "Superman",
    "pattern": "core",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -10584,6 +11170,7 @@
    "name": "Toe Touch Crunch",
    "pattern": "core",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -10630,6 +11217,9 @@
    "name": "Alternating Single-Leg L-Sit",
    "pattern": "core",
    "family": "l-sit",
+   "families": [
+    "l-sit"
+   ],
    "equipment": [
     "bw"
    ],
@@ -10679,6 +11269,9 @@
    "name": "Bear Hold Taps",
    "pattern": "core",
    "family": "animal",
+   "families": [
+    "animal"
+   ],
    "equipment": [
     "bw"
    ],
@@ -10727,6 +11320,7 @@
    "name": "Bicycle Crunch",
    "pattern": "core",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -10773,6 +11367,9 @@
    "name": "Bodyline Drill",
    "pattern": "core",
    "family": "plank",
+   "families": [
+    "plank"
+   ],
    "equipment": [
     "bw"
    ],
@@ -10821,6 +11418,9 @@
    "name": "Forearm Plank",
    "pattern": "core",
    "family": "plank",
+   "families": [
+    "plank"
+   ],
    "equipment": [
     "bw"
    ],
@@ -10902,6 +11502,9 @@
    "name": "Hanging Knee Raise",
    "pattern": "core",
    "family": "hanging",
+   "families": [
+    "hanging"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -10962,6 +11565,9 @@
    "name": "High Plank",
    "pattern": "core",
    "family": "plank",
+   "families": [
+    "plank"
+   ],
    "equipment": [
     "bw"
    ],
@@ -11010,6 +11616,9 @@
    "name": "Hollow Body Crunch",
    "pattern": "core",
    "family": "hollow",
+   "families": [
+    "hollow"
+   ],
    "equipment": [
     "bw"
    ],
@@ -11056,6 +11665,9 @@
    "name": "Hollow Hold",
    "pattern": "core",
    "family": "hollow",
+   "families": [
+    "hollow"
+   ],
    "equipment": [
     "bw"
    ],
@@ -11115,6 +11727,7 @@
    "name": "Lying Leg Raise",
    "pattern": "core",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -11161,6 +11774,7 @@
    "name": "Russian Twist",
    "pattern": "core",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -11207,6 +11821,9 @@
    "name": "Side Plank",
    "pattern": "core",
    "family": "side-plank",
+   "families": [
+    "side-plank"
+   ],
    "equipment": [
     "bw"
    ],
@@ -11268,6 +11885,9 @@
    "name": "Tuck-Up",
    "pattern": "core",
    "family": "vup",
+   "families": [
+    "vup"
+   ],
    "equipment": [
     "bw"
    ],
@@ -11314,6 +11934,9 @@
    "name": "Bear Limb Lift",
    "pattern": "core",
    "family": "animal",
+   "families": [
+    "animal"
+   ],
    "equipment": [
     "bw"
    ],
@@ -11362,6 +11985,9 @@
    "name": "Bear Opposing Limb Lift",
    "pattern": "core",
    "family": "animal",
+   "families": [
+    "animal"
+   ],
    "equipment": [
     "bw"
    ],
@@ -11410,6 +12036,9 @@
    "name": "Full Dragon Flag",
    "pattern": "core",
    "family": "dragonflag",
+   "families": [
+    "dragonflag"
+   ],
    "equipment": [
     "bench"
    ],
@@ -11456,6 +12085,9 @@
    "name": "Dragon Flag Candlestick",
    "pattern": "core",
    "family": "dragonflag",
+   "families": [
+    "dragonflag"
+   ],
    "equipment": [
     "bench"
    ],
@@ -11504,6 +12136,7 @@
    "name": "Pike Compression Lifts",
    "pattern": "core",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -11554,6 +12187,9 @@
    "name": "Plank Leg Lift",
    "pattern": "core",
    "family": "plank",
+   "families": [
+    "plank"
+   ],
    "equipment": [
     "bw"
    ],
@@ -11602,6 +12238,9 @@
    "name": "Plank Opposite Arm + Leg",
    "pattern": "core",
    "family": "plank",
+   "families": [
+    "plank"
+   ],
    "equipment": [
     "bw"
    ],
@@ -11651,6 +12290,9 @@
    "name": "Plank Shoulder Taps",
    "pattern": "core",
    "family": "plank",
+   "families": [
+    "plank"
+   ],
    "equipment": [
     "bw"
    ],
@@ -11699,6 +12341,9 @@
    "name": "Single-Leg V-Up",
    "pattern": "core",
    "family": "vup",
+   "families": [
+    "vup"
+   ],
    "equipment": [
     "bw"
    ],
@@ -11745,6 +12390,9 @@
    "name": "Straddle V-Up",
    "pattern": "core",
    "family": "vup",
+   "families": [
+    "vup"
+   ],
    "equipment": [
     "bw"
    ],
@@ -11792,6 +12440,9 @@
    "name": "Tuck L-Sit",
    "pattern": "core",
    "family": "l-sit",
+   "families": [
+    "l-sit"
+   ],
    "equipment": [
     "bw"
    ],
@@ -11841,6 +12492,9 @@
    "name": "Tuck V-Sit Hold",
    "pattern": "core",
    "family": "v-sit",
+   "families": [
+    "v-sit"
+   ],
    "equipment": [
     "bw"
    ],
@@ -11890,6 +12544,7 @@
    "name": "V-Up",
    "pattern": "core",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -11935,15 +12590,18 @@
    "id": "bird_dog_crunch",
    "name": "Bird Dog Crunch",
    "pattern": "core",
-   "family": null,
+   "family": "anti-extension",
+   "families": [
+    "anti-extension"
+   ],
    "equipment": [
     "bw"
    ],
    "measure": "reps",
    "load": "bw",
    "laterality": "unilateral",
-   "level": null,
-   "diff": null,
+   "level": "beg",
+   "diff": 2,
    "easier": null,
    "harder": null,
    "noPR": true,
@@ -11982,6 +12640,9 @@
    "name": "Dragon Flag (Tuck)",
    "pattern": "core",
    "family": "dragonflag",
+   "families": [
+    "dragonflag"
+   ],
    "equipment": [
     "bench"
    ],
@@ -12028,6 +12689,9 @@
    "name": "Elevated Feet Plank",
    "pattern": "core",
    "family": "plank",
+   "families": [
+    "plank"
+   ],
    "equipment": [
     "bench"
    ],
@@ -12076,6 +12740,9 @@
    "name": "Hanging Leg Raise",
    "pattern": "core",
    "family": "hanging",
+   "families": [
+    "hanging"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -12126,6 +12793,9 @@
    "name": "Hollow Rocks",
    "pattern": "core",
    "family": "hollow",
+   "families": [
+    "hollow"
+   ],
    "equipment": [
     "bw"
    ],
@@ -12172,6 +12842,9 @@
    "name": "Long-Lever Plank",
    "pattern": "core",
    "family": "plank",
+   "families": [
+    "plank"
+   ],
    "equipment": [
     "bw"
    ],
@@ -12222,6 +12895,9 @@
    "name": "Plank Up-Downs",
    "pattern": "core",
    "family": "plank",
+   "families": [
+    "plank"
+   ],
    "equipment": [
     "bw"
    ],
@@ -12270,6 +12946,9 @@
    "name": "RKC Plank",
    "pattern": "core",
    "family": "plank",
+   "families": [
+    "plank"
+   ],
    "equipment": [
     "bw"
    ],
@@ -12318,6 +12997,9 @@
    "name": "Side Plank Hip Dip",
    "pattern": "core",
    "family": "side-plank",
+   "families": [
+    "side-plank"
+   ],
    "equipment": [
     "bw"
    ],
@@ -12366,6 +13048,9 @@
    "name": "Side Plank Leg Raise",
    "pattern": "core",
    "family": "side-plank",
+   "families": [
+    "side-plank"
+   ],
    "equipment": [
     "bw"
    ],
@@ -12413,15 +13098,18 @@
    "id": "walk_up_plank",
    "name": "Walk-Up Planks",
    "pattern": "core",
-   "family": null,
+   "family": "plank",
+   "families": [
+    "plank"
+   ],
    "equipment": [
     "bw"
    ],
    "measure": "reps",
    "load": "bw",
    "laterality": "bilateral",
-   "level": null,
-   "diff": null,
+   "level": "beg",
+   "diff": 3,
    "easier": null,
    "harder": null,
    "noPR": true,
@@ -12462,6 +13150,9 @@
    "name": "Ab Wheel Rollout",
    "pattern": "core",
    "family": "anti-extension",
+   "families": [
+    "anti-extension"
+   ],
    "equipment": [
     "abwheel"
    ],
@@ -12508,6 +13199,9 @@
    "name": "Copenhagen Plank",
    "pattern": "core",
    "family": "side-plank",
+   "families": [
+    "side-plank"
+   ],
    "equipment": [
     "bench"
    ],
@@ -12556,6 +13250,9 @@
    "name": "Hollow-to-V-Sit Snap-Up",
    "pattern": "core",
    "family": "vup",
+   "families": [
+    "vup"
+   ],
    "equipment": [
     "bw"
    ],
@@ -12605,6 +13302,9 @@
    "name": "L-Sit Hold",
    "pattern": "core",
    "family": "l-sit",
+   "families": [
+    "l-sit"
+   ],
    "equipment": [
     "parallettes"
    ],
@@ -12654,6 +13354,9 @@
    "name": "One-Leg L-Sit",
    "pattern": "core",
    "family": "l-sit",
+   "families": [
+    "l-sit"
+   ],
    "equipment": [
     "bw"
    ],
@@ -12703,6 +13406,9 @@
    "name": "Plank Bodysaw",
    "pattern": "core",
    "family": "plank",
+   "families": [
+    "plank"
+   ],
    "equipment": [
     "bw"
    ],
@@ -12751,6 +13457,9 @@
    "name": "Squeeze-Loaded Hollow Hold",
    "pattern": "core",
    "family": "hollow",
+   "families": [
+    "hollow"
+   ],
    "equipment": [
     "bw"
    ],
@@ -12797,6 +13506,9 @@
    "name": "Straddle L-Sit",
    "pattern": "core",
    "family": "l-sit",
+   "families": [
+    "l-sit"
+   ],
    "equipment": [
     "bw"
    ],
@@ -12846,6 +13558,9 @@
    "name": "Toes-to-Bar",
    "pattern": "core",
    "family": "hanging",
+   "families": [
+    "hanging"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -12895,6 +13610,9 @@
    "name": "Tuck Dragon Flag Hold",
    "pattern": "core",
    "family": "dragonflag",
+   "families": [
+    "dragonflag"
+   ],
    "equipment": [
     "bench"
    ],
@@ -12941,6 +13659,9 @@
    "name": "Hanging Inverted Hold",
    "pattern": "core",
    "family": "hang",
+   "families": [
+    "hang"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -12992,6 +13713,9 @@
    "name": "Jamaican Plank",
    "pattern": "core",
    "family": "side-plank",
+   "families": [
+    "side-plank"
+   ],
    "equipment": [
     "bw"
    ],
@@ -13040,6 +13764,9 @@
    "name": "One-Leg V-Sit",
    "pattern": "core",
    "family": "v-sit",
+   "families": [
+    "v-sit"
+   ],
    "equipment": [
     "bw"
    ],
@@ -13089,6 +13816,9 @@
    "name": "Ring L-Sit",
    "pattern": "core",
    "family": "l-sit",
+   "families": [
+    "l-sit"
+   ],
    "equipment": [
     "rings"
    ],
@@ -13138,6 +13868,9 @@
    "name": "Single Arm Plank",
    "pattern": "core",
    "family": "plank",
+   "families": [
+    "plank"
+   ],
    "equipment": [
     "bw"
    ],
@@ -13186,6 +13919,9 @@
    "name": "Single-Leg Dragon Flag",
    "pattern": "core",
    "family": "dragonflag",
+   "families": [
+    "dragonflag"
+   ],
    "equipment": [
     "bench"
    ],
@@ -13232,6 +13968,9 @@
    "name": "Star Side Plank",
    "pattern": "core",
    "family": "side-plank",
+   "families": [
+    "side-plank"
+   ],
    "equipment": [
     "bw"
    ],
@@ -13280,6 +14019,9 @@
    "name": "Straddle V-Sit",
    "pattern": "core",
    "family": "v-sit",
+   "families": [
+    "v-sit"
+   ],
    "equipment": [
     "bw"
    ],
@@ -13329,6 +14071,9 @@
    "name": "Windshield Wipers",
    "pattern": "core",
    "family": "hanging",
+   "families": [
+    "hanging"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -13378,6 +14123,9 @@
    "name": "Single Arm + Leg Plank",
    "pattern": "core",
    "family": "plank",
+   "families": [
+    "plank"
+   ],
    "equipment": [
     "bw"
    ],
@@ -13426,6 +14174,9 @@
    "name": "V-Sit",
    "pattern": "core",
    "family": "v-sit",
+   "families": [
+    "v-sit"
+   ],
    "equipment": [
     "bw"
    ],
@@ -13475,6 +14226,9 @@
    "name": "Inverted Candle",
    "pattern": "core",
    "family": "hang",
+   "families": [
+    "hang"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -13522,15 +14276,18 @@
    "id": "handstand",
    "name": "Freestanding Attempts",
    "pattern": "skill",
-   "family": null,
+   "family": "handstand",
+   "families": [
+    "handstand"
+   ],
    "equipment": [
     "bw"
    ],
    "measure": "hold",
    "load": "bw",
    "laterality": "bilateral",
-   "level": null,
-   "diff": null,
+   "level": "adv",
+   "diff": 9,
    "easier": null,
    "harder": null,
    "noPR": true,
@@ -13554,7 +14311,9 @@
    "modality": "bodyweight",
    "role": "skill-practice",
    "demands": [
-    "overhead-rom"
+    "overhead-rom",
+    "wrist-extension",
+    "inversion"
    ],
    "secPerRep": null,
    "art": {
@@ -13573,6 +14332,9 @@
    "name": "Front Lever Tuck",
    "pattern": "skill",
    "family": null,
+   "families": [
+    "front-lever"
+   ],
    "equipment": [
     "pullupbar",
     "rings"
@@ -13624,15 +14386,18 @@
    "id": "kick_up_practice",
    "name": "Kick-Up Practice",
    "pattern": "skill",
-   "family": null,
+   "family": "handstand",
+   "families": [
+    "handstand"
+   ],
    "equipment": [
     "bw"
    ],
    "measure": "reps",
    "load": "bw",
    "laterality": "bilateral",
-   "level": null,
-   "diff": null,
+   "level": "int",
+   "diff": 5,
    "easier": null,
    "harder": null,
    "noPR": true,
@@ -13656,7 +14421,9 @@
    "modality": "bodyweight",
    "role": "working-set, skill-strength",
    "demands": [
-    "overhead-rom"
+    "overhead-rom",
+    "wrist-extension",
+    "inversion"
    ],
    "secPerRep": 3,
    "art": {
@@ -13675,6 +14442,9 @@
    "name": "Wall Handstand Hold",
    "pattern": "skill",
    "family": "handstand",
+   "families": [
+    "handstand"
+   ],
    "equipment": [
     "bw"
    ],
@@ -13727,6 +14497,9 @@
    "name": "Mountain Climbers",
    "pattern": "conditioning",
    "family": "plank",
+   "families": [
+    "plank"
+   ],
    "equipment": [
     "bw"
    ],
@@ -13809,6 +14582,7 @@
    "name": "Burpee",
    "pattern": "full",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -13864,6 +14638,7 @@
    "name": "Ankle Mobility",
    "pattern": "mobility",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -13903,6 +14678,7 @@
    "name": "Cat–Cow",
    "pattern": "mobility",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -13955,6 +14731,7 @@
    "name": "Deep Squat Rocks",
    "pattern": "mobility",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -14007,6 +14784,7 @@
    "name": "Doorway Chest Stretch",
    "pattern": "mobility",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -14046,6 +14824,7 @@
    "name": "Hip CARs",
    "pattern": "mobility",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -14085,6 +14864,7 @@
    "name": "Hip-Flexor Stretch",
    "pattern": "mobility",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -14124,6 +14904,7 @@
    "name": "Leg Swings",
    "pattern": "mobility",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -14173,6 +14954,7 @@
    "name": "Overhead Shoulder Stretch",
    "pattern": "mobility",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -14214,6 +14996,7 @@
    "name": "Thoracic Opener",
    "pattern": "mobility",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -14253,6 +15036,7 @@
    "name": "Thoracic Rotations",
    "pattern": "mobility",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -14292,6 +15076,9 @@
    "name": "Kettlebell Deadlift",
    "pattern": "hinge",
    "family": "hinge",
+   "families": [
+    "hinge"
+   ],
    "equipment": [
     "kb"
    ],
@@ -14354,6 +15141,9 @@
    "name": "Kettlebell Romanian Deadlift",
    "pattern": "hinge",
    "family": "hinge",
+   "families": [
+    "hinge"
+   ],
    "equipment": [
     "kb"
    ],
@@ -14416,6 +15206,9 @@
    "name": "Kettlebell Floor Press",
    "pattern": "push",
    "family": "press",
+   "families": [
+    "press"
+   ],
    "equipment": [
     "kb",
     "mat"
@@ -14481,6 +15274,9 @@
    "name": "Kettlebell Overhead Press",
    "pattern": "press",
    "family": "press",
+   "families": [
+    "press"
+   ],
    "equipment": [
     "kb"
    ],
@@ -14544,6 +15340,9 @@
    "name": "Kettlebell High Pull",
    "pattern": "pull",
    "family": "ballistic",
+   "families": [
+    "ballistic"
+   ],
    "equipment": [
     "kb"
    ],
@@ -14606,6 +15405,9 @@
    "name": "Kettlebell Halo",
    "pattern": "mobility",
    "family": "shoulder-prep",
+   "families": [
+    "shoulder-prep"
+   ],
    "equipment": [
     "kb"
    ],
@@ -14660,6 +15462,9 @@
    "name": "Goblet March",
    "pattern": "core",
    "family": "anti-extension",
+   "families": [
+    "anti-extension"
+   ],
    "equipment": [
     "kb"
    ],
@@ -14719,6 +15524,9 @@
    "name": "Suitcase Carry",
    "pattern": "carry",
    "family": "carry",
+   "families": [
+    "carry"
+   ],
    "equipment": [
     "kb"
    ],
@@ -14776,9 +15584,12 @@
   },
   "turkish_getup": {
    "id": "turkish_getup",
-   "name": "Turkish Get-Up",
+   "name": "Turkish Get-Up (kettlebell)",
    "pattern": "skill",
    "family": "getup",
+   "families": [
+    "getup"
+   ],
    "equipment": [
     "kb",
     "mat"
@@ -14834,6 +15645,9 @@
    "name": "Prying Goblet Squat",
    "pattern": "mobility",
    "family": "squat-prep",
+   "families": [
+    "squat-prep"
+   ],
    "equipment": [
     "kb"
    ],
@@ -14888,6 +15702,9 @@
    "name": "Glute Bridge",
    "pattern": "glute",
    "family": "bridge",
+   "families": [
+    "bridge"
+   ],
    "equipment": [
     "mat"
    ],
@@ -14949,6 +15766,9 @@
    "name": "Bench Squat",
    "pattern": "quad",
    "family": "squat",
+   "families": [
+    "squat"
+   ],
    "equipment": [
     "bench"
    ],
@@ -15012,6 +15832,9 @@
    "name": "Skipping Rope",
    "pattern": "conditioning",
    "family": "low-impact",
+   "families": [
+    "low-impact"
+   ],
    "equipment": [
     "rope"
    ],
@@ -15059,6 +15882,9 @@
    "name": "Shadow Boxing",
    "pattern": "conditioning",
    "family": "low-impact",
+   "families": [
+    "low-impact"
+   ],
    "equipment": [
     "bw"
    ],
@@ -15108,6 +15934,9 @@
    "name": "Shadow Boxing — Combinations",
    "pattern": "conditioning",
    "family": "low-impact",
+   "families": [
+    "low-impact"
+   ],
    "equipment": [
     "bw"
    ],
@@ -15157,6 +15986,9 @@
    "name": "Inverted Row (supinated grip)",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "horizontal-pull"
+   ],
    "equipment": [
     "pullupbar",
     "rings",
@@ -15209,6 +16041,9 @@
    "name": "Fast March",
    "pattern": "conditioning",
    "family": "low-impact",
+   "families": [
+    "low-impact"
+   ],
    "equipment": [
     "bw"
    ],
@@ -15266,6 +16101,9 @@
    "name": "Straight Bar Dip",
    "pattern": "push",
    "family": "dip",
+   "families": [
+    "dip"
+   ],
    "equipment": [
     "pullupbar"
    ],
@@ -15315,6 +16153,9 @@
    "name": "Ring Dip Support Hold",
    "pattern": "push",
    "family": "dip",
+   "families": [
+    "dip"
+   ],
    "equipment": [
     "rings"
    ],
@@ -15363,6 +16204,9 @@
    "name": "ATG Split Squat",
    "pattern": "mobility",
    "family": "knee-ankle",
+   "families": [
+    "knee-ankle"
+   ],
    "equipment": [
     "bw"
    ],
@@ -15404,6 +16248,9 @@
    "name": "Couch Stretch",
    "pattern": "mobility",
    "family": "knee-ankle",
+   "families": [
+    "knee-ankle"
+   ],
    "equipment": [
     "bw",
     "mat"
@@ -15446,6 +16293,9 @@
    "name": "Shoulder CARs",
    "pattern": "mobility",
    "family": "shoulder-prep",
+   "families": [
+    "shoulder-prep"
+   ],
    "equipment": [
     "bw"
    ],
@@ -15485,6 +16335,9 @@
    "name": "Wall Slide",
    "pattern": "mobility",
    "family": "shoulder-prep",
+   "families": [
+    "shoulder-prep"
+   ],
    "equipment": [
     "bw"
    ],
@@ -15524,6 +16377,9 @@
    "name": "Elephant Walk (hamstrings)",
    "pattern": "mobility",
    "family": "flow",
+   "families": [
+    "flow"
+   ],
    "equipment": [
     "bw"
    ],
@@ -15563,6 +16419,9 @@
    "name": "Thread the Needle",
    "pattern": "mobility",
    "family": "spine",
+   "families": [
+    "spine"
+   ],
    "equipment": [
     "bw",
     "mat"
@@ -15603,6 +16462,9 @@
    "name": "Frog Rocks",
    "pattern": "mobility",
    "family": "hip",
+   "families": [
+    "hip"
+   ],
    "equipment": [
     "bw",
     "mat"
@@ -15643,6 +16505,9 @@
    "name": "Pancake Rocks",
    "pattern": "mobility",
    "family": "hip",
+   "families": [
+    "hip"
+   ],
    "equipment": [
     "bw",
     "mat"
@@ -15683,6 +16548,9 @@
    "name": "Hip Airplane",
    "pattern": "mobility",
    "family": "hip",
+   "families": [
+    "hip"
+   ],
    "equipment": [
     "bw"
    ],
@@ -15722,6 +16590,9 @@
    "name": "Fold, Extend and Switch",
    "pattern": "mobility",
    "family": "leo",
+   "families": [
+    "leo"
+   ],
    "equipment": [
     "bw",
     "mat"
@@ -15762,6 +16633,9 @@
    "name": "Crossed-Leg Glute Bridge",
    "pattern": "mobility",
    "family": "leo",
+   "families": [
+    "leo"
+   ],
    "equipment": [
     "bw",
     "mat"
@@ -15804,6 +16678,9 @@
    "name": "Hollow to Bridge",
    "pattern": "mobility",
    "family": "leo",
+   "families": [
+    "leo"
+   ],
    "equipment": [
     "bw",
     "mat"
@@ -15846,6 +16723,9 @@
    "name": "Front Back Open Close",
    "pattern": "mobility",
    "family": "leo",
+   "families": [
+    "leo"
+   ],
    "equipment": [
     "bw"
    ],
@@ -15885,6 +16765,9 @@
    "name": "Kneeling Diagonal Stretch",
    "pattern": "mobility",
    "family": "leo",
+   "families": [
+    "leo"
+   ],
    "equipment": [
     "bw",
     "mat"
@@ -15925,6 +16808,9 @@
    "name": "Downward Dog",
    "pattern": "mobility",
    "family": "flow",
+   "families": [
+    "flow"
+   ],
    "equipment": [
     "bw",
     "mat"
@@ -15967,6 +16853,9 @@
    "name": "Upward Dog",
    "pattern": "mobility",
    "family": "flow",
+   "families": [
+    "flow"
+   ],
    "equipment": [
     "bw",
     "mat"
@@ -16007,6 +16896,9 @@
    "name": "Cobra",
    "pattern": "mobility",
    "family": "flow",
+   "families": [
+    "flow"
+   ],
    "equipment": [
     "bw",
     "mat"
@@ -16047,6 +16939,9 @@
    "name": "Child's Pose",
    "pattern": "mobility",
    "family": "spine",
+   "families": [
+    "spine"
+   ],
    "equipment": [
     "bw",
     "mat"
@@ -16087,6 +16982,9 @@
    "name": "Pigeon",
    "pattern": "mobility",
    "family": "hip",
+   "families": [
+    "hip"
+   ],
    "equipment": [
     "bw",
     "mat"
@@ -16127,6 +17025,9 @@
    "name": "Figure 4",
    "pattern": "mobility",
    "family": "hip",
+   "families": [
+    "hip"
+   ],
    "equipment": [
     "bw",
     "mat"
@@ -16167,6 +17068,9 @@
    "name": "Butterfly Rocks",
    "pattern": "mobility",
    "family": "hip",
+   "families": [
+    "hip"
+   ],
    "equipment": [
     "bw",
     "mat"
@@ -16207,6 +17111,9 @@
    "name": "Happy Baby",
    "pattern": "mobility",
    "family": "hip",
+   "families": [
+    "hip"
+   ],
    "equipment": [
     "bw",
     "mat"
@@ -16247,6 +17154,9 @@
    "name": "Supine Twist",
    "pattern": "mobility",
    "family": "spine",
+   "families": [
+    "spine"
+   ],
    "equipment": [
     "bw",
     "mat"
@@ -16287,6 +17197,9 @@
    "name": "Assisted Hip Airplane",
    "pattern": "mobility",
    "family": "hip",
+   "families": [
+    "hip"
+   ],
    "equipment": [
     "bw"
    ],
@@ -16326,6 +17239,9 @@
    "name": "Side Plank Clamshell",
    "pattern": "glute",
    "family": "hip",
+   "families": [
+    "hip"
+   ],
    "equipment": [
     "bw",
     "mat"
@@ -16369,6 +17285,9 @@
    "name": "Tibial Rotation Drill",
    "pattern": "mobility",
    "family": "knee-ankle",
+   "families": [
+    "knee-ankle"
+   ],
    "equipment": [
     "band",
     "mat"
@@ -16411,6 +17330,9 @@
    "name": "Seated Good Morning",
    "pattern": "hinge",
    "family": "hinge",
+   "families": [
+    "hinge"
+   ],
    "equipment": [
     "bw",
     "db"
@@ -16453,6 +17375,9 @@
    "name": "Explosive Push-Up",
    "pattern": "push",
    "family": "push-up",
+   "families": [
+    "push-up"
+   ],
    "equipment": [
     "bw"
    ],
@@ -16495,6 +17420,9 @@
    "name": "Clap Push-Up",
    "pattern": "push",
    "family": "push-up",
+   "families": [
+    "push-up"
+   ],
    "equipment": [
     "bw"
    ],
@@ -16537,6 +17465,9 @@
    "name": "Pogo Hops",
    "pattern": "quad",
    "family": "plyo",
+   "families": [
+    "plyo"
+   ],
    "equipment": [
     "bw"
    ],
@@ -16579,6 +17510,9 @@
    "name": "Box Jump",
    "pattern": "quad",
    "family": "plyo",
+   "families": [
+    "plyo"
+   ],
    "equipment": [
     "bench"
    ],
@@ -16626,6 +17560,9 @@
    "name": "Broad Jump",
    "pattern": "quad",
    "family": "plyo",
+   "families": [
+    "plyo"
+   ],
    "equipment": [
     "bw"
    ],
@@ -16668,6 +17605,9 @@
    "name": "Tuck Jump",
    "pattern": "quad",
    "family": "plyo",
+   "families": [
+    "plyo"
+   ],
    "equipment": [
     "bw"
    ],
@@ -16710,6 +17650,9 @@
    "name": "Lateral Bound (Skater Jump)",
    "pattern": "quad",
    "family": "plyo",
+   "families": [
+    "plyo"
+   ],
    "equipment": [
     "bw"
    ],
@@ -16762,6 +17705,9 @@
    "name": "Jumping Split Lunge",
    "pattern": "quad",
    "family": "plyo",
+   "families": [
+    "plyo"
+   ],
    "equipment": [
     "bw"
    ],
@@ -16814,6 +17760,9 @@
    "name": "Depth Jump",
    "pattern": "quad",
    "family": "plyo",
+   "families": [
+    "plyo"
+   ],
    "equipment": [
     "bench"
    ],
@@ -16856,6 +17805,9 @@
    "name": "90/90 Hip Lift-Off",
    "pattern": "mobility",
    "family": "hip",
+   "families": [
+    "hip"
+   ],
    "equipment": [
     "bw",
     "mat"
@@ -16896,6 +17848,9 @@
    "name": "Shin Box Get-Up",
    "pattern": "mobility",
    "family": "hip",
+   "families": [
+    "hip"
+   ],
    "equipment": [
     "bw",
     "mat"
@@ -16938,6 +17893,9 @@
    "name": "Quadruped Hip Circles",
    "pattern": "mobility",
    "family": "hip",
+   "families": [
+    "hip"
+   ],
    "equipment": [
     "bw",
     "mat"
@@ -16978,6 +17936,9 @@
    "name": "Fire Hydrant",
    "pattern": "glute",
    "family": "hip",
+   "families": [
+    "hip"
+   ],
    "equipment": [
     "bw",
     "mat"
@@ -17020,6 +17981,9 @@
    "name": "Lizard Pose",
    "pattern": "mobility",
    "family": "hip",
+   "families": [
+    "hip"
+   ],
    "equipment": [
     "bw",
     "mat"
@@ -17060,6 +18024,9 @@
    "name": "Standing Hip Flexor Raise",
    "pattern": "mobility",
    "family": "hip",
+   "families": [
+    "hip"
+   ],
    "equipment": [
     "bw"
    ],
@@ -17099,6 +18066,9 @@
    "name": "Bodyweight Good Morning",
    "pattern": "hinge",
    "family": "hinge",
+   "families": [
+    "hinge"
+   ],
    "equipment": [
     "bw"
    ],
@@ -17108,7 +18078,7 @@
    "level": "beg",
    "diff": 1,
    "easier": null,
-   "harder": "kb_rdl",
+   "harder": "seated_good_morning",
    "noPR": true,
    "gymOnly": false,
    "cue": "Hands behind the head, feet hip width, knees soft but not bending further. Push the hips straight back and let the chest come down to about parallel with the floor, back flat the whole way. Feel it in the hamstrings, not the lower back. Stand up by squeezing the glutes. The cheapest way to learn the hinge, and the hinge is the pattern most people never learn.",
@@ -17140,6 +18110,9 @@
    "name": "Wall Hip Hinge",
    "pattern": "hinge",
    "family": "hinge",
+   "families": [
+    "hinge"
+   ],
    "equipment": [
     "bw"
    ],
@@ -17181,6 +18154,9 @@
    "name": "Jefferson Curl",
    "pattern": "hinge",
    "family": "hinge",
+   "families": [
+    "hinge"
+   ],
    "equipment": [
     "bw",
     "db"
@@ -17231,6 +18207,9 @@
    "name": "Banded Clamshell",
    "pattern": "glute",
    "family": "hip",
+   "families": [
+    "hip"
+   ],
    "equipment": [
     "band",
     "mat"
@@ -17273,6 +18252,9 @@
    "name": "Side-Lying Hip Abduction",
    "pattern": "glute",
    "family": "hip",
+   "families": [
+    "hip"
+   ],
    "equipment": [
     "mat"
    ],
@@ -17314,6 +18296,9 @@
    "name": "Frog Pump",
    "pattern": "glute",
    "family": "bridge",
+   "families": [
+    "bridge"
+   ],
    "equipment": [
     "mat"
    ],
@@ -17355,6 +18340,7 @@
    "name": "Wrist Prep Rocks",
    "pattern": "mobility",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -17394,6 +18380,7 @@
    "name": "Arm Circles",
    "pattern": "mobility",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -17433,6 +18420,9 @@
    "name": "Down Dog to Up Dog",
    "pattern": "mobility",
    "family": "flow",
+   "families": [
+    "flow"
+   ],
    "equipment": [
     "bw"
    ],
@@ -17474,6 +18464,9 @@
    "name": "Down Dog to Up Dog (hands on bar)",
    "pattern": "mobility",
    "family": "flow",
+   "families": [
+    "flow"
+   ],
    "equipment": [
     "rack"
    ],
@@ -17516,6 +18509,7 @@
    "name": "Deep Squat Hold + Chest Opening",
    "pattern": "mobility",
    "family": null,
+   "families": [],
    "equipment": [
     "rack"
    ],
@@ -17557,6 +18551,7 @@
    "name": "Standing High-Knee March",
    "pattern": "conditioning",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -17604,6 +18599,9 @@
    "name": "90/90 Hip Switches",
    "pattern": "mobility",
    "family": "hip",
+   "families": [
+    "hip"
+   ],
    "equipment": [
     "bw"
    ],
@@ -17613,7 +18611,7 @@
    "level": "beg",
    "diff": 1,
    "easier": null,
-   "harder": null,
+   "harder": "hip_90_90_liftoff",
    "noPR": true,
    "gymOnly": false,
    "cue": "Sit on the floor, both knees bent to about 90° — one shin in front of you, the other out to the side. Keep tall and rotate your hips to swap both legs to the other side. Slow and controlled. Opens the hips with zero stress on the knee.",
@@ -17656,6 +18654,9 @@
    "name": "World's Greatest Stretch",
    "pattern": "mobility",
    "family": "hip",
+   "families": [
+    "hip"
+   ],
    "equipment": [
     "bw"
    ],
@@ -17695,6 +18696,9 @@
    "name": "Lat Pulldown",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "vertical-pull"
+   ],
    "equipment": [
     "machine"
    ],
@@ -17745,6 +18749,9 @@
    "name": "Seated Cable Row",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "horizontal-pull"
+   ],
    "equipment": [
     "cable"
    ],
@@ -17793,6 +18800,9 @@
    "name": "Chest-Supported Row",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "horizontal-pull"
+   ],
    "equipment": [
     "machine"
    ],
@@ -17841,6 +18851,9 @@
    "name": "Face Pull",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "scap"
+   ],
    "equipment": [
     "cable"
    ],
@@ -17887,6 +18900,9 @@
    "name": "Reverse Fly (chest-supported)",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "rear-delt"
+   ],
    "equipment": [
     "db",
     "bench"
@@ -17934,6 +18950,10 @@
    "name": "Chest-Supported Rear-Delt Row",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "rear-delt",
+    "horizontal-pull"
+   ],
    "equipment": [
     "db",
     "bench"
@@ -17983,6 +19003,9 @@
    "name": "Cable Rear-Delt Fly",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "rear-delt"
+   ],
    "equipment": [
     "cable"
    ],
@@ -18031,6 +19054,10 @@
    "name": "Prone Y-T-W Raise",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "rear-delt",
+    "scap"
+   ],
    "equipment": [
     "bench",
     "db"
@@ -18080,6 +19107,9 @@
    "name": "Barbell Curl",
    "pattern": "pull",
    "family": "arm",
+   "families": [
+    "arm"
+   ],
    "equipment": [
     "bb"
    ],
@@ -18128,6 +19158,9 @@
    "name": "Chin-Up Top Hold (assisted machine)",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "vertical-pull"
+   ],
    "equipment": [
     "machine"
    ],
@@ -18179,6 +19212,9 @@
    "name": "DB Pullover (on bench)",
    "pattern": "pull",
    "family": null,
+   "families": [
+    "lat"
+   ],
    "equipment": [
     "db",
     "bench"
@@ -18230,6 +19266,9 @@
    "name": "DB Shoulder Press",
    "pattern": "push",
    "family": null,
+   "families": [
+    "vertical-push"
+   ],
    "equipment": [
     "db",
     "bench"
@@ -18281,6 +19320,9 @@
    "name": "Farmer's Carry (no straps)",
    "pattern": "conditioning",
    "family": "grip",
+   "families": [
+    "grip"
+   ],
    "equipment": [
     "db"
    ],
@@ -18332,6 +19374,9 @@
    "name": "Chest Press Machine",
    "pattern": "push",
    "family": null,
+   "families": [
+    "horizontal-push"
+   ],
    "equipment": [
     "machine"
    ],
@@ -18384,6 +19429,9 @@
    "name": "Shoulder Press Machine",
    "pattern": "push",
    "family": null,
+   "families": [
+    "vertical-push"
+   ],
    "equipment": [
     "machine"
    ],
@@ -18436,6 +19484,9 @@
    "name": "Assisted Dip (machine)",
    "pattern": "push",
    "family": "dip",
+   "families": [
+    "dip"
+   ],
    "equipment": [
     "machine"
    ],
@@ -18486,6 +19537,9 @@
    "name": "Lateral Raise",
    "pattern": "push",
    "family": "shoulder",
+   "families": [
+    "shoulder"
+   ],
    "equipment": [
     "db"
    ],
@@ -18531,6 +19585,9 @@
    "name": "Triceps Pushdown",
    "pattern": "push",
    "family": "arm",
+   "families": [
+    "arm"
+   ],
    "equipment": [
     "cable"
    ],
@@ -18577,6 +19634,9 @@
    "name": "Push-Ups on Dumbbells",
    "pattern": "push",
    "family": "push-up",
+   "families": [
+    "push-up"
+   ],
    "equipment": [
     "db"
    ],
@@ -18627,6 +19687,7 @@
    "name": "Dumbbell Romanian Deadlift",
    "pattern": "hinge",
    "family": null,
+   "families": [],
    "equipment": [
     "db"
    ],
@@ -18676,6 +19737,7 @@
    "name": "45-Degree Back Extension",
    "pattern": "hinge",
    "family": null,
+   "families": [],
    "equipment": [
     "machine"
    ],
@@ -18725,6 +19787,7 @@
    "name": "Kettlebell Swing",
    "pattern": "hinge",
    "family": null,
+   "families": [],
    "equipment": [
     "kb"
    ],
@@ -18789,6 +19852,7 @@
    "name": "Wall Sit",
    "pattern": "quad",
    "family": null,
+   "families": [],
    "equipment": [
     "bw"
    ],
@@ -18867,6 +19931,7 @@
    "name": "Spanish Squat",
    "pattern": "quad",
    "family": null,
+   "families": [],
    "equipment": [
     "band",
     "rack"
@@ -18918,6 +19983,7 @@
    "name": "Banded Terminal Knee Extension",
    "pattern": "quad",
    "family": null,
+   "families": [],
    "equipment": [
     "band",
     "rack"
@@ -18969,6 +20035,7 @@
    "name": "Hip Abduction Machine",
    "pattern": "glute",
    "family": null,
+   "families": [],
    "equipment": [
     "machine"
    ],
@@ -19020,6 +20087,7 @@
    "name": "Hip Adduction Machine",
    "pattern": "glute",
    "family": null,
+   "families": [],
    "equipment": [
     "machine"
    ],
@@ -19071,6 +20139,9 @@
    "name": "Hollow Hold (heels down)",
    "pattern": "core",
    "family": "hollow",
+   "families": [
+    "hollow"
+   ],
    "equipment": [
     "bw"
    ],
@@ -19117,6 +20188,9 @@
    "name": "Side Plank (hand on bar)",
    "pattern": "core",
    "family": "plank",
+   "families": [
+    "plank"
+   ],
    "equipment": [
     "rack"
    ],
@@ -19155,6 +20229,432 @@
     "status": "missing"
    },
    "video": "UMbZg6MuXKY",
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "jab_cross": {
+   "id": "jab_cross",
+   "name": "Jab-Cross",
+   "pattern": "conditioning",
+   "family": "boxing",
+   "families": [
+    "boxing"
+   ],
+   "equipment": [
+    "bw"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "beg",
+   "diff": 2,
+   "easier": null,
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Jab, then turn the back hip into the cross. Hands back to the face.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": "dJ-12vESC6I",
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "boxing_hooks": {
+   "id": "boxing_hooks",
+   "name": "Hooks",
+   "pattern": "conditioning",
+   "family": "boxing",
+   "families": [
+    "boxing"
+   ],
+   "equipment": [
+    "bw"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "beg",
+   "diff": 3,
+   "easier": null,
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Elbow up at shoulder height, pivot the front foot, turn the hips.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": "0gtMKaCJ5I8",
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "boxing_uppercuts": {
+   "id": "boxing_uppercuts",
+   "name": "Uppercuts",
+   "pattern": "conditioning",
+   "family": "boxing",
+   "families": [
+    "boxing"
+   ],
+   "equipment": [
+    "bw"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "beg",
+   "diff": 3,
+   "easier": null,
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Dip a little, drive up from the legs, punch through the chin line.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": "eBxn21FtqPg",
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "slip_and_roll": {
+   "id": "slip_and_roll",
+   "name": "Slips and Rolls",
+   "pattern": "conditioning",
+   "family": "boxing",
+   "families": [
+    "boxing"
+   ],
+   "equipment": [
+    "bw"
+   ],
+   "measure": "hold",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "int",
+   "diff": 4,
+   "easier": null,
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Slip by bending at the knees, not the waist. Roll under in a U, eyes forward.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": "aE4JyGnohSk",
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "speed_punches": {
+   "id": "speed_punches",
+   "name": "Speed Punches",
+   "pattern": "conditioning",
+   "family": "boxing",
+   "families": [
+    "boxing"
+   ],
+   "equipment": [
+    "bw"
+   ],
+   "measure": "hold",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "beg",
+   "diff": 4,
+   "easier": null,
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Fast straight punches, shoulders relaxed, never lock the elbows.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": "O494oqyG7aI",
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "boxer_shuffle": {
+   "id": "boxer_shuffle",
+   "name": "Boxer Shuffle",
+   "pattern": "conditioning",
+   "family": "boxing",
+   "families": [
+    "boxing"
+   ],
+   "equipment": [
+    "bw"
+   ],
+   "measure": "hold",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "beg",
+   "diff": 3,
+   "easier": null,
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Light bounce on the balls of the feet, small quick steps, guard up.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": "AqQjEqd7h4Y",
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "jump_rope": {
+   "id": "jump_rope",
+   "name": "Jump Rope",
+   "pattern": "conditioning",
+   "family": "rope",
+   "families": [
+    "rope"
+   ],
+   "equipment": [
+    "rope"
+   ],
+   "measure": "hold",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "beg",
+   "diff": 3,
+   "easier": null,
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Small jumps, wrists turn the rope, elbows close to the body.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [
+    "deep-knee-flexion",
+    "impact"
+   ],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": "vEJ7XbbAMAg",
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "double_under": {
+   "id": "double_under",
+   "name": "Double-Unders",
+   "pattern": "conditioning",
+   "family": "rope",
+   "families": [
+    "rope"
+   ],
+   "equipment": [
+    "rope"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "int",
+   "diff": 6,
+   "easier": null,
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Jump a little higher, whip the wrists fast. The rope passes twice.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": "s8YjkbvShAQ",
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "jumping_jack": {
+   "id": "jumping_jack",
+   "name": "Jumping Jacks",
+   "pattern": "conditioning",
+   "family": "jumping",
+   "families": [
+    "jumping"
+   ],
+   "equipment": [
+    "bw"
+   ],
+   "measure": "reps",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "beg",
+   "diff": 1,
+   "easier": null,
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Arms all the way up, land soft, keep a steady rhythm.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [
+    "deep-knee-flexion",
+    "impact"
+   ],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": "7Pxr4xOrhNk",
+   "benchmark": null,
+   "aliases": {
+    "deck": [],
+    "dashboard": null
+   }
+  },
+  "high_knees": {
+   "id": "high_knees",
+   "name": "High Knees",
+   "pattern": "conditioning",
+   "family": "running",
+   "families": [
+    "running"
+   ],
+   "equipment": [
+    "bw"
+   ],
+   "measure": "hold",
+   "load": "bw",
+   "laterality": "bilateral",
+   "level": "beg",
+   "diff": 3,
+   "easier": null,
+   "harder": null,
+   "noPR": true,
+   "gymOnly": false,
+   "cue": "Knees to hip height, pump the arms, stay on the balls of the feet.",
+   "coaching": null,
+   "fundamental": false,
+   "fundFamily": null,
+   "patterns": [],
+   "muscles": [],
+   "musclesAlso": [],
+   "modality": null,
+   "role": null,
+   "demands": [],
+   "secPerRep": null,
+   "art": {
+    "file": null,
+    "status": "missing"
+   },
+   "video": "GjTALVhkSuw",
    "benchmark": null,
    "aliases": {
     "deck": [],

@@ -383,7 +383,7 @@
    "status": "missing"
   },
   "turkish_get_up": {
-   "name": "Turkish Get-Up",
+   "name": "Turkish Get-Up (dumbbell)",
    "file": null,
    "status": "missing"
   },
@@ -1453,7 +1453,7 @@
    "status": "missing"
   },
   "turkish_getup": {
-   "name": "Turkish Get-Up",
+   "name": "Turkish Get-Up (kettlebell)",
    "file": "images/exercises/turkish_getup.png",
    "status": "drawn"
   },
@@ -1929,6 +1929,56 @@
   },
   "incline_side_plank": {
    "name": "Side Plank (hand on bar)",
+   "file": null,
+   "status": "missing"
+  },
+  "jab_cross": {
+   "name": "Jab-Cross",
+   "file": null,
+   "status": "missing"
+  },
+  "boxing_hooks": {
+   "name": "Hooks",
+   "file": null,
+   "status": "missing"
+  },
+  "boxing_uppercuts": {
+   "name": "Uppercuts",
+   "file": null,
+   "status": "missing"
+  },
+  "slip_and_roll": {
+   "name": "Slips and Rolls",
+   "file": null,
+   "status": "missing"
+  },
+  "speed_punches": {
+   "name": "Speed Punches",
+   "file": null,
+   "status": "missing"
+  },
+  "boxer_shuffle": {
+   "name": "Boxer Shuffle",
+   "file": null,
+   "status": "missing"
+  },
+  "jump_rope": {
+   "name": "Jump Rope",
+   "file": null,
+   "status": "missing"
+  },
+  "double_under": {
+   "name": "Double-Unders",
+   "file": null,
+   "status": "missing"
+  },
+  "jumping_jack": {
+   "name": "Jumping Jacks",
+   "file": null,
+   "status": "missing"
+  },
+  "high_knees": {
+   "name": "High Knees",
    "file": null,
    "status": "missing"
   }

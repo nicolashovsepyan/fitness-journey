@@ -15,7 +15,23 @@ import { currentProfile } from '../users.js';
 
 /* group related patterns so a swap can widen sensibly (a quad → other lower-body) */
 const FAMILY = { quad: 'lower', glute: 'lower', hamstring: 'lower', calf: 'lower', shin: 'lower', push: 'push', pull: 'pull', core: 'core', skill: 'skill', conditioning: 'cond', mobility: 'mob', full: 'full' };
-const canDoWith = (m, have) => (m.equipment || ['bw']).every(e => e === 'bw' || have.includes(e));
+/* A FLOOR IS NOT EQUIPMENT.
+
+   `mat` was being treated as a piece of kit you either own or do not, and it
+   is not in the main profile's kit, so every movement tagged with it was
+   invisible in the Library, in Swap and in Add. That was 32 movements,
+   including the ENTIRE floor-mobility block added on 8 Dec at Nicolas's own
+   request: Downward Dog, Upward Dog, Cobra, Child's Pose, Pigeon, Figure 4,
+   Butterfly Rocks, Happy Baby, Supine Twist, Couch Stretch, Thread the
+   Needle, Frog Rocks, Pancake Rocks. He asked for them, they shipped, and
+   his own profile could not see one of them.
+
+   Every one of those can be done on a carpet, a towel or bare floor. A mat
+   is a comfort, not a requirement, so it counts as free the same way `bw`
+   does. If a movement genuinely needs a padded surface, that belongs in the
+   cue, not in a filter that hides it. */
+const FREE = new Set(['bw', 'mat']);
+const canDoWith = (m, have) => (m.equipment || ['bw']).every(e => FREE.has(e) || have.includes(e));
 const famOf = m => new Set(m.families || (m.family ? [m.family] : []));   // progression track(s)
 
 const UNIT = { reps: 'reps', hold: 'sec', cals: 'cals' };

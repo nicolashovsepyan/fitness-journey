@@ -104,6 +104,11 @@ const SOURCE_ART = {
    2 · READ THE SOURCES
    ------------------------------------------------------------ */
 const { EXERCISES } = await import('../js/data/exercises.js');
+/* Side-effect import: the cardio and boxing drills add themselves to
+   EXERCISES. The app does this in voice.js, quick.js and workmode.js, so
+   without it the spine was 10 movements short of what the app offers and
+   the console could not find Jab-Cross, Jump Rope or any of the rest. */
+await import('../js/data/exercises-cardio.js');
 const { VIDEOS: APP_VIDEOS } = await import('../js/data/exercise-videos.js');
 
 /* the coaching copy written into dashboard.html: why it matters, the
@@ -277,6 +282,12 @@ for (const [id, m] of Object.entries(EXERCISES)) {
     name: m.name,
     pattern: m.pattern ?? null,
     family: m.family ?? null,
+    /* BOTH TRACKS, NOT JUST THE FIRST.
+       A movement can sit in two progression tracks: Jump Squats is a squat
+       AND a plyometric. Only `family` was carried, so the console's plyo
+       ladder read Pogo Hops (1) straight to Box Jump (3) with Jump Squats
+       missing from the middle, even though box_jump.easier points at it. */
+    families: m.families ?? (m.family ? [m.family] : []),
     equipment: m.equipment ?? [],
     measure: m.measure ?? null,
     load: m.load ?? null,

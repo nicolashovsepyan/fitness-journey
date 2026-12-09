@@ -43,7 +43,8 @@ const DURATIONS = [20, 30, 45, 60];
 const LEVEL_DIFF = { beg: 3, int: 6, adv: 8 };
 const ANCHORS_FOR = { 20: 2, 30: 3, 45: 3, 60: 4 };
 
-const canDoWith = e => (e.equipment || ['bw']).every(q => q === 'bw' || PROFILE.equipment.includes(q));
+/* `mat` counts as free — see the FREE set in js/core/resolve.js. */
+const canDoWith = e => (e.equipment || ['bw']).every(q => q === 'bw' || q === 'mat' || PROFILE.equipment.includes(q));
 const userLevel = () => PROFILE.level || 'int';
 
 /* pick the best anchor for a focus at the user's level */
