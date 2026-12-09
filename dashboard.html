@@ -3151,14 +3151,56 @@ let SESSIONS = {
    ============================================================ */
 function syncRunnerRecords(){
   try{
+    const uid = (LOADED && LOADED.uid) || localStorage.getItem('fj.v1.current');
+    if(!uid) return;
+    const read = (k, d) => { try{ return JSON.parse(localStorage.getItem(k)) ?? d; }catch(e){ return d; } };
+
+    /* IDENTITY FIRST, BECAUSE EVERYTHING BELOW READS IT.
+
+       This block used to run last. programRaw() is the first line of the
+       function and it matches on fj.user, so on a phone whose fj.user is
+       stale the old program was read, rewritten under the NEW id, and
+       the repair that followed arrived too late to matter - the phone
+       ended up correctly identified and still showing the wrong week.
+       Repair who this phone is, then ask what program it has. */
+    /* AND A GHOST CANNOT HOLD THE PHONE AGAINST ITS OWNER.
+
+       The protection above is for a real second client: somebody else
+       who did the survey on this phone and has a program of their own.
+       It was being claimed by an id that is not a person at all. Let
+       fj.user point at an id with no row in fj.intakes - a leftover from
+       a tap on the claim screen, a renamed profile, a cleared record -
+       and that ghost keeps whatever Program row it is sitting on. The
+       row then wins every lookup, because releasedProgram() matches on
+       fj.user, so each new link writes the real program somewhere no
+       reader looks and the phone shows the old one forever. The one line
+       that would repair fj.user is this one, and the stale row is what
+       stops it running, so nothing self-heals: no new link fixes it, and
+       the same screen comes back for good.
+
+       An incumbent is somebody with an intake. Without one they are not
+       being protected, they are just in the way. */
+    const claimed = localStorage.getItem('fj.user');
+    const incumbentIsReal = !!claimed &&
+      read('fj.intakes', []).some(i => i.userId === claimed);
+    const incumbentHasProgram = !!claimed && claimed !== uid && incumbentIsReal &&
+      read('fj.programs', []).some(p => p.assignedTo === claimed);
+    if(!claimed || claimed === uid || !incumbentHasProgram){
+      localStorage.setItem('fj.user', uid);
+      /* and take the ghost's row with it, or releasedProgram() goes on
+         finding it: the row outlives the id that owned it. */
+      if(claimed && claimed !== uid && !incumbentIsReal){
+        const rows = read('fj.programs', []);
+        const kept = rows.filter(p => p.assignedTo !== claimed);
+        if(kept.length !== rows.length)
+          localStorage.setItem('fj.programs', JSON.stringify(kept));
+      }
+    }
+
     const raw = programRaw();
     if(!raw || !raw.days || !Object.keys(raw.days).length) return;
 
-    const uid = (LOADED && LOADED.uid) || localStorage.getItem('fj.v1.current');
-    if(!uid) return;
-
     const now = new Date().toISOString();
-    const read = (k, d) => { try{ return JSON.parse(localStorage.getItem(k)) ?? d; }catch(e){ return d; } };
     const progId = 'prg_' + uid;
 
     /* ---- the Program row the runner reads ---- */
@@ -3238,17 +3280,20 @@ function syncRunnerRecords(){
        taken - the incumbent has nothing to lose - and the person standing
        in front of the phone, holding a program, gets to use it. A real
        second client, who does have a program, is left alone. */
-    const claimed = localStorage.getItem('fj.user');
-    const incumbentHasProgram = !!claimed && claimed !== uid &&
-      read('fj.programs', []).some(p => p.assignedTo === claimed);
-    if(!claimed || claimed === uid || !incumbentHasProgram){
-      localStorage.setItem('fj.user', uid);
-    }
   }catch(e){
     console.warn('[spine] could not sync the runner records', e);
   }
 }
 syncRunnerRecords();
+/* AND READ THE PROGRAM AGAIN, BECAUSE IT MAY BE A DIFFERENT ONE NOW.
+
+   SESSIONS is resolved a hundred lines above this, and syncRunnerRecords
+   can change the answer underneath it: repairing a stale fj.user makes a
+   different record win. The first open after a repair therefore drew the
+   OLD week over correctly repaired storage, and only a second open showed
+   what had arrived - which from the sofa is a link that did not work.
+   Asking twice costs one localStorage read and removes the lag. */
+{ const cp = coachProgram(); if(cp) SESSIONS = cp; }
 
 /* ============================================================
    2b · THE GAP, AND WHAT CLOSES IT
