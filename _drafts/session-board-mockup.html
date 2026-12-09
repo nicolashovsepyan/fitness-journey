@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en" class="wm">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Session Board mockup</title>
+<style>
+/* ---- the real tokens: styles.css :root + html.wm from js/runner/theme.js ---- */
+:root{
+  --bg:#0a0a0c;--bg-2:#101014;--box:#1b1b22;--box-2:#24242e;--line:#2c2c37;
+  --text:#f4f4f6;--muted:#9a9aa6;--faint:#5f5f6b;--accent:#c8ff4d;--on-accent:#14140a;
+  --radius:18px;--radius-sm:12px;--pad:18px;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+  --tnum:"SF Mono","Roboto Mono",ui-monospace,monospace;
+}
+/* the wm layer, with one palette filled in (accent slot = lime, neon slot = pink) */
+html.wm{
+  --bg:#171A1E;--bg-2:#1E232A;--box:#212630;--box-2:#282E38;
+  --line:#2F3640;--text:#ECEFF3;--muted:#A9B2BC;--faint:#858E99;--wm-label:#BCC5D0;
+  --wm-accent:#3ECBA8;--wm-accent-soft:rgba(62,203,168,.14);--wm-accent-wash:rgba(62,203,168,.30);
+  --wm-neon:#FF5FA2;--wm-neon-soft:rgba(255,95,162,.13);--wm-neon-line:rgba(255,95,162,.34);
+  --wm-on:#06211A;--wm-glow-accent:0 0 22px rgba(62,203,168,.35);--wm-glow-neon:0 0 22px rgba(255,95,162,.3);
+  --accent:var(--wm-accent);--on-accent:var(--wm-on);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased}
+.screen{max-width:520px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) var(--pad) calc(100px + env(safe-area-inset-bottom))}
+.screen.run{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
+.run-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}
+.run-head .blk{flex:1;min-width:0;font-size:13px;color:var(--muted);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.run-head .x{background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;padding:4px 8px}
+.run-head .x.back{font-size:24px;line-height:1;padding:0 6px 0 0}
+.run-head .right{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+.section-title{font-size:13px;color:var(--muted);font-weight:600;margin:22px 4px 10px;text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between;align-items:baseline}
+.section-title small{text-transform:none;letter-spacing:0;color:var(--faint);font-weight:500}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--accent);color:var(--on-accent);border:none;border-radius:var(--radius-sm);font-size:17px;font-weight:700;font-family:var(--font);padding:17px;cursor:pointer}
+.btn.lg{padding:20px;font-size:18px}
+html.wm .btn.lg:not(.ghost):not(.secondary){box-shadow:var(--wm-glow-accent)}
+.actionbar{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(23,26,30,0) 0%,var(--bg) 28%);padding:20px var(--pad) calc(22px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto}
+.wprog-row{display:flex;align-items:center;gap:10px;margin:4px 0 10px}
+.wprog{position:relative;flex:1;height:8px;border-radius:99px;background:var(--box-2)}
+.wprog-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--wm-neon),var(--wm-accent));min-width:4px}
+.blockstrip{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px;scrollbar-width:none}
+.bchip{flex:0 0 auto;font-size:11px;font-weight:700;padding:5px 9px;border-radius:99px;background:var(--box-2);color:var(--muted);white-space:nowrap;max-width:120px;overflow:hidden;text-overflow:ellipsis;border:1px solid transparent}
+.bchip.done{color:var(--wm-accent);opacity:.65}
+.bchip.now{background:var(--wm-accent);color:var(--wm-on);opacity:1}
+.bchip.next{opacity:.8}
+
+/* ===================== THE SESSION BOARD (new: sb-*) ===================== */
+html.wm .sb-top{margin:2px 0 4px}
+html.wm .sb-name{margin:0;font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.08}
+html.wm .sb-meta{display:flex;align-items:baseline;gap:10px;margin-top:7px;color:var(--muted);font-size:13.5px}
+html.wm .sb-meta b{font-family:var(--tnum);font-size:18px;font-weight:800;color:var(--wm-accent)}
+html.wm .sb-list{display:flex;flex-direction:column;gap:10px}
+html.wm .sb-card{display:block;width:100%;text-align:left;background:var(--box);border:1px solid var(--line);border-radius:18px;padding:10px 12px 12px;color:var(--text);font:inherit;cursor:pointer}
+html.wm .sb-card:active{transform:scale(.99)}
+html.wm .sb-ch{display:flex;align-items:center;gap:12px;min-height:60px}
+html.wm .sb-n{flex:0 0 40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1.5px solid var(--line);background:var(--box-2);color:var(--muted);font-family:var(--tnum);font-size:18px;font-weight:800}
+html.wm .sb-cl{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+html.wm .sb-role{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--wm-label)}
+html.wm .sb-bn{font-size:15px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--wm-neon);line-height:1.15}
+html.wm .sb-fmt{font-size:13px;color:var(--muted)}
+html.wm .sb-min{flex:0 0 auto;display:flex;align-items:baseline;gap:2px;font-family:var(--tnum);font-size:24px;font-weight:800}
+html.wm .sb-min small{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+html.wm .sb-mvs{margin-top:8px;border-top:1px solid var(--line)}
+html.wm .sb-mv{display:flex;align-items:center;gap:10px;min-height:40px;padding:2px 0;border-top:1px solid var(--line)}
+html.wm .sb-mv:first-child{border-top:none}
+html.wm .sb-pic{flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:#fff;overflow:hidden;display:grid;place-items:center}
+html.wm .sb-pic img{width:100%;height:100%;object-fit:contain}
+html.wm .sb-pic.none{background:var(--box-2);border:1.5px solid var(--line);color:var(--muted);font-size:12px;font-weight:800}
+html.wm .sb-mn{flex:1;min-width:0;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.wm .sb-mn i{font-style:normal;color:var(--faint);font-weight:700;font-size:12px;margin-right:5px}
+html.wm .sb-rx{flex:0 0 auto;font-family:var(--tnum);font-size:13px;color:var(--muted)}
+html.wm .sb-more{padding:7px 0 1px;color:var(--faint);font-size:12.5px}
+html.wm .sb-note{margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--bg);color:var(--muted);font-size:13px;line-height:1.35}
+html.wm .sb-note b{color:var(--wm-label);font-weight:800}
+html.wm .sb-go{display:block;margin-top:10px;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+/* THE ONE TO DO NEXT: filled, glowing. Everything else is a quiet box. */
+html.wm .sb-card.first{border:1.5px solid var(--wm-accent);background:linear-gradient(135deg,var(--wm-accent-soft),transparent 70%),var(--box);box-shadow:0 0 18px var(--wm-accent-soft)}
+html.wm .sb-card.first .sb-n{background:var(--wm-accent);border-color:var(--wm-accent);color:var(--wm-on)}
+html.wm .sb-card.first .sb-go{color:var(--wm-accent)}
+/* states in the sheet */
+html.wm .sb-card.done{opacity:.6}
+html.wm .sb-card.done .sb-n{background:none;border-color:var(--wm-accent);color:var(--wm-accent)}
+html.wm .sb-card.now{border-color:var(--wm-neon);box-shadow:0 0 16px var(--wm-neon-soft)}
+html.wm .sb-card.now .sb-n{background:var(--wm-neon);border-color:var(--wm-neon);color:#fff}
+html.wm .sb-card.now .sb-go{color:var(--wm-neon)}
+html.wm .sb-t{font-family:var(--tnum);font-size:13px;font-weight:800;color:var(--wm-accent)}
+html.wm .sb-foot{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+html.wm .sb-foot b{font-family:var(--tnum);font-size:17px;color:var(--text)}
+/* the always-present way back to the board, on every run screen */
+html.wm .sb-open{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 11px;border-radius:99px;border:1px solid var(--wm-neon-line);background:none;color:var(--wm-neon);font:inherit;font-family:var(--tnum);font-size:13px;font-weight:800;cursor:pointer}
+html.wm .sb-open svg{flex:none}
+html.wm .btn.lg span{font-family:var(--tnum);opacity:.7;font-weight:800}
+
+/* the sheet shell, copied from js/runner/theme.js (.wm-sheet) */
+html.wm .wm-sheet{position:fixed;inset:0;z-index:80;background:rgba(8,10,12,.62);display:flex;align-items:flex-end}
+html.wm .wm-sheet-card{width:100%;max-width:560px;margin:0 auto;background:var(--bg-2);border-top:1px solid var(--wm-neon-line);border-radius:22px 22px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:var(--wm-glow-neon);max-height:88vh;overflow-y:auto}
+html.wm .wm-sheet-h{text-align:center;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:8px 0 10px}
+.sh-grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:-4px auto 10px}
+
+/* mockup scaffolding only */
+.frame{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;padding:18px 10px 40px;background:#06070a}
+.phone{position:relative;width:390px;height:844px;overflow:hidden;border-radius:38px;border:1px solid #2a2a34;background:var(--bg)}
+.phone > .inner{position:absolute;inset:0;overflow-y:auto}
+.cap{color:#8a8a98;font:600 12px var(--font);text-align:center;margin:0 0 8px;letter-spacing:.08em;text-transform:uppercase}
+.col{display:flex;flex-direction:column;align-items:center}
+</style>
+</head>
+<body>
+<div class="frame">
+
+<!-- ============== 1. THE SESSION BOARD, at the start ============== -->
+<div class="col">
+<p class="cap">1 · start of a program session</p>
+<div class="phone"><div class="inner">
+<div class="screen run">
+  <div class="run-head">
+    <button class="x back">&lsaquo;</button>
+    <div class="blk">Week 3 &middot; Day 2</div>
+    <div class="right"><button class="x">&#10005;</button></div>
+  </div>
+
+  <div class="sb-top">
+    <h1 class="sb-name">Lower Strength</h1>
+    <div class="sb-meta"><b>44 min</b><span>5 blocks &middot; 11 movements</span></div>
+  </div>
+
+  <div class="section-title"><span>The session</span><small>tap a block to start there</small></div>
+
+  <div class="sb-list">
+
+    <button class="sb-card first">
+      <div class="sb-ch">
+        <span class="sb-n">1</span>
+        <div class="sb-cl">
+          <span class="sb-role">Warm-up</span>
+          <b class="sb-bn">Open the hips</b>
+          <span class="sb-fmt">2 rounds through 3 moves</span>
+        </div>
+        <span class="sb-min">6<small>min</small></span>
+      </div>
+      <div class="sb-mvs">
+        <div class="sb-mv"><span class="sb-pic none">D</span><span class="sb-mn">Deep Squat Rock</span><span class="sb-rx">10 reps</span></div>
+        <div class="sb-mv"><span class="sb-pic none">L</span><span class="sb-mn">Leg Swings</span><span class="sb-rx">10 / side</span></div>
+        <div class="sb-mv"><span class="sb-pic none">H</span><span class="sb-mn">Hip CARs</span><span class="sb-rx">5 / side</span></div>
+      </div>
+      <div class="sb-note"><b>Coach:</b> slow, no bounce. You are opening the hips, not training them.</div>
+      <span class="sb-go">Start here &#9656;</span>
+    </button>
+
+    <button class="sb-card">
+      <div class="sb-ch">
+        <span class="sb-n">2</span>
+        <div class="sb-cl">
+          <span class="sb-role">Work</span>
+          <b class="sb-bn">Squat strength</b>
+          <span class="sb-fmt">Straight sets</span>
+        </div>
+        <span class="sb-min">16<small>min</small></span>
+      </div>
+      <div class="sb-mvs">
+        <div class="sb-mv"><span class="sb-pic none">B</span><span class="sb-mn">Back Squat</span><span class="sb-rx">4 &times; 5 &middot; rest 2:00</span></div>
+        <div class="sb-mv"><span class="sb-pic none">B</span><span class="sb-mn">Bulgarian Split Squat</span><span class="sb-rx">3 &times; 8 / side</span></div>
+      </div>
+      <span class="sb-go">Start here</span>
+    </button>
+
+    <button class="sb-card">
+      <div class="sb-ch">
+        <span class="sb-n">3</span>
+        <div class="sb-cl">
+          <span class="sb-role">Work</span>
+          <b class="sb-bn">Push and pull</b>
+          <span class="sb-fmt">A superset of 3 rounds, 75 s rest</span>
+        </div>
+        <span class="sb-min">10<small>min</small></span>
+      </div>
+      <div class="sb-mvs">
+        <div class="sb-mv"><span class="sb-pic none">D</span><span class="sb-mn"><i>A1</i>Dips</span><span class="sb-rx">3 &times; 8</span></div>
+        <div class="sb-mv"><span class="sb-pic none">C</span><span class="sb-mn"><i>A2</i>Chin-up</span><span class="sb-rx">3 &times; 6</span></div>
+      </div>
+      <span class="sb-go">Start here</span>
+    </button>
+
+    <button class="sb-card">
+      <div class="sb-ch">
+        <span class="sb-n">4</span>
+        <div class="sb-cl">
+          <span class="sb-role">Finisher</span>
+          <b class="sb-bn">Engine</b>
+          <span class="sb-fmt">EMOM, every 90 seconds, 5 rounds</span>
+        </div>
+        <span class="sb-min">7<small>min</small></span>
+      </div>
+      <div class="sb-mvs">
+        <div class="sb-mv"><span class="sb-pic none">K</span><span class="sb-mn">KB Swing</span><span class="sb-rx">15 reps</span></div>
+        <div class="sb-mv"><span class="sb-pic none">B</span><span class="sb-mn">Burpee</span><span class="sb-rx">8 reps</span></div>
+      </div>
+      <span class="sb-go">Start here</span>
+    </button>
+
+    <button class="sb-card">
+      <div class="sb-ch">
+        <span class="sb-n">5</span>
+        <div class="sb-cl">
+          <span class="sb-role">Mobility</span>
+          <b class="sb-bn">Into the Stretch</b>
+          <span class="sb-fmt">Straight sets</span>
+        </div>
+        <span class="sb-min">5<small>min</small></span>
+      </div>
+      <div class="sb-mvs">
+        <div class="sb-mv"><span class="sb-pic none">C</span><span class="sb-mn">Couch Stretch</span><span class="sb-rx">60s / side</span></div>
+        <div class="sb-mv"><span class="sb-pic none">P</span><span class="sb-mn">Pigeon</span><span class="sb-rx">60s / side</span></div>
+        <div class="sb-mv"><span class="sb-pic none">F</span><span class="sb-mn">Figure 4</span><span class="sb-rx">45s / side</span></div>
+        <div class="sb-mv"><span class="sb-pic none">B</span><span class="sb-mn">Butterfly Rocks</span><span class="sb-rx">20 reps</span></div>
+        <div class="sb-mv"><span class="sb-pic none">S</span><span class="sb-mn">Supine Twist</span><span class="sb-rx">45s / side</span></div>
+        <div class="sb-more">+1 more</div>
+      </div>
+      <span class="sb-go">Start here</span>
+    </button>
+
+  </div>
+
+  <div class="actionbar"><button class="btn lg">Start the warm-up &#9656; <span>44 min</span></button></div>
+</div>
+</div></div>
+</div>
+
+<!-- ============== 2. THE BOARD DURING THE WORKOUT (sheet) ============== -->
+<div class="col">
+<p class="cap">2 · during the workout, the sheet</p>
+<div class="phone"><div class="inner">
+<div class="screen run" style="filter:blur(1px);opacity:.5">
+  <div class="run-head">
+    <button class="x back">&lsaquo;</button>
+    <div class="blk">Work &middot; Squat strength</div>
+    <div class="right"><span style="font-family:var(--tnum);color:var(--wm-accent);font-weight:800">18:42</span><button class="x">&#10005;</button></div>
+  </div>
+  <div class="wprog-row">
+    <div class="wprog"><div class="wprog-fill" style="width:34%"></div></div>
+    <button class="sb-open"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><rect x="0" y="0" width="5" height="5" rx="1"/><rect x="7" y="0" width="5" height="5" rx="1"/><rect x="0" y="7" width="5" height="5" rx="1"/><rect x="7" y="7" width="5" height="5" rx="1"/></svg>2/5</button>
+  </div>
+  <div class="blockstrip">
+    <div class="bchip done">&#10003; Open the hips</div>
+    <div class="bchip now">Squat strength</div>
+    <div class="bchip next">Push and pull</div>
+    <div class="bchip next">Engine</div>
+    <div class="bchip next">Into the Stretch</div>
+  </div>
+  <div style="height:260px"></div>
+</div>
+
+<div class="wm-sheet">
+  <div class="wm-sheet-card">
+    <div class="sh-grab"></div>
+    <div class="wm-sheet-h">The session &middot; 18:42 in</div>
+    <div class="sb-list">
+
+      <button class="sb-card done">
+        <div class="sb-ch">
+          <span class="sb-n">&#10003;</span>
+          <div class="sb-cl">
+            <span class="sb-role">Warm-up &middot; done</span>
+            <b class="sb-bn">Open the hips</b>
+            <span class="sb-fmt">2 rounds through 3 moves</span>
+          </div>
+          <span class="sb-t">5:48</span>
+        </div>
+        <span class="sb-go">Do it again</span>
+      </button>
+
+      <button class="sb-card now">
+        <div class="sb-ch">
+          <span class="sb-n">2</span>
+          <div class="sb-cl">
+            <span class="sb-role">Work &middot; running now</span>
+            <b class="sb-bn">Squat strength</b>
+            <span class="sb-fmt">Straight sets &middot; set 2 of 4</span>
+          </div>
+          <span class="sb-min">16<small>min</small></span>
+        </div>
+        <span class="sb-go">Back to it &#9656;</span>
+      </button>
+
+      <button class="sb-card">
+        <div class="sb-ch">
+          <span class="sb-n">3</span>
+          <div class="sb-cl">
+            <span class="sb-role">Work</span>
+            <b class="sb-bn">Push and pull</b>
+            <span class="sb-fmt">A superset of 3 rounds, 75 s rest</span>
+          </div>
+          <span class="sb-min">10<small>min</small></span>
+        </div>
+        <div class="sb-mvs">
+          <div class="sb-mv"><span class="sb-pic none">D</span><span class="sb-mn"><i>A1</i>Dips</span><span class="sb-rx">3 &times; 8</span></div>
+          <div class="sb-mv"><span class="sb-pic none">C</span><span class="sb-mn"><i>A2</i>Chin-up</span><span class="sb-rx">3 &times; 6</span></div>
+        </div>
+        <span class="sb-go">Start here</span>
+      </button>
+
+      <button class="sb-card">
+        <div class="sb-ch">
+          <span class="sb-n">4</span>
+          <div class="sb-cl">
+            <span class="sb-role">Finisher</span>
+            <b class="sb-bn">Engine</b>
+            <span class="sb-fmt">EMOM, every 90 seconds, 5 rounds</span>
+          </div>
+          <span class="sb-min">7<small>min</small></span>
+        </div>
+        <div class="sb-mvs">
+          <div class="sb-mv"><span class="sb-pic none">K</span><span class="sb-mn">KB Swing</span><span class="sb-rx">15 reps</span></div>
+          <div class="sb-mv"><span class="sb-pic none">B</span><span class="sb-mn">Burpee</span><span class="sb-rx">8 reps</span></div>
+        </div>
+        <span class="sb-go">Start here</span>
+      </button>
+
+      <button class="sb-card">
+        <div class="sb-ch">
+          <span class="sb-n">5</span>
+          <div class="sb-cl">
+            <span class="sb-role">Mobility</span>
+            <b class="sb-bn">Into the Stretch</b>
+            <span class="sb-fmt">Straight sets</span>
+          </div>
+          <span class="sb-min">5<small>min</small></span>
+        </div>
+        <span class="sb-go">Start here</span>
+      </button>
+
+    </div>
+    <div class="sb-foot"><span>Done so far</span><b>1 of 5 &middot; 5:48</b></div>
+    <button class="btn" style="margin-top:12px">Back to the workout</button>
+  </div>
+</div>
+</div></div>
+</div>
+
+<!-- ============== 3. JUMP CONFIRM + END, OPEN BLOCKS ============== -->
+<div class="col">
+<p class="cap">3 · the jump confirm, and the end</p>
+<div class="phone"><div class="inner">
+<div class="screen run">
+  <div class="sb-top" style="margin-bottom:10px">
+    <h1 class="sb-name" style="font-size:22px">The jump confirm</h1>
+    <div class="sb-meta"><span>shown only when a jump would leave an unstarted warm-up behind</span></div>
+  </div>
+  <div class="wm-sheet" style="position:relative;inset:auto;background:none;margin:0 -18px 24px">
+    <div class="wm-sheet-card" style="border-radius:22px;border:1px solid var(--wm-neon-line)">
+      <div class="wm-sheet-h">Start at block 3?</div>
+      <div class="sb-note" style="margin:0 0 12px"><b>Open the hips</b> and <b>Squat strength</b> stay open. You can come back to them from the session board at any time, and the session only counts what you actually do.</div>
+      <button class="btn">Start at Push and pull &#9656;</button>
+      <button class="btn secondary" style="margin-top:8px;background:var(--box-2);color:var(--text);border:1px solid var(--line)">Keep the warm-up first</button>
+    </div>
+  </div>
+
+  <div class="sb-top" style="margin-bottom:10px">
+    <h1 class="sb-name" style="font-size:22px">The end, with blocks still open</h1>
+    <div class="sb-meta"><span>instead of dropping straight onto the finish screen</span></div>
+  </div>
+  <div class="section-title"><span>2 blocks still open</span><small>44 min planned &middot; 31 min done</small></div>
+  <div class="sb-list">
+    <button class="sb-card first">
+      <div class="sb-ch">
+        <span class="sb-n">1</span>
+        <div class="sb-cl">
+          <span class="sb-role">Warm-up &middot; still open</span>
+          <b class="sb-bn">Open the hips</b>
+          <span class="sb-fmt">2 rounds through 3 moves</span>
+        </div>
+        <span class="sb-min">6<small>min</small></span>
+      </div>
+      <span class="sb-go">Do it now &#9656;</span>
+    </button>
+    <button class="sb-card">
+      <div class="sb-ch">
+        <span class="sb-n">5</span>
+        <div class="sb-cl">
+          <span class="sb-role">Mobility &middot; still open</span>
+          <b class="sb-bn">Into the Stretch</b>
+          <span class="sb-fmt">Straight sets</span>
+        </div>
+        <span class="sb-min">5<small>min</small></span>
+      </div>
+      <span class="sb-go">Do it now</span>
+    </button>
+  </div>
+  <div class="sb-foot"><span>3 blocks done</span><b>31:04</b></div>
+  <div class="actionbar"><button class="btn lg" style="background:var(--box-2);color:var(--text);border:1px solid var(--line);box-shadow:none">Finish the session</button></div>
+</div>
+</div></div>
+</div>
+
+</div>
+</body>
+</html>

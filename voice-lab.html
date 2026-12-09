@@ -104,7 +104,11 @@ async function play(i = cur) {
   await loadVoicePack();
   const steps = plan(LINES[i]); if (!steps) return;
   stopVoice();
-  const speak = t => new Promise(r => { try { const u = new SpeechSynthesisUtterance(t); u.onend = r; speechSynthesis.speak(u); setTimeout(r, 600 + t.length * 90); } catch (e) { r(); } });
+  /* ?quiet silences the lab too - it speaks straight to the browser
+     rather than through timer.js, so it needs its own check. */
+  const LAB_QUIET = (() => { try { const q = new URLSearchParams(location.search).get('quiet');
+    return q !== null && q !== '0' && q !== 'false' && q !== 'off'; } catch (e) { return false; } })();
+  const speak = t => new Promise(r => { if (LAB_QUIET) return r(); try { const u = new SpeechSynthesisUtterance(t); u.onend = r; speechSynthesis.speak(u); setTimeout(r, 600 + t.length * 90); } catch (e) { r(); } });
   /* the lab hears the dials being edited: put them where js/voice.js reads
      them for the length of the line, then put the saved ones back */
   const saved = localStorage.getItem('fj.voiceFx');

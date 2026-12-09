@@ -79,7 +79,11 @@ const SKIP_PREFIX = ['test/', 'docs/', 'ARCHIVE/', 'lab/', 'native-ios/',   /* t
      Found because a new file in tools/ turned up in the shell. It is the
      same mistake site/ was, and the same answer: the shell is what the
      app needs to RUN offline, and nothing else belongs in it. */
-  'tools/', 'FOR NICOLAS/', ' FOR NICOLAS/', '.claude/'];
+  'tools/', 'FOR NICOLAS/', ' FOR NICOLAS/', '.claude/',
+  /* _drafts/ is working material: mockups, specs, notes written for us and
+     not for a client's phone. Same rule as the three above, added when a
+     22 KB design mockup was about to be precached onto every device. */
+  '_drafts/'];
 
 /* The file list comes from GIT, not from the disk.
 

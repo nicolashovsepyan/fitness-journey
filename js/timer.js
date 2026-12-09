@@ -12,6 +12,33 @@ import { loadVoicePack, warmVoice, plan, playLine, stopVoice, planWhenReady, voi
 import { lang } from './i18n.js';
 loadVoicePack();
 
+/* ---- a run nobody has to listen to ----
+
+   Nicolas tests with music on, or with a client on the phone, and the
+   coach talking over both is the kind of distraction that makes you stop
+   testing. Turning the voice off in Settings works, but it is a saved
+   setting: whoever turns it off has to remember to turn it back on, and
+   a test that quietly leaves the app muted afterwards is worse than the
+   noise.
+
+   So this is per page load and saves nothing. Open any page with ?quiet
+   and nothing on it speaks, beeps or buzzes, whatever the stored
+   settings say; close the tab and the settings are exactly as they were.
+   ?quiet=0 (or =false, =off) is the explicit no, so a link that carries
+   the flag can still turn it back off.
+
+   The query string only, never the hash: the hash is where a shared
+   program rides (#fj=...), and a flag that could be read out of somebody's
+   payload is a flag that fires when nobody asked. */
+export function quietFromUrl(search) {
+  try {
+    const q = new URLSearchParams(search || '').get('quiet');
+    return q !== null && q !== '0' && q !== 'false' && q !== 'off';
+  } catch (e) { return false; }
+}
+const QUIET = quietFromUrl(typeof location !== 'undefined' ? location.search : '');
+export function isQuiet() { return QUIET; }
+
 /* ---- coach voice ---- */
 let voiceOn = true;
 export function setVoice(on) { voiceOn = on; }
@@ -96,7 +123,7 @@ let voiceChain = Promise.resolve();
    beep() is now caught: no sound at worst, the button always works. */
 export function say(text, keep = 0) { try { sayRaw(text, keep); } catch (e) { alog('say failed: ' + (e?.message || e)); } }
 function sayRaw(text, keep = 0) {
-  if (!voiceOn || muted) return;
+  if (QUIET || !voiceOn || muted) return;
   /* NICO'S RECORDED VOICE first (js/voice.js); the phone's voice only for
      the words not recorded yet */
   if (NAT()) {
@@ -432,7 +459,7 @@ let beepUntil = 0;
 const BEEP_LEN = { go: 0.3, end: 0.5, count: 0.1, warn: 0.2, round: 0.45, start: 0.33, rep: 0.15, add: 0.25, down: 0.12, up: 0.12 };
 export function beep(kind = 'tick', at = 0) { try { beepRaw(kind, at); } catch (e) { alog('beep failed: ' + (e?.message || e)); } }
 function beepRaw(kind = 'tick', at = 0) {
-  if (muted || !beepsOn) return;
+  if (QUIET || muted || !beepsOn) return;
   if (NAT()) { initAudio(); if (!bgQuiet) nat('play', { events: [{ at: Date.now() + Math.max(0, at) * 1000, kind: kind === 'add' ? 'rep' : kind, gain: 1 }] }); return; }   // the app's engine has no 'add' yet
   initAudio(); audioWatch();
   const w = Math.max(0, at);
@@ -473,7 +500,7 @@ function beepRaw(kind = 'tick', at = 0) {
 }
 
 /* light haptic if supported */
-export function buzz(ms = 30) { try { navigator.vibrate?.(ms); } catch (e) {} }   // a number, or a pattern [on, off, on…]
+export function buzz(ms = 30) { if (QUIET) return; try { navigator.vibrate?.(ms); } catch (e) {} }   // a number, or a pattern [on, off, on…]
 
 /* ============================================================
    Countdown — used for: rest, holds (TUT), transition buffer,
