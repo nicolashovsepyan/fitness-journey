@@ -3107,7 +3107,18 @@ function drawRelease(){
   document.querySelectorAll('[data-rel]').forEach(b=>b.onclick=()=>{
     const id=b.dataset.rel;
     S.released[id]=!S.released[id]; save(1); drawRelease(); drawDock(); sendToApp(true);
-    toast(S.released[id]?'Released - it is live in his app now':'Hidden from his app again');
+    /* AND REDRAW THE LINK, WHICH IS A COPY OF THIS DECISION.
+
+       The Send panel holds a link with the release map baked into it. The
+       switch redrew the switches and republished to the database, and left
+       that link alone - so after hiding a day, the box still held a link
+       that releases it, and the line above it still counted the day as
+       released. Copy it then and you hand over the opposite of what the
+       screen says you chose. */
+    if(typeof drawRelease2 === 'function') drawRelease2();
+    toast(S.released[id]
+      ? 'Released - it is in his app on the next open'
+      : 'Hidden from his app again');
     if(S.released[id]) tellThem(id);
   });
 }

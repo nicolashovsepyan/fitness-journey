@@ -2379,6 +2379,9 @@ function uidFor(a){
    opening card, which then says what happened instead of pretending this is
    a brand new device. */
 let HANDOFF_BROKEN = null;
+/* set when a link only read after its transport damage was stripped out:
+   worth saying once, because it means the way it was sent is lossy. */
+let HANDOFF_REPAIRED = false;
 
 function fromHash(){
   let h = (location.hash || '').replace(/^#/, '');
@@ -2386,9 +2389,50 @@ function fromHash(){
   const m = h.match(/^(fj|prg|p)=(.*)$/);
   if(m) h = m[2];
   if(h.length < 24) return null;
+
+  /* REPAIR WHAT THE TRANSPORT DID TO IT, THEN READ IT.
+
+     This payload is around thirteen thousand characters and it travels by
+     hand: copied out of the console, pasted into Messages, Mail, Notes,
+     a chat with yourself. Every one of those wraps long lines, and Mail
+     in particular folds with a soft break - an "=" and a newline - in the
+     middle of the string. The browser keeps the damage in the fragment,
+     atob throws on the first stray character, and the app has no program.
+
+     None of that damage carries information. Whitespace, soft breaks,
+     zero-width characters and anything outside the base64url alphabet are
+     all things done TO the link, so stripping them restores the original
+     bytes exactly. The strict read runs first and the repaired one only
+     if it fails, so a genuinely corrupt payload is still reported as
+     corrupt rather than being silently half-read. */
+  const strip = t => t
+    /* the browser percent-escapes the wrap before we ever see it */
+    .replace(/%0[AD]/gi, '').replace(/%20/gi, '')
+    .replace(/[\s\u200b-\u200d\ufeff\u00a0]/g, '')  /* wraps, zero-width, nbsp */
+    /* EVERY "=" IS DAMAGE HERE, including the ones that look like padding.
+       The console emits base64url with the padding already stripped, so a
+       surviving "=" is either Mail's soft-break marker or a fragment of
+       one whose newline the browser ate - and in both cases it sits in
+       the MIDDLE of the string, where it stops atob dead. Dropping them
+       all and re-padding by length is the only reading that is right in
+       every case. */
+    .replace(/=/g, '')
+    .replace(/[^A-Za-z0-9+/_-]/g, '');           /* anything a reader added */
+  const read = t => {
+    let b = t.replace(/-/g,'+').replace(/_/g,'/').replace(/=+$/,'');
+    while(b.length % 4) b += '=';
+    return JSON.parse(decodeURIComponent(escape(atob(b))));
+  };
   try{
-    const b = h.replace(/-/g,'+').replace(/_/g,'/');
-    const p = JSON.parse(decodeURIComponent(escape(atob(b))));
+    let p;
+    try{ p = read(h); }
+    catch(first){
+      const fixed = strip(h);
+      if(fixed === h) throw first;
+      p = read(fixed);
+      HANDOFF_REPAIRED = true;
+      console.warn('[handoff] the link arrived damaged and was repaired');
+    }
     if(!p) return null;
     /* the other lineage nests answers under `answers`, and names the id
        `userId`; normalise both so the rest of this file sees one shape */
@@ -4227,7 +4271,9 @@ function punch(){
   const done = Object.keys(S.done).length;
   const h = NOW.getHours();
   if (todayId && todayDone())          return "That's done";
-  if (todayId && !released(todayId)) return 'Almost ready';
+  /* "Almost ready" was the masthead agreeing that today was withheld.
+     Nothing is withheld now, so the word that announced it is gone. */
+  if (todayId && !releaseRecord().has) return 'Have a look';
   if (todayId && h >= 21)            return 'One more thing';
   if (todayId)                       return 'Today you train';
   if (done >= 3)                     return 'Three in the bank';
@@ -4610,7 +4656,7 @@ function paneWorkouts(){
 
   /* ---- the one to start now ---- */
   h += sect('Start now');
-  if(today && released(todayId)){
+  if(today){
     const sc = scaleSession(today);
     const mins = sc.blocks.reduce((t,b)=>t+b.mins,0);
     h += `<button class="wo-lead ${todayDone()?'done':''}" data-act="openday" data-day="${todayId}">
@@ -4622,12 +4668,6 @@ function paneWorkouts(){
       </span>
       ${svg(I.arrow,'wo-c')}
     </button>`;
-  }else if(today){
-    h += `<div class="wo-lead pending">
-      <span class="wo-art">${art(heroKey(today))}</span>
-      <span class="wo-tx"><i>Being checked</i><b>${esc(today.name)}</b>
-        <small>Coach Nico is still on this one</small></span>
-    </div>`;
   }else if(nx){
     h += `<button class="wo-lead" data-act="openday" data-day="${nx.id}">
       <span class="wo-art">${art(heroKey(SESSIONS[nx.id]))}</span>
@@ -4798,18 +4838,35 @@ function paneToday(){
        now only ever the empty phone, because a day the coach is still
        writing no longer hides anything: it is in your program, so it
        opens, with a quiet "in review" beside it. */
+    /* AND IF A LINK DID ARRIVE AND COULD NOT BE READ, SAY THAT INSTEAD.
+
+       The damaged-link message existed but was only ever drawn on the
+       demo intro card, so a phone that already has a person - which is
+       every phone that matters - was told "nothing has reached you" by a
+       link that had reached it and arrived broken. That sends somebody
+       to go and do again the exact thing that just failed, with no way
+       of knowing it failed. It is the likeliest failure of the only
+       delivery route that works, and it was invisible. */
+    const torn = HANDOFF_BROKEN;
     h += `<div class="hero pending trav" data-act="pending">
       ${travelSvg('accent')}
       <div class="veil"></div>
       <div class="in">
-        <div class="tag"><i></i>Nothing here yet</div>
-        <h3>No program has reached this phone</h3>
-        <div class="why">What you can see below is the sample week every new phone
-          starts on, not yours. Tap below and this phone will go and ask for yours;
-          if it has no account to ask with, it will say so, and then the release link
-          from the console is the way in.</div>
-        <div class="chips"><span class="chip">${svg(I.clock)}20 min when it lands</span></div>
-        <button class="go ghost">Check for it now</button>
+        <div class="tag"><i></i>${torn ? 'Link damaged' : 'Nothing here yet'}</div>
+        <h3>${torn ? 'That link arrived broken'
+                   : 'No program has reached this phone'}</h3>
+        <div class="why">${torn
+          ? `A program was sent to this phone and the link was cut short on the way.
+             It is long, and Mail, Messages and Notes all break long lines. Copy it
+             again from the console and paste it straight into the address bar, or
+             open it from somewhere that does not wrap text.`
+          : `What you can see below is the sample week every new phone starts on, not
+             yours. Tap below and this phone will go and ask for yours; if it has no
+             account to ask with, it will say so, and then the release link from the
+             console is the way in.`}</div>
+        <div class="chips"><span class="chip">${svg(I.clock)}${
+          torn ? 'nothing was lost at the other end' : '20 min when it lands'}</span></div>
+        <button class="go ghost">${torn ? 'Try the database instead' : 'Check for it now'}</button>
       </div>
     </div>`;
   } else if(s){
@@ -6409,12 +6466,14 @@ function sheetWeek(){
         <div class="th" style="display:flex;align-items:center;justify-content:center;color:var(--ink3);font-size:11px">${d}</div>
         <div class="tx"><b>Rest</b><small>Walk if you can</small></div></div>`;
       const s=SESSIONS[id];
-      if(!released(id)){ const mine = releaseRecord().has;
+      /* A day in the program opens from the week strip too. The only row
+         that cannot be opened is one belonging to a phone with no program
+         at all, and that row says whose week it is showing. */
+      if(!releaseRecord().has){
         return `<div class="mv pending" style="cursor:default">
         <div class="th">${art(heroKey(s))}</div>
-        <div class="tx"><b>${s.name}</b><small>${d} · ${mine
-          ? 'being checked by Coach Nico' : 'sample - not your program'}</small></div>
-        <div class="rx">${mine ? 'In review' : 'Not yours'}</div>
+        <div class="tx"><b>${esc(s.name)}</b><small>${d} &middot; sample - not your program</small></div>
+        <div class="rx">Not yours</div>
       </div>`; }
       return `<div class="mv" data-day="${id}">
         <div class="th">${art(heroKey(s))}</div>

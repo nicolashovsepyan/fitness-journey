@@ -1,6 +1,9 @@
 {
-  "version": "2026-12-09.3",
+  "version": "2026-12-09.4",
   "notes": [
+    "A program link that got wrapped by Mail, Messages or Notes now opens anyway. The line breaks are stripped out and the program lands. This is the most likely reason a link you sent never worked.",
+    "If a link really is damaged beyond repair the app says that, instead of saying no program ever reached you and sending you to try the thing that just failed.",
+    "In the console, hiding a day now updates the link in the Send box too. It used to keep the old one, so copying it released the day you had just hidden.",
     "Start any session, any day. A new bar on Today opens your whole program in one tap, and every session in it opens and starts whenever you want one. Nothing is locked behind the calendar any more.",
     "A session your coach is still writing says so quietly instead of refusing to open.",
     "Session names no longer show stray formatting tags in the middle of the title.",
