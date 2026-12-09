@@ -1,6 +1,6 @@
 # Exercise illustrations — the brief for ChatGPT
 
-_279 movements left, generated 2026-12-08._
+_279 movements left, generated 2026-12-09._
 
 Paste everything down to the line of dashes ONCE, at the start of the chat.
 Then paste two numbered movements at a time from the list below (or from the
@@ -685,7 +685,16 @@ WATCH OUT: Only three points touch the floor: two feet and one hand. The support
 ### WARM-UP / MOBILITY
 
 ```
-57. Frog Rocks  —  file: frog_rocks.png
+57. Elephant Walk (hamstrings)  —  file: elephant_walk_ham.png
+VIEW: Pure side view, landscape, figure facing left.
+MOMENT: Mid-rep: left knee bent, right leg straight, both hands on the floor.
+FORM: Folded forward from the hips with both hands flat on the floor a short distance in front of the feet, arms straight. The RIGHT leg is completely STRAIGHT with the knee locked and that heel pressing down. The LEFT knee is clearly BENT with that heel lifted off the floor. The hips stay high and the weight stays forward over the hands. The back is long, the head hangs between the arms, eyes back toward the feet.
+TINT RED: The hamstring and calf of the straight leg.
+WATCH OUT: One leg straight and one bent at the same time is the whole exercise: do not draw both straight. The hips stay HIGH and the weight forward. This is the hamstring version, not the pike walk toward a handstand.
+```
+
+```
+58. Frog Rocks  —  file: frog_rocks.png
 VIEW: Three-quarter high view from behind and to the side, landscape, figure face down on a mat.
 MOMENT: Back of the rock: hips travelled back toward the heels.
 FORM: Face down on the forearms on a mat, both elbows under the shoulders and the forearms flat and parallel. The knees are spread very WIDE out to the sides, well outside the hips, with the shins turned out and the INSIDES of both feet flat on the mat. Both knees are bent to about 90 degrees. The hips have rocked BACK toward the heels, the lower back flat and long, the head neutral and eyes down.
@@ -694,7 +703,7 @@ WATCH OUT: The INSIDES of both feet stay flat on the mat and the shins turn out:
 ```
 
 ```
-58. Quadruped Hip Circles  —  file: quad_hip_circles.png
+59. Quadruped Hip Circles  —  file: quad_hip_circles.png
 VIEW: Three-quarter high view, landscape, figure on all fours facing left.
 MOMENT: Mid-circle: the right knee out to the side at its widest point.
 FORM: On all fours on a mat, both hands flat under the shoulders with straight arms, the LEFT knee and shin down under the left hip. The RIGHT leg is lifted with the knee bent to about 90 degrees and swung OUT to the right side at hip height, at the widest point of its circle. The back is flat and level like a table top and both hips stay SQUARE and level to the floor, with no tipping or twisting. Head neutral, eyes down and slightly forward. A faint thin circular arc traces the path the knee has travelled.
@@ -703,7 +712,7 @@ WATCH OUT: Both hips stay LEVEL and square while the knee travels: no rolling on
 ```
 
 ```
-59. Cobra  —  file: cobra.png
+60. Cobra  —  file: cobra.png
 VIEW: Pure side view, landscape, figure facing left.
 MOMENT: The hold: elbows bent, hips and thighs still down on the mat.
 FORM: Face down on a mat with both hands flat under the shoulders and the ELBOWS BENT and tucked in close to the ribs. The chest is lifted but the HIPS AND BOTH THIGHS STAY DOWN in full contact with the mat. The legs are straight and together, the tops of the feet flat. The shoulders are drawn down and back, the neck long, eyes forward. The curve is spread evenly along the whole spine rather than folding at one point in the lower back.
@@ -712,7 +721,7 @@ WATCH OUT: The HIPS AND THIGHS STAY DOWN on the mat and the ELBOWS STAY BENT: bo
 ```
 
 ```
-60. Figure 4  —  file: figure_4_stretch.png
+61. Figure 4  —  file: figure_4_stretch.png
 VIEW: High three-quarter view, landscape, figure lying face up on a mat.
 MOMENT: The hold: right ankle crossed over the left thigh, both hands pulling the left thigh in.
 FORM: Lying face up on a mat with the head, shoulders and lower back all flat on it. The LEFT knee is bent and drawn up toward the chest, and the RIGHT ankle is crossed over and resting on the LEFT thigh just above the knee, so the right knee falls open to the side and the two legs make a figure 4. Both hands are laced behind the left thigh, pulling it gently toward the chest. The head stays down on the mat, chin lightly tucked, shoulders relaxed.
@@ -721,21 +730,12 @@ WATCH OUT: The crossed ankle sits on the THIGH, not on the shin, and that knee f
 ```
 
 ```
-61. Assisted Hip Airplane  —  file: hip_airplane_assisted.png
+62. Assisted Hip Airplane  —  file: hip_airplane_assisted.png
 VIEW: Three-quarter front view, landscape, figure facing left and slightly toward the viewer, a plain wall on the left.
 MOMENT: Mid-rotation: hips rotated open to the ceiling, both hands on the wall.
 FORM: Balanced on the RIGHT leg, that knee softly bent, hinged forward from the hips so the torso is near parallel with the floor and the back is completely FLAT. The LEFT leg is straight out BEHIND in line with the torso, toes pointed. BOTH hands are flat on a plain vertical wall in front at about chest height, arms straight, clearly taking some weight. The pelvis has ROTATED OPEN so the left hip has turned up toward the ceiling and the left shoulder has followed slightly. The standing knee stays still and does not wander. Head in line with the spine, eyes down.
 TINT RED: The deep rotators and the glute of the standing hip.
 WATCH OUT: BOTH hands are on the wall taking weight: that is what makes it the assisted version. The standing knee stays STILL. The pelvis rotates open while the torso and the free leg stay in one straight line.
-```
-
-```
-62. Elephant Walk (hamstrings)  —  file: elephant_walk_ham.png
-VIEW: Pure side view, landscape, figure facing left.
-MOMENT: Mid-rep: left knee bent, right leg straight, both hands on the floor.
-FORM: Folded forward from the hips with both hands flat on the floor a short distance in front of the feet, arms straight. The RIGHT leg is completely STRAIGHT with the knee locked and that heel pressing down. The LEFT knee is clearly BENT with that heel lifted off the floor. The hips stay high and the weight stays forward over the hands. The back is long, the head hangs between the arms, eyes back toward the feet.
-TINT RED: The hamstring and calf of the straight leg.
-WATCH OUT: One leg straight and one bent at the same time is the whole exercise: do not draw both straight. The hips stay HIGH and the weight forward. This is the hamstring version, not the pike walk toward a handstand.
 ```
 
 ```
@@ -803,11 +803,11 @@ WATCH OUT: The hips stay HIGH and SQUARE over the knees while the shoulder goes 
 
 ```
 70. Tibial Rotation Drill  —  file: tibial_rotation.png
-VIEW: Three-quarter high view, landscape, figure seated on a mat facing left.
-MOMENT: The open position: the shin and foot rotated outward, the thigh still.
-FORM: Seated on a mat, leaning back slightly on the left hand, the RIGHT knee bent to about 90 degrees with that foot flat on the mat in front. A resistance band is looped around the right SHIN just below the knee, both ends held in the RIGHT hand and pulled off to the side. The right shin and foot have ROTATED OUTWARD so the toes point away from the body while the right THIGH and knee stay pointing straight ahead and completely still. The left leg is straight out and relaxed. Torso tall, head neutral, eyes on the working leg.
-TINT RED: The small rotators of the lower leg at the knee.
-WATCH OUT: The THIGH and the knee stay still and pointing straight ahead while only the SHIN and foot rotate: that separation is the entire exercise. The band is around the shin just below the knee. This is rotation, not a toes-up raise.
+VIEW: Three-quarter front view, landscape, figure in a short lunge facing left and slightly toward the viewer, on a mat.
+MOMENT: The open position: the knee driven out over the little toe, the foot flat.
+FORM: A short lunge or half-kneeling position on a mat. The LEFT foot is planted flat and forward with that knee bent to about 90 degrees, the RIGHT knee down on the mat behind. A resistance band is looped UNDER the BASE OF THE BIG TOE of the left foot and runs off to the LEFT side of the frame, where it is anchored, so it pulls the foot outward. The whole LEFT FOOT stays FLAT on the mat and does not roll onto its outer edge. The LEFT KNEE has been driven OUT so it sits over the LITTLE toe rather than over the middle of the foot, which turns the shin inward underneath the thigh. The torso is tall and upright, hands resting on the front thigh, head neutral.
+TINT RED: The small rotators of the lower leg at the knee, the glute driving the knee out.
+WATCH OUT: The band is under the BASE OF THE BIG TOE, not around the shin: around the shin is the test, under the toe is the drill. The foot stays FLAT and must NOT roll onto its outer edge while the knee travels out. The knee goes out over the LITTLE toe.
 ```
 
 ```
@@ -1108,16 +1108,7 @@ WATCH OUT: The hands form a clear diamond with thumbs and index fingers touching
 ```
 
 ```
-102. Lateral Bound (Skater Jump)  —  file: lateral_bound.png
-VIEW: Pure front view, landscape, figure facing the viewer.
-MOMENT: The stuck landing: all the weight on the right leg, the left leg swung behind.
-FORM: Landed sideways on the RIGHT leg only, facing the viewer. The right foot is flat on the floor and the right knee is bent into a quarter squat, tracking directly OVER the right foot with no collapse inwards. The LEFT leg is swung back and across behind the right like a speed skater, that foot off the floor. The torso leans slightly forward with the back flat and the chest up, the LEFT arm swung across in front of the body. The figure is balanced and still. Head neutral, eyes forward.
-TINT RED: The side glute and the quad of the landing leg.
-WATCH OUT: The landing knee tracks OVER the foot and does NOT cave inwards: that is the whole point of the exercise. The landing is stuck and still on ONE leg. The trailing leg swings behind and across, off the floor.
-```
-
-```
-103. Crab Walk  —  file: crab_walk.png
+102. Crab Walk  —  file: crab_walk.png
 VIEW: Side view, landscape, figure travelling to the right, belly up.
 MOMENT: Mid-step: right hand and LEFT foot moving, hips high.
 FORM: Face up in a crab position with the hips lifted so the torso is flat and level. The right hand and the left foot are off the floor and travelling forward, while the left hand and right foot carry the weight. Hands flat with the FINGERS POINTING BACK toward the feet, arms straight. Knees bent to about 90 degrees. The hips stay high throughout, never dropping toward the floor. Chest open, head in line with the spine.
@@ -1126,7 +1117,7 @@ WATCH OUT: Fingers point BACKWARD. The hips must stay lifted while moving, not d
 ```
 
 ```
-104. Lizard Crawl  —  file: lizard_crawl.png
+103. Lizard Crawl  —  file: lizard_crawl.png
 VIEW: Low side view, landscape, figure travelling to the left, body close to the floor.
 MOMENT: Mid-crawl: left hand forward, right leg drawn up wide to the right elbow.
 FORM: Very low to the floor in a long plank, chest a hand's width above the ground, elbows bent. Both hands flat, fingers spread and pointing forward. The left arm is reaching forward with the elbow bent and close to the ribs; the right knee is drawn up high and wide to the OUTSIDE of the right elbow, that foot flat. The left leg trails straight behind, toes tucked. The hips stay low, level with the shoulders, the back flat. Head up slightly, eyes forward.
@@ -1135,7 +1126,7 @@ WATCH OUT: The body stays LOW, chest near the floor, with the elbows bent: this 
 ```
 
 ```
-105. Toes-to-Bar  —  file: toes_to_bar.png
+104. Toes-to-Bar  —  file: toes_to_bar.png
 VIEW: Pure side view, portrait, figure facing right, hanging from a high bar.
 MOMENT: Top of the rep: toes touching the bar between the hands.
 FORM: Hanging from a high bar, overhand grip just wider than the shoulders, four fingers over the top of the bar and down the front, thumbs wrapped underneath from the other side, wrists in line with the forearms. Arms straight with the shoulders actively pulled DOWN away from the ears, not hanging passive. Legs straight and together, knees locked, toes pointed, lifted in one controlled arc until the toes touch the bar between the hands. Hips curled up, the lower back rounded, the body in a tight compact C, no swing.
@@ -1144,7 +1135,7 @@ WATCH OUT: STRICT form only: the body is compact and controlled, with no kip, no
 ```
 
 ```
-106. V-Sit  —  file: v_sit.png
+105. V-Sit  —  file: v_sit.png
 VIEW: Pure side view, landscape, figure facing right on the floor.
 MOMENT: Static hold, legs raised above hip height.
 FORM: Supported on two hands flat on the floor beside the hips, fingers pointing forward, arms completely straight and locked, shoulders pressed down and the chest open. The whole body is lifted clear of the floor. Legs are straight and together and raised ABOVE hip height, so the feet are higher than the head's chin level, knees locked, toes pointed. The torso leans back slightly behind vertical, chest proud, so the body makes a narrow V with the hip as the point.
@@ -1153,25 +1144,7 @@ WATCH OUT: The feet are ABOVE the hips; this is what separates a V-sit from an L
 ```
 
 ```
-107. Jefferson Curl  —  file: jefferson_curl.png
-VIEW: Pure side view, landscape, figure facing left, standing on a low plain box.
-MOMENT: The bottom: the spine fully rounded, the weight hanging below the feet.
-FORM: Standing on a low plain box with the feet together, legs COMPLETELY STRAIGHT and the knees locked. The body has rolled forward and down so the whole spine is evenly ROUNDED from the tailbone to the tucked chin, one smooth curve with no flat section and no sharp kink. Both arms hang straight down holding one light dumbbell in both hands, and the weight hangs in the air clearly BELOW the level of the feet. The head hangs heavy, chin tucked to the chest, eyes down.
-TINT RED: The hamstrings, the whole length of the back.
-WATCH OUT: The knees stay LOCKED straight the entire time. The spine rounds EVENLY into one smooth curve, not folding at one spot. The weight is small and light and hangs below the feet. The chin is tucked.
-```
-
-```
-108. Jumping Split Lunge  —  file: reverse_lunge_jump.png
-VIEW: Pure side view, landscape, figure facing left.
-MOMENT: Mid-air with the feet swapping: legs split, both feet off the floor.
-FORM: Airborne and upright in a split in mid-air, facing left, with BOTH feet clearly off the floor as the legs swap. The LEFT leg is forward with that knee bent, the RIGHT leg is back with that knee bent. The torso is completely UPRIGHT and tall over the hips with the ribs down, not leaning forward. The arms are bent at the sides, opposite arm to forward leg. Head neutral, eyes forward. A thin faint shadow on the floor shows the height.
-TINT RED: The quads and the glutes of both legs.
-WATCH OUT: BOTH feet are off the floor at the same moment. The torso stays UPRIGHT and tall, it does not lean forward over the front leg. The legs stay split front and back, they do not come together.
-```
-
-```
-109. Backward Bear Crawl  —  file: bear_crawl_back.png
+106. Backward Bear Crawl  —  file: bear_crawl_back.png
 VIEW: Side view, landscape, figure facing left, travelling to the right (backwards).
 MOMENT: Mid-crawl backwards: right hand and left knee reaching back.
 FORM: On hands and toes with the knees hovering one fist off the floor, travelling backwards. Hands flat, fingers spread and pointing forward, arms straight. Back flat and level like a tabletop, hips level with the shoulders. The right hand and the left knee are both moving backward at the same time. Toes tucked, shins parallel to the floor, head neutral with eyes down at the floor.
@@ -1180,7 +1153,7 @@ WATCH OUT: The hands still point FORWARD even though the body moves backwards: t
 ```
 
 ```
-110. Goblet March  —  file: goblet_march.png
+107. Goblet March  —  file: goblet_march.png
 VIEW: Front view, landscape, figure facing the viewer, one kettlebell at the chest.
 MOMENT: Mid-march, right knee lifted to hip height.
 FORM: Standing tall holding a single kettlebell at chest height in both hands, the bell body resting against the chest and both hands cupping the handle horns from underneath, elbows tucked down close to the ribs. The right knee is lifted so the thigh is parallel to the floor, shin hanging down, toes pulled up. The left leg is straight and planted, foot flat. Torso perfectly upright, ribs down, shoulders level, eyes forward.
@@ -1189,7 +1162,16 @@ WATCH OUT: The bell sits against the CHEST with the elbows tucked low, not press
 ```
 
 ```
-111. Deep Squat Hold + Chest Opening  —  file: deep_squat_thoracic.png
+108. Jefferson Curl  —  file: jefferson_curl.png
+VIEW: Pure side view, landscape, figure facing left, standing on a low plain box.
+MOMENT: The bottom: the spine fully rounded, the weight hanging below the feet.
+FORM: Standing on a low plain box with the feet together, legs COMPLETELY STRAIGHT and the knees locked. The body has rolled forward and down so the whole spine is evenly ROUNDED from the tailbone to the tucked chin, one smooth curve with no flat section and no sharp kink. Both arms hang straight down holding one light dumbbell in both hands, and the weight hangs in the air clearly BELOW the level of the feet. The head hangs heavy, chin tucked to the chest, eyes down.
+TINT RED: The hamstrings, the whole length of the back.
+WATCH OUT: The knees stay LOCKED straight the entire time. The spine rounds EVENLY into one smooth curve, not folding at one spot. The weight is small and light and hangs below the feet. The chin is tucked.
+```
+
+```
+109. Deep Squat Hold + Chest Opening  —  file: deep_squat_thoracic.png
 VIEW: Three-quarter front view, landscape, figure in a rack facing a vertical upright.
 MOMENT: Static hold at the bottom with one arm reaching up and back.
 FORM: In a full deep squat, hips below the knees, heels flat on the floor, knees pushed out. The right hand grips a vertical rack upright at chest height for support, that arm straight. The left arm reaches up and back over the head, rotating the chest open toward the ceiling, the eyes following the left hand. Torso upright, back long, head following the rotation.
@@ -1198,7 +1180,7 @@ WATCH OUT: The heels stay DOWN and the hips stay below the knees while the chest
 ```
 
 ```
-112. Towel Hang  —  file: towel_hang.png
+110. Towel Hang  —  file: towel_hang.png
 VIEW: Front view, portrait, figure hanging from a high bar with two towels over it.
 MOMENT: Static hang, arms straight.
 FORM: Two towels are folded over a high bar, hanging down a forearm's length apart. Each hand grips one towel in a tight fist, the fabric bunched inside the fingers with the thumb wrapped over the top of the fingers. Arms completely straight, shoulders pulled down away from the ears, chest open. Legs straight and together below, toes pointed, body still with no swing. Head neutral, eyes forward.
@@ -1207,7 +1189,7 @@ WATCH OUT: The hands grip the TOWELS, not the bar. The towels hang straight down
 ```
 
 ```
-113. Handstand Push-Up  —  file: handstand_push_up.png
+111. Handstand Push-Up  —  file: handstand_push_up.png
 VIEW: Pure side view, portrait, figure inverted against a wall, back to the wall.
 MOMENT: Bottom of the rep, crown of the head near the floor.
 FORM: Inverted with the BACK toward a wall, heels resting lightly on it. Palms flat on the floor slightly wider than the shoulders, fingers spread and pointing AWAY from the wall. Elbows bent to about 90 degrees and tucked back at roughly 45 degrees from the ribs, the crown of the head just above the floor in front of the hands. Hips stacked over the shoulders, legs straight and together up the wall, toes pointed. Head between the arms.
@@ -1216,12 +1198,30 @@ WATCH OUT: The chest, belly, kneecaps and toes all face the SAME direction, away
 ```
 
 ```
-114. Hollow-to-V-Sit Snap-Up  —  file: hollow_to_v_sit_snap_up.png
+112. Lateral Bound (Skater Jump)  —  file: lateral_bound.png
+VIEW: Pure front view, landscape, figure facing the viewer.
+MOMENT: The stuck landing: all the weight on the right leg, the left leg swung behind.
+FORM: Landed sideways on the RIGHT leg only, facing the viewer. The right foot is flat on the floor and the right knee is bent into a quarter squat, tracking directly OVER the right foot with no collapse inwards. The LEFT leg is swung back and across behind the right like a speed skater, that foot off the floor. The torso leans slightly forward with the back flat and the chest up, the LEFT arm swung across in front of the body. The figure is balanced and still. Head neutral, eyes forward.
+TINT RED: The side glute and the quad of the landing leg.
+WATCH OUT: The landing knee tracks OVER the foot and does NOT cave inwards: that is the whole point of the exercise. The landing is stuck and still on ONE leg. The trailing leg swings behind and across, off the floor.
+```
+
+```
+113. Hollow-to-V-Sit Snap-Up  —  file: hollow_to_v_sit_snap_up.png
 VIEW: Pure side view, landscape, figure facing right.
 MOMENT: Top of the snap, the V position.
 FORM: Balanced on the backside alone in a sharp V. Legs straight and together, lifted to about 45 degrees above the floor, knees locked, toes pointed. Torso lifted to about 45 degrees on the other side so the body makes a narrow V with the hip as the point. Arms reaching straight forward past the shins, parallel to the legs, hands together. Back long and flat, chest up, head in line with the spine. Only the backside touches the floor.
 TINT RED: The full rectus abdominis, hip flexors.
 WATCH OUT: Only the backside contacts the floor: the feet, hands and upper back are all clear. The legs are straight with locked knees. The back does not collapse into a C: the chest stays lifted.
+```
+
+```
+114. Jumping Reverse Lunge  —  file: reverse_lunge_jump.png
+VIEW: Pure side view, landscape, figure facing left.
+MOMENT: Mid-air with the feet swapping: legs split, both feet off the floor.
+FORM: Airborne and upright in a split in mid-air, facing left, with BOTH feet clearly off the floor as the legs swap. The LEFT leg is forward with that knee bent, the RIGHT leg is back with that knee bent. The torso is completely UPRIGHT and tall over the hips with the ribs down, not leaning forward. The arms are bent at the sides, opposite arm to forward leg. Head neutral, eyes forward. A thin faint shadow on the floor shows the height.
+TINT RED: The quads and the glutes of both legs.
+WATCH OUT: BOTH feet are off the floor at the same moment. The torso stays UPRIGHT and tall, it does not lean forward over the front leg. The legs stay split front and back, they do not come together.
 ```
 
 ```
@@ -1408,7 +1408,16 @@ WATCH OUT: The arms are BEHIND the body, fully extended, shoulders open: this is
 ```
 
 ```
-135. Negative Muscle-Up (Bar)  —  file: negative_muscle_up_bar.png
+135. Walk-Up Planks  —  file: walk_up_plank.png
+VIEW: Pure side view, landscape, figure facing left, a wall behind.
+MOMENT: Mid-walk: feet partway up a wall, body at 45 degrees.
+FORM: Hands flat on the floor, fingers spread and pointing toward the wall, arms straight and locked. The feet are partway up a vertical wall behind, toes pressing into it, so the body makes a rigid straight diagonal at roughly 45 degrees, head low and hips high. The shoulders are stacked over the wrists, the core braced so the lower back does not arch. Head between the arms, eyes at the floor.
+TINT RED: Shoulders, triceps, deep abdominals, upper back.
+WATCH OUT: The chest, belly and feet all face the wall the same way. Arms stay locked straight. The body is one rigid line, not arched.
+```
+
+```
+136. Negative Muscle-Up (Bar)  —  file: negative_muscle_up_bar.png
 VIEW: Pure side view, portrait, figure facing right at a high bar.
 MOMENT: Mid-descent: chest level with the bar, elbows rotating down.
 FORM: At a high bar, lowering slowly from a support above the bar. The hands grip the bar with the wrists rolled over the top, thumbs wrapped underneath. The chest is at bar height and the torso is leaning forward over the bar, the elbows bent and rotating from pointing back to pointing down. The legs hang straight and together below, knees locked, toes pointed, completely still with no swing.
@@ -1417,7 +1426,7 @@ WATCH OUT: Draw ONE moment of the descent. The movement is slow and controlled: 
 ```
 
 ```
-136. Assisted Dip (machine)  —  file: assisted_dip.png
+137. Assisted Dip (machine)  —  file: assisted_dip.png
 VIEW: Front three-quarter view, landscape, figure in an assisted dip machine.
 MOMENT: Bottom of the rep: shoulders at elbow height, knees on the pad.
 FORM: Using an assisted dip machine: both hands grip the parallel handles with the thumbs wrapped under, wrists straight, and both knees rest on the padded counterweight platform. The elbows are bent so the shoulders drop to elbow height, elbows tucked close to the ribs and pointing back, torso leaning forward about 20 degrees. The shoulders are pulled down away from the ears. The weight stack and the pin are visible behind.
@@ -1426,7 +1435,7 @@ WATCH OUT: Both knees rest on the SAME padded platform, which is the assistance.
 ```
 
 ```
-137. Chest-to-Wall Handstand Hold  —  file: chest_to_wall_handstand_hold.png
+138. Chest-to-Wall Handstand Hold  —  file: chest_to_wall_handstand_hold.png
 VIEW: Pure side view, portrait, figure inverted facing a wall, chest toward the wall.
 MOMENT: Static hold: belly to the wall, toes touching it.
 FORM: Fully inverted with the CHEST AND BELLY facing the wall and the toes resting lightly against it. Palms flat on the floor shoulder width apart close to the wall, fingers spread and pointing AWAY from the wall. Arms completely straight and locked, shoulders pushed up toward the ears and stacked over the wrists. The body is one straight vertical line from wrists to pointed toes, ribs pulled down. The head is between the arms with the eyes down at the floor.
@@ -1435,7 +1444,7 @@ WATCH OUT: CRITICAL ORIENTATION: the chest, belly button, kneecaps and toes must
 ```
 
 ```
-138. Pike Compression Lifts  —  file: pike_compression.png
+139. Pike Compression Lifts  —  file: pike_compression.png
 VIEW: Pure side view, landscape, figure seated on the floor facing right.
 MOMENT: Top of the rep: straight legs lifted, hands pressing the floor.
 FORM: Seated with both legs straight out in front, knees locked, toes pointed. Both hands press into the floor beside the hips. The legs are lifted as high as possible off the floor while staying completely straight and the torso stays upright and tall, folding the hip angle tighter. The back is long and flat, the chest open, the head neutral.
@@ -1444,7 +1453,7 @@ WATCH OUT: The legs stay dead straight with locked knees: the lift comes from cl
 ```
 
 ```
-139. Explosive Pull-Up  —  file: explosive_pullup.png
+140. Explosive Pull-Up  —  file: explosive_pullup.png
 VIEW: Front view, portrait, figure facing the viewer, high bar.
 MOMENT: Peak of the rep: chest at bar height, hands just leaving the bar.
 FORM: At the top of an explosive pull-up: the chest has risen to bar height, the elbows are bent and driven down, and the hands are at or just leaving the bar. The shoulder blades are pulled down and together, the chest is up and open. The body stays straight and vertical with the legs together below, knees locked, toes pointed. No kipping arch.
@@ -1453,7 +1462,7 @@ WATCH OUT: Draw ONE moment at the top. The body stays straight and vertical: no 
 ```
 
 ```
-140. Prone Y-T-W Raise  —  file: prone_ytw.png
+141. Prone Y-T-W Raise  —  file: prone_ytw.png
 VIEW: High three-quarter view, landscape, figure lying face down on an incline bench.
 MOMENT: The Y position: arms overhead in a wide Y, thumbs up.
 FORM: Lying face down and chest-supported on an incline bench set at about 30 degrees, feet braced on the floor behind. A light dumbbell in each hand. Both arms are lifted out in front and up into a wide Y above the head, elbows almost straight, THUMBS POINTING UP toward the ceiling. The shoulder blades are drawn down and together, the head stays in line with the spine and does not lift.
@@ -1462,7 +1471,7 @@ WATCH OUT: Thumbs point UP. The arms form a wide Y, not a straight overhead line
 ```
 
 ```
-141. Reverse Fly (chest-supported)  —  file: reverse_fly.png
+142. Reverse Fly (chest-supported)  —  file: reverse_fly.png
 VIEW: Side-high three-quarter view, landscape, figure chest-down on an incline bench.
 MOMENT: Top of the rep: arms spread wide at shoulder height.
 FORM: Lying face down and chest-supported on an incline bench set at about 30 degrees, feet braced on the floor. A dumbbell in each hand hanging below the shoulders at the start; at the top both arms are lifted out wide to the sides until they are level with the shoulders, elbows almost straight with a small soft bend, palms facing the floor, shoulder blades squeezed together. The head stays in line with the spine.
@@ -1471,7 +1480,7 @@ WATCH OUT: The arms stay nearly straight and sweep out to the SIDE; bending the 
 ```
 
 ```
-142. Seated Cable Row  —  file: seated_cable_row.png
+143. Seated Cable Row  —  file: seated_cable_row.png
 VIEW: Pure side view, landscape, figure seated facing left at a cable row station.
 MOMENT: Top of the rep: handle at the belly, elbows back.
 FORM: Seated on the bench of a low cable row with both feet braced flat on the footplate, knees slightly bent. A V-handle is held in both hands and has been pulled all the way in to the belly button, the ELBOWS driven straight back past the ribs and tucked close. The torso is upright and vertical, the back flat, the chest open and the shoulder blades squeezed together. The cable runs forward and level to the pulley.
@@ -1480,21 +1489,12 @@ WATCH OUT: The torso stays UPRIGHT and still: no rocking back past vertical and 
 ```
 
 ```
-143. Lateral Raise  —  file: lateral_raise.png
+144. Lateral Raise  —  file: lateral_raise.png
 VIEW: Front view, landscape, figure facing the viewer, two dumbbells.
 MOMENT: Top of the rep: arms level with the shoulders.
 FORM: Standing tall, feet hip width, a dumbbell in each hand. Both arms are raised out to the sides until they are level with the shoulders, elbows almost straight with a small soft bend, palms facing the floor, wrists straight and in line with the forearms. The shoulders stay pressed down and the torso stays still and vertical, ribs down, no swinging. Eyes forward.
 TINT RED: The side deltoids on both shoulders.
 WATCH OUT: The arms stop LEVEL with the shoulders, not above. The wrists stay straight and in line with the forearms, not cocked up or drooping. The torso does not swing or lean back.
-```
-
-```
-144. Walk-Up Planks  —  file: walk_up_plank.png
-VIEW: Pure side view, landscape, figure facing left, a wall behind.
-MOMENT: Mid-walk: feet partway up a wall, body at 45 degrees.
-FORM: Hands flat on the floor, fingers spread and pointing toward the wall, arms straight and locked. The feet are partway up a vertical wall behind, toes pressing into it, so the body makes a rigid straight diagonal at roughly 45 degrees, head low and hips high. The shoulders are stacked over the wrists, the core braced so the lower back does not arch. Head between the arms, eyes at the floor.
-TINT RED: Shoulders, triceps, deep abdominals, upper back.
-WATCH OUT: The chest, belly and feet all face the wall the same way. Arms stay locked straight. The body is one rigid line, not arched.
 ```
 
 ```
@@ -1507,21 +1507,21 @@ WATCH OUT: The chest drops BELOW the handles, which is the reason for using them
 ```
 
 ```
-146. Weighted Deep Ring Push-Up  —  file: ring_pushup.png
-VIEW: Pure side view, landscape, figure face down on two low rings, wearing a weight vest.
-MOMENT: Bottom of the rep: chest below the rings, elbows tucked.
-FORM: A push-up on two gymnastic rings hanging a hand's width above the floor, one ring in each hand, gripped with the thumbs wrapped under and around, wrists straight and stacked over the rings. A close-fitting weighted plate vest is worn on the torso. The elbows are bent to about 90 degrees and tucked at roughly 45 degrees from the ribs, the chest lowered BELOW the level of the rings. The body is one straight rigid line from heels to head, legs straight, feet together. Straps run up vertically out of frame.
-TINT RED: Chest, front shoulders, triceps, with the whole body stabilising.
-WATCH OUT: The chest drops BELOW the rings, which is the point of using them. Both straps hang vertically and the rings are level with each other. The body stays one straight line.
-```
-
-```
-147. Kick-Up Practice  —  file: kick_up_practice.png
+146. Kick-Up Practice  —  file: kick_up_practice.png
 VIEW: Pure side view, landscape, figure kicking up toward a wall.
 MOMENT: Mid kick-up: one leg swinging up, the other pushing off.
 FORM: Hands flat on the floor shoulder width apart, a short distance from a wall, fingers spread and pointing AWAY from the wall, arms completely straight and locked, shoulders stacked over the wrists. The RIGHT leg is swinging up overhead, straight with the knee locked and toes pointed; the LEFT leg is still bent with the foot pushing off the floor. The torso is inverted, the head between the arms with the eyes down at the floor.
 TINT RED: Shoulders, triceps, deep abdominals.
 WATCH OUT: CRITICAL ORIENTATION: the chest, belly button, kneecaps and toes must all face the SAME direction. Never draw the torso facing one way and the legs the other. The head stays between the arms. Arms stay locked straight through the kick. Draw ONE moment, not a sequence.
+```
+
+```
+147. Weighted Deep Ring Push-Up  —  file: ring_pushup.png
+VIEW: Pure side view, landscape, figure face down on two low rings, wearing a weight vest.
+MOMENT: Bottom of the rep: chest below the rings, elbows tucked.
+FORM: A push-up on two gymnastic rings hanging a hand's width above the floor, one ring in each hand, gripped with the thumbs wrapped under and around, wrists straight and stacked over the rings. A close-fitting weighted plate vest is worn on the torso. The elbows are bent to about 90 degrees and tucked at roughly 45 degrees from the ribs, the chest lowered BELOW the level of the rings. The body is one straight rigid line from heels to head, legs straight, feet together. Straps run up vertically out of frame.
+TINT RED: Chest, front shoulders, triceps, with the whole body stabilising.
+WATCH OUT: The chest drops BELOW the rings, which is the point of using them. Both straps hang vertically and the rings are level with each other. The body stays one straight line.
 ```
 
 ```
@@ -1552,16 +1552,7 @@ WATCH OUT: The back is FLAT, never rounded: this is a hinge, not a toe touch. Th
 ```
 
 ```
-151. Lying Knee Tuck  —  file: lying_knee_tuck.png
-VIEW: Pure side view, landscape, figure lying face up on the floor, head to the left.
-MOMENT: Top of the rep: knees drawn in over the hips.
-FORM: Lying face up with the arms flat on the floor at the sides, palms down. Both knees are bent to 90 degrees and drawn in so the thighs are vertical over the hips and the shins are parallel to the floor, toes pointed. The lower back stays pressed into the floor, the head rests on the floor. The hips may just begin to curl up off the floor.
-TINT RED: The lower rectus abdominis, hip flexors.
-WATCH OUT: The lower back stays FLAT on the floor with no arch. The shins stay parallel to the floor; the knees do not collapse toward the chest. Head stays down.
-```
-
-```
-152. Pogo Hops  —  file: pogo_hop.png
+151. Pogo Hops  —  file: pogo_hop.png
 VIEW: Pure side view, landscape, figure facing left.
 MOMENT: Mid-hop: just off the floor, knees almost straight, ankles doing the work.
 FORM: Standing tall and airborne by only an inch or two, the body straight and upright from the ankles to the head. Both knees are ALMOST STRAIGHT with only the faintest bend, and the feet are pointed down with the toes trailing, the ankles clearly extended. Both arms are bent at about 90 degrees and held in close at the sides. The ribs are down, the torso is tall and the head is neutral, eyes forward. A thin faint shadow on the floor shows the small height.
@@ -1570,7 +1561,25 @@ WATCH OUT: The KNEES stay almost straight: bend them and it becomes a jump squat
 ```
 
 ```
-153. Plank Opposite Arm + Leg  —  file: plank_opposite_arm_leg.png
+152. Lying Knee Tuck  —  file: lying_knee_tuck.png
+VIEW: Pure side view, landscape, figure lying face up on the floor, head to the left.
+MOMENT: Top of the rep: knees drawn in over the hips.
+FORM: Lying face up with the arms flat on the floor at the sides, palms down. Both knees are bent to 90 degrees and drawn in so the thighs are vertical over the hips and the shins are parallel to the floor, toes pointed. The lower back stays pressed into the floor, the head rests on the floor. The hips may just begin to curl up off the floor.
+TINT RED: The lower rectus abdominis, hip flexors.
+WATCH OUT: The lower back stays FLAT on the floor with no arch. The shins stay parallel to the floor; the knees do not collapse toward the chest. Head stays down.
+```
+
+```
+153. Broad Jump  —  file: broad_jump.png
+VIEW: Pure side view, landscape, figure facing left.
+MOMENT: The stick: landed on both feet in a quarter squat, no stumble.
+FORM: Landed from a forward jump, facing left. Both feet are flat on the floor hip width apart, the knees bent into a QUARTER squat and the hips pushed back to absorb it, the chest up and the back flat. Both arms are forward at about shoulder height for balance. The whole body is still and balanced with no stumble and no extra hop, the weight even over both feet. Head neutral, eyes forward. A faint thin arc behind the figure traces the path of the jump.
+TINT RED: The quads, the glutes and the hamstrings, the calves.
+WATCH OUT: The landing is STUCK: both feet flat, still, weight even, no stumble. The knees bend to absorb it and the hips push back. The faint arc is a thin guide line showing the distance, not a motion blur on the figure.
+```
+
+```
+154. Plank Opposite Arm + Leg  —  file: plank_opposite_arm_leg.png
 VIEW: Side-high three-quarter view, landscape, figure face down.
 MOMENT: Static hold: right arm and left leg raised.
 FORM: A high plank on the hands with the body in one straight rigid line from heels to head. The LEFT hand is planted flat under the left shoulder, arm locked straight; the RIGHT arm reaches straight forward at shoulder height. The RIGHT foot is planted on the ball of the foot and the LEFT leg is lifted straight back to hip height, toes pointed. The hips stay perfectly level and square.
@@ -1579,7 +1588,7 @@ WATCH OUT: OPPOSITE corners lift: right arm with left leg. The hips must stay sq
 ```
 
 ```
-154. Reverse Crunch  —  file: reverse_crunch.png
+155. Reverse Crunch  —  file: reverse_crunch.png
 VIEW: Pure side view, landscape, figure lying face up on the floor, head to the left.
 MOMENT: Top of the rep: hips curled off the floor, knees over the chest.
 FORM: Lying face up with the arms flat at the sides, palms pressing into the floor. The knees are bent to 90 degrees and the HIPS have curled up off the floor so the knees travel toward the chest and the tailbone lifts, the lower back rounding. The shoulders and head stay on the floor. Toes pointed.
@@ -1588,7 +1597,7 @@ WATCH OUT: The HIPS lift off the floor: this is what separates it from a knee tu
 ```
 
 ```
-155. Sit-Up  —  file: sit_up.png
+156. Sit-Up  —  file: sit_up.png
 VIEW: Pure side view, landscape, figure lying face up on the floor, head to the left.
 MOMENT: Top of the rep: torso upright over the hips.
 FORM: Lying face up with the knees bent to about 60 degrees and both feet flat on the floor. The torso has curled all the way up so the chest is close to the thighs and the back is off the floor, spine rounding segment by segment. The arms reach forward past the knees, or the hands rest lightly behind the head with the elbows wide. Chin a fist from the chest, eyes forward.
@@ -1597,7 +1606,7 @@ WATCH OUT: The feet stay FLAT on the floor and do not lift. If the hands are beh
 ```
 
 ```
-156. V-Up  —  file: v_up.png
+157. V-Up  —  file: v_up.png
 VIEW: Pure side view, landscape, figure lying face up on the floor, head to the left.
 MOMENT: Top of the rep: the V, hands reaching toward the toes.
 FORM: Lying face up, the torso and both straight legs lift at the same moment and meet in a sharp V, balanced on the backside. Legs together and straight, knees locked, toes pointed, at roughly 45 degrees. Torso lifted to roughly 45 degrees, back long, chest up. Both arms reach forward past the shins toward the toes.
@@ -1606,7 +1615,7 @@ WATCH OUT: Legs and torso rise TOGETHER, not one after the other. Legs stay stra
 ```
 
 ```
-157. Hip Airplane  —  file: hip_airplane.png
+158. Hip Airplane  —  file: hip_airplane.png
 VIEW: Three-quarter front view, landscape, figure balanced on the left leg.
 MOMENT: Hips rotated open: the right hip turned up toward the ceiling.
 FORM: Balanced on the LEFT leg with that knee softly bent, the torso hinged forward to a flat back roughly parallel with the floor. The RIGHT leg is straight out behind in line with the torso, the knee locked and the toes pointed. The hips have ROTATED OPEN so the right hip is turned up toward the ceiling and the pelvis is no longer square, while the shoulders stay level. Both arms are out to the sides at shoulder height for balance. The head stays in line with the spine, eyes down at the floor.
@@ -1615,7 +1624,7 @@ WATCH OUT: The HIPS rotate open while the shoulders stay level: that split is th
 ```
 
 ```
-158. Pike Lean  —  file: pike_lean.png
+159. Pike Lean  —  file: pike_lean.png
 VIEW: Pure side view, landscape, figure facing left in a pike.
 MOMENT: Static hold leaning forward over the hands.
 FORM: Hands flat on the floor shoulder width apart, fingers spread and pointing forward, arms completely straight and locked. Feet flat, legs straight with the knees locked, hips high in a pike. The whole body has leaned FORWARD so the shoulders sit clearly in front of the wrists and most of the weight is over the hands; the heels have lifted off the floor and the figure is on the balls of the feet. Head between the arms, eyes down at the floor just behind the hands.
@@ -1624,7 +1633,7 @@ WATCH OUT: The shoulders must be clearly IN FRONT of the wrists: that lean is th
 ```
 
 ```
-159. Kick Backs  —  file: kick_backs.png
+160. Kick Backs  —  file: kick_backs.png
 VIEW: Pure side view, landscape, figure facing right.
 MOMENT: Mid-rep: right heel driven back behind the hips, torso low.
 FORM: In a low athletic stance, knees bent and the torso leaning forward about 30 degrees with a flat back. The RIGHT heel has been driven straight BACK behind the hips, that leg almost straight with the toes pointed down. The LEFT foot carries the weight on the ball of the foot, that knee bent. Both arms are bent at the elbows and swinging in opposition. Eyes forward.
@@ -1633,7 +1642,7 @@ WATCH OUT: The heel drives BACK behind the body, not up toward the backside. The
 ```
 
 ```
-160. Alternating Single-Leg L-Sit  —  file: alternating_single_leg_l_sit.png
+161. Alternating Single-Leg L-Sit  —  file: alternating_single_leg_l_sit.png
 VIEW: Pure side view, landscape, figure seated on the floor facing right, two low parallettes.
 MOMENT: Mid-rep: right leg straight and horizontal, left knee tucked.
 FORM: Supported on two low parallettes, arms completely straight and locked, shoulders pressed down away from the ears, the whole body clear of the floor. The right leg is straight out in front and horizontal, knee locked, toes pointed. The left knee is tucked in toward the chest. The torso is upright and tall, chest open, head neutral and forward.
@@ -1642,7 +1651,7 @@ WATCH OUT: Arms locked straight with shoulders DOWN, not shrugged. Both feet cle
 ```
 
 ```
-161. Bear Hold Taps  —  file: bear_hold_taps.png
+162. Bear Hold Taps  —  file: bear_hold_taps.png
 VIEW: Side view, landscape, figure facing left.
 MOMENT: Mid-tap: right hand lifted and tapping the left shoulder.
 FORM: In a bear hold: knees hovering one fist off the floor, toes tucked, back flat like a tabletop. The LEFT hand is planted flat on the floor under the left shoulder with the arm locked straight; the RIGHT hand has lifted and is tapping the left shoulder. The hips stay perfectly level and square, no rotation at all. Head neutral, eyes down.
@@ -1651,7 +1660,7 @@ WATCH OUT: The hips must stay LEVEL and square: the whole point is resisting the
 ```
 
 ```
-162. Single Arm Plank  —  file: single_arm_plank.png
+163. Single Arm Plank  —  file: single_arm_plank.png
 VIEW: Side-high three-quarter view, landscape, figure face down.
 MOMENT: Static hold: right arm raised.
 FORM: A high plank with the body in one straight rigid line from heels to head and the feet set wide for stability. The LEFT hand is flat on the floor under the left shoulder, arm locked straight. The RIGHT arm is lifted and reaching straight forward at shoulder height, or tucked in behind the lower back. The hips stay perfectly level and square despite the single support.
@@ -1660,7 +1669,7 @@ WATCH OUT: The hips must stay SQUARE and level: no rolling onto one side. The fe
 ```
 
 ```
-163. Tuck-Up  —  file: tuck_up.png
+164. Tuck-Up  —  file: tuck_up.png
 VIEW: Pure side view, landscape, figure lying face up on the floor, head to the left.
 MOMENT: Top of the rep: knees and chest meeting over the hips.
 FORM: Starting from a hollow position, the knees are pulled in to the chest and the torso curls up to meet them at the same moment, so the body folds into a tight ball balanced on the backside. The arms reach forward and wrap around or beside the shins. Feet off the floor, toes pointed, back rounded. Only the backside touches the floor at the top.
@@ -1669,7 +1678,7 @@ WATCH OUT: Knees and chest travel TOWARD EACH OTHER at the same time; the torso 
 ```
 
 ```
-164. Side-Lying Hip Abduction  —  file: side_lying_abduction.png
+165. Side-Lying Hip Abduction  —  file: side_lying_abduction.png
 VIEW: Pure front-on side view, landscape, figure lying on their left side on a mat facing the viewer.
 MOMENT: The top: the straight top leg raised to about 45 degrees, toes turned down.
 FORM: Lying on the LEFT side on a mat, head resting on the left arm, the body in one straight line from the shoulders through the hips. The BOTTOM leg is bent for balance. The TOP leg is completely STRAIGHT with the knee locked and raised to about 45 degrees above the line of the body, and the TOES of that foot are turned slightly DOWN toward the floor rather than pointing up at the ceiling. The hips stay stacked and square and the torso does not roll back. The right hand rests on the mat in front of the chest.
@@ -1678,21 +1687,12 @@ WATCH OUT: The TOES point slightly DOWN, not up: toes up hands the work to the h
 ```
 
 ```
-165. ATG Split Squat  —  file: atg_split_squat.png
+166. ATG Split Squat  —  file: atg_split_squat.png
 VIEW: Pure side view, landscape, figure facing left.
 MOMENT: The bottom: front hamstring resting on the front calf, back knee down.
 FORM: A very long split stance. The LEFT foot is planted flat well in front, that knee bent far past 90 degrees so the knee travels out over and beyond the toes, the left hamstring resting down on the left calf. The left heel stays FLAT on the floor. The RIGHT knee is down on the floor far behind, that shin flat and the toes tucked under. The torso is upright and tall over the hips, chest open, both arms reaching forward at shoulder height as a counterweight. Head neutral, eyes forward.
 TINT RED: The quad and hip flexor of the back leg, the front quad, the front ankle.
 WATCH OUT: The front HEEL STAYS FLAT on the floor and the front knee travels well past the toes: both at once are the whole exercise. The torso stays upright, it does not fold forward over the front leg. The stance is long, not a short lunge.
-```
-
-```
-166. Broad Jump  —  file: broad_jump.png
-VIEW: Pure side view, landscape, figure facing left.
-MOMENT: The stick: landed on both feet in a quarter squat, no stumble.
-FORM: Landed from a forward jump, facing left. Both feet are flat on the floor hip width apart, the knees bent into a QUARTER squat and the hips pushed back to absorb it, the chest up and the back flat. Both arms are forward at about shoulder height for balance. The whole body is still and balanced with no stumble and no extra hop, the weight even over both feet. Head neutral, eyes forward. A faint thin arc behind the figure traces the path of the jump.
-TINT RED: The quads, the glutes and the hamstrings, the calves.
-WATCH OUT: The landing is STUCK: both feet flat, still, weight even, no stumble. The knees bend to absorb it and the hips push back. The faint arc is a thin guide line showing the distance, not a motion blur on the figure.
 ```
 
 ```
@@ -1762,13 +1762,22 @@ WATCH OUT: The torso leans BACK behind vertical and the knees are high, which is
 174. Fire Hydrant  —  file: fire_hydrant.png
 VIEW: Three-quarter rear view, landscape, figure on all fours facing away and slightly left.
 MOMENT: The top: the right knee lifted out to the side, hips square.
-FORM: On all fours on a mat, both hands flat under the shoulders with straight arms, knees under the hips. The RIGHT knee stays BENT at 90 degrees and is lifted straight OUT to the right side, the thigh raised to about hip height. The LEFT knee and shin stay planted. Both hips stay SQUARE and level to the floor and the torso does not tip to the left. The back is flat and level, head neutral, eyes down. A light resistance band sits just above both knees.
+FORM: On all fours on a mat, both hands flat under the shoulders with straight arms, knees under the hips. The RIGHT knee stays BENT at 90 degrees and is lifted straight OUT to the right side, the thigh raised to about hip height. The LEFT knee and shin stay planted. Both hips stay SQUARE and level to the floor and the torso does not tip to the left. The back is flat and level, head neutral, eyes down. No band: this is the plain bodyweight version.
 TINT RED: The side glute of the lifted leg.
 WATCH OUT: The body does NOT tip or roll away to let the leg go higher: square hips with a lower leg beats a high leg with twisted hips. The lifted knee stays bent at 90 degrees. The back stays flat and level.
 ```
 
 ```
-175. Front Lever Row  —  file: front_lever_row.png
+175. Seated Good Morning  —  file: seated_good_morning.png
+VIEW: Pure side view, landscape, figure facing left, seated on a mat.
+MOMENT: The bottom: chest folded down over straight legs, back flat.
+FORM: Seated on a mat with both legs straight out in front, knees LOCKED and the heels down, the feet together. Both hands are laced behind the head with the elbows wide. The torso has hinged FORWARD over the legs with the back completely FLAT and long from the tailbone to the head, the chest proud, folded as far as the hamstrings allow. Head in line with the spine, eyes down and forward along the legs.
+TINT RED: The hamstrings and the lower back.
+WATCH OUT: The back is FLAT, never rounded: this is the opposite of a Jefferson Curl. The knees stay LOCKED straight and the heels stay down. Sitting is what stops the hips helping, so the hips do not rock back.
+```
+
+```
+176. Front Lever Row  —  file: front_lever_row.png
 VIEW: Pure side view, landscape, figure facing right under a high bar.
 MOMENT: Top of the rep: body horizontal, chest pulled to the bar.
 FORM: Holding a full front lever, body horizontal and face up, parallel to the floor, legs together and straight, knees locked, toes pointed. From there the ELBOWS have bent and pulled the chest up to the bar while the body stays perfectly horizontal and rigid. Overhand grip shoulder width, four fingers over the top of the bar and down the front, thumbs wrapped underneath from the other side, wrists in line with the forearms. The hips do not drop and the body does not tilt.
@@ -1777,7 +1786,7 @@ WATCH OUT: The body stays HORIZONTAL while the arms pull: the hips must not sag 
 ```
 
 ```
-176. Ring Support Hold  —  file: ring_support_hold.png
+177. Ring Support Hold  —  file: ring_support_hold.png
 VIEW: Pure side view, landscape, figure supported on top of two rings.
 MOMENT: Static hold at the top, arms locked.
 FORM: Supported ABOVE two gymnastic rings with both arms completely straight and locked at the elbow, pressed down hard at the sides. Each hand grips a ring with the thumb wrapped under and around it, the wrists straight and the rings turned so the palms face slightly inward or forward. The shoulders are pressed down away from the ears, the chest is open and tall. The body hangs in one straight vertical line below the hands, legs together, knees locked, toes pointed. Straps run up vertically out of frame.
@@ -1786,21 +1795,12 @@ WATCH OUT: Arms are DEAD STRAIGHT and locked and the hands are pressed in at the
 ```
 
 ```
-177. Shorties  —  file: shorties.png
+178. Shorties  —  file: shorties.png
 VIEW: Pure side view, landscape, figure face down, facing left.
 MOMENT: Bottom of the short-range rep: chest a few inches above the floor.
 FORM: A push-up position held in the bottom third of the range. Hands flat on the floor slightly wider than the shoulders, fingers spread and pointing forward. The elbows are bent to about 100 degrees and tucked at roughly 45 degrees from the ribs, the chest hovering a few inches above the floor. The body is one straight rigid line from heels to head, legs straight, feet together. Head in line with the spine.
 TINT RED: Chest, front shoulders, triceps.
 WATCH OUT: The figure never comes near lockout; this is the bottom portion only. The elbows tuck back at 45 degrees, not flared. The body stays one straight line with no sagging hips.
-```
-
-```
-178. Tuck Jump  —  file: tuck_jump.png
-VIEW: Pure front view, landscape, figure facing the viewer.
-MOMENT: The top: both knees pulled high to the chest, hands reaching down to meet them.
-FORM: Airborne and upright, facing the viewer. BOTH knees are pulled up HIGH toward the chest, the thighs above horizontal, the shins hanging down and the feet tucked under. Both hands reach DOWN to meet the knees rather than the knees reaching up for the hands. The torso stays tall and upright with the chest open and the back flat, not folded forward over the knees. Head neutral, eyes forward. A thin faint shadow on the floor shows the height.
-TINT RED: The quads and the hip flexors, the calves.
-WATCH OUT: The HANDS come down to the KNEES, not the other way round. Both knees are pulled high, above horizontal. The torso stays TALL and does not fold forward to meet the knees.
 ```
 
 ```
@@ -1975,25 +1975,16 @@ WATCH OUT: The legs stay VERTICAL and locked straight: they do not swing down to
 ```
 
 ```
-198. Seated Good Morning  —  file: seated_good_morning.png
-VIEW: Pure side view, landscape, figure facing left, seated on a mat.
-MOMENT: The bottom: chest folded down over straight legs, back flat.
-FORM: Seated on a mat with both legs straight out in front, knees LOCKED and the heels down, the feet together. Both hands are laced behind the head with the elbows wide. The torso has hinged FORWARD over the legs with the back completely FLAT and long from the tailbone to the head, the chest proud, folded as far as the hamstrings allow. Head in line with the spine, eyes down and forward along the legs.
-TINT RED: The hamstrings and the lower back.
-WATCH OUT: The back is FLAT, never rounded: this is the opposite of a Jefferson Curl. The knees stay LOCKED straight and the heels stay down. Sitting is what stops the hips helping, so the hips do not rock back.
-```
-
-```
-199. Shin Box Get-Up  —  file: shin_box_getup.png
-VIEW: Pure side view, landscape, figure facing left, on a mat.
-MOMENT: The top: tall in half kneeling, hands off the floor.
-FORM: Risen from the shin box into a tall half-kneeling position on a mat. The LEFT foot is planted flat on the mat in front with that knee bent to about 90 degrees. The RIGHT knee is down on the mat behind, that shin flat. The hips are pushed fully FORWARD so the body is straight and tall from the back knee up through the hips to the shoulders, with the back glute squeezed and the lower back flat rather than arched. BOTH hands are off the floor, held together at the chest. Chest open, head neutral, eyes forward.
+198. Shin Box Get-Up  —  file: shin_box_getup.png
+VIEW: Three-quarter front view, landscape, two figures of the same man left to right, on a mat.
+MOMENT: Two frames: the 90/90 shin box on the floor, then tall in half kneeling.
+FORM: TWO figures of the same man, left to right, same three-quarter front view, on a mat. LEFT figure: seated on the floor in the 90/90 shin box, the LEFT shin across in FRONT of the body with that knee bent to 90 degrees, the RIGHT shin out to the RIGHT side also bent to 90 degrees, both knees flat to the mat, sitting tall with one hand lightly on the mat. RIGHT figure: risen out of that same shin box into a tall half-kneeling position, the LEFT foot now planted flat on the mat in front with that knee bent to about 90 degrees and the RIGHT knee down on the mat behind with that shin flat. The hips are pushed fully FORWARD so the body is straight and tall from the back knee up through the hips to the shoulders, the back glute squeezed and the lower back flat rather than arched. BOTH hands are off the floor, held together at the chest. A small curved arrow between the two figures shows the hips driving forward and up.
 TINT RED: The glutes and the hips, the front quad.
-WATCH OUT: The hands are clearly OFF the floor: doing it without the hands is the point. The hips are pushed all the way forward and the lower back is FLAT, not arched. The body is one straight tall line from the back knee to the shoulders.
+WATCH OUT: The left figure must read as the 90/90 shin box, one shin in front and one out to the side, not as a cross-legged sit. In the right figure the hands are clearly OFF the floor: doing it without the hands is the whole point. The hips are pushed all the way forward and the lower back is FLAT, not arched.
 ```
 
 ```
-200. Adv-Tuck FL Raise  —  file: adv_tuck_fl_raise.png
+199. Adv-Tuck FL Raise  —  file: adv_tuck_fl_raise.png
 VIEW: Pure side view, landscape, figure facing right under a high bar.
 MOMENT: Top of the raise: back horizontal, knees open to 90 degrees.
 FORM: Hanging under a high bar with both arms COMPLETELY STRAIGHT and locked, overhand grip shoulder width, four fingers over the top of the bar and down the front, thumbs wrapped underneath from the other side, wrists in line with the forearms, shoulders pushed down and forward. The body has been raised so the torso is horizontal and face up, back parallel to the floor. The hips are open with the thighs roughly in line with the torso and the knees bent to about 90 degrees, shins hanging, toes pointed.
@@ -2002,7 +1993,7 @@ WATCH OUT: ARMS LOCKED STRAIGHT, no elbow bend. The torso is horizontal and face
 ```
 
 ```
-201. Neutral-Grip Pull-Up  —  file: neutral_pullup.png
+200. Neutral-Grip Pull-Up  —  file: neutral_pullup.png
 VIEW: Front view, portrait, figure facing the viewer, two parallel handles above.
 MOMENT: Top of the rep: chin above the handles.
 FORM: Hanging from two parallel handles set shoulder width apart and running front to back, so the PALMS FACE EACH OTHER. Each hand grips its handle with the thumb wrapped under and around, wrists straight. Pulled to the top so the chin is above the hands, the elbows bent and driven down close to the ribs in front of the body, the chest up, the shoulder blades pulled down and together. Legs straight and together below, toes pointed, body still.
@@ -2011,7 +2002,7 @@ WATCH OUT: The palms FACE EACH OTHER on parallel handles, not a single straight 
 ```
 
 ```
-202. Seal Row  —  file: seal_row.png
+201. Seal Row  —  file: seal_row.png
 VIEW: Pure side view, landscape, figure lying face down on a high flat bench.
 MOMENT: Top of the rep: dumbbells at the ribs, chest still on the bench.
 FORM: Lying face down and fully supported on a high flat bench with the whole torso on the pad and the legs extended behind, so the arms hang free below the bench. A dumbbell in each hand. Both have been rowed up so the elbows finish behind the back and the handles arrive beside the lower ribs, elbows tucked at about 45 degrees. The chest stays pressed on the bench, the head in line with the spine.
@@ -2020,12 +2011,21 @@ WATCH OUT: The chest NEVER leaves the bench; that is the defining feature. The b
 ```
 
 ```
-203. Frog Planche  —  file: frog_planche.png
+202. Frog Planche  —  file: frog_planche.png
 VIEW: Pure side view, landscape, figure balanced on two hands.
 MOMENT: Static hold: knees on the arms, hips at shoulder height.
 FORM: Balanced on two hands only, palms flat on the floor, fingers spread and pointing slightly out to the sides, ARMS ALMOST STRAIGHT with only a small bend. The shoulders lean well forward in front of the wrists. The inside of each knee rests lightly on the back of the same-side upper arm, and the hips are lifted to about shoulder height so the torso is close to horizontal. The feet are off the floor behind, ankles together, toes pointed.
 TINT RED: Front shoulders, chest, biceps, forearms, deep abdominals.
 WATCH OUT: Only the two hands touch the floor. The knees rest on the BACKS of the upper arms. The hips are near shoulder height, higher and flatter than a frog stand. The shoulders lean in front of the wrists.
+```
+
+```
+203. Tuck Jump  —  file: tuck_jump.png
+VIEW: Pure front view, landscape, figure facing the viewer.
+MOMENT: The top: both knees pulled high to the chest, hands reaching down to meet them.
+FORM: Airborne and upright, facing the viewer. BOTH knees are pulled up HIGH toward the chest, the thighs above horizontal, the shins hanging down and the feet tucked under. Both hands reach DOWN to meet the knees rather than the knees reaching up for the hands. The torso stays tall and upright with the chest open and the back flat, not folded forward over the knees. Head neutral, eyes forward. A thin faint shadow on the floor shows the height.
+TINT RED: The quads and the hip flexors, the calves.
+WATCH OUT: The HANDS come down to the KNEES, not the other way round. Both knees are pulled high, above horizontal. The torso stays TALL and does not fold forward to meet the knees.
 ```
 
 ```
@@ -2104,7 +2104,7 @@ WATCH OUT: The pads sit on the INSIDE of the thighs and the knees squeeze IN: th
 212. Side Plank Clamshell  —  file: side_plank_clamshell.png
 VIEW: Three-quarter front view, landscape, figure in a side plank on their left side on a mat, facing the viewer.
 MOMENT: The open position: hips lifted, top knee opened, heels still together.
-FORM: A side plank resting on the LEFT forearm, the elbow directly under the shoulder, on a mat. Both knees are BENT to about 90 degrees and stacked, with the lower shin and knee down on the mat taking the weight. The HIPS are LIFTED clear of the mat so there is a straight line from the knees through the hips to the shoulders. BOTH HEELS stay pressed TOGETHER. The TOP knee has opened upwards like a clamshell to about 45 degrees. The right hand rests on the top hip. Head in line with the spine, eyes forward.
+FORM: A side plank resting on the LEFT forearm, the elbow directly under the shoulder, on a mat. Both knees are BENT to about 90 degrees and stacked, with the lower shin and knee down on the mat taking the weight. The HIPS are LIFTED clear of the mat so there is a straight line from the knees through the hips to the shoulders. BOTH HEELS stay pressed TOGETHER. The TOP knee has opened upwards like a clamshell to about 45 degrees. A loop resistance band sits just above both knees. The right hand rests on the top hip. Head in line with the spine, eyes forward.
 TINT RED: The side glute of the top leg, the side glute holding the hip up.
 WATCH OUT: The hips stay LIFTED off the mat the whole time: dropping them turns it into an ordinary clamshell. The HEELS stay touching while the knee opens. The supporting elbow is directly under the shoulder.
 ```
@@ -2120,11 +2120,11 @@ WATCH OUT: Two figures only, left to right, the same man both times. In the holl
 
 ```
 214. Lizard Pose  —  file: lizard_pose.png
-VIEW: Pure side view, landscape, figure facing left, on a mat.
-MOMENT: The low position: both hands inside the front foot, back knee down.
-FORM: A deep lunge on a mat. The LEFT foot is planted flat and well forward, that knee bent past 90 degrees and drifting OUT to the left away from the body. BOTH hands are flat on the mat INSIDE the left foot, arms straight, so the left knee and the left arm are side by side. The RIGHT leg is long behind with the knee down on the mat and the shin flat. The hips are sunk LOW, close to the mat, the chest is open and lifted and the back is long. Head neutral, eyes forward.
-TINT RED: The front hip and groin, the hip flexor of the back leg.
-WATCH OUT: Both hands are INSIDE the front foot, not outside it: that is what makes it a lizard rather than a lunge. The hips sink LOW toward the mat. The front knee drifts out to the side.
+VIEW: Three-quarter front view, landscape, figure facing left and slightly toward the viewer, on a mat.
+MOMENT: The low position: both hands inside the front foot, back knee down, inside hand reaching up.
+FORM: A deep lunge on a mat, seen three-quarters so the front knee drifting outward is clearly visible. The LEFT foot is planted flat and well forward, that knee bent past 90 degrees and drifting OUT to the left AWAY from the body. The RIGHT hand is flat on the mat INSIDE the left foot, arm straight, so the left knee and the right arm are side by side. The LEFT arm has come off the mat and REACHES straight up toward the ceiling, opening the chest into rotation, the eyes following the raised hand. The RIGHT leg is long behind with the knee down on the mat and the shin flat. The hips are sunk LOW, close to the mat, and the back is long.
+TINT RED: The front hip and groin, the hip flexor of the back leg, the chest and the spine in rotation.
+WATCH OUT: The supporting hand is INSIDE the front foot, not outside it: that is what makes it a lizard rather than a lunge. The front knee drifts OUT to the side, which is why this is drawn three-quarters and not from the side. The hips sink LOW toward the mat.
 ```
 
 ```
@@ -2434,16 +2434,7 @@ WATCH OUT: The UPPER ARMS stay pinned to the ribs and do not drift forward or fl
 ```
 
 ```
-249. Depth Jump  —  file: depth_jump.png
-VIEW: Pure side view, landscape, two figures of the same man left to right, a plain low box on the left.
-MOMENT: Two frames: stepping off the low box, then the immediate jump straight up.
-FORM: TWO figures of the same man, left to right, both facing left. LEFT figure: stepping OFF the top of a plain low box at about knee height, one foot already in the air off the front edge, the body upright and tall, arms down, about to drop. RIGHT figure: on the floor just in front of the box and already airborne straight UP, the body straight and tall, both arms swung high overhead, the feet just off the ground with the toes pointed down. A thin faint shadow under each figure. Both heads neutral, eyes forward.
-TINT RED: The quads, the glutes and the calves, the Achilles tendon.
-WATCH OUT: The box is LOW, about knee height, no higher. The man STEPS off it, he does not jump off it. The second figure is going straight UP, not forward. Two figures of the same man, left to right.
-```
-
-```
-250. Plank Up-Downs  —  file: plank_updown.png
+249. Plank Up-Downs  —  file: plank_updown.png
 VIEW: Pure side view, landscape, figure facing left.
 MOMENT: Mid-transition: right hand planted, left still on the forearm.
 FORM: Transitioning between a forearm plank and a high plank. The RIGHT arm is straight with the palm flat on the floor under the right shoulder; the LEFT arm is still down on its forearm, elbow under the left shoulder. The body stays in one straight rigid line from heels to head and the hips stay level and square despite the uneven arms. Feet slightly wider than the hips. Head in line with the spine.
@@ -2452,7 +2443,7 @@ WATCH OUT: Draw ONE asymmetric moment, one hand up and one forearm down, not two
 ```
 
 ```
-251. Side Plank Swings  —  file: side_plank_swing.png
+250. Side Plank Swings  —  file: side_plank_swing.png
 VIEW: Side-on view, landscape, chest toward the viewer.
 MOMENT: Top of the swing: top leg forward at hip height.
 FORM: A side plank on the right forearm, the right elbow directly under the right shoulder, the forearm flat and pointing forward, the right foot on the floor on its outer edge. The hip is driven high so the body is a straight line from head to heel. The LEFT leg has swung FORWARD and is straight at about hip height, knee locked, toes pointed. The left hand rests on the left hip. The hips do not drop as the leg swings.
@@ -2461,7 +2452,7 @@ WATCH OUT: The hip stays HIGH throughout the swing: a dropping hip is the whole 
 ```
 
 ```
-252. Band-Assisted Muscle-Up  —  file: band_muscle_up.png
+251. Band-Assisted Muscle-Up  —  file: band_muscle_up.png
 VIEW: Pure side view, portrait, figure facing right at a high bar with a resistance band.
 MOMENT: Transition: chest over the bar, elbows coming through.
 FORM: At a high bar with a thick resistance band looped over the bar and stretched down under the feet or knees. The hands grip the bar in a FALSE grip, with the wrists rolled over the top of the bar so the heels of the hands sit on top and the thumbs wrap underneath. The chest has risen above the bar and the elbows are rotating from pointing down to pointing back as the torso leans forward over the bar. The legs hang together below with the band taut.
@@ -2470,7 +2461,7 @@ WATCH OUT: The band runs from over the bar down to the feet or knees and is clea
 ```
 
 ```
-253. Chest-Supported Rear-Delt Row  —  file: rear_delt_row.png
+252. Chest-Supported Rear-Delt Row  —  file: rear_delt_row.png
 VIEW: Side-high three-quarter view, landscape, figure chest-down on an incline bench.
 MOMENT: Top of the rep: elbows high and wide.
 FORM: Lying face down and chest-supported on an incline bench set at about 30 degrees, feet braced on the floor. A dumbbell in each hand. Both have been rowed up with the ELBOWS flared high and WIDE, out at about 75 degrees from the torso, so the upper arms finish above the back and the shoulder blades squeeze together. Palms face the floor, wrists straight.
@@ -2479,7 +2470,7 @@ WATCH OUT: The elbows flare WIDE, which is what makes this a rear-delt row rathe
 ```
 
 ```
-254. Muscle-Up (Rings)  —  file: muscle_up_rings.png
+253. Muscle-Up (Rings)  —  file: muscle_up_rings.png
 VIEW: Pure side view, landscape, figure facing right on two gymnastic rings.
 MOMENT: Transition: chest above the rings, elbows rotating back.
 FORM: On two gymnastic rings in a false grip, each wrist rolled over the top of its ring. The chest has risen above ring height and the torso is leaning forward over the rings as the elbows rotate from pointing down to pointing back, the rings pulled in tight against the ribs. The legs hang together below with a slight bend, toes pointed. Straps run up vertically out of frame.
@@ -2488,7 +2479,7 @@ WATCH OUT: The rings are pulled in TIGHT to the ribs through the transition, not
 ```
 
 ```
-255. Skin the Cat to Front Support  —  file: skin_cat_front_support.png
+254. Skin the Cat to Front Support  —  file: skin_cat_front_support.png
 VIEW: Pure side view, landscape, figure on two gymnastic rings.
 MOMENT: Top of the return: supported above the rings, arms straight.
 FORM: Supported above two gymnastic rings at the end of a skin-the-cat, both arms completely STRAIGHT and locked and pressed down at the sides, hands gripping the rings with the thumbs wrapped under and around, wrists straight. The shoulders are pressed down away from the ears, the chest is open and tall. The body hangs in one straight vertical line below the hands, legs together, knees locked, toes pointed. Straps run up vertically out of frame.
@@ -2497,7 +2488,7 @@ WATCH OUT: Arms are DEAD STRAIGHT and locked, hands pressed in at the hips. Both
 ```
 
 ```
-256. 90-Degree HSPU Negative  —  file: x90_degree_hspu_negative.png
+255. 90-Degree HSPU Negative  —  file: x90_degree_hspu_negative.png
 VIEW: Pure side view, portrait, figure inverted with the back to a wall.
 MOMENT: Mid-descent: arms bent to 90 degrees, body folding at the hips.
 FORM: Inverted with the BACK toward a wall. Palms flat on the floor shoulder width apart, fingers spread and pointing AWAY from the wall. The arms have bent to 90 degrees at the elbow, the elbows tucked back, and the hips have folded so the legs stay vertical up the wall while the torso lowers forward: the body makes an L with the shoulders low and the legs still straight up. Legs together, knees locked, toes pointed. Head between the arms.
@@ -2506,7 +2497,7 @@ WATCH OUT: CRITICAL ORIENTATION: the chest, belly button, kneecaps and toes must
 ```
 
 ```
-257. Bottoms-Up KB Hold  —  file: bottoms_up_kb_hold.png
+256. Bottoms-Up KB Hold  —  file: bottoms_up_kb_hold.png
 VIEW: Front view, landscape, figure facing the viewer, one kettlebell held upside down.
 MOMENT: Static hold: bell balanced upside down in the rack position.
 FORM: Standing tall, feet hip width. A kettlebell is held in the RIGHT hand with the BELL BODY BALANCED UPSIDE DOWN, directly above the hand, the handle gripped hard in a tight crushing fist with the thumb wrapped around, the forearm vertical and the elbow tucked in close to the ribs at about 90 degrees, the bell at chest height. The wrist is perfectly straight and stacked over the elbow. The left arm hangs at the side. The torso is upright and still.
@@ -2515,7 +2506,7 @@ WATCH OUT: The bell is UPSIDE DOWN with the heavy body above the handle, balance
 ```
 
 ```
-258. Planche Lean Raises  —  file: planche_lean_raises.png
+257. Planche Lean Raises  —  file: planche_lean_raises.png
 VIEW: Pure side view, landscape, figure face down in a high plank, facing left.
 MOMENT: Top of the rep: leaned far forward, heels lifted high.
 FORM: A high plank with the hands flat on the floor, fingers spread and pointing slightly out to the sides, arms completely straight and locked. The body has leaned far forward so the shoulders are well in front of the wrists, and from there the body has risen as a rigid unit so the heels lift and the toes barely touch, the body still one straight line from heels to head. The shoulder blades are pushed apart, the ribs pulled down.
@@ -2524,12 +2515,21 @@ WATCH OUT: Arms stay locked straight and the body stays one rigid straight line:
 ```
 
 ```
-259. T-Rotation Push-Up  —  file: t_rotation_push_up.png
+258. T-Rotation Push-Up  —  file: t_rotation_push_up.png
 VIEW: Front three-quarter view, landscape, figure face down rotating to the right.
 MOMENT: Top of the rotation: right arm straight up, body in a T.
 FORM: Having pushed up from a push-up, the body has rotated to the RIGHT into a side plank: the LEFT hand is flat on the floor with the left arm locked straight under the left shoulder, and the RIGHT arm reaches straight up at the ceiling, stacked directly over the left. The feet are stacked or staggered on their edges, legs straight, hips lifted so the body is one straight line from head to heels and the chest faces the side wall.
 TINT RED: Chest and triceps from the push-up, obliques and shoulders in the rotation.
 WATCH OUT: The supporting arm is locked straight directly UNDER the shoulder. The hips stay lifted, not sagging. The chest rotates fully to face sideways, and the top arm is vertical.
+```
+
+```
+259. Depth Jump  —  file: depth_jump.png
+VIEW: Pure side view, landscape, two figures of the same man left to right, a plain low box on the left.
+MOMENT: Two frames: stepping off the low box, then the immediate jump straight up.
+FORM: TWO figures of the same man, left to right, both facing left. LEFT figure: stepping OFF the top of a plain low box at about knee height, one foot already in the air off the front edge, the body upright and tall, arms down, about to drop. RIGHT figure: on the floor just in front of the box and already airborne straight UP, the body straight and tall, both arms swung high overhead, the feet just off the ground with the toes pointed down. A thin faint shadow under each figure. Both heads neutral, eyes forward.
+TINT RED: The quads, the glutes and the calves, the Achilles tendon.
+WATCH OUT: The box is LOW, about knee height, no higher. The man STEPS off it, he does not jump off it. The second figure is going straight UP, not forward. Two figures of the same man, left to right.
 ```
 
 ```

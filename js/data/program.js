@@ -48,14 +48,13 @@ export const FILLERS = {
              'down_dog_up_dog', 'arm_circles', 'ankle_mobility',
              /* hips and glutes, 8 Dec: the end-of-range ones that cost nothing.
                 Jefferson Curl is deliberately absent — it is loaded. */
-             'hip_90_90_liftoff', 'shin_box_getup', 'quad_hip_circles', 'fire_hydrant',
-             'standing_hip_flexor_raise', 'hinge_wall_drill', 'bw_good_morning', 'lizard_pose',
+             'hip_90_90_liftoff', 'shin_box_getup', 'quad_hip_circles', 'standing_hip_flexor_raise', 'hinge_wall_drill', 'bw_good_morning', 'lizard_pose',
              'figure_4_stretch', 'supine_twist', 'childs_pose', 'butterfly_rocks', 'happy_baby',
              'down_dog'],
   push:     ['pushup', 'shoulder_tap'],                         // antagonist for PULL anchors
   pull:     ['banded_pullapart', 'scap_pullup', 'ring_row'],    // antagonist for PUSH anchors
   lower:    ['banded_sidewalk', 'single_leg_bridge', 'bird_dog',  // antagonist for UPPER anchors
-             'clamshell', 'side_lying_abduction', 'frog_pump', 'glute_bridge'],
+             'clamshell', 'side_lying_abduction', 'frog_pump', 'fire_hydrant', 'glute_bridge'],
   core:     ['hollow_hold', 'hollow_rocks', 'dragon_flag'],     // core/skill filler
 };
 /* opposite-pattern map for the antagonist pick */

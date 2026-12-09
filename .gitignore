@@ -57,3 +57,12 @@ Training_Timer_Icons_Export*.zip
 # This repository is PUBLIC (GitHub Pages serves it), so a document with a
 # client name, their injuries or their program never goes in it.
 _clients/
+
+# Cached source pages for the exercise cues (23 MB of raw HTML and text:
+# Squat University, Ben Patrick's Substack, the depth jump and spinal flexion
+# papers, the 90/90 rotation sources). These are the receipts behind every
+# dose and attribution in js/data/exercises.js and they are worth keeping on
+# disk, but they are raw downloads, they are already in Dropbox, and they do
+# not belong in the repo. What IS committed is the index beside them:
+#  EXERCISE DATABASE/_sources/SOURCES.md
+ EXERCISE DATABASE/_sources/*/

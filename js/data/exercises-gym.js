@@ -189,6 +189,7 @@ export const GYM_EXERCISES = {
     cues: 'Pad just below your hip bones. Bend at the hips and come back up until your body is one straight line — do not arch past that.',
   },
   kb_swing: {
+    easier: 'db_swing',
     name: 'Kettlebell Swing', pattern: 'hinge', equipment: ['kb'], measure: 'reps', workType: 'reps',
     load: 'weighted', laterality: 'bilateral', level: 'beg', diff: 4, main: true,
     methods: ['reps', 'weighted'], demoUrl: null,

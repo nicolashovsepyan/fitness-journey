@@ -108,7 +108,7 @@
    "status": "missing"
   },
   "kot_calf": {
-   "name": "KOT Calf Raise",
+   "name": "Straight-Leg Calf Raise",
    "file": "images/exercises/kot_calf.png",
    "status": "drawn"
   },
@@ -1678,7 +1678,7 @@
    "status": "missing"
   },
   "reverse_lunge_jump": {
-   "name": "Jumping Split Lunge",
+   "name": "Jumping Reverse Lunge",
    "file": null,
    "status": "missing"
   },
