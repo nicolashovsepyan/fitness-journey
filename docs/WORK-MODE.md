@@ -296,6 +296,26 @@ Two more in the same area, lower severity, both found the same day:
 - `renderBenchmark()` (`:2324`) runs and logs `b.items[0]` only. A console
   block of type `Test` with more than one movement silently drops the rest.
 
+**9 Dec 2026 — program-delivery chat — four of the nine block types a coach
+can pick run as something else, silently.**
+
+The console's block types (`coach.html:5760`) are
+`['Sets','EMOM','AMRAP','Tabata','Goal','Ladder','DeathBy','Test','VO2']`.
+`FORMAT` in `js/core/current.js:57` knows `Straight, Superset, Circuit, EMOM,
+AMRAP, Tabata, Tempo, Rest-pause, Hold, Test, Volume`. `Sets` falls through to
+`'straight'`, which is right by accident. **`Goal`, `Ladder`, `DeathBy` and
+`VO2` also fall through to `'straight'`**, and `runnerCfg` has no case for any
+of them, so their settings are dropped whole. A rep goal written in the
+console runs as plain straight sets with no clock and no totals.
+
+`js/data/formats.js` has no renderer for goal / ladder / deathby / vo2 — the
+engines exist only in the Quick Timer (`js/runner/rep-goal.js`, and the
+`goal` / `ladder` / `deathby` / `igyg` / `fortime` branches of
+`js/runner/quick.js`). So this is real work, not a rename: either lift those
+four out of `quick.js` into `formats.js` so one engine serves both modes, or
+make the console refuse to save them until it can. What it must not keep
+doing is run a different workout under the name the coach gave it.
+
 **9 Dec 2026 — program-delivery chat — the session jumps straight into block 1.**
 
 `startWorkout()` (`js/runner/workmode.js:349`) calls `enterBlock(0)`, so the
