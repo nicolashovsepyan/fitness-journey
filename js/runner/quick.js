@@ -237,6 +237,15 @@ export async function renderQuick(el, opts = {}) {
   } catch (e) {}
   draw();
   if (shared) toast(t('Timer loaded: {x}', { x: planName() }));
+  /* Opened from the dashboard's Challenge of the day (index.html?quick&chal=<id>):
+     the timer carries the "Mark done" so completion lives here, not in a second
+     button back on Today. Marking it writes the tick to the dashboard's own
+     store and returns. */
+  try {
+    const p = new URLSearchParams(location.search);
+    const chal = p.get('chal');
+    if (chal) mountChallengeBar(chal, p.get('chalName') || 'the challenge', p.get('u') || '');
+  } catch (e) {}
   /* THE ONE-TIME SETUP: lb or kg, body weight, age, male or female, language.
      It used to pop open on the first screen and sit in front of the timer
      before a single Start. The timer works without it (sensible defaults,
@@ -245,6 +254,52 @@ export async function renderQuick(el, opts = {}) {
   /* lb ⇄ kg from Timer settings: every weight set converts, the screen follows */
   if (!window.__qtUnit) { window.__qtUnit = 1; document.addEventListener('fj-unit', e => { if (!cfg) return; convertAll(cfg.wUnit || 'lb', e.detail); persist(); if (host?.isConnected) draw(); }); }
 }
+/* The challenge-of-the-day bar. Pinned to the foot of the timer when it was
+   opened for a challenge, with the one control that finishes it: Mark done.
+   It writes straight to the dashboard's store (fj.v1.<uid>.dash) so Today
+   shows it ticked, then returns there. Built with textContent, never innerHTML,
+   because the name rides in from the URL. */
+function mountChallengeBar(id, name, uid) {
+  if (document.getElementById('qtChalBar')) return;
+  const bar = document.createElement('div');
+  bar.id = 'qtChalBar';
+  Object.assign(bar.style, {
+    position: 'fixed', left: '0', right: '0', bottom: '0', zIndex: '9999',
+    display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px',
+    padding: '12px 16px calc(12px + env(safe-area-inset-bottom, 0px))',
+    background: 'rgba(18,20,24,.96)', borderTop: '1px solid rgba(255,255,255,.1)',
+    backdropFilter: 'blur(8px)', webkitBackdropFilter: 'blur(8px)',
+    font: '500 14px -apple-system,system-ui,sans-serif', color: '#fff'
+  });
+  const label = document.createElement('span');
+  label.textContent = 'Challenge · ' + name;
+  Object.assign(label.style, { flex: '1', minWidth: '0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' });
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.textContent = 'Mark done';
+  Object.assign(btn.style, {
+    flex: 'none', background: '#3ECBA8', color: '#06221c', border: '0',
+    borderRadius: '10px', padding: '9px 16px', fontWeight: '700', fontSize: '14px', cursor: 'pointer'
+  });
+  btn.addEventListener('click', () => markChallengeDone(id, uid));
+  bar.appendChild(label);
+  bar.appendChild(btn);
+  document.body.appendChild(bar);
+}
+function markChallengeDone(id, uid) {
+  try {
+    uid = uid || localStorage.getItem('fj.v1.current') || 'demo';
+    if (uid) {
+      const key = 'fj.v1.' + uid + '.dash';
+      const st = JSON.parse(localStorage.getItem(key) || '{}');
+      st.todos = st.todos || {};
+      st.todos[id] = 1;
+      localStorage.setItem(key, JSON.stringify(st));
+    }
+  } catch (e) {}
+  location.href = 'dashboard.html';
+}
+
 /* setups saved before Intervals and Countdown became Timer */
 /* A FOR TIME SAVED BEFORE 1 NOV 2026 (the last setup, a saved timer, a
    shared link, history) opens as Rep goal → Free: its moves with their

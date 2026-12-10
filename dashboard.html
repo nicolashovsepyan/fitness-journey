@@ -2257,6 +2257,12 @@ button.wd:active .b{transform:scale(.94)}
 .pickbar .pb-tx b{display:block;font-size:15px;font-weight:650;letter-spacing:-.01em}
 .pickbar .pb-tx small{display:block;margin-top:2px;font-size:11.5px;color:var(--dim)}
 .pickbar .pb-c{width:15px;height:15px;flex:0 0 15px;color:var(--dim)}
+.pickbar.chal.skip{opacity:.55}
+.pickbar.chal.skip .pb-i{color:var(--dim)}
+/* the drill's demo clip, when one is set for it */
+.chalvid{margin:13px 0 2px;border-radius:14px;overflow:hidden;background:#000;
+  aspect-ratio:16/10;border:1px solid rgba(255,255,255,.08)}
+.chalvid video{width:100%;height:100%;object-fit:cover;display:block}
 
 .pklist{margin-top:13px;display:flex;flex-direction:column;gap:7px}
 .pk{display:flex;align-items:center;gap:11px;width:100%;padding:9px 11px;
@@ -5445,10 +5451,11 @@ ${todayDone()?`<span class="chip pay-c earned">&check; done</span>`:''}
      you what to do with a timer already set — no excuse. When the day's
      prompt is a weigh-in, a photo or a note instead, the same ribbon opens
      that straight away. The points are the same 'todo' points as before. */
-  h += `<button class="pickbar chal ${tdDone?'done':''}" id="sec-todo" data-act="challenge">
-      ${svg(tdDone?I.check:I.spark,'pb-i')}
+  const tdSkip = !tdDone && (S.todoSkip||{})[td.id] === dayKey();
+  h += `<button class="pickbar chal ${tdDone?'done':''} ${tdSkip?'skip':''}" id="sec-todo" data-act="challenge">
+      ${svg(tdDone?I.check:(tdSkip?I.x:I.spark),'pb-i')}
       <span class="pb-tx"><b>Challenge of the day</b>
-        <small>${tdDone ? 'Done &middot; '+esc(td.t) : esc(td.t)}</small></span>
+        <small>${tdDone ? 'Done &middot; '+esc(td.t) : (tdSkip ? 'Not today — tap to see it' : esc(td.t))}</small></span>
       ${svg(tdDone?I.check:I.arrow,'pb-c')}
       ${paid('todo', tdPts)}
     </button>`;
@@ -6700,14 +6707,19 @@ function sheetPickSession(){
    save. A drill shows what to do with the timer one tap away. */
 function sheetChallenge(){
   const td = todayTodo(), done = !!(S.todos||{})[td.id];
+  /* A weigh-in, photo or note opens its own sheet; it is not a drill. */
   if(td.act){ PENDING_TODO = td.id; return act(td.act); }
+  /* See what it is, then Start or X. Start opens the timer, and the timer
+     carries its own "Mark done" so the challenge is completed there — one
+     button, not two. `td.vid` is an approved demo clip; the player only
+     shows once one is set for the drill. */
   openSheet(`
     <div class="eyebrow">Challenge of the day</div>
     <h4 style="margin-top:8px">${esc(td.t)}</h4>
     <div class="shsub">${esc(td.s)}</div>
-    <div class="sheetcta"><button class="go" data-act="quick">Start the timer</button></div>
-    <button class="go ${done?'ghost':''}" style="margin-top:9px" data-act="chaldone:${td.id}">${done?'Logged ✓ — undo':'Did it — mark it done'}</button>
-    <button class="go ghost" style="margin-top:8px" data-act="close">Close</button>
+    ${td.vid ? `<div class="chalvid"><video src="${td.vid}" muted loop autoplay playsinline preload="metadata"></video></div>` : ''}
+    <div class="sheetcta"><button class="go" data-act="chalstart:${td.id}">${done?'Do it again':'Start'}</button></div>
+    <button class="go ghost" style="margin-top:9px" data-act="chalskip:${td.id}">${done?'Close':'Not today'}</button>
   `);
 }
 
@@ -7381,10 +7393,17 @@ function act(a,el){
   if(cmd==='quick'){ location.href = 'index.html?quick'; return; }
   if(cmd==='challenge') return sheetChallenge();
   if(cmd==='addhabit') return sheetAddHabit();
-  if(cmd==='chaldone'){
-    S.todos=S.todos||{}; const was=!!S.todos[arg];
-    S.todos[arg]=!was; if(!was) JUST_PAID='todo'; save(); closeSheet(); go('today',true);
-    if(!was) toast('Nice - that is the kind of thing that adds up');
+  if(cmd==='chalstart'){
+    /* Hand the challenge to the timer. It shows "Mark done" and writes the
+       tick back here, so completion lives on the timer, not in two places. */
+    const td = TODOS.find(x=>x.id===arg) || {t:'the challenge'};
+    location.href = 'index.html?quick&chal='+encodeURIComponent(arg)
+      +'&chalName='+encodeURIComponent(td.t)+'&u='+encodeURIComponent(USER);
+    return;
+  }
+  if(cmd==='chalskip'){
+    S.todoSkip=S.todoSkip||{}; S.todoSkip[arg]=dayKey();
+    save(); closeSheet(); go('today',true);
     return;
   }
   if(cmd==='pending'){
