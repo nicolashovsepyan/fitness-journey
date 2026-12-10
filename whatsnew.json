@@ -1,6 +1,7 @@
 {
-  "version": "2026-12-10.2",
+  "version": "2026-12-10.3",
   "notes": [
+    "Settings is simpler, and you can change your profile right there. The vibe panel keeps 2 gauges, Reactor and Sunset, and drops the rest. Equipment starts with where you train, full gym, home gym or no gym, and only asks what you have when it needs to. What you work around moved in with the rest of your profile. And every line of your info is tappable now: Name, Age, Weight, Country, your days, your session length, when and how hard. Tap a line, change it, and it saves the moment you pick or press Save.",
     "The challenge of the day opens to show you the drill, then Start or Not today. If you start, the timer itself carries a Mark done, so you finish the challenge right there instead of coming back to tap a second button. A short demo clip will sit on each one soon.",
     "The week section is cleaner. It is one bar that fills across the week as you train, with your sessions done above it and your minutes and streak in a quiet line under it. The old row of three big numbers is gone. Today's goal, the round score, moves up into Today where the day belongs.",
     "Habits are yours now. Slide a habit to the left to remove it, and tap Add a habit at the bottom to add your own. Add as many as you like, take off the ones you do not want. The day still adds up to a hundred whatever your list looks like.",
@@ -271,6 +272,7 @@
     "Ring lab: Core softness and Core brightness, so the white core can melt into the ring colour"
   ],
   "notes_fr": [
+    "Les reglages sont plus simples, et tu modifies ton profil sur place. Le panneau d'ambiance garde 2 jauges, Reactor et Sunset, et laisse tomber les autres. L'equipement commence par ou tu t'entraines, salle complete, salle a la maison ou pas de salle, et ne demande ce que tu as que lorsqu'il en a besoin. Ce que tu menages a rejoint le reste de ton profil. Et chaque ligne de ton info se touche maintenant : Nom, Age, Poids, Pays, tes jours, la duree de ta seance, quand et a quelle intensite. Touche une ligne, change-la, et elle s'enregistre des que tu choisis ou que tu appuies sur Enregistrer.",
     "Le defi du jour s'ouvre pour te montrer l'exercice, puis Demarrer ou Pas aujourd'hui. Si tu demarres, le minuteur porte lui-meme un Fait, alors tu termines le defi la, au lieu de revenir toucher un deuxieme bouton. Un court clip de demonstration arrivera bientot sur chacun.",
     "La section de la semaine est plus claire. C'est une seule barre qui se remplit au fil de la semaine quand tu t'entraines, avec tes seances faites au-dessus et tes minutes et ta serie dans une ligne discrete en dessous. L'ancienne rangee de trois gros chiffres est partie. L'objectif du jour, le score rond, remonte dans Aujourd'hui, la ou la journee se joue.",
     "Les habitudes sont a toi. Glisse une habitude vers la gauche pour l'enlever, et touche Ajouter une habitude en bas pour mettre les tiennes. Mets-en autant que tu veux, enleve celles que tu ne veux pas. La journee fait toujours cent, peu importe ta liste.",
