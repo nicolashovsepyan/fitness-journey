@@ -2281,6 +2281,14 @@ button.arow-edit:active{background:var(--accent-soft)}
   aspect-ratio:16/10;border:1px solid rgba(255,255,255,.08)}
 .chalvid video{width:100%;height:100%;object-fit:cover;display:block}
 
+/* the paste-a-link box: a long payload, so it is a real textarea and the
+   font is one where a 0 cannot be read as an O */
+.pastebox{width:100%;margin-top:14px;padding:12px;border-radius:13px;
+  border:1.5px solid var(--line);background:var(--box-2);color:var(--ink);
+  font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical;
+  -webkit-user-select:text;user-select:text}
+.pastebox:focus{outline:none;border-color:var(--accent)}
+.pasteerr{margin-top:9px;font-size:12.5px;line-height:1.45;color:var(--accent-2);min-height:1px}
 .pklist{margin-top:13px;display:flex;flex-direction:column;gap:7px}
 .pk{display:flex;align-items:center;gap:11px;width:100%;padding:9px 11px;
   border-radius:13px;text-align:left;cursor:pointer;color:var(--ink);
@@ -2345,6 +2353,11 @@ button.arow-edit:active{background:var(--accent-soft)}
     <h1 class="in-name"></h1>
     <p class="in-copy"></p>
     <button class="go in-go">Open my dashboard</button>
+    <!-- THE WAY IN FOR AN INSTALLED APP. A link tapped in Messages opens
+         SAFARI, which has its own storage, so the program lands in the
+         browser and this app never sees it. On the one screen a phone with
+         no program actually shows, there was nothing to do about that. -->
+    <button class="go ghost in-paste" hidden>Paste the link from the console</button>
     <div class="in-foot">Fitness Journey</div>
   </div>
   <div id="view"></div>
@@ -2390,7 +2403,9 @@ button.arow-edit:active{background:var(--accent-soft)}
    a stranger's dashboard.
    ============================================================ */
 const PROFILE_V = 6;
-const BUILD_STAMP = '10 Oct 2026, 16:58';
+/* Only the fallback now, for a phone that is offline when Settings opens.
+   The real answer is whatsnew.json's version, fetched where it is shown. */
+const BUILD_STAMP = 'offline';
 
 /* A stable id per person. Email is the only thing the survey collects
    that is unique to a human, so it seeds the id; anyone who skipped it
@@ -2433,12 +2448,33 @@ let HANDOFF_BROKEN = null;
 /* set when a link only read after its transport damage was stripped out:
    worth saying once, because it means the way it was sent is lossy. */
 let HANDOFF_REPAIRED = false;
+/* set when a link read perfectly well and carried a program, but nobody to
+   give it to: no answers in it and none on this phone */
+let HANDOFF_NOANSWERS = false;
 
-function fromHash(){
-  let h = (location.hash || '').replace(/^#/, '');
-  if(!h) return null;
-  const m = h.match(/^(fj|prg|p)=(.*)$/);
+/* THE PAYLOAD OUT OF ANYTHING SHAPED LIKE A LINK.
+
+   A link may arrive in the address bar, or it may arrive in somebody's
+   hand: copied from the console and pasted into a box inside the app,
+   which is the only route that reaches an INSTALLED app at all. Safari
+   and a home-screen app have separate storage, so a link tapped in
+   Messages opens the browser and writes the program into the browser,
+   where the app will never see it. Same reader for both, so a link that
+   works one way cannot fail the other. */
+function payloadOf(text){
+  let h = String(text || '').trim();
+  const hash = h.indexOf('#');
+  if(hash >= 0) h = h.slice(hash + 1);          // a whole URL, or just the fragment
+  const m = h.match(/^(fj|prg|p)=([\s\S]*)$/);
   if(m) h = m[2];
+  return h;
+}
+
+function fromHash(){ return readHandoff(location.hash); }
+
+function readHandoff(text){
+  let h = payloadOf(text);
+  if(!h) return null;
   if(h.length < 24) return null;
 
   /* REPAIR WHAT THE TRANSPORT DID TO IT, THEN READ IT.
@@ -2495,6 +2531,12 @@ function fromHash(){
       const rec = cur && JSON.parse(localStorage.getItem('fj.v1.profile.'+cur)||'null');
       if(rec && rec.a && (!p.uid || p.uid === cur)) p.a = rec.a, p.uid = cur;
     }
+    /* A PROGRAM WITH NOBODY TO GIVE IT TO. The gate below is right - the
+       rest of this file reads p.a - but returning a bare null made every
+       failure look the same to the paste box, which then told somebody
+       holding a perfectly good link that it was not a program link. Say
+       which of the two things happened. */
+    if(!p.a) HANDOFF_NOANSWERS = !!(p.program && p.program.days);
     return p.a ? p : null;
   }catch(e){
     /* A LINK THAT ARRIVED BROKEN MUST SAY SO.
@@ -5176,8 +5218,10 @@ function paneToday(){
       ${svg(I.alert,'ic')}
       <div><b>This is the sample, not you</b>
       <p class="just">Your answers have not reached this device, so the week, the weight and the
-        kit below all belong to a made-up person. Open the <b>Open my dashboard</b> link at the
-        end of the survey and it becomes yours.</p></div>
+        kit below all belong to a made-up person. Paste your link below and it becomes yours.
+        Tapping the link instead opens your browser, which is a different app with its own
+        storage, so nothing you open there ever shows up here.</p>
+      <button class="go" style="margin-top:11px" data-act="pastelink">Paste my link</button></div>
     </div>`;
   }
 
@@ -5257,16 +5301,22 @@ function paneToday(){
        card: a tag, one line, one button. The long explanation only appears
        for the genuine error (a link that arrived broken), where it is help
        rather than filler. */
+    /* PASTING IS THE FIRST BUTTON, NOT A FOOTNOTE. On an installed app a
+       tapped link opens SAFARI, which has its own storage, so the program
+       lands in the browser and never arrives here. Checking the database
+       only works once this phone has an account to check with. The route
+       that works every time is the one on top. */
     h += `<div class="restwrap tight pending" data-act="pending">
       <div class="rest-hd">
         <div class="tag"><i></i>${torn ? 'Link damaged' : 'No program yet'}</div>
         <h3>${torn ? 'That link arrived broken' : 'Nothing to train yet'}</h3>
         <p>${torn
-          ? `The link was cut short on the way. Copy it again from the console and paste it straight into the address bar.`
-          : `Your program has not reached this phone. Tap to check for it.`}</p>
+          ? `The link was cut short on the way. Copy it again from the console and paste it below.`
+          : `Paste the link from the console below. Tapping it opens your browser, which is a different app with its own storage, so it never lands here.`}</p>
       </div>
       <div class="restalt">
-        <button class="go ghost" data-act="pending">${torn ? 'Try the database instead' : 'Check for it now'}</button>
+        <button class="go" data-act="pastelink">Paste the link</button>
+        <button class="go ghost" style="margin-top:8px" data-act="pending">${torn ? 'Try the database instead' : 'Check the database instead'}</button>
       </div>
     </div>`;
   } else if(s){
@@ -6559,7 +6609,12 @@ function paneMe(){
     <div class="micro just">Everything this app knows about you is on this device. Nothing has
       been sent anywhere. You can take it with you, or destroy it - both, right now, without
       asking anyone.</div>
-    <button class="go" style="margin-top:12px" data-act="tocoach">Send my answers to my coach</button>
+    ${/* THE WAY IN, ALWAYS REACHABLE. A new program arrives the same way the
+          first one did, and the hero that offers this only shows when the
+          phone has nothing at all. Somebody replacing the program they
+          already have was being sent back to the browser. */''}
+    <button class="go" style="margin-top:12px" data-act="pastelink">Paste a new program link</button>
+    <button class="go ghost" style="margin-top:8px" data-act="tocoach">Send my answers to my coach</button>
     <button class="go ghost" style="margin-top:8px" data-act="exportdata">Download everything</button>
     <button class="go ghost danger" style="margin-top:8px" data-act="wipe">Delete everything</button>
   </div>`, {icon: I.gear, sub: 'Units, reminders, your data'});
@@ -6567,8 +6622,20 @@ function paneMe(){
      "Is the app actually updating?" is unanswerable without one, and it came
      up the moment there was a phone in the loop and a browser cache between
      us. If this line has not changed, neither has anything else. */
-  h+=`<div class="micro" style="text-align:center;margin-top:22px;opacity:.6">
-    Fitness Journey &middot; build ${BUILD_STAMP}</div>`;
+  /* A HAND-TYPED STAMP IS A STAMP THAT STOPS BEING TRUE.
+     BUILD_STAMP said "10 Oct 2026, 16:58" on 10 December, through about
+     forty releases, because nothing updates it and nobody remembers to.
+     The one line whose whole job is to answer "is this the new version"
+     was answering no, every time, for two months, on an app whose other
+     failure mode is a browser serving a cached copy. whatsnew.json's
+     version IS the release number, it is bumped by the release itself,
+     and the update banner already fetches it. Ask the file. */
+  h+=`<div class="micro" id="buildStamp" style="text-align:center;margin-top:22px;opacity:.6">
+    Fitness Journey &middot; ${BUILD_STAMP}</div>`;
+  fetch('whatsnew.json?v=' + Date.now(), {cache:'no-store'}).then(r=>r.json()).then(j=>{
+    const el = document.getElementById('buildStamp');
+    if(el && j && j.version) el.innerHTML = 'Fitness Journey &middot; version ' + esc(j.version);
+  }).catch(()=>{});
 
   return h+`</div>`;
 }
@@ -6778,6 +6845,77 @@ function removeHabit(id){
   if(S.habits) delete S.habits[id];
   save(); go('today');
   toast('Habit removed');
+}
+
+/* PASTE THE LINK INTO THE APP, BECAUSE TAPPING IT CANNOT REACH THE APP.
+
+   An installed app, on an iPhone home screen or in the native wrapper, has
+   its own storage container. Safari has another. A link tapped in Messages
+   or Mail opens SAFARI, so the program lands in the browser's storage and
+   the installed app goes on showing the sample forever. Nicolas hit exactly
+   this on 10 Dec 2026: "i did the copy paste but it opened in the webbrowser
+   and it was the old app as well. my app doesnt have the program in." Both
+   halves of that are the same fact. The browser copy is also a different
+   service worker with a different cache, which is why it looked old.
+
+   There was no way in. The only paste box in the whole app is the claim
+   screen's, it only shows on a device that knows nobody, and it calls
+   applySurveyPayload, which reads a SURVEY link and returns null for a
+   program one. So the single route that works offline, needs no database
+   and no account, could not be used by the people who needed it most.
+
+   This is that route. Paste the same link the console copies, in the app,
+   and it is read by the same reader the address bar uses. The payload is
+   put on this page's own address and the page is reloaded, so the import
+   is not a second copy of loadProfile that can drift from the first - it
+   IS loadProfile, running the way it always does. */
+function sheetPasteLink(){
+  openSheet(`
+    <div class="eyebrow">From the console</div>
+    <h4 style="margin-top:8px">Paste your program link</h4>
+    <div class="shsub">Press "Copy the link" in the console, then paste it here.
+      This works when tapping the link does not, because a link opens your
+      browser and your browser is not this app.</div>
+    <textarea id="pasteLink" class="pastebox" rows="4"
+      placeholder="Paste the link here" autocapitalize="off"
+      autocorrect="off" spellcheck="false"></textarea>
+    <div class="pasteerr" id="pasteErr"></div>
+    <div class="sheetcta"><button class="go" id="pasteGo">Use this link</button></div>
+    <button class="go ghost" style="margin-top:9px" data-act="close">Not now</button>
+  `);
+  const ta = document.getElementById('pasteLink');
+  const err = document.getElementById('pasteErr');
+  const go = document.getElementById('pasteGo');
+  setTimeout(()=>{ try{ ta.focus(); }catch(e){} }, 120);
+  go.onclick = () => {
+    const val = ta.value;
+    err.textContent = '';
+    if(!val.trim()){ err.textContent = 'Paste the link first.'; return; }
+    /* read it HERE, before reloading, so a bad paste says so on this screen
+       instead of reloading into the same empty week with no explanation */
+    HANDOFF_BROKEN = null; HANDOFF_REPAIRED = false; HANDOFF_NOANSWERS = false;
+    const p = readHandoff(val);
+    if(!p){
+      err.textContent = HANDOFF_BROKEN
+        ? 'That link could not be read. Copy the whole thing from the console: they are long and easy to cut short.'
+        : HANDOFF_NOANSWERS
+          ? 'That link carries the program but not your answers, and this phone has none on file. In the console, send it to a client who has filled in the survey.'
+          : 'That does not look like a program link. Use the one from "Copy the link" in the console.';
+      return;
+    }
+    if(!p.program || !p.program.days || !Object.keys(p.program.days).length){
+      err.textContent = 'That link carries your answers but no program. In the console, open the program first, then copy the link.';
+      return;
+    }
+    go.textContent = 'Opening it…'; go.disabled = true;
+    try{
+      location.hash = '#' + payloadOf(val).replace(/\s/g, '');
+      location.reload();
+    }catch(e){
+      go.textContent = 'Use this link'; go.disabled = false;
+      err.textContent = 'This phone would not take the link. Try again.';
+    }
+  };
 }
 
 function sheetDay(id){
@@ -7498,6 +7636,7 @@ function act(a,el){
     return toast(back===null ? 'Nothing to put back' : `Back on ${DAYNM[back]}`);
   }
   if(cmd==='swap' || cmd==='picksession') return sheetPickSession();
+  if(cmd==='pastelink') return sheetPasteLink();
   if(cmd==='editprofile') return sheetAnswers(arg||'info');
   if(cmd==='editfield') return sheetField(arg);
   if(cmd==='setfield'){
@@ -7907,6 +8046,17 @@ function showIntro(){
       + `Everything you do from here lands in one place.`
     : `Your answers are in and Coach Nico is building your program. `
       + `He will text you a link when it is ready.`;
+  /* offered whenever this phone has no program of its own, which is the
+     only time it is any use and exactly when it is needed */
+  const paste = el.querySelector('.in-paste');
+  if(paste){
+    paste.hidden = !(IS_DEMO || broken || !programRaw());
+    paste.onclick = ()=>{
+      el.hidden = true; el.classList.remove('out');
+      S.sawIntro = 1; save();
+      sheetPasteLink();
+    };
+  }
   el.hidden = false;
   el.querySelector('.in-go').onclick = ()=>{
     el.classList.add('out');

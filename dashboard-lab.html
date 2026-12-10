@@ -37,10 +37,12 @@
    invisible: same slate, same teal, same 402px frame, same
    understatement. Nothing here shouts.
 
-   Four tabs, because four is the most a thumb can reach without
-   looking: Today · Progress · Learn · Me. The program is not a
-   tab — it is a card inside Today, because a program you have to
-   go and find is a program you stop opening.
+   Three tabs, because three is what a thumb reaches without
+   looking: Today · Timer · Settings. The program is not a tab —
+   it is a card inside Today, because a program you have to go
+   and find is a program you stop opening. Timer is the standalone
+   timer app; Settings holds the program list, the log and the
+   library, which no longer need a tab each.
    ============================================================ */
 
 :root{
@@ -490,6 +492,21 @@ button.wd:active .b{transform:scale(.94)}
 .hab .tx b{display:block;font-size:14.5px;font-weight:550;letter-spacing:-.01em;color:var(--ink)}
 .hab .tx small{display:block;font-size:12px;color:var(--ink3);margin-top:2px}
 .hab .rk{font-size:11px;color:var(--ink3);font-weight:600;letter-spacing:.04em}
+/* Slide-to-remove: the row sits over a red panel and uncovers it as it moves. */
+.habwrap{position:relative;border-radius:14px}
+.habwrap > .hab{position:relative;z-index:1;touch-action:pan-y}
+.habdel{position:absolute;inset:0;z-index:0;border-radius:14px;opacity:0;transition:opacity .15s;
+  display:flex;align-items:center;justify-content:flex-end;gap:7px;padding:0 20px;
+  background:rgba(255,95,120,.16);border:1px solid rgba(255,95,120,.35);
+  color:#FF6B7E;font-size:13px;font-weight:650}
+.habwrap:has(.hab.swiping) .habdel{opacity:1}
+.habdel svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hab.swiping{box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.hab.willdel{border-color:rgba(255,95,120,.6)}
+.hab.habadd{opacity:.9;border-style:dashed}
+.hab.habadd:before,.hab.habadd:after{display:none}
+.hab.habadd .tick{border-style:dashed}
+.hab.habadd .tick .tk{stroke:var(--ink3)}
 
 /* ---------- quick log rail ---------- */
 .rail{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -1215,6 +1232,23 @@ button.wd:active .b{transform:scale(.94)}
 .card.slim .week{margin-top:9px;gap:4px}
 .card.slim .wd{gap:4px}
 .card.slim .wd .b{height:30px;border-radius:8px}
+
+/* ---------- the week, as a performance meter ---------------------------
+   A single line fills left to right across the week as sessions land. The
+   big number names where you are, the bar shows it, the strip of days sits
+   under it. The old row of three competing numbers is gone. */
+.wkcard{gap:0}
+.wkcard-hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wkm-v{display:flex;align-items:baseline;gap:7px;line-height:1}
+.wkm-v b{font-size:27px;font-weight:650;letter-spacing:-.035em;color:var(--ink)}
+.wkm-v i{font-style:normal;font-size:13px;font-weight:500;color:var(--ink3);letter-spacing:-.005em}
+.wkmeter{position:relative;height:7px;border-radius:99px;margin:11px 0 0;
+  background:rgba(255,255,255,.07);overflow:hidden}
+.wkmeter i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--accent-2,var(--accent)),var(--accent));
+  box-shadow:0 0 12px var(--accent-line);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.wkm-sub{margin:8px 2px 0;font-size:11px;color:var(--ink3);letter-spacing:.02em}
+.wkcard .week{margin-top:13px}
 /* the slim card sets the box height, not the mark's size — the mark is
    sized against the cell in one place, further down */
 
@@ -1928,6 +1962,17 @@ button.wd:active .b{transform:scale(.94)}
 .kt{font-size:12.5px;font-weight:500;padding:7px 12px;border-radius:999px;
   border:1px dashed var(--line2);color:var(--ink3)}
 .kt.has{border-style:solid;border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+/* where he trains — the three-way at the top of Equipment */
+.gymrow{display:flex;gap:7px}
+.gymopt{flex:1 1 0;padding:13px 6px;border-radius:12px;border:1px solid var(--line2);
+  background:var(--card2,transparent);color:var(--ink2);font-size:13px;font-weight:600;
+  text-align:center;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.gymopt.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.kitpick{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.ktp{box-sizing:border-box;width:auto;padding:12px 10px;border-radius:12px;
+  border:1px dashed var(--line2);background:transparent;color:var(--ink3);font-size:13px;font-weight:600;
+  cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.ktp.on{border-style:solid;border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
 
 /* ---------- working around ---------- */
 .wrow{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
@@ -2004,6 +2049,12 @@ button.wd:active .b{transform:scale(.94)}
 .arow .k{font-size:12.5px;color:var(--ink3);width:112px;flex:none;padding-top:1px}
 .arow .v{font-size:13.5px;color:var(--ink);flex:1;line-height:1.45}
 .arow .v em{font-style:normal;color:var(--ink3)}
+/* a tappable info line — same look, plus a chevron and a press state */
+button.arow-edit{width:100%;background:none;border:none;border-bottom:1px solid var(--line);
+  text-align:left;cursor:pointer;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button.arow-edit:last-of-type{border-bottom:1px solid var(--line)}
+button.arow-edit:active{background:var(--accent-soft)}
+.arow-edit .arow-c{width:15px;height:15px;flex:none;color:var(--ink3);opacity:.6;align-self:center}
 
 /* ---------- journal ---------- */
 .jn{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
@@ -2032,8 +2083,8 @@ button.wd:active .b{transform:scale(.94)}
 .tb{flex:1;background:none;border:none;font-family:inherit;cursor:pointer;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding-top:4px}
 .tb svg{width:22px;height:22px;stroke:var(--ink3);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}
-/* five across, so the label loses a little size and all of its tracking
-   rather than wrapping — "Workouts" is the one that decides the width */
+/* three across now, so each label has room; kept tight and non-wrapping
+   so a longer word ("Settings") still sits on one line */
 .tb span{font-size:9.5px;color:var(--ink3);font-weight:500;letter-spacing:0;transition:color .2s;
   white-space:nowrap}
 .tb.on svg{stroke:var(--accent)}
@@ -2229,7 +2280,21 @@ button.wd:active .b{transform:scale(.94)}
 .pickbar .pb-tx b{display:block;font-size:15px;font-weight:650;letter-spacing:-.01em}
 .pickbar .pb-tx small{display:block;margin-top:2px;font-size:11.5px;color:var(--dim)}
 .pickbar .pb-c{width:15px;height:15px;flex:0 0 15px;color:var(--dim)}
+.pickbar.chal.skip{opacity:.55}
+.pickbar.chal.skip .pb-i{color:var(--dim)}
+/* the drill's demo clip, when one is set for it */
+.chalvid{margin:13px 0 2px;border-radius:14px;overflow:hidden;background:#000;
+  aspect-ratio:16/10;border:1px solid rgba(255,255,255,.08)}
+.chalvid video{width:100%;height:100%;object-fit:cover;display:block}
 
+/* the paste-a-link box: a long payload, so it is a real textarea and the
+   font is one where a 0 cannot be read as an O */
+.pastebox{width:100%;margin-top:14px;padding:12px;border-radius:13px;
+  border:1.5px solid var(--line);background:var(--box-2);color:var(--ink);
+  font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical;
+  -webkit-user-select:text;user-select:text}
+.pastebox:focus{outline:none;border-color:var(--accent)}
+.pasteerr{margin-top:9px;font-size:12.5px;line-height:1.45;color:var(--accent-2);min-height:1px}
 .pklist{margin-top:13px;display:flex;flex-direction:column;gap:7px}
 .pk{display:flex;align-items:center;gap:11px;width:100%;padding:9px 11px;
   border-radius:13px;text-align:left;cursor:pointer;color:var(--ink);
@@ -2295,6 +2360,11 @@ button.wd:active .b{transform:scale(.94)}
     <h1 class="in-name"></h1>
     <p class="in-copy"></p>
     <button class="go in-go">Open my dashboard</button>
+    <!-- THE WAY IN FOR AN INSTALLED APP. A link tapped in Messages opens
+         SAFARI, which has its own storage, so the program lands in the
+         browser and this app never sees it. On the one screen a phone with
+         no program actually shows, there was nothing to do about that. -->
+    <button class="go ghost in-paste" hidden>Paste the link from the console</button>
     <div class="in-foot">Fitness Journey</div>
   </div>
   <div id="view"></div>
@@ -2303,18 +2373,12 @@ button.wd:active .b{transform:scale(.94)}
     <button class="tb on" data-tab="today"><span class="nub"></span>
       <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-6h5v6"/></svg>
       <span>Today</span></button>
-    <button class="tb" data-tab="workouts"><span class="nub"></span>
-      <svg viewBox="0 0 24 24"><path d="M3 9.5v5"/><path d="M6 7v10"/><rect x="9" y="8.5" width="6" height="7" rx="1.5"/><path d="M18 7v10"/><path d="M21 9.5v5"/></svg>
-      <span>Workouts</span></button>
-    <button class="tb" data-tab="log"><span class="nub"></span>
-      <svg viewBox="0 0 24 24"><path d="M5 3.5h11a3 3 0 0 1 3 3v14H8a3 3 0 0 1-3-3z"/><path d="M5 17.5h11"/><path d="M9 8h6"/><path d="M9 11.5h4"/></svg>
-      <span>Log</span></button>
-    <button class="tb" data-tab="learn"><span class="nub"></span>
-      <svg viewBox="0 0 24 24"><path d="M4 5.5A2 2 0 0 1 6 4h5v16H6a2 2 0 0 0-2 1.5z"/><path d="M20 5.5A2 2 0 0 0 18 4h-5v16h5a2 2 0 0 1 2 1.5z"/></svg>
-      <span>Learn</span></button>
+    <button class="tb" data-tab="timer"><span class="nub"></span>
+      <svg viewBox="0 0 24 24"><path d="M9.5 2.5h5"/><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.3"/><path d="M12 13.5l3.1 2"/></svg>
+      <span>Timer</span></button>
     <button class="tb" data-tab="me"><span class="nub"></span>
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
-      <span>Me</span></button>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 13a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+      <span>Settings</span></button>
   </nav>
 
   <div id="scrim"></div>
@@ -2346,7 +2410,9 @@ button.wd:active .b{transform:scale(.94)}
    a stranger's dashboard.
    ============================================================ */
 const PROFILE_V = 6;
-const BUILD_STAMP = '10 Oct 2026, 16:58';
+/* Only the fallback now, for a phone that is offline when Settings opens.
+   The real answer is whatsnew.json's version, fetched where it is shown. */
+const BUILD_STAMP = 'offline';
 
 /* A stable id per person. Email is the only thing the survey collects
    that is unique to a human, so it seeds the id; anyone who skipped it
@@ -2389,12 +2455,33 @@ let HANDOFF_BROKEN = null;
 /* set when a link only read after its transport damage was stripped out:
    worth saying once, because it means the way it was sent is lossy. */
 let HANDOFF_REPAIRED = false;
+/* set when a link read perfectly well and carried a program, but nobody to
+   give it to: no answers in it and none on this phone */
+let HANDOFF_NOANSWERS = false;
 
-function fromHash(){
-  let h = (location.hash || '').replace(/^#/, '');
-  if(!h) return null;
-  const m = h.match(/^(fj|prg|p)=(.*)$/);
+/* THE PAYLOAD OUT OF ANYTHING SHAPED LIKE A LINK.
+
+   A link may arrive in the address bar, or it may arrive in somebody's
+   hand: copied from the console and pasted into a box inside the app,
+   which is the only route that reaches an INSTALLED app at all. Safari
+   and a home-screen app have separate storage, so a link tapped in
+   Messages opens the browser and writes the program into the browser,
+   where the app will never see it. Same reader for both, so a link that
+   works one way cannot fail the other. */
+function payloadOf(text){
+  let h = String(text || '').trim();
+  const hash = h.indexOf('#');
+  if(hash >= 0) h = h.slice(hash + 1);          // a whole URL, or just the fragment
+  const m = h.match(/^(fj|prg|p)=([\s\S]*)$/);
   if(m) h = m[2];
+  return h;
+}
+
+function fromHash(){ return readHandoff(location.hash); }
+
+function readHandoff(text){
+  let h = payloadOf(text);
+  if(!h) return null;
   if(h.length < 24) return null;
 
   /* REPAIR WHAT THE TRANSPORT DID TO IT, THEN READ IT.
@@ -2451,6 +2538,12 @@ function fromHash(){
       const rec = cur && JSON.parse(localStorage.getItem('fj.v1.profile.'+cur)||'null');
       if(rec && rec.a && (!p.uid || p.uid === cur)) p.a = rec.a, p.uid = cur;
     }
+    /* A PROGRAM WITH NOBODY TO GIVE IT TO. The gate below is right - the
+       rest of this file reads p.a - but returning a bare null made every
+       failure look the same to the paste box, which then told somebody
+       holding a perfectly good link that it was not a program link. Say
+       which of the two things happened. */
+    if(!p.a) HANDOFF_NOANSWERS = !!(p.program && p.program.days);
     return p.a ? p : null;
   }catch(e){
     /* A LINK THAT ARRIVED BROKEN MUST SAY SO.
@@ -3032,7 +3125,13 @@ const toKg = v => { const n=parseFloat(v); if(isNaN(n)||n<=0) return null;
    ------------------------------------------------------------ */
 const KIT_NAMES = {kb:'a kettlebell', bench:'a bench', mat:'a mat', bar:'a pull-up bar',
   band:'bands', db:'dumbbells', rings:'rings', box:'a box', rope:'a rope', sled:'a sled'};
-const OWNED = new Set(A.kit || []);
+/* Where he trains comes first now. A full gym opens every exercise, so it
+   owns the lot; home and no-gym own only what he has ticked. The old flat
+   kit list still drives home/no-gym — gym type just sits on top of it. */
+const FULL_KIT = ['kb','bench','mat','bar','band','db','rings','rack','machine',
+  'parallettes','bb','vest','dipbars','cable','rope','slantboard','sliders','abwheel','box','sled'];
+const gymType = () => A.gym || 'home';
+const OWNED = new Set(gymType()==='full' ? FULL_KIT : (A.kit || []));
 const KIT_LABEL = (A.kit||[]).map(x=>KIT_NAMES[x]||x).join(', ') || 'nothing yet';
 
 /* Which market the buy links point at, and what currency to print. The
@@ -4002,6 +4101,12 @@ const HABIT_BASE = 3;
 /* one extra slot per full week of all-three days */
 const habitSlots = () => Math.min(HABIT_POOL.length, HABIT_BASE + Math.floor((S.habitStreak||0)/7));
 const HABITS_FOR = () => HABIT_POOL.slice(0, habitSlots());
+/* The person's own habits, and the default ones they have slid away. A
+   default that is removed is hidden, one of their own is deleted. */
+const customHabits = () => S.customHabits || (S.customHabits = []);
+const hiddenHabits = () => S.habitHidden || (S.habitHidden = {});
+/* What actually shows on Today: the earned defaults they kept, then theirs. */
+const HABITS_SHOWN = () => HABITS_FOR().filter(h=>!hiddenHabits()[h.id]).concat(customHabits());
 
 /* ------------------------------------------------------------
    THE DAY, SCORED
@@ -4122,7 +4227,7 @@ function dayScore(){
     habits.pts = 25; todo.pts = 10;
     parts.unshift({id:'sport', label:sportName(), pts:35});
   }
-  const HABITS = HABITS_FOR();
+  const HABITS = HABITS_SHOWN();
   const habDone = HABITS.filter(h=>S.habits[h.id]).length;
   /* Notes carried a `t` day-index that nothing writes any more — every note
      is saved with a real `at` timestamp now. The test was therefore never
@@ -4132,8 +4237,14 @@ function dayScore(){
   const freeToday  = todayItems(S.freestyle);
   const got = {
     open:    1,
-    ready:   S.readiness ? 1 : 0,
-    habits:  HABITS.length ? habDone / HABITS.length : 0,
+    /* "How do you feel?" is out of the Today screen for now, so its points
+       are awarded automatically rather than left unreachable — a day can
+       still total a hundred without the question. Restore `S.readiness ? 1 : 0`
+       when the check-in returns to the screen. */
+    ready:   1,
+    /* No habits on the list (they removed them all) means the habit points
+       are awarded, so a cleared list never caps the day below a hundred. */
+    habits:  HABITS.length ? habDone / HABITS.length : 1,
     /* Notes only. Logging a sport or a recovery drill was quietly ticking
        "Wrote a note" as well, which paid twice for one action and put a
        label on the receipt that had not happened. */
@@ -4580,13 +4691,20 @@ const view = document.getElementById('view');
    holds your place. Fixed here rather than at every call site, because the
    one that gets forgotten is the one the person notices. */
 function go(tab, keep){
+  /* The Timer tab is not a page in this shell — it is the standalone timer
+     app (js/runner/quick.js), so the tab opens it directly. */
+  if(tab==='timer'){ location.href='index.html?quick'; return; }
   /* The market is answered inside the app, not at load, so it is resolved
      on every render rather than frozen at boot. */
   MARKET = MARKETS[S.profile && S.profile.country] || MARKETS.CA;
   const sameTab = S.tab === tab;
   const y = (keep || sameTab) ? view.scrollTop : 0;
   S.tab=tab; save();
-  document.querySelectorAll('.tb').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  /* Three tabs now (Today · Timer · Settings). Pages that used to be their
+     own tab still render into #view; they just light the tab they now live
+     under: the program list sits under Today, log and library under Settings. */
+  const hl = {workouts:'today', log:'me', learn:'me'}[tab] || tab;
+  document.querySelectorAll('.tb').forEach(b=>b.classList.toggle('on',b.dataset.tab===hl));
   view.innerHTML = ({today:paneToday,workouts:paneWorkouts,log:paneLog,
                     learn:paneLearn,me:paneMe})[tab]();
   view.scrollTop=y;
@@ -4736,7 +4854,11 @@ function header(){
    sunburst. Eighties by MECHANISM — a rising sun, a receding road, a
    mechanical reel, an LED panel — rather than by costume. Costume is what
    makes this stuff cheesy; the machinery is what makes it good. */
-const DAY_STYLES = [['reactor','Reactor'],['sunset','Sunset'],['climb','Climb'],
+/* Two gauges only, Reactor and Sunset. The other four stay defined so an old
+   saved choice does not crash, but nothing offers them and dayStyle() coerces
+   anything else back to Reactor. */
+const DAY_STYLES = [['reactor','Reactor'],['sunset','Sunset']];
+const DAY_STYLES_ALL = [['reactor','Reactor'],['sunset','Sunset'],['climb','Climb'],
                     ['grid','Grid'],['reels','Reels'],['board','Board']];
 /* Reactor for the day, sunset for the profile. A day is a thing that fills
    and empties again tomorrow — a ring says that. A profile only ever goes
@@ -4746,7 +4868,7 @@ const PROF_STYLES = [['sunset','Sunset'],['reactor','Reactor']];
 const profStyle = () => S.profStyle || 'sunset';
 /* Sunset won. The other four stay in the file — they are a switch away if
    this ever needs revisiting — but nothing offers them any more. */
-const dayStyle = () => S.dayStyle || 'reactor';
+const dayStyle = () => { const s = S.dayStyle || 'reactor'; return (s==='sunset'||s==='reactor') ? s : 'reactor'; };
 const STEPS = 10;
 /* the two where the number IS the gauge, so the default one is suppressed */
 const NUM_IN_ART = st => st === 'reels' || st === 'reactor';
@@ -5054,14 +5176,8 @@ function paneWorkouts(){
   /* ---- a number to beat ---- */
   h += benchRail();
 
-  /* ---- the Quick Timer: EMOM, AMRAP, Tabata, intervals, no program needed.
-     Lives in the app shell (js/runner/quick.js), owned by the Work Mode chat. */
-  h += sect('Training timer', '<span class="micro">EMOM, AMRAP, Tabata and more</span>');
-  h += `<div class="wo-list"><button class="wo-row" data-act="quick">
-    <span class="wo-th mins"><b class="tnum">⏱</b><i>timer</i></span>
-    <span class="wo-tx"><b>Start a timer</b><small>Pick a format, set the minutes, go</small></span>
-    ${svg(I.arrow,'wo-c')}
-  </button></div>`;
+  /* The training timer used to live here too; it is now its own tab
+     (Today · Timer · Settings), so it is not repeated on this list. */
 
   /* ---- short, and your own ---- */
   h += sect('Short sessions', '<span class="micro">5 to 15 minutes</span>');
@@ -5094,7 +5210,7 @@ function paneToday(){
   const mins = scaled ? scaled.blocks.reduce((t,b)=>t+b.mins,0) : 0;
   const blocks = scaled ? scaled.blocks.length : 0;
   const doneCount = Object.keys(S.done).length + freeThisWeek();
-  const HABITS = HABITS_FOR();
+  const HABITS = HABITS_SHOWN();
   const habDone = HABITS.filter(h=>S.habits[h.id]).length;
 
   let h = `<div class="pane">${header()}`;
@@ -5109,8 +5225,10 @@ function paneToday(){
       ${svg(I.alert,'ic')}
       <div><b>This is the sample, not you</b>
       <p class="just">Your answers have not reached this device, so the week, the weight and the
-        kit below all belong to a made-up person. Open the <b>Open my dashboard</b> link at the
-        end of the survey and it becomes yours.</p></div>
+        kit below all belong to a made-up person. Paste your link below and it becomes yours.
+        Tapping the link instead opens your browser, which is a different app with its own
+        storage, so nothing you open there ever shows up here.</p>
+      <button class="go" style="margin-top:11px" data-act="pastelink">Paste my link</button></div>
     </div>`;
   }
 
@@ -5184,25 +5302,28 @@ function paneToday(){
        of knowing it failed. It is the likeliest failure of the only
        delivery route that works, and it was invisible. */
     const torn = HANDOFF_BROKEN;
-    h += `<div class="hero pending trav" data-act="pending">
-      ${travelSvg('accent')}
-      <div class="veil"></div>
-      <div class="in">
-        <div class="tag"><i></i>${torn ? 'Link damaged' : 'Nothing here yet'}</div>
-        <h3>${torn ? 'That link arrived broken'
-                   : 'No program has reached this phone'}</h3>
-        <div class="why">${torn
-          ? `A program was sent to this phone and the link was cut short on the way.
-             It is long, and Mail, Messages and Notes all break long lines. Copy it
-             again from the console and paste it straight into the address bar, or
-             open it from somewhere that does not wrap text.`
-          : `What you can see below is the sample week every new phone starts on, not
-             yours. Tap below and this phone will go and ask for yours; if it has no
-             account to ask with, it will say so, and then the release link from the
-             console is the way in.`}</div>
-        <div class="chips"><span class="chip">${svg(I.clock)}${
-          torn ? 'nothing was lost at the other end' : '20 min when it lands'}</span></div>
-        <button class="go ghost">${torn ? 'Try the database instead' : 'Check for it now'}</button>
+    /* The empty phone is not an event, it is just "nothing yet". It used to
+       be the tallest card on the screen — a headline, a paragraph and chips
+       about a program that has not arrived. Now it reads like the rest-day
+       card: a tag, one line, one button. The long explanation only appears
+       for the genuine error (a link that arrived broken), where it is help
+       rather than filler. */
+    /* PASTING IS THE FIRST BUTTON, NOT A FOOTNOTE. On an installed app a
+       tapped link opens SAFARI, which has its own storage, so the program
+       lands in the browser and never arrives here. Checking the database
+       only works once this phone has an account to check with. The route
+       that works every time is the one on top. */
+    h += `<div class="restwrap tight pending" data-act="pending">
+      <div class="rest-hd">
+        <div class="tag"><i></i>${torn ? 'Link damaged' : 'No program yet'}</div>
+        <h3>${torn ? 'That link arrived broken' : 'Nothing to train yet'}</h3>
+        <p>${torn
+          ? `The link was cut short on the way. Copy it again from the console and paste it below.`
+          : `Paste the link from the console below. Tapping it opens your browser, which is a different app with its own storage, so it never lands here.`}</p>
+      </div>
+      <div class="restalt">
+        <button class="go" data-act="pastelink">Paste the link</button>
+        <button class="go ghost" style="margin-top:8px" data-act="pending">${torn ? 'Try the database instead' : 'Check the database instead'}</button>
       </div>
     </div>`;
   } else if(s){
@@ -5263,58 +5384,34 @@ ${todayDone()?`<span class="chip pay-c earned">&check; done</span>`:''}
     </div>`;
   }
 
-  /* THE ONE BUTTON THIS APP IS FOR.
+  /* --- TODAY'S GOAL (the reactor) ------------------------------------
+     The day's own scoreboard, so it belongs here in the Today block under
+     the session, not down in the week. It moves on its own and it is the
+     only place the day's arithmetic lives. Tap it for the receipt. */
+  h += dayHero(dayScore());
 
-     Whatever is above it - today's session, a rest day, an empty phone -
-     this sits under it and goes straight to the whole program. Full
-     width, first thing under the fold, no tab to find and no week strip
-     to interpret. Hidden only when there is nothing to pick between. */
-  if(Object.keys(SESSIONS).length > 1)
-    h += `<button class="pickbar" data-act="picksession">
-      ${svg(I.layers,'pb-i')}
-      <span class="pb-tx"><b>Start any session</b>
-        <small>${Object.keys(SESSIONS).length} in your program &middot; train whichever you want</small></span>
-      ${svg(I.arrow,'pb-c')}
-    </button>`;
+  /* The full-width "Start any session" bar lived here. It was a third way
+     to reach the picker, on top of "Pick another" on a training day and
+     "Pick a session" on a rest day, so it is gone: whichever day it is,
+     the picker is already one tap from the card above. */
 
-  /* --- readiness ------------------------------------------------------
-     Unanswered it is a card, high up, because on a rest day it is the whole
-     reason to open the app. Answered it stops being a question — it folds
-     into a row the size of a habit, keeps the face he picked as its icon,
-     and drops down next to the other things you log. A question you have
-     already answered should not hold the best real estate on the screen. */
-  /* Asked daily, answered daily. It was stored as a bare value, so an answer
-     given on Tuesday still sat there on Friday claiming to describe how the
-     body felt that morning. Stamped with the day now; anything older simply
-     is not an answer any more. */
-  if(S.readinessAt && S.readinessAt !== dayKey()){ S.readiness = null; S.readinessAt = null; }
-  const readyOn = !!S.readiness;
-  if(!readyOn){
-    h += `<div class="card" id="sec-ready">
-      <div class="q">How do you feel?</div>
-      <div class="qs">Three seconds. It changes what I give you.</div>
-      <div class="faces">
-        ${[['low',I.face1,'Rough'],['ok',I.face2,'Fine'],['good',I.face3,'Good']].map(([v,ic,l])=>
-          `<button class="face" data-ready="${v}">${svg(ic)}<span>${l}</span></button>`).join('')}
-      </div>
-    </div>`;
-  }
+  /* "How do you feel?" (the daily readiness check-in) is out of the Today
+     screen for now, at Nicolas's call. Both the question card and the
+     answered fold are gone; its points are auto-awarded in dayScore so the
+     day still totals a hundred. The stored value and its handler are left
+     in place so the feature can be switched back on in one place. */
 
   /* ---- WEEK + GOAL, ONE CARD ---------------------------------------
      They were two cards with a heading each, and they ask the same
      question at two scales: where am I this week, where am I today. One
      frame, a hairline between them, and the page loses a heading, a gap
      and a border. */
+  const wkPct = planned>0 ? Math.min(100, Math.round(shownDone/planned*100)) : (shownDone>0?100:0);
+  const wkMeta = `${shownMins} min trained` + (!back && streakDays()>0 ? ` &middot; ${streakDays()} day streak` : '');
   h += `<div class="sect"><b>${wkLabel}</b><a data-act="tab:log">Your log</a></div>
-  <div class="wkgoal">
-  <div class="card slim">
-    <div class="wkrow">
-      <div class="wk-n"><b class="tnum">${shownDone}</b><i class="tnum">/${planned}</i></div>
-      <div class="wk-st">
-        ${back ? `<span><i class="tnum">${shownMins}</i>min trained</span>`
-               : `<span><i class="tnum">${streakDays()}</i>day streak</span>
-                  <span><i class="tnum">${trainedMins}</i>min trained</span>`}
-      </div>
+  <div class="card slim wkcard">
+    <div class="wkcard-hd">
+      <div class="wkm-v"><b class="tnum">${shownDone}</b><i>of ${planned} session${planned===1?'':'s'}</i></div>
       <div class="wknav">
         <button class="wkarrow" data-act="wk:-1" ${canBack?'':'disabled'}
           aria-label="The week before">${svg(I.arrow)}</button>
@@ -5322,6 +5419,8 @@ ${todayDone()?`<span class="chip pay-c earned">&check; done</span>`:''}
           aria-label="The week after">${svg(I.arrow)}</button>
       </div>
     </div>
+    <div class="wkmeter" aria-hidden="true"><i style="width:${wkPct}%"></i></div>
+    <div class="wkm-sub">${wkMeta}</div>
     <div class="week">
       ${WEEK_ORDER.map(i=>{
         const d = DAYNM[i];
@@ -5382,45 +5481,37 @@ ${todayDone()?`<span class="chip pay-c earned">&check; done</span>`:''}
     </div>
   </div>`;
 
-  /* --- THE DAY -------------------------------------------------------
-     The single most important control on the screen. It is not a readout,
-     it is the thing the day is trying to fill, so it moves on its own and
-     it is the only place the arithmetic lives. Tap it for the receipt. */
-  h += dayHero(dayScore()) + `</div>`;
-
   /* ---- ONE THING ---- */
   const td = todayTodo(), tdDone = !!(S.todos||{})[td.id];
   const tdPts = (todayId?SCORE_TRAIN:SCORE_REST).find(x=>x.id==='todo').pts;
-  /* One control. A to-do that needs a number opens the sheet the moment you
-     press it and marks itself the moment you save; one that needs nothing
-     just ticks. A separate button underneath was asking the person to press
-     the same thing twice. */
-  h += `<div class="sect" id="sec-todo"><b>Challenge of the day</b><span class="micro">${
-    tdDone?'done':'changes daily'}</span></div>
-  <button class="onething ${tdDone?'on':''}" data-todo1="${td.id}"
-      ${(!tdDone && td.act)?`data-otact="${td.act}"`:''}>
-    <span class="ot-tick">${tdDone?svg(I.check,'tk'):''}</span>
-    <span class="ot-tx"><b>${td.t}</b><small>${tdDone?'Done':td.s}</small></span>
-    ${tdDone?`<span class="ot-pts">${svg(I.check,'tk')}</span>`:(td.cta?`<span class="ot-pts">${td.cta}</span>`:'')}
-    ${paid('todo', tdPts)}
-  </button>`;
+  /* The challenge no longer sits here at the top as its own card. It is one
+     ribbon at the foot of the screen (see "Challenge of the day" below):
+     tap it to see the drill with a timer already set, or, when the day's
+     prompt is a weigh-in / photo / note, to open that straight away. The
+     value is still computed here so the ribbon and the day score agree. */
 
-  const hbs = HABITS_FOR(), hbDone = hbs.filter(x=>S.habits[x.id]).length;
-  const nextSlot = HABIT_POOL[hbs.length];
+  const hbs = HABITS_SHOWN(), hbDone = hbs.filter(x=>S.habits[x.id]).length;
+  const perHab = hbs.length ? Math.round(payFor('habits')/hbs.length) : 0;
   h += `<div class="sect" id="sec-habits"><b>Habits</b><span class="micro">${hbDone}/${hbs.length}</span></div>
   <div class="habits">
     ${hbs.map(x=>{
       const on=S.habits[x.id];
       const just = on && JUST_HABIT===x.id;
-      return `<button class="hab ${on?'on':''}" data-habit="${x.id}">
+      /* Each row slides left to remove it. The red panel sits behind and is
+         uncovered as the row moves; past the threshold on release it goes. */
+      return `<div class="habwrap"><span class="habdel">${svg(I.x)}Remove</span>
+        <button class="hab ${on?'on':''}" data-habit="${x.id}">
         <span class="tick">${on?svg(I.check,'tk'):''}</span>
-        <span class="tx"><b>${x.t}</b><small>${x.s}</small></span>
+        <span class="tx"><b>${esc(x.t)}</b><small>${esc(x.s||'')}</small></span>
         ${just?`<span class="hpts just"><i class="pspark"></i><i class="pspark" style="--d:.12s"></i></span>`:''}
-        ${paid(x.id, Math.round(payFor('habits')/hbs.length))}
-      </button>`;
+        ${paid(x.id, perHab)}
+      </button></div>`;
     }).join('')}
-  </div>
-  ${nextSlot?`<div class="micro" style="margin:11px 2px 0">Seven clean days unlocks <b style="color:var(--ink)">${nextSlot.t}</b>.</div>`:''}`;
+    <button class="hab habadd" data-act="addhabit">
+      <span class="tick">${svg(I.plus,'tk')}</span>
+      <span class="tx"><b>Add a habit</b><small>Your own, shows here every day</small></span>
+    </button>
+  </div>`;
 
   /* ---- YOUR OWN, EVERY DAY ----
      These were only on the rest-day card, which is the one day a person is
@@ -5439,27 +5530,28 @@ ${todayDone()?`<span class="chip pay-c earned">&check; done</span>`:''}
     </div>`;
   }
 
+  /* ---- CHALLENGE OF THE DAY, as one ribbon at the foot ----------------
+     A 1-2 minute drill you can do on the spot, anywhere. Tap it and it tells
+     you what to do with a timer already set — no excuse. When the day's
+     prompt is a weigh-in, a photo or a note instead, the same ribbon opens
+     that straight away. The points are the same 'todo' points as before. */
+  const tdSkip = !tdDone && (S.todoSkip||{})[td.id] === dayKey();
+  h += `<button class="pickbar chal ${tdDone?'done':''} ${tdSkip?'skip':''}" id="sec-todo" data-act="challenge">
+      ${svg(tdDone?I.check:(tdSkip?I.x:I.spark),'pb-i')}
+      <span class="pb-tx"><b>Challenge of the day</b>
+        <small>${tdDone ? 'Done &middot; '+esc(td.t) : (tdSkip ? 'Not today — tap to see it' : esc(td.t))}</small></span>
+      ${svg(tdDone?I.check:I.arrow,'pb-c')}
+      ${paid('todo', tdPts)}
+    </button>`;
+
   /* --- quick log ---
      MOVED to the Log tab, which is where a person goes to write something
      down and where all three of these already live. A section on Today
      whose only job is to open another tab is a signpost, not a feature. */
 
 
-  /* the answered version, down here where it belongs */
-  if(readyOn){
-    const RM = {low:[I.face1,'Rough'], ok:[I.face2,'Fine'], good:[I.face3,'Good']};
-    const [ic,label] = RM[S.readiness] || RM.ok;
-    h += `<span id="sec-ready"></span>` + fold('ready', 'How do you feel?', `<div class="card plain">
-      <div class="micro just">${readyCopy()}</div>
-      <div class="faces" style="margin-top:13px">
-        ${[['low',I.face1,'Rough'],['ok',I.face2,'Fine'],['good',I.face3,'Good']].map(([v,fi,l])=>
-          `<button class="face ${S.readiness===v?'on':''}" data-ready="${v}">${svg(fi)}<span>${l}</span></button>`).join('')}
-      </div>
-    </div>`, {icon: ic, steps:1, did:1,
-      /* a span, not a <b>: .fold-tx b is display:block, which broke this
-         one line into three */
-      sub:`${label} \u00b7 banked`});
-  }
+  /* The answered "How do you feel?" fold lived here. Out with the question
+     above for now; see the readiness note earlier in this pane. */
 
   /* --- messages from a human ---
      PARKED, not deleted. The thread was the tallest block on Today, 15% of
@@ -6281,6 +6373,21 @@ function paneMe(){
   const nextUp = PTODO.find(x=>!S.profile[x[0]]);
   let h=`<div class="pane">${header()}`;
 
+  /* ---- WHERE THINGS LIVE NOW ----------------------------------------
+     Three tabs means the program list, the log and the library no longer
+     have a tab of their own. Settings is their home, so it opens with the
+     way to each one, before the profile and the preferences. */
+  h += sect('Your program');
+  h += `<div class="wo-list">
+    <button class="wo-row" data-act="picksession">
+      <span class="wo-th mins"><b class="tnum">&#9638;</b><i>plan</i></span>
+      <span class="wo-tx"><b>Program &amp; workouts</b><small>Every session, your own, and your history</small></span>
+      ${svg(I.arrow,'wo-c')}
+    </button>
+  </div>
+  <div class="micro" style="margin:10px 2px 0">Want to see how a movement is done?
+    <a data-act="tab:learn" style="color:var(--accent)">Open the library</a>.</div>`;
+
   /* ---- YOUR PROFILE -------------------------------------------------
      The bar and the fold used to say the same number twice, in two
      different shapes, under two different names. They are one thing now:
@@ -6316,29 +6423,67 @@ function paneMe(){
      not keep sitting at the top of the screen asking to be looked at. */
   const cards = [];
 
+  /* WORKING AROUND now lives inside the client's info card, not a card of its
+     own — what you work around is part of who the client is, so it sits with
+     the rest of the profile. */
+  const ZONE = {
+    neck: ['Neck',        'Nothing overhead until it is quiet'],
+    shldr:['Shoulders',   'No pressing overhead, and rows stay below the shoulder'],
+    arm:  ['Elbows or wrists','Fists or handles instead of flat palms'],
+    mid:  ['Upper back',  'Chest supported wherever a row allows it'],
+    low:  ['Lower back',  'Hinges stay light and braced, no loaded rounding'],
+    hip:  ['Hips',        'Depth is what you own today, not what the picture shows'],
+    knee: ['Knees',       'No loaded bend until it settles'],
+    ankle:['Ankles or feet','No jumping, no landing'],
+    other:['Something else','You told me in your own words - I have it noted']
+  };
+  const gpOk = !!S.dismissed.parq;
+  const pains = (A.pain||[]).filter(k=>ZONE[k]);
+  const needsGP = (A.parq||[]).some(x=>x && x!=='none');
+  const AROUND = pains.map(k=>[ZONE[k][0], ZONE[k][1], true]);
+  if(A.painNote && String(A.painNote).trim())
+    AROUND.push(['In your words', String(A.painNote).trim(), true]);
+  if(needsGP)
+    AROUND.push(['GP', gpOk ? 'Cleared - we can start adding load'
+                            : 'Clearance needed before load goes up', gpOk]);
+  if(!AROUND.length)
+    AROUND.push(['Nothing flagged', 'You told me nothing hurts. Say the word if that changes.', true]);
+  const aroundHtml = `<div class="eqsplit">Working around</div>
+    ${AROUND.map(([k,v,ok])=>`<div class="wrow ${ok?'':'flag'}"><b>${k}</b><span>${v}</span></div>`).join('')}
+    <div class="micro just" style="margin-top:10px">${
+      (needsGP && !gpOk)
+        ? 'The rest are built into the program. The tick from your GP is the one left.'
+        : (pains.length
+            ? 'Every one of these is designed around, not skipped.'
+            : 'Nothing to work around today. That makes this simpler.')}</div>
+    ${updateBtn('Something has changed - or something new hurts','pain')}`;
+
   /* Every line of this comes out of the survey. Nothing here is typed. */
   const WHEN = {morning:'Mornings', lunch:'Around lunch', evening:'Evenings',
                 flex:'Whenever the day allows'};
   const INT  = {easy:'Ease me in', steady:'Steady', push:'Push me'};
   const trainDays = (A.trainDays||[]).slice().sort((a,b)=>a-b);
-  const INFO = [['Name',A.name],['Age',A.age],
-      ['Country',MARKET.name+' <em> - sets your units, your currency, and where buy links point</em>'],
-      ['Height', A.heightCm ? A.heightCm+' cm' : ''],
-      ['Weight', A.weightKg ? `${disp(A.weightKg)} ${U}` : ''],
-      ['Training at','Home · '+KIT_LABEL],
+  const INFO = [['Name',A.name,'name'],['Age',A.age,'age'],
+      ['Country',MARKET.name+' <em> - sets your units, your currency, and where buy links point</em>','country'],
+      ['Height', A.heightCm ? A.heightCm+' cm' : '','heightCm'],
+      ['Weight', A.weightKg ? `${disp(A.weightKg)} ${U}` : '','weightKg'],
+      ['Training at', ({full:'Full gym', home:'Home gym', none:'No gym'})[gymType()] || 'Home gym','gym'],
       ['Days', trainDays.length
         ? `${trainDays.length} a week - ${trainDays.map(d=>DAYNM[d]).join(', ')}`
-        : 'Not set'],
-      ['Session length', A.length ? A.length+' minutes' : ''],
+        : 'Not set','days'],
+      ['Session length', A.length ? A.length+' minutes' : '','length'],
       ['Experience', `${A.levels&&A.levels.gym||'New'} to the gym · ${
         (A.levels&&A.levels.body||'New').toLowerCase()} to bodyweight`],
-      ['When', WHEN[A.when] || 'Whenever the day allows'],
-      ['Intensity', INT[A.intensity] || 'Steady'],
+      ['When', WHEN[A.when] || 'Whenever the day allows','when'],
+      ['Intensity', INT[A.intensity] || 'Steady','intensity'],
       ['Check-in', DAYFULL[WEIGH_DOW] + ' morning<em> - the day before your first session</em>']];
   const infoDone = INFO.filter(([,v])=>v!=null && String(v).trim()!=='').length;
   cards.push(['info', `${esc(A.name)}'s info`, `<div class="card plain">
-    ${INFO.map(([k,v])=>`<div class="arow"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('')}
-    ${updateBtn('Something here has changed','goals')}
+    ${INFO.map(([k,v,ek])=>ek
+      ? `<button class="arow arow-edit" data-act="editfield:${ek}"><span class="k">${k}</span><span class="v">${v}</span>${svg(I.arrow,'arow-c')}</button>`
+      : `<div class="arow"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('')}
+    <div class="micro" style="margin:10px 2px 0">Tap any line above to change it.</div>
+    ${aroundHtml}
   </div>`, {icon: I.user, steps: INFO.length, did: infoDone,
             sub: infoDone===INFO.length ? 'All answered at the start' : 'What you told me at the start'}]);
 
@@ -6352,24 +6497,16 @@ function paneMe(){
   const kitHas = KIT.filter(([,k])=>OWNED.has(k)).length;
   const open3 = gearOpen();
   const locked = !HAS_COUNTRY();
-  cards.push(['kit', 'Equipment', locked ? `<div class="card plain">
-    <div class="lockmsg">
-      ${svg(I.alert,'lk-i')}
-      <b>One answer away</b>
-      <p class="just">Everything below quotes a price and opens a shop. Until I know where
-        you are, both would be wrong - so it stays shut rather than guessing.</p>
-      <button class="go" data-act="opentodo:country">Tell me where you are</button>
-    </div>
-  </div>` : `<div class="card plain">
-    <div class="kitrow">
-      ${KIT.map(([n,k])=>`<span class="kt ${OWNED.has(k)?'has':''}">${n}</span>`).join('')}
-    </div>
-    <div class="micro just" style="margin-top:12px">${OWNED.has('bar')
-      ? 'You have something to hang from, which opens up every pull there is.'
-      : 'No bar means no pull-ups, no hanging. Your only pull is a one-arm row.'}</div>
-    <button class="go ghost" style="margin-top:13px" data-act="editkit">I got something new</button>
+  const gt = gymType();
 
-    ${open3.length?`<div class="eqsplit">What to get next</div>
+  /* Where he trains, up top. Everything under it follows from the choice. */
+  const GYMS = [['full','Full gym'],['home','Home gym'],['none','No gym']];
+  const gymPick = `<div class="gymrow">${GYMS.map(([id,nm])=>
+    `<button class="gymopt ${gt===id?'on':''}" data-act="setgym:${id}">${nm}</button>`).join('')}</div>`;
+
+  /* The buy-next shop needs a country (for prices and links) and only makes
+     sense for home or no-gym. A full gym has it all. */
+  const shopHtml = `<div class="eqsplit">What to get next</div>
     ${open3.map(g=>{
       const n=unlockCount(g), names=unlockNames(g);
       return `<div class="lvl" data-gear="${g.id}">
@@ -6385,60 +6522,36 @@ function paneMe(){
         <div class="lv-foot"><span class="gp">${MARKET.currency}${g.price}</span>${svg(I.arrow,'arw')}</div>
       </div>`;
     }).join('')}
-    <div class="micro just" style="margin-top:12px">Three at a time, cheapest first.
-      Tick one off and the next one appears.</div>`:''}
-  </div>`, {icon: I.box, steps: KIT.length, did: kitHas, note: `${kitHas} of ${KIT.length}`,
-            sub: locked ? 'Locked \u2014 tell me where you are first'
-               : open3.length ? `Next: ${open3[0].name.toLowerCase()} \u00b7 ${MARKET.currency}${open3[0].price}`
-                              : 'You have the lot'}]);
+    <div class="micro just" style="margin-top:12px">Cheapest first. Tick one off and the next one appears.</div>`;
 
-  /* WORKING AROUND, FROM HIS ACTUAL ANSWERS.
-     This was Ozzy's knee, arm and ankle typed in by hand, so a person with a
-     bad shoulder opened the app and was told about somebody else's joints.
-     The survey asks exactly this question — it just was not being read.
+  let kitBody;
+  if(gt==='full'){
+    kitBody = `${gymPick}
+      <div class="micro just" style="margin-top:14px">A full gym means every exercise is open to you. Nothing to tick, nothing to buy.</div>`;
+  } else {
+    const PICK = gt==='none'
+      ? [['Bands','band'],['Kettlebell','kb'],['Mat','mat'],['Dumbbells','db']]
+      : KIT;
+    kitBody = `${gymPick}
+      <div class="eqsplit" style="margin-top:16px">${gt==='none'?'Anything you do have':'What you have'}</div>
+      <div class="kitpick">${PICK.map(([n,k])=>
+        `<button class="ktp ${OWNED.has(k)?'on':''}" data-act="pickkit:${k}">${n}</button>`).join('')}</div>
+      ${gt==='home' ? `<div class="micro just" style="margin-top:12px">${OWNED.has('bar')
+        ? 'You have something to hang from, which opens up every pull there is.'
+        : 'No bar means no pull-ups, no hanging. Your only pull is a one-arm row.'}</div>` : ''}
+      ${open3.length ? (locked
+        ? `<div class="micro just" style="margin-top:14px">Add your country up in your info and I will show what to get next, with prices.</div>`
+        : shopHtml) : ''}`;
+  }
 
-     Each zone carries the constraint it implies, because "knees" on its own
-     is a label and "no loaded bend until it settles" is a rule the program
-     can be checked against. */
-  const ZONE = {
-    neck: ['Neck',        'Nothing overhead until it is quiet'],
-    shldr:['Shoulders',   'No pressing overhead, and rows stay below the shoulder'],
-    arm:  ['Elbows or wrists','Fists or handles instead of flat palms'],
-    mid:  ['Upper back',  'Chest supported wherever a row allows it'],
-    low:  ['Lower back',  'Hinges stay light and braced, no loaded rounding'],
-    hip:  ['Hips',        'Depth is what you own today, not what the picture shows'],
-    knee: ['Knees',       'No loaded bend until it settles'],
-    ankle:['Ankles or feet','No jumping, no landing'],
-    other:['Something else','You told me in your own words - I have it noted']
-  };
-  const gpOk = !!S.dismissed.parq;
-  const pains = (A.pain||[]).filter(k=>ZONE[k]);
-  const needsGP = (A.parq||[]).some(x=>x && x!=='none');
-
-  const AROUND = pains.map(k=>[ZONE[k][0], ZONE[k][1], true]);
-  if(A.painNote && String(A.painNote).trim())
-    AROUND.push(['In your words', String(A.painNote).trim(), true]);
-  if(needsGP)
-    AROUND.push(['GP', gpOk ? 'Cleared - we can start adding load'
-                            : 'Clearance needed before load goes up', gpOk]);
-  if(!AROUND.length)
-    AROUND.push(['Nothing flagged', 'You told me nothing hurts. Say the word if that changes.', true]);
-
-  const aroundDone = AROUND.filter(r=>r[2]).length;
-  cards.push(['around', 'Working around', `<div class="card plain">
-    ${AROUND.map(([k,v,ok])=>`<div class="wrow ${ok?'':'flag'}"><b>${k}</b><span>${v}</span></div>`).join('')}
-    <div class="micro just" style="margin-top:12px">${
-      (needsGP && !gpOk)
-        ? 'The rest are built into the program. The tick from your GP is the one left.'
-        : (pains.length
-            ? 'Every one of these is designed around, not skipped.'
-            : 'Nothing to work around today. That makes this simpler.')}</div>
-    ${updateBtn('Something has changed - or something new hurts','pain')}
-  </div>`, {icon: I.shield, steps: AROUND.length, did: aroundDone,
-            note: `${aroundDone} of ${AROUND.length}`,
-            sub: (needsGP && !gpOk) ? 'One still open - the GP tick'
-               : (pains.length ? pains.map(k=>ZONE[k][0].toLowerCase()).join(', ')
-                               : 'Nothing flagged')}]);
+  const ownNow = gt==='none' ? ['band','kb','mat','db'].filter(k=>OWNED.has(k)).length : kitHas;
+  cards.push(['kit', 'Equipment', `<div class="card plain">${kitBody}</div>`,
+    {icon: I.box, steps: gt==='full'?0:(gt==='none'?4:KIT.length), did: gt==='full'?0:ownNow,
+     note: gt==='full' ? 'full gym' : `${ownNow} owned`,
+     sub: gt==='full' ? 'Everything is open to you'
+        : (locked ? 'Add your country for buy links'
+           : (open3.length ? `Next: ${open3[0].name.toLowerCase()} \u00b7 ${MARKET.currency}${open3[0].price}`
+                           : 'You have the lot'))}]);
 
   /* least finished first — a section already dealt with drops to the end */
   cards.sort((x,y)=>{
@@ -6503,7 +6616,12 @@ function paneMe(){
     <div class="micro just">Everything this app knows about you is on this device. Nothing has
       been sent anywhere. You can take it with you, or destroy it - both, right now, without
       asking anyone.</div>
-    <button class="go" style="margin-top:12px" data-act="tocoach">Send my answers to my coach</button>
+    ${/* THE WAY IN, ALWAYS REACHABLE. A new program arrives the same way the
+          first one did, and the hero that offers this only shows when the
+          phone has nothing at all. Somebody replacing the program they
+          already have was being sent back to the browser. */''}
+    <button class="go" style="margin-top:12px" data-act="pastelink">Paste a new program link</button>
+    <button class="go ghost" style="margin-top:8px" data-act="tocoach">Send my answers to my coach</button>
     <button class="go ghost" style="margin-top:8px" data-act="exportdata">Download everything</button>
     <button class="go ghost danger" style="margin-top:8px" data-act="wipe">Delete everything</button>
   </div>`, {icon: I.gear, sub: 'Units, reminders, your data'});
@@ -6511,8 +6629,20 @@ function paneMe(){
      "Is the app actually updating?" is unanswerable without one, and it came
      up the moment there was a phone in the loop and a browser cache between
      us. If this line has not changed, neither has anything else. */
-  h+=`<div class="micro" style="text-align:center;margin-top:22px;opacity:.6">
-    Fitness Journey &middot; build ${BUILD_STAMP}</div>`;
+  /* A HAND-TYPED STAMP IS A STAMP THAT STOPS BEING TRUE.
+     BUILD_STAMP said "10 Oct 2026, 16:58" on 10 December, through about
+     forty releases, because nothing updates it and nobody remembers to.
+     The one line whose whole job is to answer "is this the new version"
+     was answering no, every time, for two months, on an app whose other
+     failure mode is a browser serving a cached copy. whatsnew.json's
+     version IS the release number, it is bumped by the release itself,
+     and the update banner already fetches it. Ask the file. */
+  h+=`<div class="micro" id="buildStamp" style="text-align:center;margin-top:22px;opacity:.6">
+    Fitness Journey &middot; ${BUILD_STAMP}</div>`;
+  fetch('whatsnew.json?v=' + Date.now(), {cache:'no-store'}).then(r=>r.json()).then(j=>{
+    const el = document.getElementById('buildStamp');
+    if(el && j && j.version) el.innerHTML = 'Fitness Journey &middot; version ' + esc(j.version);
+  }).catch(()=>{});
 
   return h+`</div>`;
 }
@@ -6642,13 +6772,157 @@ function sheetPickSession(){
         : ss.blocks.reduce((t,b)=>t+b.mins,0)+'m'}</span>
     </button>`;
   };
+  const mine = myWorkouts();
+  /* History lives here, under the workouts, so "pick a workout" is also where
+     you look back at what you have done. The full thread is one tap away. */
+  const hist = logEntries().filter(e=>['session','free','pr'].includes(e.kind)).slice(0,6);
   openSheet(`
     <div class="eyebrow">Your program</div>
-    <h4 style="margin-top:8px">Pick a session</h4>
+    <h4 style="margin-top:8px">Pick a workout</h4>
     <div class="shsub">Any of them, any day. Tap one to see it and start.</div>
     <div class="pklist">${ids.map(row).join('')}</div>
+
+    <div class="sect" style="margin-top:16px"><b>Your own</b></div>
+    <div class="pklist">
+      ${mine.map(w=>`<button class="pk" data-mine="${w.id}">
+        <span class="pk-th">${svg(I.plus,'wo-c')}</span>
+        <span class="pk-tx"><b>${esc(w.name||'Untitled')}</b>
+          <small>${w.items.length} move${w.items.length===1?'':'s'} &middot; yours</small></span>
+        <span class="pk-rx">${Math.max(5,w.items.length*4)}m</span>
+      </button>`).join('')}
+      <button class="pk ghostpk" data-act="buildadd2">
+        <span class="pk-th">${svg(I.plus,'wo-c')}</span>
+        <span class="pk-tx"><b>Build your own</b><small>Pick moves, save it, run it any time</small></span>
+      </button>
+    </div>
+
+    ${hist.length?`<div class="sect" style="margin-top:16px"><b>History</b><a data-act="tab:log">All of it</a></div>
+    <div class="pklist">
+      ${hist.map(e=>`<button class="pk done" data-act="tab:log">
+        <span class="pk-th">${svg(I.check,'wo-ck')}</span>
+        <span class="pk-tx"><b>${esc(e.title||'Session')}</b><small>${esc(e.body||'')}</small></span>
+        <span class="pk-rx">${esc(dayLabel(e.at))}</span>
+      </button>`).join('')}
+    </div>`:''}
+
+    <button class="go ghost" style="margin-top:12px" data-act="close">Not now</button>
+  `);
+}
+
+/* The challenge-of-the-day ribbon opens this. A logging prompt (weigh-in,
+   photo, note) skips the sheet and opens its own, ticking the challenge on
+   save. A drill shows what to do with the timer one tap away. */
+function sheetChallenge(){
+  const td = todayTodo(), done = !!(S.todos||{})[td.id];
+  /* A weigh-in, photo or note opens its own sheet; it is not a drill. */
+  if(td.act){ PENDING_TODO = td.id; return act(td.act); }
+  /* See what it is, then Start or X. Start opens the timer, and the timer
+     carries its own "Mark done" so the challenge is completed there — one
+     button, not two. `td.vid` is an approved demo clip; the player only
+     shows once one is set for the drill. */
+  openSheet(`
+    <div class="eyebrow">Challenge of the day</div>
+    <h4 style="margin-top:8px">${esc(td.t)}</h4>
+    <div class="shsub">${esc(td.s)}</div>
+    ${td.vid ? `<div class="chalvid"><video src="${td.vid}" muted loop autoplay playsinline preload="metadata"></video></div>` : ''}
+    <div class="sheetcta"><button class="go" data-act="chalstart:${td.id}">${done?'Do it again':'Start'}</button></div>
+    <button class="go ghost" style="margin-top:9px" data-act="chalskip:${td.id}">${done?'Close':'Not today'}</button>
+  `);
+}
+
+/* Add one of your own habits. It joins the list on Today and counts the same. */
+function sheetAddHabit(){
+  openSheet(`
+    <h4>Add a habit</h4>
+    <div class="shsub">A small daily thing you want to keep. It shows on Today with the rest, and you can slide it away any time.</div>
+    <div class="fld"><label>Habit</label><input id="lgh" type="text" placeholder="10 pushups"></div>
+    <div class="fld"><label>When or how <span style="text-transform:none;letter-spacing:0;color:var(--ink3)">&mdash; optional</span></label><input id="lgv" type="text" placeholder="After brushing teeth"></div>
+    <div class="sheetcta"><button class="go" data-act="save:habit">Add it</button></div>
+    <button class="go ghost" style="margin-top:9px" data-act="close">Cancel</button>
+  `);
+}
+
+/* Slide-to-remove. A default is hidden so the earned list stays intact if the
+   person wants it back; one of their own is deleted. Clears today's tick too. */
+function removeHabit(id){
+  const custom = customHabits();
+  const ci = custom.findIndex(h=>h.id===id);
+  if(ci>=0) custom.splice(ci,1);
+  else hiddenHabits()[id] = 1;
+  if(S.habits) delete S.habits[id];
+  save(); go('today');
+  toast('Habit removed');
+}
+
+/* PASTE THE LINK INTO THE APP, BECAUSE TAPPING IT CANNOT REACH THE APP.
+
+   An installed app, on an iPhone home screen or in the native wrapper, has
+   its own storage container. Safari has another. A link tapped in Messages
+   or Mail opens SAFARI, so the program lands in the browser's storage and
+   the installed app goes on showing the sample forever. Nicolas hit exactly
+   this on 10 Dec 2026: "i did the copy paste but it opened in the webbrowser
+   and it was the old app as well. my app doesnt have the program in." Both
+   halves of that are the same fact. The browser copy is also a different
+   service worker with a different cache, which is why it looked old.
+
+   There was no way in. The only paste box in the whole app is the claim
+   screen's, it only shows on a device that knows nobody, and it calls
+   applySurveyPayload, which reads a SURVEY link and returns null for a
+   program one. So the single route that works offline, needs no database
+   and no account, could not be used by the people who needed it most.
+
+   This is that route. Paste the same link the console copies, in the app,
+   and it is read by the same reader the address bar uses. The payload is
+   put on this page's own address and the page is reloaded, so the import
+   is not a second copy of loadProfile that can drift from the first - it
+   IS loadProfile, running the way it always does. */
+function sheetPasteLink(){
+  openSheet(`
+    <div class="eyebrow">From the console</div>
+    <h4 style="margin-top:8px">Paste your program link</h4>
+    <div class="shsub">Press "Copy the link" in the console, then paste it here.
+      This works when tapping the link does not, because a link opens your
+      browser and your browser is not this app.</div>
+    <textarea id="pasteLink" class="pastebox" rows="4"
+      placeholder="Paste the link here" autocapitalize="off"
+      autocorrect="off" spellcheck="false"></textarea>
+    <div class="pasteerr" id="pasteErr"></div>
+    <div class="sheetcta"><button class="go" id="pasteGo">Use this link</button></div>
     <button class="go ghost" style="margin-top:9px" data-act="close">Not now</button>
   `);
+  const ta = document.getElementById('pasteLink');
+  const err = document.getElementById('pasteErr');
+  const go = document.getElementById('pasteGo');
+  setTimeout(()=>{ try{ ta.focus(); }catch(e){} }, 120);
+  go.onclick = () => {
+    const val = ta.value;
+    err.textContent = '';
+    if(!val.trim()){ err.textContent = 'Paste the link first.'; return; }
+    /* read it HERE, before reloading, so a bad paste says so on this screen
+       instead of reloading into the same empty week with no explanation */
+    HANDOFF_BROKEN = null; HANDOFF_REPAIRED = false; HANDOFF_NOANSWERS = false;
+    const p = readHandoff(val);
+    if(!p){
+      err.textContent = HANDOFF_BROKEN
+        ? 'That link could not be read. Copy the whole thing from the console: they are long and easy to cut short.'
+        : HANDOFF_NOANSWERS
+          ? 'That link carries the program but not your answers, and this phone has none on file. In the console, send it to a client who has filled in the survey.'
+          : 'That does not look like a program link. Use the one from "Copy the link" in the console.';
+      return;
+    }
+    if(!p.program || !p.program.days || !Object.keys(p.program.days).length){
+      err.textContent = 'That link carries your answers but no program. In the console, open the program first, then copy the link.';
+      return;
+    }
+    go.textContent = 'Opening it…'; go.disabled = true;
+    try{
+      location.hash = '#' + payloadOf(val).replace(/\s/g, '');
+      location.reload();
+    }catch(e){
+      go.textContent = 'Use this link'; go.disabled = false;
+      err.textContent = 'This phone would not take the link. Try again.';
+    }
+  };
 }
 
 function sheetDay(id){
@@ -7080,6 +7354,38 @@ function sheetAnswers(tab){
   openSheet(head + body);
 }
 
+/* Edit on the spot. One info line, one little sheet, saved the instant you
+   pick or press Save. Options save and close on the tap; text fields have a
+   Save. Country and days reuse the pickers that already exist. */
+function sheetField(key){
+  if(key==='days') return sheetAnswers('week');
+  const grid = (act,cur,list)=>`<div class="kitgrid">${list.map(([v,nm])=>
+    `<button class="kitopt ${String(cur)===String(v)?'on':''}" data-act="${act}~${v}">${nm}</button>`).join('')}</div>`;
+  const txt = (lbl,save,val,mode,ph)=>`<div class="fld" style="margin-top:12px">${
+      lbl?`<label>${lbl}</label>`:''}<input id="lgv" type="text" ${mode?`inputmode="${mode}"`:''}
+      value="${esc(String(val||''))}" placeholder="${ph}"></div>
+    <div class="sheetcta"><button class="go" data-act="savefield:${save}">Save</button></div>`;
+  const S_ = {
+    name:   `<h4>Your name</h4>${txt('',  'name', A.name, '', 'First name')}`,
+    age:    `<h4>Your age</h4>${txt('Years', 'age', A.age, 'numeric', '38')}`,
+    heightCm:`<h4>Your height</h4>${txt('Centimetres', 'heightCm', A.heightCm, 'numeric', '178')}`,
+    weightKg:`<h4>Your weight</h4>${txt(U, 'weightKg', A.weightKg?disp(A.weightKg):'', 'decimal', disp(80))}`,
+    country:`<h4>Where are you?</h4><div class="ctrypick" style="margin-top:12px">
+      ${Object.keys(MARKETS).map(c=>`<button class="ctry ${S.profile.country===c?'on':''}"
+        data-act="setcountry:${c}"><b>${MARKETS[c].name}</b><span>${MARKETS[c].currency}${MARKETS[c].suffix||''}</span></button>`).join('')}
+      <div class="micro just" style="margin-top:12px">Sets your units, your currency, and where buy links point.</div></div>`,
+    gym:    `<h4>Where do you train?</h4><div style="margin-top:12px">${
+      grid('setfield:gym', gymType(), [['full','Full gym'],['home','Home gym'],['none','No gym']])}</div>`,
+    length: `<h4>Session length</h4><div style="margin-top:12px">${
+      grid('setfield:length', A.length, [['20','20 min'],['30','30 min'],['45','45 min'],['60','60 min']])}</div>`,
+    when:   `<h4>When do you train?</h4><div style="margin-top:12px">${
+      grid('setfield:when', A.when, [['morning','Mornings'],['lunch','Around lunch'],['evening','Evenings'],['flex','Whenever']])}</div>`,
+    intensity:`<h4>How hard should I push?</h4><div style="margin-top:12px">${
+      grid('setfield:intensity', A.intensity, [['easy','Ease me in'],['steady','Steady'],['push','Push me']])}</div>`
+  }[key];
+  if(S_) openSheet(S_ + `<button class="go ghost" style="margin-top:9px" data-act="close">Cancel</button>`);
+}
+
 function sheetTodo(k){
   const t=PTODO.find(x=>x[0]===k) || ['test','Push-up test','Get your first rank','90 sec',12];
   const extra={
@@ -7110,6 +7416,7 @@ function sheetTodo(k){
 /* ============================================================
    8 · WIRING
    ============================================================ */
+let habSwipeUntil=0;   /* set while a habit row is being slid, so the tap-to-tick does not also fire */
 function wire(){
   view.querySelectorAll('[data-ready]').forEach(b=>b.onclick=()=>{
     const was = S.readiness;
@@ -7120,6 +7427,7 @@ function wire(){
     if(S.readiness) toast('Session adjusted');
   });
   view.querySelectorAll('[data-habit]').forEach(b=>b.onclick=()=>{
+    if(Date.now()<habSwipeUntil) return;   /* a slide-to-remove, not a tap */
     const k=b.dataset.habit; S.habits[k]=!S.habits[k]; save(); go('today');
     /* HABITS_FOR(), not HABITS: the latter is a local inside paneToday, so
        this line threw a ReferenceError on EVERY habit tap. The tick still
@@ -7178,10 +7486,37 @@ function wire(){
   });
 
   view.querySelectorAll('[data-habit]').forEach(b=>b.addEventListener('click', ()=>{
+    if(Date.now()<habSwipeUntil) return;   /* a slide-to-remove, not a tap */
     /* Remembered only long enough to render once. It is a visual beat, not
        state — persisting it would replay the spark on every reload. */
     if(!S.habits[b.dataset.habit]){ JUST_HABIT = b.dataset.habit; JUST_PAID = b.dataset.habit; }
   }, true));
+
+  /* Slide a habit row left to remove it; past the threshold on release it goes. */
+  view.querySelectorAll('.habwrap > .hab[data-habit]').forEach(b=>{
+    let x0=0,y0=0,dx=0,active=false,decided=false,horiz=false;
+    const reset=anim=>{ b.style.transition=anim?'transform .18s ease':'none'; b.style.transform=''; b.classList.remove('swiping','willdel'); };
+    b.addEventListener('touchstart',e=>{ const t=e.touches[0]; x0=t.clientX; y0=t.clientY; dx=0; active=true; decided=false; horiz=false; b.style.transition='none'; },{passive:true});
+    b.addEventListener('touchmove',e=>{
+      if(!active) return;
+      const t=e.touches[0], mx=t.clientX-x0, my=t.clientY-y0;
+      if(!decided){ if(Math.abs(mx)>8||Math.abs(my)>8){ decided=true; horiz=Math.abs(mx)>Math.abs(my); } else return; }
+      if(!horiz){ active=false; dx=0; reset(false); return; }   /* vertical: let the page scroll */
+      habSwipeUntil=Date.now()+400;
+      dx=Math.max(Math.min(0,mx),-130);
+      b.style.transform=`translateX(${dx}px)`;
+      b.classList.add('swiping');
+      b.classList.toggle('willdel', dx<-80);
+    },{passive:true});
+    const end=()=>{
+      if(!active){ return; }
+      active=false;
+      if(dx<-80){ b.style.transition='transform .2s ease'; b.style.transform='translateX(-110%)'; setTimeout(()=>removeHabit(b.dataset.habit),150); }
+      else reset(true);
+    };
+    b.addEventListener('touchend',end,{passive:true});
+    b.addEventListener('touchcancel',()=>{ active=false; reset(true); },{passive:true});
+  });
 
   view.querySelectorAll('[data-recov]').forEach(b=>b.onclick=()=>sheetRecovery(b.dataset.recov));
   view.querySelectorAll('[data-mine]').forEach(b=>b.onclick=()=>sheetMine(b.dataset.mine));
@@ -7266,6 +7601,21 @@ function act(a,el){
     return;
   }
   if(cmd==='quick'){ location.href = 'index.html?quick'; return; }
+  if(cmd==='challenge') return sheetChallenge();
+  if(cmd==='addhabit') return sheetAddHabit();
+  if(cmd==='chalstart'){
+    /* Hand the challenge to the timer. It shows "Mark done" and writes the
+       tick back here, so completion lives on the timer, not in two places. */
+    const td = TODOS.find(x=>x.id===arg) || {t:'the challenge'};
+    location.href = 'index.html?quick&chal='+encodeURIComponent(arg)
+      +'&chalName='+encodeURIComponent(td.t)+'&u='+encodeURIComponent(USER);
+    return;
+  }
+  if(cmd==='chalskip'){
+    S.todoSkip=S.todoSkip||{}; S.todoSkip[arg]=dayKey();
+    save(); closeSheet(); go('today',true);
+    return;
+  }
   if(cmd==='pending'){
     /* With a program on the phone this is a promise, and it was the only
        thing the button ever did. With no program it is the wrong answer
@@ -7293,7 +7643,25 @@ function act(a,el){
     return toast(back===null ? 'Nothing to put back' : `Back on ${DAYNM[back]}`);
   }
   if(cmd==='swap' || cmd==='picksession') return sheetPickSession();
+  if(cmd==='pastelink') return sheetPasteLink();
   if(cmd==='editprofile') return sheetAnswers(arg||'info');
+  if(cmd==='editfield') return sheetField(arg);
+  if(cmd==='setfield'){
+    const [field, val] = arg.split('~');
+    if(field==='gym'){
+      A.gym = val; OWNED.clear();
+      if(val==='full') FULL_KIT.forEach(x=>OWNED.add(x)); else (A.kit||[]).forEach(x=>OWNED.add(x));
+    } else A[field] = val;
+    saveProfile(); closeSheet(); go('me', true); return toast('Updated');
+  }
+  if(cmd==='savefield'){
+    const el = sBody.querySelector('#lgv'); if(!el) return;
+    const v = el.value.trim();
+    if(arg==='weightKg'){ const kg = toKg(v); if(kg) A.weightKg = kg; }
+    else if(arg==='age' || arg==='heightCm'){ const n = parseInt(v,10); if(!isNaN(n) && n>0) A[arg] = n; }
+    else if(v) A[arg] = v;
+    saveProfile(); closeSheet(); go('me', true); return toast('Updated');
+  }
   if(cmd==='setans'){
     /* Written to the PROFILE, not to a copy — the answers are one record and
        the app has to read the edited one from now on, including after a
@@ -7317,6 +7685,20 @@ function act(a,el){
     OWNED.clear(); A.kit.forEach(x=>OWNED.add(x));
     saveProfile(); sheetAnswers('kit');
     return;
+  }
+  if(cmd==='setgym'){
+    A.gym = arg;
+    OWNED.clear();
+    if(arg==='full') FULL_KIT.forEach(x=>OWNED.add(x));
+    else (A.kit||[]).forEach(x=>OWNED.add(x));
+    saveProfile(); return go('me', true);
+  }
+  if(cmd==='pickkit'){
+    A.kit = A.kit || [];
+    const i = A.kit.indexOf(arg);
+    if(i>=0) A.kit.splice(i,1); else A.kit.push(arg);
+    if((A.gym||'home')!=='full'){ OWNED.clear(); A.kit.forEach(x=>OWNED.add(x)); }
+    saveProfile(); return go('me', true);
   }
   if(cmd==='toggleday'){
     A.trainDays = A.trainDays || [];
@@ -7605,6 +7987,13 @@ function act(a,el){
       if(S.photos.length > 12) S.photos.length = 12;
       S.profile.photo = true; S.photoAt = nowMs(); PHOTO_DATA = null;
     }
+    if(arg==='habit'){
+      const name=((hh&&hh.value)||'').trim();
+      if(!name) return toast('Type a habit first');
+      customHabits().unshift({id:'c'+Date.now().toString(36), t:name, s:((v&&v.value)||'').trim()||'Every day'});
+      save(); closeSheet(); go('today');
+      return toast('Habit added');
+    }
     /* If this sheet was opened by today's one thing, saving IS ticking it. */
     if(PENDING_TODO){ S.todos=S.todos||{}; S.todos[PENDING_TODO]=1; PENDING_TODO=null; }
     save(); closeSheet(); go(S.tab);
@@ -7664,6 +8053,17 @@ function showIntro(){
       + `Everything you do from here lands in one place.`
     : `Your answers are in and Coach Nico is building your program. `
       + `He will text you a link when it is ready.`;
+  /* offered whenever this phone has no program of its own, which is the
+     only time it is any use and exactly when it is needed */
+  const paste = el.querySelector('.in-paste');
+  if(paste){
+    paste.hidden = !(IS_DEMO || broken || !programRaw());
+    paste.onclick = ()=>{
+      el.hidden = true; el.classList.remove('out');
+      S.sawIntro = 1; save();
+      sheetPasteLink();
+    };
+  }
   el.hidden = false;
   el.querySelector('.in-go').onclick = ()=>{
     el.classList.add('out');
