@@ -486,6 +486,21 @@ button.wd:active .b{transform:scale(.94)}
 .hab .tx b{display:block;font-size:14.5px;font-weight:550;letter-spacing:-.01em;color:var(--ink)}
 .hab .tx small{display:block;font-size:12px;color:var(--ink3);margin-top:2px}
 .hab .rk{font-size:11px;color:var(--ink3);font-weight:600;letter-spacing:.04em}
+/* Slide-to-remove: the row sits over a red panel and uncovers it as it moves. */
+.habwrap{position:relative;border-radius:14px}
+.habwrap > .hab{position:relative;z-index:1;touch-action:pan-y}
+.habdel{position:absolute;inset:0;z-index:0;border-radius:14px;opacity:0;transition:opacity .15s;
+  display:flex;align-items:center;justify-content:flex-end;gap:7px;padding:0 20px;
+  background:rgba(255,95,120,.16);border:1px solid rgba(255,95,120,.35);
+  color:#FF6B7E;font-size:13px;font-weight:650}
+.habwrap:has(.hab.swiping) .habdel{opacity:1}
+.habdel svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hab.swiping{box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.hab.willdel{border-color:rgba(255,95,120,.6)}
+.hab.habadd{opacity:.9;border-style:dashed}
+.hab.habadd:before,.hab.habadd:after{display:none}
+.hab.habadd .tick{border-style:dashed}
+.hab.habadd .tick .tk{stroke:var(--ink3)}
 
 /* ---------- quick log rail ---------- */
 .rail{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -3991,6 +4006,12 @@ const HABIT_BASE = 3;
 /* one extra slot per full week of all-three days */
 const habitSlots = () => Math.min(HABIT_POOL.length, HABIT_BASE + Math.floor((S.habitStreak||0)/7));
 const HABITS_FOR = () => HABIT_POOL.slice(0, habitSlots());
+/* The person's own habits, and the default ones they have slid away. A
+   default that is removed is hidden, one of their own is deleted. */
+const customHabits = () => S.customHabits || (S.customHabits = []);
+const hiddenHabits = () => S.habitHidden || (S.habitHidden = {});
+/* What actually shows on Today: the earned defaults they kept, then theirs. */
+const HABITS_SHOWN = () => HABITS_FOR().filter(h=>!hiddenHabits()[h.id]).concat(customHabits());
 
 /* ------------------------------------------------------------
    THE DAY, SCORED
@@ -4111,7 +4132,7 @@ function dayScore(){
     habits.pts = 25; todo.pts = 10;
     parts.unshift({id:'sport', label:sportName(), pts:35});
   }
-  const HABITS = HABITS_FOR();
+  const HABITS = HABITS_SHOWN();
   const habDone = HABITS.filter(h=>S.habits[h.id]).length;
   /* Notes carried a `t` day-index that nothing writes any more — every note
      is saved with a real `at` timestamp now. The test was therefore never
@@ -4126,7 +4147,9 @@ function dayScore(){
        still total a hundred without the question. Restore `S.readiness ? 1 : 0`
        when the check-in returns to the screen. */
     ready:   1,
-    habits:  HABITS.length ? habDone / HABITS.length : 0,
+    /* No habits on the list (they removed them all) means the habit points
+       are awarded, so a cleared list never caps the day below a hundred. */
+    habits:  HABITS.length ? habDone / HABITS.length : 1,
     /* Notes only. Logging a sport or a recovery drill was quietly ticking
        "Wrote a note" as well, which paid twice for one action and put a
        label on the receipt that had not happened. */
@@ -5088,7 +5111,7 @@ function paneToday(){
   const mins = scaled ? scaled.blocks.reduce((t,b)=>t+b.mins,0) : 0;
   const blocks = scaled ? scaled.blocks.length : 0;
   const doneCount = Object.keys(S.done).length + freeThisWeek();
-  const HABITS = HABITS_FOR();
+  const HABITS = HABITS_SHOWN();
   const habDone = HABITS.filter(h=>S.habits[h.id]).length;
 
   let h = `<div class="pane">${header()}`;
@@ -5362,22 +5385,28 @@ ${todayDone()?`<span class="chip pay-c earned">&check; done</span>`:''}
      prompt is a weigh-in / photo / note, to open that straight away. The
      value is still computed here so the ribbon and the day score agree. */
 
-  const hbs = HABITS_FOR(), hbDone = hbs.filter(x=>S.habits[x.id]).length;
-  const nextSlot = HABIT_POOL[hbs.length];
+  const hbs = HABITS_SHOWN(), hbDone = hbs.filter(x=>S.habits[x.id]).length;
+  const perHab = hbs.length ? Math.round(payFor('habits')/hbs.length) : 0;
   h += `<div class="sect" id="sec-habits"><b>Habits</b><span class="micro">${hbDone}/${hbs.length}</span></div>
   <div class="habits">
     ${hbs.map(x=>{
       const on=S.habits[x.id];
       const just = on && JUST_HABIT===x.id;
-      return `<button class="hab ${on?'on':''}" data-habit="${x.id}">
+      /* Each row slides left to remove it. The red panel sits behind and is
+         uncovered as the row moves; past the threshold on release it goes. */
+      return `<div class="habwrap"><span class="habdel">${svg(I.x)}Remove</span>
+        <button class="hab ${on?'on':''}" data-habit="${x.id}">
         <span class="tick">${on?svg(I.check,'tk'):''}</span>
-        <span class="tx"><b>${x.t}</b><small>${x.s}</small></span>
+        <span class="tx"><b>${esc(x.t)}</b><small>${esc(x.s||'')}</small></span>
         ${just?`<span class="hpts just"><i class="pspark"></i><i class="pspark" style="--d:.12s"></i></span>`:''}
-        ${paid(x.id, Math.round(payFor('habits')/hbs.length))}
-      </button>`;
+        ${paid(x.id, perHab)}
+      </button></div>`;
     }).join('')}
-  </div>
-  ${nextSlot?`<div class="micro" style="margin:11px 2px 0">Seven clean days unlocks <b style="color:var(--ink)">${nextSlot.t}</b>.</div>`:''}`;
+    <button class="hab habadd" data-act="addhabit">
+      <span class="tick">${svg(I.plus,'tk')}</span>
+      <span class="tx"><b>Add a habit</b><small>Your own, shows here every day</small></span>
+    </button>
+  </div>`;
 
   /* ---- YOUR OWN, EVERY DAY ----
      These were only on the rest-day card, which is the one day a person is
@@ -6244,22 +6273,14 @@ function paneMe(){
      way to each one, before the profile and the preferences. */
   h += sect('Your program');
   h += `<div class="wo-list">
-    <button class="wo-row" data-act="tab:workouts">
+    <button class="wo-row" data-act="picksession">
       <span class="wo-th mins"><b class="tnum">&#9638;</b><i>plan</i></span>
-      <span class="wo-tx"><b>Program &amp; workouts</b><small>Every session, short sessions, your own</small></span>
+      <span class="wo-tx"><b>Program &amp; workouts</b><small>Every session, your own, and your history</small></span>
       ${svg(I.arrow,'wo-c')}
     </button>
-    <button class="wo-row" data-act="tab:log">
-      <span class="wo-th mins"><b class="tnum">&check;</b><i>log</i></span>
-      <span class="wo-tx"><b>History</b><small>What you have done</small></span>
-      ${svg(I.arrow,'wo-c')}
-    </button>
-    <button class="wo-row" data-act="tab:learn">
-      <span class="wo-th mins"><b class="tnum">&#9654;</b><i>learn</i></span>
-      <span class="wo-tx"><b>Library</b><small>How every movement is done</small></span>
-      ${svg(I.arrow,'wo-c')}
-    </button>
-  </div>`;
+  </div>
+  <div class="micro" style="margin:10px 2px 0">Want to see how a movement is done?
+    <a data-act="tab:learn" style="color:var(--accent)">Open the library</a>.</div>`;
 
   /* ---- YOUR PROFILE -------------------------------------------------
      The bar and the fold used to say the same number twice, in two
@@ -6622,12 +6643,40 @@ function sheetPickSession(){
         : ss.blocks.reduce((t,b)=>t+b.mins,0)+'m'}</span>
     </button>`;
   };
+  const mine = myWorkouts();
+  /* History lives here, under the workouts, so "pick a workout" is also where
+     you look back at what you have done. The full thread is one tap away. */
+  const hist = logEntries().filter(e=>['session','free','pr'].includes(e.kind)).slice(0,6);
   openSheet(`
     <div class="eyebrow">Your program</div>
-    <h4 style="margin-top:8px">Pick a session</h4>
+    <h4 style="margin-top:8px">Pick a workout</h4>
     <div class="shsub">Any of them, any day. Tap one to see it and start.</div>
     <div class="pklist">${ids.map(row).join('')}</div>
-    <button class="go ghost" style="margin-top:9px" data-act="close">Not now</button>
+
+    <div class="sect" style="margin-top:16px"><b>Your own</b></div>
+    <div class="pklist">
+      ${mine.map(w=>`<button class="pk" data-mine="${w.id}">
+        <span class="pk-th">${svg(I.plus,'wo-c')}</span>
+        <span class="pk-tx"><b>${esc(w.name||'Untitled')}</b>
+          <small>${w.items.length} move${w.items.length===1?'':'s'} &middot; yours</small></span>
+        <span class="pk-rx">${Math.max(5,w.items.length*4)}m</span>
+      </button>`).join('')}
+      <button class="pk ghostpk" data-act="buildadd2">
+        <span class="pk-th">${svg(I.plus,'wo-c')}</span>
+        <span class="pk-tx"><b>Build your own</b><small>Pick moves, save it, run it any time</small></span>
+      </button>
+    </div>
+
+    ${hist.length?`<div class="sect" style="margin-top:16px"><b>History</b><a data-act="tab:log">All of it</a></div>
+    <div class="pklist">
+      ${hist.map(e=>`<button class="pk done" data-act="tab:log">
+        <span class="pk-th">${svg(I.check,'wo-ck')}</span>
+        <span class="pk-tx"><b>${esc(e.title||'Session')}</b><small>${esc(e.body||'')}</small></span>
+        <span class="pk-rx">${esc(dayLabel(e.at))}</span>
+      </button>`).join('')}
+    </div>`:''}
+
+    <button class="go ghost" style="margin-top:12px" data-act="close">Not now</button>
   `);
 }
 
@@ -6645,6 +6694,30 @@ function sheetChallenge(){
     <button class="go ${done?'ghost':''}" style="margin-top:9px" data-act="chaldone:${td.id}">${done?'Logged ✓ — undo':'Did it — mark it done'}</button>
     <button class="go ghost" style="margin-top:8px" data-act="close">Close</button>
   `);
+}
+
+/* Add one of your own habits. It joins the list on Today and counts the same. */
+function sheetAddHabit(){
+  openSheet(`
+    <h4>Add a habit</h4>
+    <div class="shsub">A small daily thing you want to keep. It shows on Today with the rest, and you can slide it away any time.</div>
+    <div class="fld"><label>Habit</label><input id="lgh" type="text" placeholder="10 pushups"></div>
+    <div class="fld"><label>When or how <span style="text-transform:none;letter-spacing:0;color:var(--ink3)">&mdash; optional</span></label><input id="lgv" type="text" placeholder="After brushing teeth"></div>
+    <div class="sheetcta"><button class="go" data-act="save:habit">Add it</button></div>
+    <button class="go ghost" style="margin-top:9px" data-act="close">Cancel</button>
+  `);
+}
+
+/* Slide-to-remove. A default is hidden so the earned list stays intact if the
+   person wants it back; one of their own is deleted. Clears today's tick too. */
+function removeHabit(id){
+  const custom = customHabits();
+  const ci = custom.findIndex(h=>h.id===id);
+  if(ci>=0) custom.splice(ci,1);
+  else hiddenHabits()[id] = 1;
+  if(S.habits) delete S.habits[id];
+  save(); go('today');
+  toast('Habit removed');
 }
 
 function sheetDay(id){
@@ -7106,6 +7179,7 @@ function sheetTodo(k){
 /* ============================================================
    8 · WIRING
    ============================================================ */
+let habSwipeUntil=0;   /* set while a habit row is being slid, so the tap-to-tick does not also fire */
 function wire(){
   view.querySelectorAll('[data-ready]').forEach(b=>b.onclick=()=>{
     const was = S.readiness;
@@ -7116,6 +7190,7 @@ function wire(){
     if(S.readiness) toast('Session adjusted');
   });
   view.querySelectorAll('[data-habit]').forEach(b=>b.onclick=()=>{
+    if(Date.now()<habSwipeUntil) return;   /* a slide-to-remove, not a tap */
     const k=b.dataset.habit; S.habits[k]=!S.habits[k]; save(); go('today');
     /* HABITS_FOR(), not HABITS: the latter is a local inside paneToday, so
        this line threw a ReferenceError on EVERY habit tap. The tick still
@@ -7174,10 +7249,37 @@ function wire(){
   });
 
   view.querySelectorAll('[data-habit]').forEach(b=>b.addEventListener('click', ()=>{
+    if(Date.now()<habSwipeUntil) return;   /* a slide-to-remove, not a tap */
     /* Remembered only long enough to render once. It is a visual beat, not
        state — persisting it would replay the spark on every reload. */
     if(!S.habits[b.dataset.habit]){ JUST_HABIT = b.dataset.habit; JUST_PAID = b.dataset.habit; }
   }, true));
+
+  /* Slide a habit row left to remove it; past the threshold on release it goes. */
+  view.querySelectorAll('.habwrap > .hab[data-habit]').forEach(b=>{
+    let x0=0,y0=0,dx=0,active=false,decided=false,horiz=false;
+    const reset=anim=>{ b.style.transition=anim?'transform .18s ease':'none'; b.style.transform=''; b.classList.remove('swiping','willdel'); };
+    b.addEventListener('touchstart',e=>{ const t=e.touches[0]; x0=t.clientX; y0=t.clientY; dx=0; active=true; decided=false; horiz=false; b.style.transition='none'; },{passive:true});
+    b.addEventListener('touchmove',e=>{
+      if(!active) return;
+      const t=e.touches[0], mx=t.clientX-x0, my=t.clientY-y0;
+      if(!decided){ if(Math.abs(mx)>8||Math.abs(my)>8){ decided=true; horiz=Math.abs(mx)>Math.abs(my); } else return; }
+      if(!horiz){ active=false; dx=0; reset(false); return; }   /* vertical: let the page scroll */
+      habSwipeUntil=Date.now()+400;
+      dx=Math.max(Math.min(0,mx),-130);
+      b.style.transform=`translateX(${dx}px)`;
+      b.classList.add('swiping');
+      b.classList.toggle('willdel', dx<-80);
+    },{passive:true});
+    const end=()=>{
+      if(!active){ return; }
+      active=false;
+      if(dx<-80){ b.style.transition='transform .2s ease'; b.style.transform='translateX(-110%)'; setTimeout(()=>removeHabit(b.dataset.habit),150); }
+      else reset(true);
+    };
+    b.addEventListener('touchend',end,{passive:true});
+    b.addEventListener('touchcancel',()=>{ active=false; reset(true); },{passive:true});
+  });
 
   view.querySelectorAll('[data-recov]').forEach(b=>b.onclick=()=>sheetRecovery(b.dataset.recov));
   view.querySelectorAll('[data-mine]').forEach(b=>b.onclick=()=>sheetMine(b.dataset.mine));
@@ -7263,6 +7365,7 @@ function act(a,el){
   }
   if(cmd==='quick'){ location.href = 'index.html?quick'; return; }
   if(cmd==='challenge') return sheetChallenge();
+  if(cmd==='addhabit') return sheetAddHabit();
   if(cmd==='chaldone'){
     S.todos=S.todos||{}; const was=!!S.todos[arg];
     S.todos[arg]=!was; if(!was) JUST_PAID='todo'; save(); closeSheet(); go('today',true);
@@ -7607,6 +7710,13 @@ function act(a,el){
       /* two is a comparison, twenty is a storage problem on a phone */
       if(S.photos.length > 12) S.photos.length = 12;
       S.profile.photo = true; S.photoAt = nowMs(); PHOTO_DATA = null;
+    }
+    if(arg==='habit'){
+      const name=((hh&&hh.value)||'').trim();
+      if(!name) return toast('Type a habit first');
+      customHabits().unshift({id:'c'+Date.now().toString(36), t:name, s:((v&&v.value)||'').trim()||'Every day'});
+      save(); closeSheet(); go('today');
+      return toast('Habit added');
     }
     /* If this sheet was opened by today's one thing, saving IS ticking it. */
     if(PENDING_TODO){ S.todos=S.todos||{}; S.todos[PENDING_TODO]=1; PENDING_TODO=null; }
