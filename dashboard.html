@@ -4121,7 +4121,11 @@ function dayScore(){
   const freeToday  = todayItems(S.freestyle);
   const got = {
     open:    1,
-    ready:   S.readiness ? 1 : 0,
+    /* "How do you feel?" is out of the Today screen for now, so its points
+       are awarded automatically rather than left unreachable — a day can
+       still total a hundred without the question. Restore `S.readiness ? 1 : 0`
+       when the check-in returns to the screen. */
+    ready:   1,
     habits:  HABITS.length ? habDone / HABITS.length : 0,
     /* Notes only. Logging a sport or a recovery drill was quietly ticking
        "Wrote a note" as well, which paid twice for one action and put a
@@ -5174,25 +5178,22 @@ function paneToday(){
        of knowing it failed. It is the likeliest failure of the only
        delivery route that works, and it was invisible. */
     const torn = HANDOFF_BROKEN;
-    h += `<div class="hero pending trav" data-act="pending">
-      ${travelSvg('accent')}
-      <div class="veil"></div>
-      <div class="in">
-        <div class="tag"><i></i>${torn ? 'Link damaged' : 'Nothing here yet'}</div>
-        <h3>${torn ? 'That link arrived broken'
-                   : 'No program has reached this phone'}</h3>
-        <div class="why">${torn
-          ? `A program was sent to this phone and the link was cut short on the way.
-             It is long, and Mail, Messages and Notes all break long lines. Copy it
-             again from the console and paste it straight into the address bar, or
-             open it from somewhere that does not wrap text.`
-          : `What you can see below is the sample week every new phone starts on, not
-             yours. Tap below and this phone will go and ask for yours; if it has no
-             account to ask with, it will say so, and then the release link from the
-             console is the way in.`}</div>
-        <div class="chips"><span class="chip">${svg(I.clock)}${
-          torn ? 'nothing was lost at the other end' : '20 min when it lands'}</span></div>
-        <button class="go ghost">${torn ? 'Try the database instead' : 'Check for it now'}</button>
+    /* The empty phone is not an event, it is just "nothing yet". It used to
+       be the tallest card on the screen — a headline, a paragraph and chips
+       about a program that has not arrived. Now it reads like the rest-day
+       card: a tag, one line, one button. The long explanation only appears
+       for the genuine error (a link that arrived broken), where it is help
+       rather than filler. */
+    h += `<div class="restwrap tight pending" data-act="pending">
+      <div class="rest-hd">
+        <div class="tag"><i></i>${torn ? 'Link damaged' : 'No program yet'}</div>
+        <h3>${torn ? 'That link arrived broken' : 'Nothing to train yet'}</h3>
+        <p>${torn
+          ? `The link was cut short on the way. Copy it again from the console and paste it straight into the address bar.`
+          : `Your program has not reached this phone. Tap to check for it.`}</p>
+      </div>
+      <div class="restalt">
+        <button class="go ghost" data-act="pending">${torn ? 'Try the database instead' : 'Check for it now'}</button>
       </div>
     </div>`;
   } else if(s){
@@ -5253,42 +5254,16 @@ ${todayDone()?`<span class="chip pay-c earned">&check; done</span>`:''}
     </div>`;
   }
 
-  /* THE ONE BUTTON THIS APP IS FOR.
+  /* The full-width "Start any session" bar lived here. It was a third way
+     to reach the picker, on top of "Pick another" on a training day and
+     "Pick a session" on a rest day, so it is gone: whichever day it is,
+     the picker is already one tap from the card above. */
 
-     Whatever is above it - today's session, a rest day, an empty phone -
-     this sits under it and goes straight to the whole program. Full
-     width, first thing under the fold, no tab to find and no week strip
-     to interpret. Hidden only when there is nothing to pick between. */
-  if(Object.keys(SESSIONS).length > 1)
-    h += `<button class="pickbar" data-act="picksession">
-      ${svg(I.layers,'pb-i')}
-      <span class="pb-tx"><b>Start any session</b>
-        <small>${Object.keys(SESSIONS).length} in your program &middot; train whichever you want</small></span>
-      ${svg(I.arrow,'pb-c')}
-    </button>`;
-
-  /* --- readiness ------------------------------------------------------
-     Unanswered it is a card, high up, because on a rest day it is the whole
-     reason to open the app. Answered it stops being a question — it folds
-     into a row the size of a habit, keeps the face he picked as its icon,
-     and drops down next to the other things you log. A question you have
-     already answered should not hold the best real estate on the screen. */
-  /* Asked daily, answered daily. It was stored as a bare value, so an answer
-     given on Tuesday still sat there on Friday claiming to describe how the
-     body felt that morning. Stamped with the day now; anything older simply
-     is not an answer any more. */
-  if(S.readinessAt && S.readinessAt !== dayKey()){ S.readiness = null; S.readinessAt = null; }
-  const readyOn = !!S.readiness;
-  if(!readyOn){
-    h += `<div class="card" id="sec-ready">
-      <div class="q">How do you feel?</div>
-      <div class="qs">Three seconds. It changes what I give you.</div>
-      <div class="faces">
-        ${[['low',I.face1,'Rough'],['ok',I.face2,'Fine'],['good',I.face3,'Good']].map(([v,ic,l])=>
-          `<button class="face" data-ready="${v}">${svg(ic)}<span>${l}</span></button>`).join('')}
-      </div>
-    </div>`;
-  }
+  /* "How do you feel?" (the daily readiness check-in) is out of the Today
+     screen for now, at Nicolas's call. Both the question card and the
+     answered fold are gone; its points are auto-awarded in dayScore so the
+     day still totals a hundred. The stored value and its handler are left
+     in place so the feature can be switched back on in one place. */
 
   /* ---- WEEK + GOAL, ONE CARD ---------------------------------------
      They were two cards with a heading each, and they ask the same
@@ -5381,19 +5356,11 @@ ${todayDone()?`<span class="chip pay-c earned">&check; done</span>`:''}
   /* ---- ONE THING ---- */
   const td = todayTodo(), tdDone = !!(S.todos||{})[td.id];
   const tdPts = (todayId?SCORE_TRAIN:SCORE_REST).find(x=>x.id==='todo').pts;
-  /* One control. A to-do that needs a number opens the sheet the moment you
-     press it and marks itself the moment you save; one that needs nothing
-     just ticks. A separate button underneath was asking the person to press
-     the same thing twice. */
-  h += `<div class="sect" id="sec-todo"><b>Challenge of the day</b><span class="micro">${
-    tdDone?'done':'changes daily'}</span></div>
-  <button class="onething ${tdDone?'on':''}" data-todo1="${td.id}"
-      ${(!tdDone && td.act)?`data-otact="${td.act}"`:''}>
-    <span class="ot-tick">${tdDone?svg(I.check,'tk'):''}</span>
-    <span class="ot-tx"><b>${td.t}</b><small>${tdDone?'Done':td.s}</small></span>
-    ${tdDone?`<span class="ot-pts">${svg(I.check,'tk')}</span>`:(td.cta?`<span class="ot-pts">${td.cta}</span>`:'')}
-    ${paid('todo', tdPts)}
-  </button>`;
+  /* The challenge no longer sits here at the top as its own card. It is one
+     ribbon at the foot of the screen (see "Challenge of the day" below):
+     tap it to see the drill with a timer already set, or, when the day's
+     prompt is a weigh-in / photo / note, to open that straight away. The
+     value is still computed here so the ribbon and the day score agree. */
 
   const hbs = HABITS_FOR(), hbDone = hbs.filter(x=>S.habits[x.id]).length;
   const nextSlot = HABIT_POOL[hbs.length];
@@ -5429,27 +5396,27 @@ ${todayDone()?`<span class="chip pay-c earned">&check; done</span>`:''}
     </div>`;
   }
 
+  /* ---- CHALLENGE OF THE DAY, as one ribbon at the foot ----------------
+     A 1-2 minute drill you can do on the spot, anywhere. Tap it and it tells
+     you what to do with a timer already set — no excuse. When the day's
+     prompt is a weigh-in, a photo or a note instead, the same ribbon opens
+     that straight away. The points are the same 'todo' points as before. */
+  h += `<button class="pickbar chal ${tdDone?'done':''}" id="sec-todo" data-act="challenge">
+      ${svg(tdDone?I.check:I.spark,'pb-i')}
+      <span class="pb-tx"><b>Challenge of the day</b>
+        <small>${tdDone ? 'Done &middot; '+esc(td.t) : esc(td.t)}</small></span>
+      ${svg(tdDone?I.check:I.arrow,'pb-c')}
+      ${paid('todo', tdPts)}
+    </button>`;
+
   /* --- quick log ---
      MOVED to the Log tab, which is where a person goes to write something
      down and where all three of these already live. A section on Today
      whose only job is to open another tab is a signpost, not a feature. */
 
 
-  /* the answered version, down here where it belongs */
-  if(readyOn){
-    const RM = {low:[I.face1,'Rough'], ok:[I.face2,'Fine'], good:[I.face3,'Good']};
-    const [ic,label] = RM[S.readiness] || RM.ok;
-    h += `<span id="sec-ready"></span>` + fold('ready', 'How do you feel?', `<div class="card plain">
-      <div class="micro just">${readyCopy()}</div>
-      <div class="faces" style="margin-top:13px">
-        ${[['low',I.face1,'Rough'],['ok',I.face2,'Fine'],['good',I.face3,'Good']].map(([v,fi,l])=>
-          `<button class="face ${S.readiness===v?'on':''}" data-ready="${v}">${svg(fi)}<span>${l}</span></button>`).join('')}
-      </div>
-    </div>`, {icon: ic, steps:1, did:1,
-      /* a span, not a <b>: .fold-tx b is display:block, which broke this
-         one line into three */
-      sub:`${label} \u00b7 banked`});
-  }
+  /* The answered "How do you feel?" fold lived here. Out with the question
+     above for now; see the readiness note earlier in this pane. */
 
   /* --- messages from a human ---
      PARKED, not deleted. The thread was the tallest block on Today, 15% of
@@ -6664,6 +6631,22 @@ function sheetPickSession(){
   `);
 }
 
+/* The challenge-of-the-day ribbon opens this. A logging prompt (weigh-in,
+   photo, note) skips the sheet and opens its own, ticking the challenge on
+   save. A drill shows what to do with the timer one tap away. */
+function sheetChallenge(){
+  const td = todayTodo(), done = !!(S.todos||{})[td.id];
+  if(td.act){ PENDING_TODO = td.id; return act(td.act); }
+  openSheet(`
+    <div class="eyebrow">Challenge of the day</div>
+    <h4 style="margin-top:8px">${esc(td.t)}</h4>
+    <div class="shsub">${esc(td.s)}</div>
+    <div class="sheetcta"><button class="go" data-act="quick">Start the timer</button></div>
+    <button class="go ${done?'ghost':''}" style="margin-top:9px" data-act="chaldone:${td.id}">${done?'Logged ✓ — undo':'Did it — mark it done'}</button>
+    <button class="go ghost" style="margin-top:8px" data-act="close">Close</button>
+  `);
+}
+
 function sheetDay(id){
   const s=SESSIONS[id];
   const {blocks, note} = scaleSession(s);
@@ -7279,6 +7262,13 @@ function act(a,el){
     return;
   }
   if(cmd==='quick'){ location.href = 'index.html?quick'; return; }
+  if(cmd==='challenge') return sheetChallenge();
+  if(cmd==='chaldone'){
+    S.todos=S.todos||{}; const was=!!S.todos[arg];
+    S.todos[arg]=!was; if(!was) JUST_PAID='todo'; save(); closeSheet(); go('today',true);
+    if(!was) toast('Nice - that is the kind of thing that adds up');
+    return;
+  }
   if(cmd==='pending'){
     /* With a program on the phone this is a promise, and it was the only
        thing the button ever did. With no program it is the wrong answer

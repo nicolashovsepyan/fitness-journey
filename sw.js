@@ -15,10 +15,9 @@
    Training data lives in localStorage, not here, so an update never
    touches a logged session.
    ============================================================ */
-const VERSION = 'bed95d7309';
+const VERSION = '65168ddcaa';
 const CACHE = 'fj-' + VERSION;
 const ASSETS = [
-  "./_drafts/session-board-mockup.html",
   "./audio/voice-f/c-as-many-rounds-as-possible.mp3",
   "./audio/voice-f/c-breathe.mp3",
   "./audio/voice-f/c-done.mp3",
