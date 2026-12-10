@@ -2043,6 +2043,12 @@ button.wd:active .b{transform:scale(.94)}
 .arow .k{font-size:12.5px;color:var(--ink3);width:112px;flex:none;padding-top:1px}
 .arow .v{font-size:13.5px;color:var(--ink);flex:1;line-height:1.45}
 .arow .v em{font-style:normal;color:var(--ink3)}
+/* a tappable info line — same look, plus a chevron and a press state */
+button.arow-edit{width:100%;background:none;border:none;border-bottom:1px solid var(--line);
+  text-align:left;cursor:pointer;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button.arow-edit:last-of-type{border-bottom:1px solid var(--line)}
+button.arow-edit:active{background:var(--accent-soft)}
+.arow-edit .arow-c{width:15px;height:15px;flex:none;color:var(--ink3);opacity:.6;align-self:center}
 
 /* ---------- journal ---------- */
 .jn{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
@@ -6400,24 +6406,26 @@ function paneMe(){
                 flex:'Whenever the day allows'};
   const INT  = {easy:'Ease me in', steady:'Steady', push:'Push me'};
   const trainDays = (A.trainDays||[]).slice().sort((a,b)=>a-b);
-  const INFO = [['Name',A.name],['Age',A.age],
-      ['Country',MARKET.name+' <em> - sets your units, your currency, and where buy links point</em>'],
-      ['Height', A.heightCm ? A.heightCm+' cm' : ''],
-      ['Weight', A.weightKg ? `${disp(A.weightKg)} ${U}` : ''],
-      ['Training at', ({full:'Full gym', home:'Home gym', none:'No gym'})[gymType()] || 'Home gym'],
+  const INFO = [['Name',A.name,'name'],['Age',A.age,'age'],
+      ['Country',MARKET.name+' <em> - sets your units, your currency, and where buy links point</em>','country'],
+      ['Height', A.heightCm ? A.heightCm+' cm' : '','heightCm'],
+      ['Weight', A.weightKg ? `${disp(A.weightKg)} ${U}` : '','weightKg'],
+      ['Training at', ({full:'Full gym', home:'Home gym', none:'No gym'})[gymType()] || 'Home gym','gym'],
       ['Days', trainDays.length
         ? `${trainDays.length} a week - ${trainDays.map(d=>DAYNM[d]).join(', ')}`
-        : 'Not set'],
-      ['Session length', A.length ? A.length+' minutes' : ''],
+        : 'Not set','days'],
+      ['Session length', A.length ? A.length+' minutes' : '','length'],
       ['Experience', `${A.levels&&A.levels.gym||'New'} to the gym · ${
         (A.levels&&A.levels.body||'New').toLowerCase()} to bodyweight`],
-      ['When', WHEN[A.when] || 'Whenever the day allows'],
-      ['Intensity', INT[A.intensity] || 'Steady'],
+      ['When', WHEN[A.when] || 'Whenever the day allows','when'],
+      ['Intensity', INT[A.intensity] || 'Steady','intensity'],
       ['Check-in', DAYFULL[WEIGH_DOW] + ' morning<em> - the day before your first session</em>']];
   const infoDone = INFO.filter(([,v])=>v!=null && String(v).trim()!=='').length;
   cards.push(['info', `${esc(A.name)}'s info`, `<div class="card plain">
-    ${INFO.map(([k,v])=>`<div class="arow"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('')}
-    ${updateBtn('Something here has changed','goals')}
+    ${INFO.map(([k,v,ek])=>ek
+      ? `<button class="arow arow-edit" data-act="editfield:${ek}"><span class="k">${k}</span><span class="v">${v}</span>${svg(I.arrow,'arow-c')}</button>`
+      : `<div class="arow"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('')}
+    <div class="micro" style="margin:10px 2px 0">Tap any line above to change it.</div>
     ${aroundHtml}
   </div>`, {icon: I.user, steps: INFO.length, did: infoDone,
             sub: infoDone===INFO.length ? 'All answered at the start' : 'What you told me at the start'}]);
@@ -7201,6 +7209,38 @@ function sheetAnswers(tab){
   openSheet(head + body);
 }
 
+/* Edit on the spot. One info line, one little sheet, saved the instant you
+   pick or press Save. Options save and close on the tap; text fields have a
+   Save. Country and days reuse the pickers that already exist. */
+function sheetField(key){
+  if(key==='days') return sheetAnswers('week');
+  const grid = (act,cur,list)=>`<div class="kitgrid">${list.map(([v,nm])=>
+    `<button class="kitopt ${String(cur)===String(v)?'on':''}" data-act="${act}~${v}">${nm}</button>`).join('')}</div>`;
+  const txt = (lbl,save,val,mode,ph)=>`<div class="fld" style="margin-top:12px">${
+      lbl?`<label>${lbl}</label>`:''}<input id="lgv" type="text" ${mode?`inputmode="${mode}"`:''}
+      value="${esc(String(val||''))}" placeholder="${ph}"></div>
+    <div class="sheetcta"><button class="go" data-act="savefield:${save}">Save</button></div>`;
+  const S_ = {
+    name:   `<h4>Your name</h4>${txt('',  'name', A.name, '', 'First name')}`,
+    age:    `<h4>Your age</h4>${txt('Years', 'age', A.age, 'numeric', '38')}`,
+    heightCm:`<h4>Your height</h4>${txt('Centimetres', 'heightCm', A.heightCm, 'numeric', '178')}`,
+    weightKg:`<h4>Your weight</h4>${txt(U, 'weightKg', A.weightKg?disp(A.weightKg):'', 'decimal', disp(80))}`,
+    country:`<h4>Where are you?</h4><div class="ctrypick" style="margin-top:12px">
+      ${Object.keys(MARKETS).map(c=>`<button class="ctry ${S.profile.country===c?'on':''}"
+        data-act="setcountry:${c}"><b>${MARKETS[c].name}</b><span>${MARKETS[c].currency}${MARKETS[c].suffix||''}</span></button>`).join('')}
+      <div class="micro just" style="margin-top:12px">Sets your units, your currency, and where buy links point.</div></div>`,
+    gym:    `<h4>Where do you train?</h4><div style="margin-top:12px">${
+      grid('setfield:gym', gymType(), [['full','Full gym'],['home','Home gym'],['none','No gym']])}</div>`,
+    length: `<h4>Session length</h4><div style="margin-top:12px">${
+      grid('setfield:length', A.length, [['20','20 min'],['30','30 min'],['45','45 min'],['60','60 min']])}</div>`,
+    when:   `<h4>When do you train?</h4><div style="margin-top:12px">${
+      grid('setfield:when', A.when, [['morning','Mornings'],['lunch','Around lunch'],['evening','Evenings'],['flex','Whenever']])}</div>`,
+    intensity:`<h4>How hard should I push?</h4><div style="margin-top:12px">${
+      grid('setfield:intensity', A.intensity, [['easy','Ease me in'],['steady','Steady'],['push','Push me']])}</div>`
+  }[key];
+  if(S_) openSheet(S_ + `<button class="go ghost" style="margin-top:9px" data-act="close">Cancel</button>`);
+}
+
 function sheetTodo(k){
   const t=PTODO.find(x=>x[0]===k) || ['test','Push-up test','Get your first rank','90 sec',12];
   const extra={
@@ -7459,6 +7499,23 @@ function act(a,el){
   }
   if(cmd==='swap' || cmd==='picksession') return sheetPickSession();
   if(cmd==='editprofile') return sheetAnswers(arg||'info');
+  if(cmd==='editfield') return sheetField(arg);
+  if(cmd==='setfield'){
+    const [field, val] = arg.split('~');
+    if(field==='gym'){
+      A.gym = val; OWNED.clear();
+      if(val==='full') FULL_KIT.forEach(x=>OWNED.add(x)); else (A.kit||[]).forEach(x=>OWNED.add(x));
+    } else A[field] = val;
+    saveProfile(); closeSheet(); go('me', true); return toast('Updated');
+  }
+  if(cmd==='savefield'){
+    const el = sBody.querySelector('#lgv'); if(!el) return;
+    const v = el.value.trim();
+    if(arg==='weightKg'){ const kg = toKg(v); if(kg) A.weightKg = kg; }
+    else if(arg==='age' || arg==='heightCm'){ const n = parseInt(v,10); if(!isNaN(n) && n>0) A[arg] = n; }
+    else if(v) A[arg] = v;
+    saveProfile(); closeSheet(); go('me', true); return toast('Updated');
+  }
   if(cmd==='setans'){
     /* Written to the PROFILE, not to a copy — the answers are one record and
        the app has to read the edited one from now on, including after a
