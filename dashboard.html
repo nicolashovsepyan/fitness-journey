@@ -1226,6 +1226,23 @@ button.wd:active .b{transform:scale(.94)}
 .card.slim .week{margin-top:9px;gap:4px}
 .card.slim .wd{gap:4px}
 .card.slim .wd .b{height:30px;border-radius:8px}
+
+/* ---------- the week, as a performance meter ---------------------------
+   A single line fills left to right across the week as sessions land. The
+   big number names where you are, the bar shows it, the strip of days sits
+   under it. The old row of three competing numbers is gone. */
+.wkcard{gap:0}
+.wkcard-hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wkm-v{display:flex;align-items:baseline;gap:7px;line-height:1}
+.wkm-v b{font-size:27px;font-weight:650;letter-spacing:-.035em;color:var(--ink)}
+.wkm-v i{font-style:normal;font-size:13px;font-weight:500;color:var(--ink3);letter-spacing:-.005em}
+.wkmeter{position:relative;height:7px;border-radius:99px;margin:11px 0 0;
+  background:rgba(255,255,255,.07);overflow:hidden}
+.wkmeter i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--accent-2,var(--accent)),var(--accent));
+  box-shadow:0 0 12px var(--accent-line);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.wkm-sub{margin:8px 2px 0;font-size:11px;color:var(--ink3);letter-spacing:.02em}
+.wkcard .week{margin-top:13px}
 /* the slim card sets the box height, not the mark's size — the mark is
    sized against the cell in one place, further down */
 
@@ -5277,6 +5294,12 @@ ${todayDone()?`<span class="chip pay-c earned">&check; done</span>`:''}
     </div>`;
   }
 
+  /* --- TODAY'S GOAL (the reactor) ------------------------------------
+     The day's own scoreboard, so it belongs here in the Today block under
+     the session, not down in the week. It moves on its own and it is the
+     only place the day's arithmetic lives. Tap it for the receipt. */
+  h += dayHero(dayScore());
+
   /* The full-width "Start any session" bar lived here. It was a third way
      to reach the picker, on top of "Pick another" on a training day and
      "Pick a session" on a rest day, so it is gone: whichever day it is,
@@ -5293,16 +5316,12 @@ ${todayDone()?`<span class="chip pay-c earned">&check; done</span>`:''}
      question at two scales: where am I this week, where am I today. One
      frame, a hairline between them, and the page loses a heading, a gap
      and a border. */
+  const wkPct = planned>0 ? Math.min(100, Math.round(shownDone/planned*100)) : (shownDone>0?100:0);
+  const wkMeta = `${shownMins} min trained` + (!back && streakDays()>0 ? ` &middot; ${streakDays()} day streak` : '');
   h += `<div class="sect"><b>${wkLabel}</b><a data-act="tab:log">Your log</a></div>
-  <div class="wkgoal">
-  <div class="card slim">
-    <div class="wkrow">
-      <div class="wk-n"><b class="tnum">${shownDone}</b><i class="tnum">/${planned}</i></div>
-      <div class="wk-st">
-        ${back ? `<span><i class="tnum">${shownMins}</i>min trained</span>`
-               : `<span><i class="tnum">${streakDays()}</i>day streak</span>
-                  <span><i class="tnum">${trainedMins}</i>min trained</span>`}
-      </div>
+  <div class="card slim wkcard">
+    <div class="wkcard-hd">
+      <div class="wkm-v"><b class="tnum">${shownDone}</b><i>of ${planned} session${planned===1?'':'s'}</i></div>
       <div class="wknav">
         <button class="wkarrow" data-act="wk:-1" ${canBack?'':'disabled'}
           aria-label="The week before">${svg(I.arrow)}</button>
@@ -5310,6 +5329,8 @@ ${todayDone()?`<span class="chip pay-c earned">&check; done</span>`:''}
           aria-label="The week after">${svg(I.arrow)}</button>
       </div>
     </div>
+    <div class="wkmeter" aria-hidden="true"><i style="width:${wkPct}%"></i></div>
+    <div class="wkm-sub">${wkMeta}</div>
     <div class="week">
       ${WEEK_ORDER.map(i=>{
         const d = DAYNM[i];
@@ -5369,12 +5390,6 @@ ${todayDone()?`<span class="chip pay-c earned">&check; done</span>`:''}
       }).join('')}
     </div>
   </div>`;
-
-  /* --- THE DAY -------------------------------------------------------
-     The single most important control on the screen. It is not a readout,
-     it is the thing the day is trying to fill, so it moves on its own and
-     it is the only place the arithmetic lives. Tap it for the receipt. */
-  h += dayHero(dayScore()) + `</div>`;
 
   /* ---- ONE THING ---- */
   const td = todayTodo(), tdDone = !!(S.todos||{})[td.id];
