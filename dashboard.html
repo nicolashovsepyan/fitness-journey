@@ -1956,6 +1956,17 @@ button.wd:active .b{transform:scale(.94)}
 .kt{font-size:12.5px;font-weight:500;padding:7px 12px;border-radius:999px;
   border:1px dashed var(--line2);color:var(--ink3)}
 .kt.has{border-style:solid;border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+/* where he trains — the three-way at the top of Equipment */
+.gymrow{display:flex;gap:7px}
+.gymopt{flex:1 1 0;padding:13px 6px;border-radius:12px;border:1px solid var(--line2);
+  background:var(--card2,transparent);color:var(--ink2);font-size:13px;font-weight:600;
+  text-align:center;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.gymopt.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.kitpick{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.ktp{box-sizing:border-box;width:auto;padding:12px 10px;border-radius:12px;
+  border:1px dashed var(--line2);background:transparent;color:var(--ink3);font-size:13px;font-weight:600;
+  cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.ktp.on{border-style:solid;border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
 
 /* ---------- working around ---------- */
 .wrow{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
@@ -3059,7 +3070,13 @@ const toKg = v => { const n=parseFloat(v); if(isNaN(n)||n<=0) return null;
    ------------------------------------------------------------ */
 const KIT_NAMES = {kb:'a kettlebell', bench:'a bench', mat:'a mat', bar:'a pull-up bar',
   band:'bands', db:'dumbbells', rings:'rings', box:'a box', rope:'a rope', sled:'a sled'};
-const OWNED = new Set(A.kit || []);
+/* Where he trains comes first now. A full gym opens every exercise, so it
+   owns the lot; home and no-gym own only what he has ticked. The old flat
+   kit list still drives home/no-gym — gym type just sits on top of it. */
+const FULL_KIT = ['kb','bench','mat','bar','band','db','rings','rack','machine',
+  'parallettes','bb','vest','dipbars','cable','rope','slantboard','sliders','abwheel','box','sled'];
+const gymType = () => A.gym || 'home';
+const OWNED = new Set(gymType()==='full' ? FULL_KIT : (A.kit || []));
 const KIT_LABEL = (A.kit||[]).map(x=>KIT_NAMES[x]||x).join(', ') || 'nothing yet';
 
 /* Which market the buy links point at, and what currency to print. The
@@ -6387,7 +6404,7 @@ function paneMe(){
       ['Country',MARKET.name+' <em> - sets your units, your currency, and where buy links point</em>'],
       ['Height', A.heightCm ? A.heightCm+' cm' : ''],
       ['Weight', A.weightKg ? `${disp(A.weightKg)} ${U}` : ''],
-      ['Training at','Home · '+KIT_LABEL],
+      ['Training at', ({full:'Full gym', home:'Home gym', none:'No gym'})[gymType()] || 'Home gym'],
       ['Days', trainDays.length
         ? `${trainDays.length} a week - ${trainDays.map(d=>DAYNM[d]).join(', ')}`
         : 'Not set'],
@@ -6415,24 +6432,16 @@ function paneMe(){
   const kitHas = KIT.filter(([,k])=>OWNED.has(k)).length;
   const open3 = gearOpen();
   const locked = !HAS_COUNTRY();
-  cards.push(['kit', 'Equipment', locked ? `<div class="card plain">
-    <div class="lockmsg">
-      ${svg(I.alert,'lk-i')}
-      <b>One answer away</b>
-      <p class="just">Everything below quotes a price and opens a shop. Until I know where
-        you are, both would be wrong - so it stays shut rather than guessing.</p>
-      <button class="go" data-act="opentodo:country">Tell me where you are</button>
-    </div>
-  </div>` : `<div class="card plain">
-    <div class="kitrow">
-      ${KIT.map(([n,k])=>`<span class="kt ${OWNED.has(k)?'has':''}">${n}</span>`).join('')}
-    </div>
-    <div class="micro just" style="margin-top:12px">${OWNED.has('bar')
-      ? 'You have something to hang from, which opens up every pull there is.'
-      : 'No bar means no pull-ups, no hanging. Your only pull is a one-arm row.'}</div>
-    <button class="go ghost" style="margin-top:13px" data-act="editkit">I got something new</button>
+  const gt = gymType();
 
-    ${open3.length?`<div class="eqsplit">What to get next</div>
+  /* Where he trains, up top. Everything under it follows from the choice. */
+  const GYMS = [['full','Full gym'],['home','Home gym'],['none','No gym']];
+  const gymPick = `<div class="gymrow">${GYMS.map(([id,nm])=>
+    `<button class="gymopt ${gt===id?'on':''}" data-act="setgym:${id}">${nm}</button>`).join('')}</div>`;
+
+  /* The buy-next shop needs a country (for prices and links) and only makes
+     sense for home or no-gym. A full gym has it all. */
+  const shopHtml = `<div class="eqsplit">What to get next</div>
     ${open3.map(g=>{
       const n=unlockCount(g), names=unlockNames(g);
       return `<div class="lvl" data-gear="${g.id}">
@@ -6448,12 +6457,36 @@ function paneMe(){
         <div class="lv-foot"><span class="gp">${MARKET.currency}${g.price}</span>${svg(I.arrow,'arw')}</div>
       </div>`;
     }).join('')}
-    <div class="micro just" style="margin-top:12px">Three at a time, cheapest first.
-      Tick one off and the next one appears.</div>`:''}
-  </div>`, {icon: I.box, steps: KIT.length, did: kitHas, note: `${kitHas} of ${KIT.length}`,
-            sub: locked ? 'Locked \u2014 tell me where you are first'
-               : open3.length ? `Next: ${open3[0].name.toLowerCase()} \u00b7 ${MARKET.currency}${open3[0].price}`
-                              : 'You have the lot'}]);
+    <div class="micro just" style="margin-top:12px">Cheapest first. Tick one off and the next one appears.</div>`;
+
+  let kitBody;
+  if(gt==='full'){
+    kitBody = `${gymPick}
+      <div class="micro just" style="margin-top:14px">A full gym means every exercise is open to you. Nothing to tick, nothing to buy.</div>`;
+  } else {
+    const PICK = gt==='none'
+      ? [['Bands','band'],['Kettlebell','kb'],['Mat','mat'],['Dumbbells','db']]
+      : KIT;
+    kitBody = `${gymPick}
+      <div class="eqsplit" style="margin-top:16px">${gt==='none'?'Anything you do have':'What you have'}</div>
+      <div class="kitpick">${PICK.map(([n,k])=>
+        `<button class="ktp ${OWNED.has(k)?'on':''}" data-act="pickkit:${k}">${n}</button>`).join('')}</div>
+      ${gt==='home' ? `<div class="micro just" style="margin-top:12px">${OWNED.has('bar')
+        ? 'You have something to hang from, which opens up every pull there is.'
+        : 'No bar means no pull-ups, no hanging. Your only pull is a one-arm row.'}</div>` : ''}
+      ${open3.length ? (locked
+        ? `<div class="micro just" style="margin-top:14px">Add your country up in your info and I will show what to get next, with prices.</div>`
+        : shopHtml) : ''}`;
+  }
+
+  const ownNow = gt==='none' ? ['band','kb','mat','db'].filter(k=>OWNED.has(k)).length : kitHas;
+  cards.push(['kit', 'Equipment', `<div class="card plain">${kitBody}</div>`,
+    {icon: I.box, steps: gt==='full'?0:(gt==='none'?4:KIT.length), did: gt==='full'?0:ownNow,
+     note: gt==='full' ? 'full gym' : `${ownNow} owned`,
+     sub: gt==='full' ? 'Everything is open to you'
+        : (locked ? 'Add your country for buy links'
+           : (open3.length ? `Next: ${open3[0].name.toLowerCase()} \u00b7 ${MARKET.currency}${open3[0].price}`
+                           : 'You have the lot'))}]);
 
   /* least finished first — a section already dealt with drops to the end */
   cards.sort((x,y)=>{
@@ -7449,6 +7482,20 @@ function act(a,el){
     OWNED.clear(); A.kit.forEach(x=>OWNED.add(x));
     saveProfile(); sheetAnswers('kit');
     return;
+  }
+  if(cmd==='setgym'){
+    A.gym = arg;
+    OWNED.clear();
+    if(arg==='full') FULL_KIT.forEach(x=>OWNED.add(x));
+    else (A.kit||[]).forEach(x=>OWNED.add(x));
+    saveProfile(); return go('me', true);
+  }
+  if(cmd==='pickkit'){
+    A.kit = A.kit || [];
+    const i = A.kit.indexOf(arg);
+    if(i>=0) A.kit.splice(i,1); else A.kit.push(arg);
+    if((A.gym||'home')!=='full'){ OWNED.clear(); A.kit.forEach(x=>OWNED.add(x)); }
+    saveProfile(); return go('me', true);
   }
   if(cmd==='toggleday'){
     A.trainDays = A.trainDays || [];
