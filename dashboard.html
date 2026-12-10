@@ -31,10 +31,12 @@
    invisible: same slate, same teal, same 402px frame, same
    understatement. Nothing here shouts.
 
-   Four tabs, because four is the most a thumb can reach without
-   looking: Today · Progress · Learn · Me. The program is not a
-   tab — it is a card inside Today, because a program you have to
-   go and find is a program you stop opening.
+   Three tabs, because three is what a thumb reaches without
+   looking: Today · Timer · Settings. The program is not a tab —
+   it is a card inside Today, because a program you have to go
+   and find is a program you stop opening. Timer is the standalone
+   timer app; Settings holds the program list, the log and the
+   library, which no longer need a tab each.
    ============================================================ */
 
 :root{
@@ -2026,8 +2028,8 @@ button.wd:active .b{transform:scale(.94)}
 .tb{flex:1;background:none;border:none;font-family:inherit;cursor:pointer;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding-top:4px}
 .tb svg{width:22px;height:22px;stroke:var(--ink3);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}
-/* five across, so the label loses a little size and all of its tracking
-   rather than wrapping — "Workouts" is the one that decides the width */
+/* three across now, so each label has room; kept tight and non-wrapping
+   so a longer word ("Settings") still sits on one line */
 .tb span{font-size:9.5px;color:var(--ink3);font-weight:500;letter-spacing:0;transition:color .2s;
   white-space:nowrap}
 .tb.on svg{stroke:var(--accent)}
@@ -2296,18 +2298,12 @@ button.wd:active .b{transform:scale(.94)}
     <button class="tb on" data-tab="today"><span class="nub"></span>
       <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-6h5v6"/></svg>
       <span>Today</span></button>
-    <button class="tb" data-tab="workouts"><span class="nub"></span>
-      <svg viewBox="0 0 24 24"><path d="M3 9.5v5"/><path d="M6 7v10"/><rect x="9" y="8.5" width="6" height="7" rx="1.5"/><path d="M18 7v10"/><path d="M21 9.5v5"/></svg>
-      <span>Workouts</span></button>
-    <button class="tb" data-tab="log"><span class="nub"></span>
-      <svg viewBox="0 0 24 24"><path d="M5 3.5h11a3 3 0 0 1 3 3v14H8a3 3 0 0 1-3-3z"/><path d="M5 17.5h11"/><path d="M9 8h6"/><path d="M9 11.5h4"/></svg>
-      <span>Log</span></button>
-    <button class="tb" data-tab="learn"><span class="nub"></span>
-      <svg viewBox="0 0 24 24"><path d="M4 5.5A2 2 0 0 1 6 4h5v16H6a2 2 0 0 0-2 1.5z"/><path d="M20 5.5A2 2 0 0 0 18 4h-5v16h5a2 2 0 0 1 2 1.5z"/></svg>
-      <span>Learn</span></button>
+    <button class="tb" data-tab="timer"><span class="nub"></span>
+      <svg viewBox="0 0 24 24"><path d="M9.5 2.5h5"/><circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.3"/><path d="M12 13.5l3.1 2"/></svg>
+      <span>Timer</span></button>
     <button class="tb" data-tab="me"><span class="nub"></span>
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
-      <span>Me</span></button>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 13a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+      <span>Settings</span></button>
   </nav>
 
   <div id="scrim"></div>
@@ -4573,13 +4569,20 @@ const view = document.getElementById('view');
    holds your place. Fixed here rather than at every call site, because the
    one that gets forgotten is the one the person notices. */
 function go(tab, keep){
+  /* The Timer tab is not a page in this shell — it is the standalone timer
+     app (js/runner/quick.js), so the tab opens it directly. */
+  if(tab==='timer'){ location.href='index.html?quick'; return; }
   /* The market is answered inside the app, not at load, so it is resolved
      on every render rather than frozen at boot. */
   MARKET = MARKETS[S.profile && S.profile.country] || MARKETS.CA;
   const sameTab = S.tab === tab;
   const y = (keep || sameTab) ? view.scrollTop : 0;
   S.tab=tab; save();
-  document.querySelectorAll('.tb').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  /* Three tabs now (Today · Timer · Settings). Pages that used to be their
+     own tab still render into #view; they just light the tab they now live
+     under: the program list sits under Today, log and library under Settings. */
+  const hl = {workouts:'today', log:'me', learn:'me'}[tab] || tab;
+  document.querySelectorAll('.tb').forEach(b=>b.classList.toggle('on',b.dataset.tab===hl));
   view.innerHTML = ({today:paneToday,workouts:paneWorkouts,log:paneLog,
                     learn:paneLearn,me:paneMe})[tab]();
   view.scrollTop=y;
@@ -5047,14 +5050,8 @@ function paneWorkouts(){
   /* ---- a number to beat ---- */
   h += benchRail();
 
-  /* ---- the Quick Timer: EMOM, AMRAP, Tabata, intervals, no program needed.
-     Lives in the app shell (js/runner/quick.js), owned by the Work Mode chat. */
-  h += sect('Training timer', '<span class="micro">EMOM, AMRAP, Tabata and more</span>');
-  h += `<div class="wo-list"><button class="wo-row" data-act="quick">
-    <span class="wo-th mins"><b class="tnum">⏱</b><i>timer</i></span>
-    <span class="wo-tx"><b>Start a timer</b><small>Pick a format, set the minutes, go</small></span>
-    ${svg(I.arrow,'wo-c')}
-  </button></div>`;
+  /* The training timer used to live here too; it is now its own tab
+     (Today · Timer · Settings), so it is not repeated on this list. */
 
   /* ---- short, and your own ---- */
   h += sect('Short sessions', '<span class="micro">5 to 15 minutes</span>');
@@ -6273,6 +6270,29 @@ function paneMe(){
   const pct=PROFILE_BASE+PTODO.reduce((t,x)=>t+(S.profile[x[0]]?x[4]:0),0);
   const nextUp = PTODO.find(x=>!S.profile[x[0]]);
   let h=`<div class="pane">${header()}`;
+
+  /* ---- WHERE THINGS LIVE NOW ----------------------------------------
+     Three tabs means the program list, the log and the library no longer
+     have a tab of their own. Settings is their home, so it opens with the
+     way to each one, before the profile and the preferences. */
+  h += sect('Your program');
+  h += `<div class="wo-list">
+    <button class="wo-row" data-act="tab:workouts">
+      <span class="wo-th mins"><b class="tnum">&#9638;</b><i>plan</i></span>
+      <span class="wo-tx"><b>Program &amp; workouts</b><small>Every session, short sessions, your own</small></span>
+      ${svg(I.arrow,'wo-c')}
+    </button>
+    <button class="wo-row" data-act="tab:log">
+      <span class="wo-th mins"><b class="tnum">&check;</b><i>log</i></span>
+      <span class="wo-tx"><b>History</b><small>What you have done</small></span>
+      ${svg(I.arrow,'wo-c')}
+    </button>
+    <button class="wo-row" data-act="tab:learn">
+      <span class="wo-th mins"><b class="tnum">&#9654;</b><i>learn</i></span>
+      <span class="wo-tx"><b>Library</b><small>How every movement is done</small></span>
+      ${svg(I.arrow,'wo-c')}
+    </button>
+  </div>`;
 
   /* ---- YOUR PROFILE -------------------------------------------------
      The bar and the fold used to say the same number twice, in two

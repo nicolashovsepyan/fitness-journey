@@ -137,7 +137,10 @@ const MORE = {
   deathby: [], ladder: [], vo2: [], goal: [], igyg: [], test: [], sets: [],
 };
 const DEFAULTS = {
-  fmt: 'emom', every: 60, mins: 12, cap: 10, ftCap: 0, ftRounds: 1,
+  /* A first-time phone opens on Stopwatch, the one format that needs no
+     setup and no reading: press Start and it counts up. EMOM and the rest
+     are one swipe away. A returning phone keeps whatever it used last. */
+  fmt: 'stopwatch', every: 60, mins: 12, cap: 10, ftCap: 0, ftRounds: 1,
   work: 20, rest: 10, rounds: 8, sets: 1, setRest: 60,
   tWork: 120, tRest: 0, tRounds: 1, pace: 20, paceV: 2, ptCap: 0,
   dbEvery: 60, dbMax: 30,
@@ -234,8 +237,11 @@ export async function renderQuick(el, opts = {}) {
   } catch (e) {}
   draw();
   if (shared) toast(t('Timer loaded: {x}', { x: planName() }));
-  /* THE ONE-TIME SETUP: lb or kg, body weight, age, male or female, language */
-  if (!meAsked()) setTimeout(() => { if (host?.isConnected) openMeSheet(document.body, { first: true, onDone: () => { host.innerHTML = ''; draw(); } }); }, 400);
+  /* THE ONE-TIME SETUP: lb or kg, body weight, age, male or female, language.
+     It used to pop open on the first screen and sit in front of the timer
+     before a single Start. The timer works without it (sensible defaults,
+     load just unpersonalised), so it no longer auto-opens: press Start and
+     go. The setup lives one tap away behind the gear (Timer settings). */
   /* lb ⇄ kg from Timer settings: every weight set converts, the screen follows */
   if (!window.__qtUnit) { window.__qtUnit = 1; document.addEventListener('fj-unit', e => { if (!cfg) return; convertAll(cfg.wUnit || 'lb', e.detail); persist(); if (host?.isConnected) draw(); }); }
 }
