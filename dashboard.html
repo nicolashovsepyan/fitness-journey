@@ -4782,7 +4782,11 @@ function header(){
    sunburst. Eighties by MECHANISM — a rising sun, a receding road, a
    mechanical reel, an LED panel — rather than by costume. Costume is what
    makes this stuff cheesy; the machinery is what makes it good. */
-const DAY_STYLES = [['reactor','Reactor'],['sunset','Sunset'],['climb','Climb'],
+/* Two gauges only, Reactor and Sunset. The other four stay defined so an old
+   saved choice does not crash, but nothing offers them and dayStyle() coerces
+   anything else back to Reactor. */
+const DAY_STYLES = [['reactor','Reactor'],['sunset','Sunset']];
+const DAY_STYLES_ALL = [['reactor','Reactor'],['sunset','Sunset'],['climb','Climb'],
                     ['grid','Grid'],['reels','Reels'],['board','Board']];
 /* Reactor for the day, sunset for the profile. A day is a thing that fills
    and empties again tomorrow — a ring says that. A profile only ever goes
@@ -4792,7 +4796,7 @@ const PROF_STYLES = [['sunset','Sunset'],['reactor','Reactor']];
 const profStyle = () => S.profStyle || 'sunset';
 /* Sunset won. The other four stay in the file — they are a switch away if
    this ever needs revisiting — but nothing offers them any more. */
-const dayStyle = () => S.dayStyle || 'reactor';
+const dayStyle = () => { const s = S.dayStyle || 'reactor'; return (s==='sunset'||s==='reactor') ? s : 'reactor'; };
 const STEPS = 10;
 /* the two where the number IS the gauge, so the default one is suppressed */
 const NUM_IN_ART = st => st === 'reels' || st === 'reactor';
@@ -6339,6 +6343,41 @@ function paneMe(){
      not keep sitting at the top of the screen asking to be looked at. */
   const cards = [];
 
+  /* WORKING AROUND now lives inside the client's info card, not a card of its
+     own — what you work around is part of who the client is, so it sits with
+     the rest of the profile. */
+  const ZONE = {
+    neck: ['Neck',        'Nothing overhead until it is quiet'],
+    shldr:['Shoulders',   'No pressing overhead, and rows stay below the shoulder'],
+    arm:  ['Elbows or wrists','Fists or handles instead of flat palms'],
+    mid:  ['Upper back',  'Chest supported wherever a row allows it'],
+    low:  ['Lower back',  'Hinges stay light and braced, no loaded rounding'],
+    hip:  ['Hips',        'Depth is what you own today, not what the picture shows'],
+    knee: ['Knees',       'No loaded bend until it settles'],
+    ankle:['Ankles or feet','No jumping, no landing'],
+    other:['Something else','You told me in your own words - I have it noted']
+  };
+  const gpOk = !!S.dismissed.parq;
+  const pains = (A.pain||[]).filter(k=>ZONE[k]);
+  const needsGP = (A.parq||[]).some(x=>x && x!=='none');
+  const AROUND = pains.map(k=>[ZONE[k][0], ZONE[k][1], true]);
+  if(A.painNote && String(A.painNote).trim())
+    AROUND.push(['In your words', String(A.painNote).trim(), true]);
+  if(needsGP)
+    AROUND.push(['GP', gpOk ? 'Cleared - we can start adding load'
+                            : 'Clearance needed before load goes up', gpOk]);
+  if(!AROUND.length)
+    AROUND.push(['Nothing flagged', 'You told me nothing hurts. Say the word if that changes.', true]);
+  const aroundHtml = `<div class="eqsplit">Working around</div>
+    ${AROUND.map(([k,v,ok])=>`<div class="wrow ${ok?'':'flag'}"><b>${k}</b><span>${v}</span></div>`).join('')}
+    <div class="micro just" style="margin-top:10px">${
+      (needsGP && !gpOk)
+        ? 'The rest are built into the program. The tick from your GP is the one left.'
+        : (pains.length
+            ? 'Every one of these is designed around, not skipped.'
+            : 'Nothing to work around today. That makes this simpler.')}</div>
+    ${updateBtn('Something has changed - or something new hurts','pain')}`;
+
   /* Every line of this comes out of the survey. Nothing here is typed. */
   const WHEN = {morning:'Mornings', lunch:'Around lunch', evening:'Evenings',
                 flex:'Whenever the day allows'};
@@ -6362,6 +6401,7 @@ function paneMe(){
   cards.push(['info', `${esc(A.name)}'s info`, `<div class="card plain">
     ${INFO.map(([k,v])=>`<div class="arow"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('')}
     ${updateBtn('Something here has changed','goals')}
+    ${aroundHtml}
   </div>`, {icon: I.user, steps: INFO.length, did: infoDone,
             sub: infoDone===INFO.length ? 'All answered at the start' : 'What you told me at the start'}]);
 
@@ -6414,54 +6454,6 @@ function paneMe(){
             sub: locked ? 'Locked \u2014 tell me where you are first'
                : open3.length ? `Next: ${open3[0].name.toLowerCase()} \u00b7 ${MARKET.currency}${open3[0].price}`
                               : 'You have the lot'}]);
-
-  /* WORKING AROUND, FROM HIS ACTUAL ANSWERS.
-     This was Ozzy's knee, arm and ankle typed in by hand, so a person with a
-     bad shoulder opened the app and was told about somebody else's joints.
-     The survey asks exactly this question — it just was not being read.
-
-     Each zone carries the constraint it implies, because "knees" on its own
-     is a label and "no loaded bend until it settles" is a rule the program
-     can be checked against. */
-  const ZONE = {
-    neck: ['Neck',        'Nothing overhead until it is quiet'],
-    shldr:['Shoulders',   'No pressing overhead, and rows stay below the shoulder'],
-    arm:  ['Elbows or wrists','Fists or handles instead of flat palms'],
-    mid:  ['Upper back',  'Chest supported wherever a row allows it'],
-    low:  ['Lower back',  'Hinges stay light and braced, no loaded rounding'],
-    hip:  ['Hips',        'Depth is what you own today, not what the picture shows'],
-    knee: ['Knees',       'No loaded bend until it settles'],
-    ankle:['Ankles or feet','No jumping, no landing'],
-    other:['Something else','You told me in your own words - I have it noted']
-  };
-  const gpOk = !!S.dismissed.parq;
-  const pains = (A.pain||[]).filter(k=>ZONE[k]);
-  const needsGP = (A.parq||[]).some(x=>x && x!=='none');
-
-  const AROUND = pains.map(k=>[ZONE[k][0], ZONE[k][1], true]);
-  if(A.painNote && String(A.painNote).trim())
-    AROUND.push(['In your words', String(A.painNote).trim(), true]);
-  if(needsGP)
-    AROUND.push(['GP', gpOk ? 'Cleared - we can start adding load'
-                            : 'Clearance needed before load goes up', gpOk]);
-  if(!AROUND.length)
-    AROUND.push(['Nothing flagged', 'You told me nothing hurts. Say the word if that changes.', true]);
-
-  const aroundDone = AROUND.filter(r=>r[2]).length;
-  cards.push(['around', 'Working around', `<div class="card plain">
-    ${AROUND.map(([k,v,ok])=>`<div class="wrow ${ok?'':'flag'}"><b>${k}</b><span>${v}</span></div>`).join('')}
-    <div class="micro just" style="margin-top:12px">${
-      (needsGP && !gpOk)
-        ? 'The rest are built into the program. The tick from your GP is the one left.'
-        : (pains.length
-            ? 'Every one of these is designed around, not skipped.'
-            : 'Nothing to work around today. That makes this simpler.')}</div>
-    ${updateBtn('Something has changed - or something new hurts','pain')}
-  </div>`, {icon: I.shield, steps: AROUND.length, did: aroundDone,
-            note: `${aroundDone} of ${AROUND.length}`,
-            sub: (needsGP && !gpOk) ? 'One still open - the GP tick'
-               : (pains.length ? pains.map(k=>ZONE[k][0].toLowerCase()).join(', ')
-                               : 'Nothing flagged')}]);
 
   /* least finished first — a section already dealt with drops to the end */
   cards.sort((x,y)=>{
