@@ -1,6 +1,7 @@
 {
-  "version": "2026-12-10.10",
+  "version": "2026-12-10.11",
   "notes": [
+    "The Today card glows like the one thing you are meant to tap. A neon outline and a soft halo around it, the picture now sits flush in the corner instead of being clipped, and a glowing round arrow in the corner is the go. The whole card still opens the session.",
     "Console: rename a day by clicking it. The day title was always a field and never looked like one, so it read as a heading. It is a visible box now, and clicking the day you are already on puts the cursor in its name.",
     "Console: the program panel stopped repeating itself. The open program had its name on screen 3 times inside one panel, in the name field, on the Browse button and at the top of the history list. It is in the field you edit it in, once. The list below shows only the programs that are not open.",
     "Console: one way to hand a program over, not 2. Give it to a client now releases every day and takes you straight to Send it, where the link is. The old button pushed to the database and failed for every client typed into the console, because only a client who filled in the survey on their own phone has a database account. Send it says which case you are in, and its note now says to paste the link in the app rather than tap it.",
@@ -282,6 +283,7 @@
     "Ring lab: Core softness and Core brightness, so the white core can melt into the ring colour"
   ],
   "notes_fr": [
+    "La carte Aujourd'hui brille comme la seule chose que tu dois toucher. Un contour neon et un halo doux autour, l'image est maintenant bien dans le coin au lieu d'etre coupee, et une fleche ronde lumineuse dans le coin, c'est le go. Toute la carte ouvre encore la seance.",
     "La carte Aujourd'hui est le ruban lui-meme maintenant. Le nom de l'entrainement sur une ligne, une ligne discrete avec sa duree et ses blocs et une fleche, sur l'image. Le bouton Ouvrir la seance a part est parti : toute la carte l'ouvre.",
     "Le defi du squat profond et celui du port de charge s'ouvrent maintenant avec un clip de demonstration, tous les deux tires de coachs de ta liste, Strength Side et Squat University. Les autres defis du jour restent en texte pour l'instant: un clip dans le mauvais style enseigne la mauvaise chose, et il n'y en a pas encore de bon sur ta liste pour la marche, les respirations lentes, les cercles de hanches, l'equilibre ou la montee des bras.",
     "Chaque fenetre qui s'ouvre se referme d'un glissement vers le bas maintenant, comme les menus du minuteur le faisaient deja. Fini de viser un petit bouton ou le bord de l'ecran pour sortir.",
