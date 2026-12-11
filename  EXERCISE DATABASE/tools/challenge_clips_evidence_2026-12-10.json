@@ -1,0 +1,42 @@
+{
+  "_what": "Source/evidence log for the 7 challenge-of-the-day micro-drill demo clips. Every id below was checked through YouTube's oEmbed endpoint on 2026-12-10 to confirm the real channel (author_name). Only approved-roster channels accepted. HARD RULE (Nicolas, 18 Oct): a demo clip illustrates the movement, so it must come from an approved channel; a correct movement on the wrong channel is NOT acceptable.",
+  "_verified": "2026-12-10",
+  "accepted": {
+    "squat60": {
+      "id": "0wzrgyAurT8",
+      "author_name": "Strength Side",
+      "title": "How to Deep Squat Hold",
+      "approved": true,
+      "why": "Dedicated single-movement deep squat hold tutorial. Matches 'sit in a deep bottom squat hold'."
+    },
+    "carry": {
+      "id": "LJaq4BS7KpE",
+      "author_name": "Squat University",
+      "title": "The Best Core Exercise You're Not Doing",
+      "approved": true,
+      "why": "Dr. Aaron Horschig demonstrates the suitcase carry (single-arm farmer's carry). Confirmed by BoxRox, Tom's Guide, Coach, T3. Matches 'carry something heavy, one bell in one hand'. Replaces the OFF-roster Runna id lLAw6fUccKA."
+    }
+  },
+  "no_honest_clip": ["walk", "hips", "onefoot", "breathe", "reach"],
+  "rejected_offroster_candidates": [
+    {"id": "lLAw6fUccKA", "author_name": "Runna", "note": "the app's old farmers_carry id - OFF roster"},
+    {"id": "1WfSAcf5QKI", "author_name": "VIVOBAREFOOT"},
+    {"id": "QkOl6noIgQM", "author_name": "Spire Injury Clinic"},
+    {"id": "pqChOpLBR-U", "author_name": "Rehab Science"},
+    {"id": "rHsGYddWEsY", "author_name": "Christina Nicci"},
+    {"id": "yFi1FDOFXq0", "author_name": "Juniper Strength & Recovery Studio"},
+    {"id": "OvJMG4_nMFc", "author_name": "Coach Alyssa Chang"},
+    {"id": "C6v00bJWA7o", "author_name": "Move with Marcia"},
+    {"id": "xNkILvzwSc8", "author_name": "Adriana Albritton FitnAll"},
+    {"id": "aA0VqayOb70", "author_name": "ChiliTri Coaching"},
+    {"id": "rPKr6QQFDBk", "author_name": "Camille Leblanc-bazinet"},
+    {"id": "YyyeUD7kMeM", "author_name": "White Lion Athletics"},
+    {"id": "gDIZCuwstmQ", "author_name": "Stay Fit And Healthy"},
+    {"id": "Y7QEmD5MgDQ", "author_name": "Dr. Alyssa Lu"},
+    {"id": "jh48DEB6XI0", "author_name": "Livinleggings"},
+    {"id": "1vbDzTMmk1U", "author_name": "Yoga With Tim"},
+    {"id": "9Xu2k5wnBZQ", "author_name": "RAWR Strength"},
+    {"id": "xAuVX2BGKQA", "author_name": "Your Fitness Coach Garcia"},
+    {"id": "T5sANq2ozG8", "author_name": "ZOAR Fitness"}
+  ]
+}
