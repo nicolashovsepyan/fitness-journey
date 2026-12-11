@@ -520,6 +520,7 @@ const ASSETS = [
   "./logo/timer-mark.mjs",
   "./manifest-rounded.webmanifest",
   "./manifest-the-original.webmanifest",
+  "./manifest-coach.webmanifest",
   "./manifest-timer.webmanifest",
   "./manifest.webmanifest",
   "./onboarding.html",
