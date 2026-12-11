@@ -386,17 +386,23 @@ h2.h{font-size:23px;line-height:1.2;letter-spacing:-.022em;font-weight:550}
   background-size:contain;background-position:right bottom;background-repeat:no-repeat;opacity:.55}
 .hero .veil{position:absolute;inset:0;
   background:linear-gradient(100deg,var(--card) 38%,rgba(33,38,48,.80) 62%,rgba(33,38,48,.20) 100%)}
-.hero .in{position:relative;padding:18px 17px 17px}
+.hero .in{position:relative;padding:17px 17px 16px}
 .hero .tag{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.14em;
   text-transform:uppercase;font-weight:600;color:var(--accent)}
 .hero .tag i{width:5px;height:5px;border-radius:50%;background:var(--accent);display:block;
   box-shadow:0 0 0 0 rgba(62,203,168,.6);animation:ping 2.4s infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(62,203,168,.5)}70%{box-shadow:0 0 0 8px rgba(62,203,168,0)}100%{box-shadow:0 0 0 0 rgba(62,203,168,0)}}
-.hero h3{font-size:25px;line-height:1.15;letter-spacing:-.026em;font-weight:550;margin:11px 0 3px;max-width:78%}
+/* The name stays on ONE line — a workout you have to read over two lines is a
+   workout that already feels like work. Long names trail off with an ellipsis. */
+.hero h3{font-size:21px;line-height:1.2;letter-spacing:-.022em;font-weight:550;margin:9px 0 2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hero .why{font-size:12.5px;color:var(--ink2);line-height:1.45;max-width:80%}
 .hero .chips{display:flex;gap:7px;margin:14px 0 16px;flex-wrap:wrap}
-/* The card's one clean line: minutes and blocks, plain, no pills. */
-.hero .hmeta{font-size:13px;color:var(--ink3);font-weight:500;margin:10px 0 17px;letter-spacing:.01em}
+/* The whole card is the button now, so the foot is just the one clean line of
+   length and blocks, with a chevron as the only "tap me". No second button. */
+.hero .hfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:9px}
+.hero .hmeta{font-size:13px;color:var(--ink3);font-weight:500;letter-spacing:.01em}
+.hero .hchev{font-size:24px;line-height:1;color:var(--accent);flex:none}
 .chip{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.055);
   border:1px solid var(--line2);border-radius:999px;padding:5px 10px;font-size:11.5px;
   color:var(--ink2);font-weight:500}
@@ -5335,8 +5341,10 @@ function paneToday(){
       <div class="in">
         <div class="tag"><i></i>${todayDone() ?'Done - nice work':'Day 1 · Week 1'}</div>
         <h3>${s.name}</h3>
-        <div class="hmeta">${mins} min &middot; ${blocks} block${blocks===1?'':'s'}${todayDone()?' &middot; done':''}</div>
-        <button class="go ${todayDone() ?'ghost':''}">${todayDone() ?'Look at it again':'Open the session'}</button>
+        <div class="hfoot">
+          <span class="hmeta">${mins} min &middot; ${blocks} block${blocks===1?'':'s'}${todayDone()?' &middot; done':''}</span>
+          <span class="hchev">${todayDone()?'&check;':'&rsaquo;'}</span>
+        </div>
       </div>
     </div>`;
   } else {
