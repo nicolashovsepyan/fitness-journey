@@ -1,6 +1,8 @@
 {
-  "version": "2026-12-10.4",
+  "version": "2026-12-10.5",
   "notes": [
+    "Any popup slides away now. A pull down on it closes it, the same as the timer menus already did, so you are never stuck reaching for a small button or the edge of the screen to get out.",
+    "The workout box is down to the title and a Start. Open a workout and you get its name, its length and its blocks on a quiet line each, with Start right at the top. The long write-up and the move-by-move list are gone, and the moves show once you are in the session.",
     "Paste your program link inside the app. Tapping a link opens your browser, and your browser is a different app with its own storage, so a program opened there never reaches the app on your home screen. There is now a Paste the link button on the first screen, on the sample week, and in Settings as Paste a new program link. Paste what the console copied and your program lands here, with no browser in the way. A link broken by Mail or Messages is repaired on the way in.",
     "Settings tells you which version you are on. That line had said 10 Oct 2026 for two months, through every release, so the one thing that could answer is this the new app was answering no. It now reads the real release number.",
     "Settings is simpler, and you can change your profile right there. The vibe panel keeps 2 gauges, Reactor and Sunset, and drops the rest. Equipment starts with where you train, full gym, home gym or no gym, and only asks what you have when it needs to. What you work around moved in with the rest of your profile. And every line of your info is tappable now: Name, Age, Weight, Country, your days, your session length, when and how hard. Tap a line, change it, and it saves the moment you pick or press Save.",
@@ -274,6 +276,8 @@
     "Ring lab: Core softness and Core brightness, so the white core can melt into the ring colour"
   ],
   "notes_fr": [
+    "Chaque fenetre qui s'ouvre se referme d'un glissement vers le bas maintenant, comme les menus du minuteur le faisaient deja. Fini de viser un petit bouton ou le bord de l'ecran pour sortir.",
+    "La fiche d'entrainement se resume au titre et a un bouton Demarrer. Tu ouvres un entrainement et tu as son nom, sa duree et ses blocs sur une ligne discrete chacun, avec Demarrer tout en haut. Le long texte et la liste mouvement par mouvement sont partis, les mouvements apparaissent une fois dans la seance.",
     "Les reglages sont plus simples, et tu modifies ton profil sur place. Le panneau d'ambiance garde 2 jauges, Reactor et Sunset, et laisse tomber les autres. L'equipement commence par ou tu t'entraines, salle complete, salle a la maison ou pas de salle, et ne demande ce que tu as que lorsqu'il en a besoin. Ce que tu menages a rejoint le reste de ton profil. Et chaque ligne de ton info se touche maintenant : Nom, Age, Poids, Pays, tes jours, la duree de ta seance, quand et a quelle intensite. Touche une ligne, change-la, et elle s'enregistre des que tu choisis ou que tu appuies sur Enregistrer.",
     "Le defi du jour s'ouvre pour te montrer l'exercice, puis Demarrer ou Pas aujourd'hui. Si tu demarres, le minuteur porte lui-meme un Fait, alors tu termines le defi la, au lieu de revenir toucher un deuxieme bouton. Un court clip de demonstration arrivera bientot sur chacun.",
     "La section de la semaine est plus claire. C'est une seule barre qui se remplit au fil de la semaine quand tu t'entraines, avec tes seances faites au-dessus et tes minutes et ta serie dans une ligne discrete en dessous. L'ancienne rangee de trois gros chiffres est partie. L'objectif du jour, le score rond, remonte dans Aujourd'hui, la ou la journee se joue.",
