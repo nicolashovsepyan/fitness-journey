@@ -1363,6 +1363,17 @@ button.nbnum.jump:hover{ opacity:1; border-color:var(--accent); color:var(--acce
   font-style:normal; color:var(--ink3); margin-top:2px }
 .csrow .cstick{ flex:none; color:var(--accent); font-size:15px }
 .nbsheethd small.plain{ text-transform:none }
+.csmove{ margin-top:16px; border-top:1px solid var(--line); padding-top:12px }
+.csmove > summary{ cursor:pointer; font:600 12px/1.4 ui-sans-serif,system-ui; color:var(--ink2);
+  list-style:none; padding:6px 0 }
+.csmove > summary::-webkit-details-marker{ display:none }
+.csmove > summary::before{ content:'\203A'; display:inline-block; width:14px; color:var(--ink3);
+  transition:transform .15s }
+.csmove[open] > summary::before{ transform:rotate(90deg) }
+.csmove > summary:hover{ color:var(--accent) }
+.csta{ width:100%; height:74px; margin-top:8px; resize:vertical; padding:8px;
+  font:inherit; font-size:11px; color:var(--ink); background:var(--sunk);
+  border:1px solid var(--line2); border-radius:8px }
 .csnote{ margin:14px 2px 2px; font:400 11.5px/1.5 ui-sans-serif,system-ui; color:var(--ink3) }
 
 /* ---- add it to the home screen, said where it can be read ----
@@ -10148,6 +10159,105 @@ addEventListener('hashchange', takeLinkFromAddressBar);
    same reload - clientOptions() and the select below it are unchanged -
    it is just reachable with the drawer shut, on a phone, with one tap.
    ============================================================ */
+/* ============================================================
+   A CLIENT LIVES IN ONE BROWSER, AND THAT WAS THE WHOLE ANSWER
+
+   "Where is Nick, where is Sevan" is not a bug in the picker. Everything
+   this console knows about a client is in the localStorage of the browser
+   it was typed into. There are three doors in - a pasted survey link, Add
+   them without a survey, and the cloud pull - and only the third crosses
+   devices. The third cannot help either: it signs in ANONYMOUSLY, so a
+   phone opening this console is a brand new coach the database has never
+   been told about, and it is correctly handed nobody. And a client typed
+   in by hand or pasted from a link has no database row at all, so even a
+   console signed in correctly would not find him.
+
+   So the records have to travel. This packs every client on one device -
+   the intakes, the people index, the profiles, the names you corrected,
+   the saved programs and this console's own drawer for each of them -
+   into one string you copy on the laptop and paste on the phone.
+
+   It MERGES. Whatever is already on the device you paste into is kept
+   unless the incoming copy carries the same id, in which case the
+   incoming one wins, because the device you copied FROM is the one you
+   have been working on. Nothing is deleted.
+   ============================================================ */
+const ROSTER_TAG = 'FJCLIENTS1:';
+function rosterKeysFor(ids){
+  const out = {};
+  ids.forEach(id => {
+    ['fj.v1.profile.' + id, 'fj.v1.' + id + '.coach'].forEach(k => {
+      const raw = localStorage.getItem(k);
+      if(raw != null) out[k] = raw;
+    });
+  });
+  return out;
+}
+function rosterIds(){
+  const set = new Set();
+  lsGet(INTAKES_LS).forEach(i => i && i.userId && set.add(i.userId));
+  lsGet(USERS_LS).forEach(u => u && u.id && set.add(u.id));
+  lsGet('fj.v1.people').forEach(pp => pp && pp.uid && set.add(pp.uid));
+  return [...set];
+}
+function rosterPack(){
+  const ids = rosterIds();
+  return { v:'fjroster1', at:new Date().toISOString(),
+    intakes: lsGet(INTAKES_LS),
+    users:   lsGet(USERS_LS),
+    people:  lsGet('fj.v1.people'),
+    saved:   lsGet(SAVED_LS),
+    names:   renamedClients(),
+    raw:     rosterKeysFor(ids) };
+}
+function rosterText(){ return ROSTER_TAG + b64urlEncode(rosterPack()); }
+function rosterRead(text){
+  let t = String(text || '').trim();
+  const i = t.indexOf(ROSTER_TAG);
+  if(i < 0) return null;
+  /* Mail and Messages wrap a long line and leave "=\r\n" behind. base64url
+     has no "=" of its own, so every one of them is damage and every space
+     is damage: strip both rather than refuse a link the transport broke. */
+  t = t.slice(i + ROSTER_TAG.length).replace(/\s+/g,'').replace(/=/g,'');
+  let p; try{ p = b64urlDecode(t); }catch(e){ return null; }
+  return (p && p.v === 'fjroster1') ? p : null;
+}
+/* By id, incoming wins, local-only kept. Same rule for all four lists. */
+function rosterMerge(mine, theirs, key){
+  const out = (theirs || []).slice();
+  const have = new Set(out.map(x => x && x[key]));
+  (mine || []).forEach(x => { if(x && !have.has(x[key])) out.push(x); });
+  return out;
+}
+function rosterApply(text){
+  const p = rosterRead(text);
+  if(!p) return { ok:false, reason:'That is not a client list from another device' };
+  const count = (p.users || []).length || (p.intakes || []).length;
+  if(!count) return { ok:false, reason:'That list has nobody in it' };
+  try{
+    localStorage.setItem(INTAKES_LS, JSON.stringify(
+      rosterMerge(lsGet(INTAKES_LS), p.intakes, 'userId')));
+    localStorage.setItem(USERS_LS, JSON.stringify(
+      rosterMerge(lsGet(USERS_LS), p.users, 'id')));
+    localStorage.setItem('fj.v1.people', JSON.stringify(
+      rosterMerge(lsGet('fj.v1.people'), p.people, 'uid')));
+    localStorage.setItem(SAVED_LS, JSON.stringify(
+      rosterMerge(lsGet(SAVED_LS), p.saved, 'id')));
+    localStorage.setItem('fj.coach.names',
+      JSON.stringify(Object.assign({}, renamedClients(), p.names || {})));
+    Object.keys(p.raw || {}).forEach(k => localStorage.setItem(k, p.raw[k]));
+    /* arriving by hand undoes a remove, the same as a pasted link does */
+    const hid = hiddenClients(); let changed = false;
+    (p.users || []).forEach(u => { if(u && hid.delete(u.id)) changed = true; });
+    if(changed) localStorage.setItem('fj.coach.hidden', JSON.stringify([...hid]));
+  }catch(e){
+    return { ok:false, reason: /quota/i.test(String(e && e.name) + String(e && e.message))
+      ? 'This browser ran out of room. Remove a client you are not working on and try again.'
+      : 'That list could not be written here' };
+  }
+  return { ok:true, count };
+}
+
 function csHost(){
   let h = document.getElementById('csHost');
   if(!h){ h = document.createElement('div'); h.id = 'csHost'; document.body.appendChild(h); }
@@ -10184,9 +10294,20 @@ function openClientSheet(){
             ${c.id===CLIENT_ID ? '<span class="cstick">&#10003;</span>' : ''}
           </button>`).join('')
           : '<p class="csnote">Nobody has landed on this device yet.</p>'}
-        <p class="csnote">A client lives in the browser you added them in, so this phone
-          has only the people you added on this phone. To work on one from the laptop,
-          open the console there, copy the client link, and paste it in the drawer below.</p>
+        <p class="csnote">A client lives in the browser you added them in. This device
+          has the people above and nobody else.</p>
+        <details class="csmove"><summary>Move clients between devices</summary>
+          <p class="csnote" style="margin-top:10px">On the device that HAS them, copy the
+            list. On this one, paste it. It merges: nothing already here is lost.</p>
+          <button type="button" class="btn" id="csCopy" style="width:100%;margin-top:8px">
+            Copy the ${rows.length} on this device</button>
+          <textarea id="csOut" class="csta" readonly hidden
+            aria-label="The client list, to copy by hand"></textarea>
+          <p class="csnote" style="margin-top:14px">Arriving from another device?</p>
+          <textarea id="csIn" class="csta" placeholder="Paste the client list here"></textarea>
+          <button type="button" class="btn" id="csBring" style="width:100%;margin-top:6px">
+            Bring them in</button>
+        </details>
       </div>
       <div class="nbsheetft"><span class="sp"></span>
         <button type="button" class="btn" onclick="closeClientSheet();setRail(true);
@@ -10194,6 +10315,29 @@ function openClientSheet(){
       </div>
     </div></div>`;
   document.addEventListener('keydown', csKey);
+
+  const cp = document.getElementById('csCopy'), out = document.getElementById('csOut');
+  if(cp) cp.onclick = () => {
+    const txt = rosterText();
+    /* The textarea is shown either way. The clipboard can be refused -
+       an insecure origin, a browser that wants a different gesture - and
+       a button that says it copied when it did not is worse than no
+       button, so the text is always on screen to take by hand. */
+    out.hidden = false; out.value = txt; out.select();
+    const done = () => { cp.textContent = 'Copied \u2713 ' + Math.round(txt.length/1024) + ' KB'; };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, () => { cp.textContent = 'Copy it from the box below'; });
+    } else {
+      try{ document.execCommand('copy'); done(); }catch(e){ cp.textContent = 'Copy it from the box below'; }
+    }
+  };
+  const br = document.getElementById('csBring');
+  if(br) br.onclick = () => {
+    const r = rosterApply(document.getElementById('csIn').value);
+    if(!r.ok) return toast(r.reason);
+    toast(r.count + (r.count === 1 ? ' client arrived' : ' clients arrived'));
+    setTimeout(() => location.reload(), 500);
+  };
 }
 
 /* ============================================================
