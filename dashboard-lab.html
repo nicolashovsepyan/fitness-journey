@@ -382,14 +382,19 @@ h2.h{font-size:23px;line-height:1.2;letter-spacing:-.022em;font-weight:550}
 #readyOut b{color:var(--ink);font-weight:600}
 
 /* ---------- today hero ---------- */
-.hero{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);
-  box-shadow:0 2px 6px rgba(0,0,0,.32),0 18px 44px rgba(62,203,168,.14),0 0 34px rgba(255,95,162,.13);cursor:pointer;transition:transform .18s cubic-bezier(.22,1,.36,1)}
-.hero:active{transform:scale(.985)}
+/* The one thing on Today you are meant to tap, so it glows like it: an accent
+   neon outline and a double halo, teal close in and pink spread wide. */
+.hero{position:relative;border-radius:var(--r);overflow:hidden;border:1.5px solid var(--accent-line);
+  box-shadow:0 2px 6px rgba(0,0,0,.34),0 0 0 1px rgba(62,203,168,.14),
+    0 16px 46px rgba(62,203,168,.24),0 0 46px rgba(255,95,162,.18);
+  cursor:pointer;transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .2s}
+.hero:active{transform:scale(.985);box-shadow:0 2px 6px rgba(0,0,0,.34),0 0 0 1px rgba(62,203,168,.26),
+    0 10px 30px rgba(62,203,168,.30),0 0 54px rgba(255,95,162,.24)}
 /* The artwork sits in the bottom-right corner at its own aspect ratio rather than
    filling the card. Cropping an illustrated body across a card edge reads as a
    mistake; a whole figure tucked behind the text reads as art. */
-.hero .art{position:absolute;right:-14px;bottom:-10px;width:56%;height:82%;
-  background-size:contain;background-position:right bottom;background-repeat:no-repeat;opacity:.55}
+.hero .art{position:absolute;right:0;bottom:0;width:54%;height:90%;
+  background-size:contain;background-position:right bottom;background-repeat:no-repeat;opacity:.62}
 .hero .veil{position:absolute;inset:0;
   background:linear-gradient(100deg,var(--card) 38%,rgba(33,38,48,.80) 62%,rgba(33,38,48,.20) 100%)}
 .hero .in{position:relative;padding:17px 17px 16px}
@@ -408,7 +413,12 @@ h2.h{font-size:23px;line-height:1.2;letter-spacing:-.022em;font-weight:550}
    length and blocks, with a chevron as the only "tap me". No second button. */
 .hero .hfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:9px}
 .hero .hmeta{font-size:13px;color:var(--ink3);font-weight:500;letter-spacing:.01em}
-.hero .hchev{font-size:24px;line-height:1;color:var(--accent);flex:none}
+/* The go cue is a glowing accent disc, so the ribbon still reads as a button
+   without a full-width bar taking up the card. */
+.hero .hchev{display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:44px;height:44px;border-radius:50%;background:var(--accent);color:#0C1512;
+  font-size:25px;font-weight:700;padding-bottom:2px;
+  box-shadow:0 0 18px var(--accent-line),0 0 30px rgba(62,203,168,.35),0 4px 14px rgba(0,0,0,.4)}
 .chip{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.055);
   border:1px solid var(--line2);border-radius:999px;padding:5px 10px;font-size:11.5px;
   color:var(--ink2);font-weight:500}

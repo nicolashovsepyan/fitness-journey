@@ -1,6 +1,7 @@
 {
-  "version": "2026-12-10.11",
+  "version": "2026-12-10.12",
   "notes": [
+    "The coach console works on a phone, and installs as its own icon. It already folded down to a narrow screen, but the program bar did not: Give it to a client was sliced off at the right edge, which is the one button there that does something you cannot take back. Name, Save, Save as new, Browse and Give it all fit now. Adding the console to a home screen used to install the client app instead, because it pointed at the app's manifest, so tapping the icon opened the dashboard. It has its own now: open coach.html, Share, Add to Home Screen, and you get an icon called Console that opens the console.",
     "The Today card glows like the one thing you are meant to tap. A neon outline and a soft halo around it, the picture now sits flush in the corner instead of being clipped, and a glowing round arrow in the corner is the go. The whole card still opens the session.",
     "Console: rename a day by clicking it. The day title was always a field and never looked like one, so it read as a heading. It is a visible box now, and clicking the day you are already on puts the cursor in its name.",
     "Console: the program panel stopped repeating itself. The open program had its name on screen 3 times inside one panel, in the name field, on the Browse button and at the top of the history list. It is in the field you edit it in, once. The list below shows only the programs that are not open.",
