@@ -1,6 +1,10 @@
 {
-  "version": "2026-12-10.9",
+  "version": "2026-12-10.10",
   "notes": [
+    "Console: rename a day by clicking it. The day title was always a field and never looked like one, so it read as a heading. It is a visible box now, and clicking the day you are already on puts the cursor in its name.",
+    "Console: the program panel stopped repeating itself. The open program had its name on screen 3 times inside one panel, in the name field, on the Browse button and at the top of the history list. It is in the field you edit it in, once. The list below shows only the programs that are not open.",
+    "Console: one way to hand a program over, not 2. Give it to a client now releases every day and takes you straight to Send it, where the link is. The old button pushed to the database and failed for every client typed into the console, because only a client who filled in the survey on their own phone has a database account. Send it says which case you are in, and its note now says to paste the link in the app rather than tap it.",
+    "Console: Keep mine. When a program you built from a template said you were looking at an older copy, the only button threw your version away, so the message came back every single time. There is a Keep mine beside it now. It remembers, and only speaks up if that template changes again.",
     "The Today card is the ribbon itself now. The workout name on one line, one quiet line of its length and blocks with a tap arrow, over the image. The separate Open the session button is gone: the whole card opens it.",
     "The deep squat and the carry challenges now open with a demo clip, both from coaches on your list, Strength Side and Squat University. The other daily challenges stay text for now: a clip in the wrong style teaches the wrong thing, and there is no honest one on your list yet for walking, slow breaths, hip circles, balance or the overhead reach.",
     "Any popup slides away now. A pull down on it closes it, the same as the timer menus already did, so you are never stuck reaching for a small button or the edge of the screen to get out.",

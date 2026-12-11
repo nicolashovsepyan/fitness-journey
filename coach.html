@@ -481,7 +481,8 @@ textarea::placeholder{color:var(--ink3)}
 .ptab.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
 .ptab.add{color:var(--ink3);padding:9px 12px}
 
-.pgrid{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.pgrid{display:grid;grid-template-columns:2fr 1fr;gap:10px;align-items:stretch}
+.pgrid > .btn{ width:100% }
 .pfull{display:block;margin-top:10px}
 .pgrid label,.pfull{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
   color:var(--ink3);font-weight:650}
@@ -758,7 +759,22 @@ button.nbwsport:hover{ border-style:solid; border-color:var(--gold); color:var(-
 
 .nbdayhead{ display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin-bottom:6px; }
 .nbdayhead .t{ flex:1; min-width:140px; display:flex; flex-direction:column; }
-.nbdn{ font:700 18px/1.2 inherit; background:none; border:none; color:var(--ink); padding:2px 3px; border-radius:4px; }
+/* THE DAY TITLE WAS ALWAYS EDITABLE AND NEVER LOOKED IT.
+   It is an <input> with no border and no background, so it renders as a
+   plain heading. Nicolas, who built it, asked whether he could rename a
+   day by clicking it - he has been typing day names somewhere else, or
+   not at all, for as long as this has existed. A field you cannot tell
+   is a field is a field nobody uses. The dotted rule says "type here"
+   without turning the heading into a form. */
+.nbdn{ font:700 18px/1.2 inherit; background:var(--sunk); color:var(--ink);
+       padding:5px 9px; border-radius:7px; width:100%;
+       border:1px solid var(--line); border-bottom-width:2px;
+       cursor:text; transition:border-color .12s, background .12s; }
+.nbdn:hover{ background:var(--tint2); border-color:var(--ink3); }
+.nbdn:focus{ outline:none; border-color:var(--accent); }
+.nbdn::placeholder{ color:var(--ink3); font-weight:500; }
+/* and the day tab you are already on says what clicking it does now */
+.nbday.on{ cursor:text }
 .nbdayhead small{ font-size:11px; color:var(--ink3); text-transform:capitalize; padding-left:3px; }
 .nbtag{ width:110px; font:400 11px ui-monospace,monospace; color:var(--ink2); background:var(--sunk);
         border:1px solid var(--line); border-radius:5px; padding:5px 7px; }
@@ -852,6 +868,11 @@ button.nbwsport:hover{ border-style:solid; border-color:var(--gold); color:var(-
 .nbempty h3{ margin:0 0 6px; font-size:16px }
 .nbempty p{ margin:0 0 14px; max-width:52ch }
 .nbdoors{ display:flex; gap:9px; flex-wrap:wrap }
+/* the earlier programs: one quiet line each, not a list with the open
+   one repeated at the top of it */
+.pearlier{ margin-top:8px; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px }
+.pearlier b{ color:var(--ink3); font-weight:600 }
+.pearlier span{ opacity:.65 }
 .pacts{ display:flex; gap:14px; margin:9px 0 0 }
 .pacts:empty{ display:none }
 /* WRAP, DO NOT SQUEEZE. This was a five-column grid, and five columns in
@@ -1437,6 +1458,7 @@ body.nbdragblock .nbtrash.over{ border-style:solid;
   padding:11px 13px; border-radius:12px; border:1px solid var(--warn,#E0A23C);
   background:color-mix(in oklch, var(--warn,#E0A23C) 13%, transparent) }
 .progstale > div{ flex:1; min-width:220px }
+.progstale .stbtns{ display:flex; gap:7px; flex-wrap:wrap }
 .progstale b{ display:block; font:650 13px/1.3 ui-sans-serif,system-ui; color:var(--ink) }
 .progstale span{ display:block; margin-top:3px; font:400 11.5px/1.45 ui-sans-serif,system-ui; color:var(--ink2);
   overflow-wrap:anywhere; word-break:break-word }
@@ -3464,6 +3486,7 @@ function openProgram(key){
     PROG = structuredClone({ savedId:sp.id, from:sp.from||null, name:sp.name,
                              version:sp.version||1, days:sp.days,
                              ...(sp.fromShape != null ? { fromShape:sp.fromShape } : {}),
+                             ...(sp.unhitched != null ? { unhitched:sp.unhitched } : {}),
                              ...(sp.trainDays ? { trainDays:sp.trainDays } : {}),
                              ...(sp.sportDays ? { sportDays:sp.sportDays } : {}),
                              ...(sp.weekSlots ? { weekSlots:sp.weekSlots } : {}) });
@@ -3494,6 +3517,8 @@ function progWeekFields(){
   for(const k of ['trainDays','sportDays','weekSlots'])
     if(PROG && PROG[k] != null) out[k] = structuredClone(PROG[k]);
   if(PROG && PROG.fromShape != null) out.fromShape = PROG.fromShape;
+  /* the dismissal is part of the program, not of this tab */
+  if(PROG && PROG.unhitched != null) out.unhitched = structuredClone(PROG.unhitched);
   return out;
 }
 
@@ -3589,14 +3614,18 @@ function programsFor(id, name){
 
 /* The history line under the picker. The newest is the one they are on;
    the rest are what came before, in order, with the dates that say when. */
+/* THE OPEN PROGRAM IS NOT HISTORY. This listed every program for the
+   client with the open one at the top marked "newest" - so its name sat
+   on screen three times inside one panel: in the name field, on the
+   Browse button, and here. Nicolas: "i find you are repeating evreything
+   here.. its not valuable." The open one is named above. This row is for
+   the ones that are NOT open, which is the only thing it can tell you. */
 function progHistoryRow(){
-  const mine = programsFor(CLIENT_ID, (A && A.name) || null);
-  if(!mine.length) return '';
-  const who = esc((A && A.name) || CLIENT_ID || 'this client');
-  return `<p class="micro" style="margin-top:8px">
-    <b>${who}'s programs</b> \u00B7 ${mine.length}
-    ${mine.map((p, i) => `<br><span style="opacity:${i ? '.65' : '1'}">${
-      i ? '&nbsp;&nbsp;before&nbsp;' : '<b>newest</b>&nbsp;'}${esc(p.name)} \u00B7 ${
+  const openId = (PROG && PROG.savedId) || '';
+  const past = programsFor(CLIENT_ID, (A && A.name) || null).filter(p => p.id !== openId);
+  if(!past.length) return '';
+  return `<p class="micro pearlier">
+    <b>Earlier</b>${past.map(p => `<span>${esc(p.name)} \u00B7 ${
       Object.keys(p.days || {}).length} days${nbWhen(p)}</span>`).join('')}
   </p>`;
 }
@@ -3681,9 +3710,27 @@ function progPickChoose(id){ progPick = false; openProgram(id); }
    case the band is for. A copy made before `fromShape` existed has no
    such mark, and for those the band only ever fires when the shelf has
    MORE days than the copy - the direction Partner's week actually went. */
+/* AND IT HAS TO BE POSSIBLE TO SAY NO.
+
+   The band is right that the shelf moved. It is wrong that moving the
+   shelf is your problem. Nicolas took Five and Soccer, cut it to four
+   days because Nick plays twice a week, renamed it, and has run it for
+   a month. The shelf going to five days is not news about Nick's
+   program - but the only button offered was "Take the new one", which
+   THROWS AWAY the four-day week to get rid of the band. So it came back
+   every single open, forever, and the only way to silence it was to
+   destroy the thing it was complaining about: "why it keeps on telling
+   me take a new one - im on the latest ive clicked this".
+
+   `unhitched` is the coach saying mine is mine. It records the shelf as
+   it stands at that moment, so the band stays gone until the template
+   moves AGAIN, which is the only time it was ever worth drawing. */
 function progStale(){
   const src = PROG && PROG.from && LIBRARY[PROG.from];
   if(!src) return null;
+  const off = PROG.unhitched;
+  if(off && Number(off.days) === Object.keys(src.days || {}).length
+         && Number(off.version) === (Number(src.version) || 1)) return null;
   const mine  = Object.keys(PROG.days || {}).length;
   const now   = Object.keys(src.days  || {}).length;
   if(!mine || !now) return null;
@@ -3704,7 +3751,10 @@ function progStaleRow(){
       <b>You are looking at an older copy of ${esc(st.name)}.</b>
       <span>${what} ${esc(st.names.join(', '))}</span>
     </div>
-    <button class="btn primary" id="progTakeNew">Take the new one</button>
+    <span class="stbtns">
+      <button class="btn primary" id="progTakeNew">Take the new one</button>
+      <button class="btn" id="progKeepMine">Keep mine</button>
+    </span>
   </div>`;
 }
 
@@ -3815,14 +3865,16 @@ function libRow(){
 
     ${progStaleRow()}
 
+    ${/* THE BUTTON THAT OPENS SOMETHING ELSE DOES NOT NEED TO SAY WHAT IS
+          OPEN. It did, in full, under a field label that also said it, one
+          line under the name field that says it a third time. Its job is
+          to get you to the shelf. */''}
     <div class="pgrid" style="margin-top:10px">
-      <label>Open a program
-        <button type="button" class="pin libpickbtn" id="libPick" onclick="progPickOpen()">
-          <span>${open ? esc(progOpenLabel(open)) : 'Pick a program'}</span>
-          <i>Browse</i></button></label>
-      <label style="align-self:end">
-        <button class="btn" id="libGo" style="width:100%" ${has?'':'disabled'}>Give it to ${
-          esc(A.name||CLIENT_ID)}</button></label>
+      <button type="button" class="pin libpickbtn" id="libPick" onclick="progPickOpen()">
+        <span>${open ? 'Open a different program' : 'Pick a program'}</span>
+        <i>Browse</i></button>
+      <button class="btn primary" id="libGo" ${has?'':'disabled'}>Give it to ${
+        esc(A.name||CLIENT_ID)}</button>
     </div>
     ${progHistoryRow()}
     ${progPickSheet()}
@@ -3875,6 +3927,15 @@ function libWire(){
   if(takeNew) takeNew.onclick = () => document.getElementById('progRefresh')
     ? document.getElementById('progRefresh').click()
     : progTakeFresh();
+  /* mine is mine: remember the shelf as it stands, and stop asking */
+  const keep = document.getElementById('progKeepMine');
+  if(keep) keep.onclick = () => {
+    const src = LIBRARY[PROG.from]; if(!src) return;
+    PROG.unhitched = { days: Object.keys(src.days || {}).length,
+                       version: Number(src.version) || 1 };
+    S.program = PROG; save(1); drawProgram();
+    toast('Keeping yours. You will hear about ' + src.name + ' again only if it changes again.');
+  };
   const rf = document.getElementById('progRefresh');
   if(rf) rf.onclick = () => progTakeFresh();
   function progTakeFresh(){
@@ -3898,15 +3959,32 @@ function libWire(){
   if(dl) dl.onclick = () => PROG.savedId ? deleteSavedProgram(PROG.savedId)
                                          : toast('This one is not saved, so there is nothing to delete');
 
+  /* ONE WAY TO HAND A PROGRAM OVER, NOT TWO.
+
+     There were two, and one of them could not work. This button pushed
+     straight to the database; the Send it panel below holds the link.
+     publishProgram refuses any clientId that is not a UUID
+     (js/core/backend.js:358), and a client typed into this console is a
+     slug - `nicolas`, `nick`, `ozzy`. So for every client Nicolas has
+     actually made here, this button released the days, failed the push,
+     and said "not linked to the app" - while the link that always works
+     sat in a panel further down that nothing pointed at.
+
+     "why is there 2 ways? simplify again." So: this is the one button.
+     It releases every day, tries the database because when a client IS
+     linked that is the nicer route, and then takes you to Send it,
+     where the link is. You always end up somewhere that works. */
   const go = document.getElementById('libGo');
   if(go) go.onclick = () => {
     if(!Object.keys(PROG.days||{}).length) return toast('Open a program first');
-    if(!confirm(`Release ${PROG.name || 'this program'} to ${A.name||CLIENT_ID}? Every day of it becomes visible on their phone.`)) return;
+    if(!confirm(`Give ${PROG.name || 'this program'} to ${A.name||CLIENT_ID}? Every day of it becomes visible on their phone.`)) return;
     /* a program handed over is a program to run — release every day of it,
        otherwise the phone shows a plan it is not allowed to open */
     S.released = Object.assign({shape:true}, ...Object.keys(PROG.days).map(k=>({[k]:true})));
     save(1); drawProgram(); if(typeof drawRelease2==='function') drawRelease2();
     sendToApp(false);
+    const panel = document.getElementById('releasePanel');
+    if(panel) panel.scrollIntoView({behavior:'smooth', block:'start'});
   };
 }
 
@@ -8419,24 +8497,41 @@ function nbCovHTML(){
   }).join('') + `</div>` + weak;
 }
 
+function nbFocusDayName(){
+  const el = document.querySelector('.nbdn');
+  if(!el) return;
+  el.focus();
+  try{ el.setSelectionRange(0, el.value.length); }catch(e){}
+}
+
 /* ---- the middle: the day, its blocks, its movements ---- */
 function nbMiddle(){
   const days = Object.keys(PROG.days||{});
   const day = PROG.days[PDAY] || PROG.days[days[0]];
+  /* AND CLICKING THE DAY YOU ARE ALREADY ON PUTS THE CURSOR IN ITS NAME,
+     because that is what Nicolas reached for: "Can i cahnge the titles of
+     my days directly on the console when i click on the dayitself?" */
   let h = `<div class="nbdays">` + days.map(k=>`<button class="nbday ${k===PDAY?'on':''}"
-      onclick="PDAY='${k}';nbSel=null;nbOpen=null;drawProgram()">
+      onclick="${k===PDAY ? 'nbFocusDayName()'
+                          : `PDAY='${k}';nbSel=null;nbOpen=null;drawProgram()`}">
       <b>${esc(PROG.days[k].name||k)}</b>
       <span class="parts">${nbDayParts(k).join(' · ')}</span>
       <span class="mn">${nbDayMins(PROG.days[k])} min</span></button>`).join('')
     + `<button class="nbday add" onclick="addDay()">+</button></div>`;
 
+  /* THE SELECTED TAB IS DIRECTLY ABOVE THIS LINE. It already carries the
+     day's name, its patterns and its minutes, and this header printed all
+     three again two centimetres lower: "Short · The Burpee Hundred /
+     Chest · Triceps / 19 Min", twice over, in one glance. What is left
+     here is the part the tab cannot do - EDITING: the name, the tag, the
+     columns, delete. The patterns line stays only for an empty day, where
+     it is the one thing worth saying and the tab shows nothing. */
   h += `<div class="nbdayhead">
       <span class="t"><input class="nbdn" data-a="day.name" value="${esc(day.name||'')}" placeholder="Name this day"
               onchange="PROG.days[PDAY].name=this.value;nbSave()">
-        <small>${nbDayParts(PDAY).join(' · ') || 'nothing in this day yet'}</small></span>
+        ${nbDayParts(PDAY).length ? '' : `<small>nothing in this day yet</small>`}</span>
       <input class="nbtag" data-a="day.tag" value="${esc(day.tag||'')}" placeholder="tag"
              onchange="PROG.days[PDAY].tag=this.value;nbSave()">
-      <span class="nbmin"><b>${nbDayMins(day)}</b><em>min</em></span>
       <span class="nbcolsw" title="Extra columns on every movement row">
         ${['weight','tempo'].map(c=>`<button class="${nbCols.has(c)?'on':''}"
           onclick="nbToggleCol('${c}')">${c}</button>`).join('')}</span>
@@ -9746,7 +9841,8 @@ function drawRelease2(){
            does supabase/SETUP.md apply.`
         : `${esc(A.name||CLIENT_ID)} has a local record, not a database one, so nothing here can reach a
            phone by itself. That happens when the survey was filled in anywhere other than on their own
-           phone. Either have them fill it there, or use the link below, which works regardless.`}</small>
+           phone. Either have them fill it there, or use the link below, which always works - copy it,
+           send it, and have them paste it in the app under Settings.`}</small>
       ${linked ? `
         <div class="nbsendstate">
           <span class="s ${sentAt?'on':''}"><i>${sentAt?'\u2713':'\u25CB'}</i>
@@ -9769,11 +9865,14 @@ function drawRelease2(){
       <button class="btn" id="relOpen">Open it here</button>
     </div>
     <p class="micro" style="margin-top:9px">${up === false
-      ? `<b>This is the way through right now.</b> Message or AirDrop it to ${esc(A.name||'them')} and
-         have them open it on their phone. It carries the whole program and the profile, so it provisions
-         the app from nothing and survives a reinstall. It is long - that is the trade for needing no server.`
-      : `Message or AirDrop it to yourself. It carries the program, so it is long - that is the trade for
-         not having a server yet.`}</p>`;
+      ? `<b>This is the way through right now.</b> Send it to ${esc(A.name||'them')}, then have them
+         <b>paste it in the app</b>: Settings, Paste a new program link. Tapping it opens their browser,
+         and a browser is a different app with its own storage, so a program opened there never reaches
+         the app on their home screen. It carries the whole program and the profile, so it provisions a
+         phone from nothing and survives a reinstall. It is long - that is the trade for needing no server.`
+      : `Send it to yourself, then <b>paste it in the app</b>: Settings, Paste a new program link. Tapping
+         it opens your browser instead, which is a different app and will not reach your home-screen one.
+         It carries the program, so it is long - that is the trade for not having a server yet.`}</p>`;
   /* A DELIVERY YOU CAN ASK FOR, rather than only a side effect of
      flicking a release switch. Reports what happened either way, and
      records when, so the panel can say it afterwards. */
