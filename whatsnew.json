@@ -1,7 +1,7 @@
 {
-  "version": "2026-12-10.7",
+  "version": "2026-12-10.8",
   "notes": [
-    "The Today card is down to the essentials. The long paragraph under the workout name is gone, so the card reads as the name, its length and blocks, and Open the session, with nothing to read first.",
+    "The Today card is one clean line now. The chips are gone and the paragraph with them, so the card reads as the workout name, one quiet line of its length and blocks, and Open the session. Nothing else.",
     "The deep squat and the carry challenges now open with a demo clip, both from coaches on your list, Strength Side and Squat University. The other daily challenges stay text for now: a clip in the wrong style teaches the wrong thing, and there is no honest one on your list yet for walking, slow breaths, hip circles, balance or the overhead reach.",
     "Any popup slides away now. A pull down on it closes it, the same as the timer menus already did, so you are never stuck reaching for a small button or the edge of the screen to get out.",
     "The workout box is down to the title and a Start. Open a workout and you get its name, its length and its blocks on a quiet line each, with Start right at the top. The long write-up and the move-by-move list are gone, and the moves show once you are in the session.",
@@ -278,7 +278,7 @@
     "Ring lab: Core softness and Core brightness, so the white core can melt into the ring colour"
   ],
   "notes_fr": [
-    "La carte Aujourd'hui va a l'essentiel. Le long paragraphe sous le nom de l'entrainement est parti, la carte se lit comme le nom, sa duree et ses blocs, et Ouvrir la seance, sans rien a lire d'abord.",
+    "La carte Aujourd'hui tient sur une ligne propre maintenant. Les pastilles sont parties, et le paragraphe avec, la carte se lit comme le nom de l'entrainement, une ligne discrete avec sa duree et ses blocs, et Ouvrir la seance. Rien d'autre.",
     "Le defi du squat profond et celui du port de charge s'ouvrent maintenant avec un clip de demonstration, tous les deux tires de coachs de ta liste, Strength Side et Squat University. Les autres defis du jour restent en texte pour l'instant: un clip dans le mauvais style enseigne la mauvaise chose, et il n'y en a pas encore de bon sur ta liste pour la marche, les respirations lentes, les cercles de hanches, l'equilibre ou la montee des bras.",
     "Chaque fenetre qui s'ouvre se referme d'un glissement vers le bas maintenant, comme les menus du minuteur le faisaient deja. Fini de viser un petit bouton ou le bord de l'ecran pour sortir.",
     "La fiche d'entrainement se resume au titre et a un bouton Demarrer. Tu ouvres un entrainement et tu as son nom, sa duree et ses blocs sur une ligne discrete chacun, avec Demarrer tout en haut. Le long texte et la liste mouvement par mouvement sont partis, les mouvements apparaissent une fois dans la seance.",
