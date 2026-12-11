@@ -1329,6 +1329,57 @@ button.nbnum.jump:hover{ opacity:1; border-color:var(--accent); color:var(--acce
    which is the one button on the panel that does anything irreversible.
    Below 620px the two go one above the other, full width, and the
    actions wrap instead of running off. */
+/* ============================================================
+   THE CLIENT IS A BUTTON, BECAUSE IT WAS A TRAP.
+
+   The only way to change who you were building for was a <select> inside
+   the client rail - and the rail is a drawer that is SHUT by default, so
+   `.wrap.norail > .rail{display:none}` took the picker off the page. The
+   handle that opens it, #railBtn, is pushed to the far right of a jump
+   bar that scrolls sideways: on a 390px phone the bar is 595px wide and
+   the handle sits at x=365 with ten visible pixels. So the console opened
+   on whoever it opened on and there was no reachable control to change
+   it. It was not stuck. It was unreachable, which reads the same.
+
+   The client's name is already the biggest thing on the page. It is the
+   switcher now, at every width, drawer or no drawer.
+   ============================================================ */
+.mwho{ font:inherit; letter-spacing:inherit; color:var(--accent); background:none;
+  border:0; margin:0; padding:0 1px; cursor:pointer; border-bottom:2px solid var(--accent-soft) }
+.mwho:hover{ border-bottom-color:var(--accent) }
+.mwho::after{ content:'\25BE'; font-size:.72em; vertical-align:.12em; margin-left:.3em;
+  color:var(--ink3) }
+.csrow{ display:flex; align-items:center; gap:11px; width:100%; text-align:left;
+  padding:12px; margin-top:8px; border-radius:12px; cursor:pointer; min-height:52px;
+  border:1px solid var(--line2); background:var(--card2,var(--card)); color:var(--ink) }
+.csrow:hover{ border-color:var(--accent) }
+.csrow.on{ border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent) }
+.csrow .csav{ flex:none; width:34px; height:34px; border-radius:10px; display:grid;
+  place-items:center; font:650 15px/1 ui-sans-serif,system-ui; color:var(--accent-on);
+  background:var(--accent) }
+.csrow .csnm{ flex:1; min-width:0; font:650 15px/1.25 ui-sans-serif,system-ui;
+  overflow-wrap:anywhere }
+.csrow .csnm em{ display:block; font:400 11.5px/1.4 ui-sans-serif,system-ui;
+  font-style:normal; color:var(--ink3); margin-top:2px }
+.csrow .cstick{ flex:none; color:var(--accent); font-size:15px }
+.nbsheethd small.plain{ text-transform:none }
+.csnote{ margin:14px 2px 2px; font:400 11.5px/1.5 ui-sans-serif,system-ui; color:var(--ink3) }
+
+/* ---- add it to the home screen, said where it can be read ----
+   iOS hides the only way to install a web app three taps into a share
+   sheet, and says nothing anywhere. A coach who was told the console
+   installs then cannot find how. This is the how, on the phone, once. */
+#phoneTip{ margin:10px auto 0; max-width:1780px; padding:0 14px }
+#phoneTip .inner{ display:flex; align-items:flex-start; gap:11px; padding:12px 14px;
+  border:1px solid var(--accent); border-radius:12px; background:var(--accent-soft) }
+#phoneTip b{ display:block; font:650 13px/1.3 ui-sans-serif,system-ui; color:var(--ink) }
+#phoneTip span{ display:block; margin-top:3px; font:400 12px/1.5 ui-sans-serif,system-ui;
+  color:var(--ink2) }
+#phoneTip .shr{ display:inline-block; vertical-align:-3px }
+#phoneTip button{ flex:none; align-self:center; background:none; border:1px solid var(--line2);
+  border-radius:8px; color:var(--ink3); font:inherit; font-size:11px; padding:7px 9px;
+  cursor:pointer; min-height:36px }
+
 @media (max-width:620px){
   .pgrid{ grid-template-columns:1fr }
   /* the name takes its own row; Save and Save as new share the next one,
@@ -1343,6 +1394,14 @@ button.nbnum.jump:hover{ opacity:1; border-color:var(--accent); color:var(--acce
   .nbdayhead{ gap:7px }
   .nbdayhead .t{ flex:1 1 100% }
   .nbtag{ width:92px }
+
+
+  /* The jump bar carries what a phone can show. The theme buttons were
+     190px past the right edge of a bar that nothing tells you scrolls,
+     and "Client" appeared in it twice - once as a link to the drawer's
+     anchor, which is display:none while the drawer is shut. */
+  #jump .tmode{ display:none }
+  #jump a[data-j="top"]{ display:none }
 }
 @media (max-width:560px){
   .nbmline{ flex-wrap:wrap }
@@ -1426,6 +1485,39 @@ button.nbnum.jump:hover{ opacity:1; border-color:var(--accent); color:var(--acce
 .nbmnm:hover{ color:var(--accent); background:color-mix(in srgb, var(--accent) 11%, transparent) }
 .nbmnm .fundtag{ margin-left:5px }
 .nbmfields{ flex:none; display:flex; align-items:center; cursor:default }
+
+/* THE NAME IS THE SWAP, AND IT LOOKED LIKE A CAPTION.
+
+   `title="Change this movement"` is the whole affordance: no border, no
+   background, no cursor you can see on a phone, which has no hover and no
+   tooltips. So "swap this exercise" - the single most common edit a coach
+   makes - was a control you had to already know about. The day title had
+   exactly this fault and was fixed the same way: if it takes input, it
+   wears the shape of something that takes input. The arrows say which
+   kind. */
+.nbmnm{ background:var(--sunk); border:1px solid var(--line); border-bottom-width:2px;
+  padding:6px 9px; margin-left:0; transition:border-color .12s, background .12s }
+.nbmnm::after{ content:'\21C4'; margin-left:8px; font-size:11px; color:var(--ink3) }
+.nbmnm:hover{ background:var(--tint2); border-color:var(--ink3) }
+.nbmnm:hover::after{ color:var(--accent) }
+
+/* THE MOVEMENT ROW ON A PHONE.
+
+   `.nbmfields` is flex:none and sat on the same line as the name, so at
+   390px the row measured 401 and Tempo was off the right edge with no way
+   to reach it - the fields are the only reason you open this sheet. There
+   was already a @media (max-width:560px) rule saying exactly this, written
+   ABOVE the base rules and therefore losing to them on every property.
+   This one is below, where it wins, and the fields take their own line and
+   wrap. Everything you tap is at least 38px tall. */
+@media (max-width:620px){
+  .nbmline{ flex-wrap:wrap; row-gap:9px; padding:10px 8px }
+  .nbmnm{ flex:1 1 auto; min-width:0; white-space:normal }
+  .nbmfields{ flex:1 1 100%; flex-wrap:wrap; gap:8px; order:1 }
+  .nbval{ min-height:38px }
+  .nbaltvid,.nbfoldlist li.nbfi .nbfoldvid{ width:30px; height:30px; font-size:12px }
+  .nbgrab{ padding:4px 2px }
+}
 .nbmmore{ flex:none; border:none; background:none; cursor:pointer; color:var(--ink4);
   font-size:13px; line-height:1; padding:2px 4px; border-radius:5px }
 .nbmmore:hover{ color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, transparent) }
@@ -1467,6 +1559,30 @@ body.nbdragblock .nbtrash.over{ border-style:solid;
 .nbfoldlist li.nbfi .dot{ width:7px; height:7px; border-radius:2px; background:var(--c); flex:none }
 .nbfoldlist li.nbfi em{ font-style:normal; font:600 11px ui-monospace,monospace; color:var(--ink3);
   margin-left:auto; text-align:right; white-space:nowrap }
+/* THE WHOLE CONSOLE SCROLLED SIDEWAYS BECAUSE OF ONE WORD.
+
+   `white-space:nowrap` on the line above set a row's minimum width from
+   its longest prescription: "2 x 30s each side - 45s rest" is 401px and
+   cannot shrink, so the row could not, so the builder could not, so the
+   page could not. 465px of content inside a 390px phone. Every vertical
+   flick also slid the page sideways, which reads as a console you cannot
+   scroll rather than as one line of CSS.
+
+   On a phone the row is two lines: what the movement is, then what to do
+   with it, indented under the name. The play button stays up on the name,
+   where the name is - it is the one thing on the row you aim at.
+
+   Below the base rules on purpose: an earlier @media block loses to them
+   on every property they both set, which is how `nowrap` survived the
+   first attempt at this. */
+@media (max-width:620px){
+  .nbfoldlist li.nbfi{ flex-wrap:wrap; row-gap:2px; padding:9px 10px; min-height:46px }
+  .nbfoldlist li.nbfi b{ white-space:normal; order:1 }
+  .nbfoldlist li.nbfi .dot{ order:0 }
+  .nbfoldlist li.nbfi .nbfoldvid{ order:2; margin-left:8px }
+  .nbfoldlist li.nbfi em{ order:3; flex:1 1 100%; margin-left:16px; text-align:left;
+    white-space:normal; line-height:1.5 }
+}
 
 /* ---- the sheets: one picker for every number, as in the timer ---- */
 .nbsheetwrap{ position:fixed; inset:0; z-index:200; background:rgba(0,0,0,.45);
@@ -1734,7 +1850,7 @@ body.nbdragblock .nbtrash.over{ border-style:solid;
       <path d="M66.8 40.7 V89.3" stroke-width="9.9"/><path d="M193.2 40.7 V89.3" stroke-width="9.9"/>
       <path d="M52.4 47.5 V82.5" stroke-width="7.13"/><path d="M207.6 47.5 V82.5" stroke-width="7.13"/>
     </svg>
-    <div class="grow"><h1>Building <span id="mastWho">Ozzy</span>'s program</h1>
+    <div class="grow"><h1>Building for <button type="button" id="mastWho" class="mwho">Ozzy</button></h1>
       <!-- WHEN THIS BUILD LANDED. The console is a page you keep open for an
            hour at a time while something else ships a fix to it, and the only
            way to tell whether you had the fix was to ask. The update bar says
@@ -1796,6 +1912,8 @@ body.nbdragblock .nbtrash.over{ border-style:solid;
   }catch(e){}
 })();
 </script>
+
+<div id="phoneTip" hidden></div>
 
 <div class="wrap" id="wrap">
 
@@ -9746,10 +9864,20 @@ function drawClients(){
   const it = document.getElementById('inboxTitle');   if(it) it.textContent = `From ${who}`;
   const rt = document.getElementById('releaseTitle'); if(rt) rt.textContent =
     HAS_CLIENT ? `What ${who} can see right now` : 'Nothing to release yet';
+  /* THE NAME IS THE SWITCHER. It was textContent, which wiped the button
+     out of the markup on the first draw and left the page with no way to
+     change client that is not inside a drawer that is shut by default. */
   const h1 = document.querySelector('header h1');
-  if(h1) h1.textContent = HAS_CLIENT
-    ? `Building ${A.name || CLIENT_ID}'s program`
-    : 'No client yet';
+  if(h1){
+    h1.innerHTML = HAS_CLIENT
+      ? `Building for <button type="button" id="mastWho" class="mwho">${esc(A.name || CLIENT_ID)}</button>`
+      : `<button type="button" id="mastWho" class="mwho">No client yet</button>`;
+    const mw = document.getElementById('mastWho');
+    if(mw){
+      mw.title = 'Change who you are building for';
+      mw.onclick = openClientSheet;
+    }
+  }
   document.title = 'Coach Console' + (HAS_CLIENT ? ' - ' + (A.name || CLIENT_ID) : '');
 
   /* The ten layers are written about Ozzy's numbers. Say so rather than let
@@ -10007,6 +10135,106 @@ takeLinkFromAddressBar();
    a same-document navigation - the page does not reload and boot never
    runs again, so the link appeared to do nothing. */
 addEventListener('hashchange', takeLinkFromAddressBar);
+
+/* ============================================================
+   WHO AM I BUILDING FOR - ANSWERED WHERE THE QUESTION IS ASKED
+
+   The picker lived in the rail, the rail is shut by default, and shut
+   means display:none. There was no second one. A console that opens on
+   the wrong person and offers no visible way off that person is a
+   console stuck on that person, whatever the code says.
+
+   This is a sheet off the client's own name in the headline. Same store,
+   same reload - clientOptions() and the select below it are unchanged -
+   it is just reachable with the drawer shut, on a phone, with one tap.
+   ============================================================ */
+function csHost(){
+  let h = document.getElementById('csHost');
+  if(!h){ h = document.createElement('div'); h.id = 'csHost'; document.body.appendChild(h); }
+  return h;
+}
+function closeClientSheet(){ csHost().innerHTML = ''; document.removeEventListener('keydown', csKey); }
+function csKey(e){ if(e.key === 'Escape') closeClientSheet(); }
+function pickClient(id){
+  if(!id || id === CLIENT_ID) return closeClientSheet();
+  try{ localStorage.setItem('fj.coach.client', id); }catch(e){}
+  location.search = '?client=' + encodeURIComponent(id);
+}
+function openClientSheet(){
+  const list = clientOptions();
+  /* WHICH ONE IS WHICH, WHEN TWO PEOPLE SHARE A NAME. clientOptions
+     already disambiguates duplicates into "Name - 3 Dec, 14:02 - survey";
+     split it back out so the name stays a name and the rest is the
+     second line, which is what makes the row scannable on a phone. */
+  const rows = list.map(c => {
+    const bits = String(c.name).split(' · ');
+    const nm = bits.shift();
+    return { id:c.id, nm, sub:bits.join(' · ') };
+  });
+  csHost().innerHTML = `<div class="nbsheetwrap" onclick="if(event.target===this)closeClientSheet()">
+    <div class="nbsheet" role="dialog" aria-modal="true" aria-label="Choose a client">
+      <div class="nbsheethd"><span><b>Who are you building for?</b>
+        <small class="plain">${rows.length} ${rows.length===1?'person':'people'} on this device</small></span>
+        <button type="button" class="btn" onclick="closeClientSheet()">Close</button></div>
+      <div class="nbsheetbody">
+        ${rows.length ? rows.map(c => `<button type="button" class="csrow${c.id===CLIENT_ID?' on':''}"
+             onclick="pickClient('${esc(String(c.id)).replace(/'/g,"\\'")}')">
+            <span class="csav">${esc(((c.nm||'?').trim()[0]||'?').toUpperCase())}</span>
+            <span class="csnm">${esc(c.nm)}${c.sub ? `<em>${esc(c.sub)}</em>` : ''}</span>
+            ${c.id===CLIENT_ID ? '<span class="cstick">&#10003;</span>' : ''}
+          </button>`).join('')
+          : '<p class="csnote">Nobody has landed on this device yet.</p>'}
+        <p class="csnote">A client lives in the browser you added them in, so this phone
+          has only the people you added on this phone. To work on one from the laptop,
+          open the console there, copy the client link, and paste it in the drawer below.</p>
+      </div>
+      <div class="nbsheetft"><span class="sp"></span>
+        <button type="button" class="btn" onclick="closeClientSheet();setRail(true);
+          document.getElementById('top').scrollIntoView({behavior:'smooth',block:'start'})">Add a client</button>
+      </div>
+    </div></div>`;
+  document.addEventListener('keydown', csKey);
+}
+
+/* ============================================================
+   HOW IT GETS ONTO THE HOME SCREEN, SAID OUT LOUD
+
+   iOS puts the only install control three taps into a share sheet and
+   never mentions it. He was told the console installs as its own icon
+   and then had to find it, which on a phone means guessing. The console
+   says it, on a phone, while it is still a web page - and never again
+   once it is installed, because then it is already answered.
+   ============================================================ */
+(function installTip(){
+  const el = document.getElementById('phoneTip'); if(!el) return;
+  let standalone = false;
+  try{ standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; }catch(e){}
+  let hid = false;
+  try{ hid = localStorage.getItem('fj.coach.tip.install') === '1'; }catch(e){}
+  const touch = matchMedia('(max-width:820px)').matches || (navigator.maxTouchPoints || 0) > 1;
+  if(standalone || hid || !touch) return;
+  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && (navigator.maxTouchPoints || 0) > 1);
+  el.hidden = false;
+  el.innerHTML = `<div class="inner">
+    <div style="flex:1;min-width:0">
+      <b>Put this console on your home screen</b>
+      <span>${ios
+        ? `Tap <svg class="shr" width="13" height="16" viewBox="0 0 13 16" fill="none"
+             stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6.5 1v9"/>
+             <path d="M3.4 4.1 6.5 1l3.1 3.1"/><path d="M2 7H1v8h11V7h-1"/></svg>
+           Share at the bottom of Safari, scroll down, then <b style="display:inline">Add to Home Screen</b>.
+           It installs as Console, separate from the training app.`
+        : `Open the browser menu, then <b style="display:inline">Install app</b> or
+           <b style="display:inline">Add to Home screen</b>. It installs as Console,
+           separate from the training app.`}</span>
+    </div>
+    <button type="button" id="phoneTipX">Got it</button></div>`;
+  document.getElementById('phoneTipX').onclick = () => {
+    el.hidden = true;
+    try{ localStorage.setItem('fj.coach.tip.install','1'); }catch(e){}
+  };
+})();
 
 /* ---- the client drawer ---- */
 /* Shut is the default and the choice is remembered, because whichever way
